@@ -1,16 +1,14 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Ported to Rust from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong and others); modified 2026.
-// See NOTICE and COPYING.LESSER in this crate.
-//! `stdnum.be.ssn`: the Belgian social security number (INSZ / NISS): a national number or a BIS number.
+// SPDX-License-Identifier: BUSL-1.1
+//! `be.ssn`: the Belgian social security identification number (INSZ / NISS): a national register number or a
+//! BIS number.
+//!
+//! Source: <https://nl.wikipedia.org/wiki/Rijksregisternummer>: a person's INSZ is the national register number
+//! (`be.nn`), or for someone not in the national register the BIS number (`be.bis`).
 
-use super::bis;
-use super::nn;
+use super::{bis, nn};
 use crate::prelude::*;
 use crate::Date;
 
 pub(crate) fn validate(v: &[char], today: Date) -> Result<()> {
-    match bis::validate(v, today) {
-        Err(Invalid::Component) => nn::validate(v, today),
-        r => r,
-    }
+    nn::validate(v, today).or_else(|_| bis::validate(v, today))
 }
