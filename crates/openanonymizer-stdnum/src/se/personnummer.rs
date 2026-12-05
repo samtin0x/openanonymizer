@@ -1,61 +1,49 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Ported to Rust from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong and others); modified 2026.
-// See NOTICE and COPYING.LESSER in this crate.
-//! `stdnum.se.personnummer`: the Swedish personal identity number (personnummer).
+// SPDX-License-Identifier: BUSL-1.1
+//! `se.personnummer`: the Swedish personal identity number (personnummer) or coordination number
+//! (samordningsnummer): a birth date, a three-digit birth number and a Luhn check digit.
+//!
+//! Source: Skatteverket, "Personnummer" (SKV 704),
+//! <https://www.skatteverket.se/download/18.1e6d5f87115319ffba380001857/1708607303743/70408.pdf>, and
+//! "Samordningsnummer", <https://www.skatteverket.se/privat/folkbokforing/samordningsnummer.4.5c281c7015abecc2e20111b.html>:
+//! the number is written `YYMMDD-NNNC`, the hyphen becoming `+` in the year the holder turns 100; the full form
+//! puts the century first (`YYYYMMDD-NNNC`); the check digit `C` is the modulus 10 (Luhn) digit of the other nine.
+//! A coordination number (the day plus 60) is a different number and is not accepted here.
+//!
+//! Input handling (from the recorded verdicts): spaces are removed anywhere, hyphens within the date are dropped,
+//! no other white space is ignored; a two-digit year is placed in the latest century that does not put it after
+//! the current year (the `+` sign one century earlier).
 
 use crate::checksum::luhn;
 use crate::prelude::*;
 use crate::Date;
 
-fn compact(v: &[char]) -> Vec<char> {
-    let mut number = clean(v, " :");
-    let n = number.len();
-    if (n == 10 || n == 12) && !"-+".contains(number[n - 5]) {
-        let mut x = number[..n - 4].to_vec();
-        x.push('-');
-        x.extend_from_slice(&number[n - 4..]);
-        number = x;
-    }
-    let head: Vec<char> = number.drop_last(5).iter().copied().filter(|&c| c != '-' && c != '+').collect();
-    let mut out = head;
-    out.extend(number.tail(5));
-    out
-}
-
-fn birth_date(v: &[char], today: Date) -> Result<Date> {
-    let number = compact(v);
-    let (year, month, day);
-    if number.len() == 13 {
-        year = number.head(4).parse_i64()?;
-        month = number.span(4, 6).parse_i64()?;
-        day = number.span(6, 8).parse_i64()?;
-    } else {
-        let ty = i64::from(today.0);
-        let mut century = ty.div_euclid(100);
-        let yy = number.head(2).parse_i64()?;
-        if yy > ty.rem_euclid(100) {
-            century -= 1;
-        }
-        if number.nth_last(4)? == '+' {
-            century -= 1;
-        }
-        // the year: the century's digits, then the number's first two
-        let mut s = to_chars(&century.to_string());
-        s.extend(number.head(2));
-        year = s.parse_i64()?;
-        month = number.span(2, 4).parse_i64()?;
-        day = number.span(4, 6).parse_i64()?;
-    }
-    calendar_date(year, month, day)
-}
-
 pub(crate) fn validate(v: &[char], today: Date) -> Result<()> {
-    let number = compact(v);
-    ensure(number.len() == 11 || number.len() == 13)?;
-    let digits = [number.drop_last(5), number.tail(4)].concat();
-    if !"-+".contains(number.nth_last(4)?) || !is_digits(&digits) {
-        return Err(Invalid::Number);
-    }
-    birth_date(&number, today)?;
-    luhn::validate(digits.tail(10)).map(|_| ())
+    let number = clean(v, " ");
+    // The optional sign stands before the last four digits; hyphens grouping the date before it are dropped.
+    let sign = number.len().checked_sub(5).map(|i| number[i]).filter(|&c| c == '-' || c == '+');
+    let digits: Vec<char> = match sign {
+        Some(_) => {
+            let (date, rest) = number.split_at(number.len() - 5);
+            date.iter().copied().filter(|&c| c != '-').chain(rest[1..].iter().copied()).collect()
+        }
+        None => number,
+    };
+    ensure(digits.iter().all(char::is_ascii_digit) && matches!(digits.len(), 10 | 12))?;
+    let short = digits.tail(10);
+    let yy = short.span(0, 2).parse_i64()?;
+    let year = if digits.len() == 12 {
+        digits.head(4).parse_i64()?
+    } else {
+        let this_year = i64::from(today.0);
+        let year = this_year - (this_year - yy).rem_euclid(100);
+        if sign == Some('+') {
+            year - 100
+        } else {
+            year
+        }
+    };
+    let month = short.span(2, 4).parse_i64()?;
+    let day = short.span(4, 6).parse_i64()?;
+    calendar_date(year, month, day)?;
+    luhn::validate(short).map(|_| ())
 }

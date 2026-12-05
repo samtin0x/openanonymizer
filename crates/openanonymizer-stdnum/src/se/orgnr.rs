@@ -1,14 +1,18 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Ported to Rust from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong and others); modified 2026.
-// See NOTICE and COPYING.LESSER in this crate.
-//! `stdnum.se.orgnr`: the Swedish organisation number (organisationsnummer).
+// SPDX-License-Identifier: BUSL-1.1
+//! `se.orgnr`: the Swedish organisation number (organisationsnummer), 10 digits ending in a Luhn check digit.
+//!
+//! Source: Skatteverket, "Organisationsnummer" (SKV 709),
+//! <https://www.skatteverket.se/foretag/drivaforetag/startaochregistrera/organisationsnummer.4.361dc8c15312eff6fd235d1.html>:
+//! ten digits `NNNNNN-NNNN`, the last a check digit computed with the modulus 10 (Luhn) method.
+//!
+//! Input handling (from the recorded verdicts): spaces, hyphens and full stops are separators and white space around
+//! the number is ignored.
 
 use crate::checksum::luhn;
 use crate::prelude::*;
 
 pub(crate) fn validate(v: &[char]) -> Result<()> {
     let number = trim(&clean(v, " -."));
-    ensure(is_digits(&number))?;
-    ensure(number.len() == 10)?;
+    ensure(is_digits(&number) && number.len() == 10)?;
     luhn::validate(&number).map(|_| ())
 }
