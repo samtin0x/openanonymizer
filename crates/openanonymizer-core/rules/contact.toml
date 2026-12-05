@@ -1,0 +1,218 @@
+# Online contact handles: profile URLs and usernames.
+
+[rule.at]
+regex = '@([A-Za-z0-9_](?:[A-Za-z0-9_.]{0,38}[A-Za-z0-9_])?)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9_.@/\\:+\-=]' },
+]
+followed_by = '(?:[^A-Za-z0-9_@]|\z)'
+
+[rule.at_number]
+regex = '\d+(?:[.:]\d+)*(?:[ap]m|h|x|px)?'
+
+[rule.at_path]
+regex = 'https?://(?:[a-z0-9\-iI\u{130}\u{131}]+\.)+[a-ziI\u{130}\u{131}]{2,24}/@[A-Za-z0-9_.\-iI\u{130}\u{131}]{1,40}(?:@[a-z0-9.\-iI\u{130}\u{131}]+)?/?'
+ignore_case = true
+followed_by = '''\n?\z|[\s\x1c-\x1f"'<>)\]},;!?。、，）」』]|[.:]+(?:\n?\z|[\s\x1c-\x1f"'<>)\]}])'''
+
+[rule.bare]
+regex = '(x?[a-z]{3,24}\d{2,4}x?)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_.@/\\#$%\&+=:\-]' },
+]
+followed_by = '(?:\z|\.(?:\z|[^[A-Za-z0-9]])|:(?:\z|[^[\d]])|[^[\p{L}\p{N}_@/\\\-][.][:]])'
+
+[rule.bare_stems]
+regex = '(?:vlan|switch|router|server|srv|host|node|worker|master|slave|replica|shard|cluster|rack|eth|wlan|port|disk|vol|volume|backup|build|release|version|rev|sprint|test|demo|sample|team|room|floor|gate|line|route|model|item|product|sku|part|step|phase|stage|level|chapter|section|page|table|figure|episode|season|week|year|month|day|batch|run|job|task|ticket|issue|case|order|file|image|img|photo|video|track|song|album|game|player|user|guest|admin|base|sha|utf|ascii|ipv|covid|sars|office|windows|win|python|ubuntu|debian|fedora|centos|rhel|alpine|node|java|php|perl|ruby|mysql|postgres|postgresql|redis|mongo|kafka|iphone|ipad|galaxy|pixel|xbox|playstation|nintendo|ryzen|core|intel|radeon|geforce|android|ios|macos|chrome|firefox|safari|edge|gpt|llama|claude|gemini|mistral|qwen|phi|bert|resnet|yolo|kernel|amd|arm|aarch|mips|riscv|x86|amd64|tls|ssl|http|https|smtp|imap|pop|ftp|ssh|vnc|rdp|mpeg|mpg|webm|aes|rsa|des|crc|md|blake|argon|pbkdf|bcrypt|scrypt|euro|usd|eur|gbp|chf|iso|ean|upc|isbn|issn|doi|pmid|arxiv|przelewy|top|fifa|nba|nfl|mlb|ufc|formula|stage|camera|cam|sensor|device|dev|prod|staging|qa|env|config|cfg|lab|dept|unit|block|sector|zone|area|lot|bay|dock|pier|platform|terminal|track|lane|aisle|shelf|bin|box|slot)\z'
+
+[rule.brand]
+regex = '(?:follow us|find us|like us|our (?:official )?(?:page|account|profile|channel|company)|official (?:page|account|channel)|siguenos|seguinos|folgt uns|folge uns|suivez[ \-]nous|seguici|volg ons|obserwuj nas|sledujte nas|company page|brand|unternehmen|firmen(?:seite|profil)|empresa|entreprise|azienda|bedrijf)[^\n]{0,40}\z'
+
+[rule.codeish]
+regex = '(?m)[{};][\s\x1c-\x1f]*$|^[\s\x1c-\x1f]*(?:def|class|import|from|const|let|var|function|return|if|for|while|public|private)\b'
+
+[rule.col_label]
+regex = '''(?:user ?names?|user ?id|userid|user|users|login(?: name| id)?|log in|account(?: name)?|handle|nick(?:name)?|screen ?name|gamer ?tag|gamertag|battle ?tag|riot id|member(?: id| name)?|alias|author|owner|assignee|reporter|posted by|reported by|created by|uploaded by|added by|invited by|friend request from|follower|seller|buyer|vendor|moderator|admin|uploader|player|gamer|jugador(?:a)?|joueu(?:r|se)|giocatore|giocatrice|spieler(?:in)?|gracz|hrac|igrac|jatekos|pelaaja|spelare|spiller|jogador(?:a)?|benutzer[a-z]*|nutzer[a-z]*|anmelde ?name|kundenkonto|verkauferkonto|handlerkonto|spielerkonto|mitgliedskonto|konto|spitzname|verkaufer[a-z]*|kaufer[a-z]*|mitglied|veroffentlicht von|gepostet von|gebruiker[a-z]*|bijnaam|verkoper|koper|geplaatst door|nom d'utilisateur|utilisat(?:eur|rice)s?|identifiant|pseudo(?:nyme)?|compte|vendeu(?:r|se)|acheteu(?:r|se)|membre|auteur|publie par|nombre de usuario|usuari[oa]?s?|cuenta|apodo|vendedor(?:a)?|comprador(?:a)?|miembro|autor(?:a)?|publicado por|nome de usuario|nome de utilizador|utilizador(?:a)?|conta|apelido|membro|nome utente|utent[ei]|soprannome|venditore|venditrice|acquirente|pubblicato da|nazwa uzytkownika|uzytkowni[a-z]*|pseudonim|sprzedajac[a-z]*|kupujac[a-z]*|sprzedawc[a-z]*|czlonek|opublikowane przez|uzivatel[a-z]*|prihlasovaci jmeno|ucet|prezdivka|prodejce|kupujici|pouzivatel[a-z]*|predajca|predavajuci|kupujuci|prezyvka|uporabni(?:k|sk|c)[a-z]*|prodajal[a-z]*|kupec|korisni(?:k|ck|c)[a-z]*|nadimak|prodavac[a-z]*|kupac|felhasznalo[a-z]*|becenev|elado|vevo|fiok|nume de utilizator|utilizator[a-z]*|contul|vanzator|cumparator|kayttaja[a-z]*|nimimerkki|myyja|ostaja|moderaattori|yllapitaja|anvandar[a-z]*|anvandare[a-z]*|smeknamn|saljare[a-z]*|kopare[a-z]*|bruger[a-z]*|kaelenavn|saelger|kober|bruker[a-z]*|kallenavn|selger|kjoper|notand[a-z]*|seljand[a-z]*|kaupand[a-z]*|kasutaja[a-z]*|muuja|ostja|lietotaj[a-z]*|konts|pardevej[a-z]*|pircej[a-z]*|vartotoj[a-z]*|naudotoj[a-z]*|slapyvard[a-z]*|pardavej[a-z]*|pirkej[a-z]*|kullanici adi|kullanici[a-z]*|takma ad[a-z]*|hesap[a-z]*|satici[a-z]*|alici[a-z]*|ονομα χρηστη|χρηστ[ηε][σςν]?|λογαριασμο[σς]|ψευδωνυμο|πωλητη[σς]?|αγοραστη[σς]?|имя пользователя|пользовател[а-яёіїєґ]*|логин[а-яёіїєґ]*|ник(?:нейм)?|аккаунт[а-яёіїєґ]*|учетн[а-яёіїєґ]* запис[а-яёіїєґ]*|продав[а-яёіїєґ]*|покупател[а-яёіїєґ]*|ім'я користувача|користувач[а-яёіїєґ]*|логін[а-яёіїєґ]*|акаунт[а-яёіїєґ]*|покупц[а-яёіїєґ]*|покупець|потребителско име|потребител[а-яёіїєґ]*|корисничко име|корисник[а-яёіїєґ]*|用户名|用戶名|用户|用戶|帳號|账号|账户|帳戶|昵称|暱稱|网名|会员名|会员|卖家|买家|微信号|微信|qq号|ユーザー名|ユーザーid|ユーザid|ユーザー|アカウント名|アカウント|ハンドルネーム|ハンドル名|ニックネーム|会員id|会員名|ログインid|出品者|購入者|아이디|사용자 이름|사용자명|사용자|계정|닉네임|판매자|구매자|ช\x{0E37}\x{0E48}อผ\x{0E39}\x{0E49}ใช\x{0E49}|ผ\x{0E39}\x{0E49}ใช\x{0E49}|บ\x{0E31}ญช\x{0E35}|ช\x{0E37}\x{0E48}อเล\x{0E48}น|उपय\x{094B}गकर\x{094D}त\x{093E} न\x{093E}म|उपय\x{094B}गकर\x{094D}त\x{093E}|य\x{0942}ज\x{093C}रन\x{0947}म|य\x{0942}जरन\x{0947}म|य\x{0942}ज\x{093C}र आईड\x{0940}|य\x{0942}जर आईड\x{0940}|य\x{0942}ज\x{093C}र|य\x{0942}जर|य\x{0942}ज\x{093C}र आईड\x{0940}|य\x{0942}जर आईड\x{0940}|य\x{0942}ज\x{093C}र|य\x{0942}जर|שם משתמש|משתמש|כינוי|החשבון|חשבון|החשבון|חשבון|اسم المستخدم|المستخدم|مستخدم|الحساب|حساب|ten dang nhap|ten nguoi dung|tai khoan|nama pengguna|pengguna|akun)\z'''
+
+[rule.domainish_end]
+regex = '\.(?:com|net|org|io|co|de|fr|es|it|pl|nl|ee|lv|lt|fi|se|no|dk|cz|sk|hu|ro|bg|gr|tr|pt|ru|ua|uk|eu|info|app|dev)'
+followed_by = '\n?\z'
+
+[rule.domainish_sep]
+regex = '\.(?:com|net|org|io|co|de|fr|es|it|pl|nl|ee|lv|lt|fi|se|no|dk|cz|sk|hu|ro|bg|gr|tr|pt|ru|ua|uk|eu|info|app|dev)[\-/:]'
+
+[rule.handle]
+regex = '@?[A-Za-z0-9][A-Za-z0-9._\-]{1,38}[A-Za-z0-9_]|@?[A-Za-z0-9]{2}'
+
+[rule.handle_end]
+regex = ''
+followed_by = '''\n?\z|[\s\x1c-\x1f"'`,;)\]}>|/。、，）」』!?]|[.:](?:\n?\z|[\s\x1c-\x1f"'`)\]}])'''
+
+[rule.handle_name]
+regex = '(@?[a-z0-9][a-z0-9._\-]{1,38}[a-z0-9_]) \('
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_@.]' },
+]
+followed_by = '[A-ZÀ-ÖØ-ÞĀ-Ž][a-zß-öø-ÿā-ž]+[ \-][A-ZÀ-ÖØ-ÞĀ-Ž]'
+
+[rule.key_tail]
+regex = '(?:[_.\-][A-Za-z0-9]{1,12}){1,2}|[A-Z][a-z]{1,10}'
+followed_by = '''["']?[ \t]*[:=]'''
+
+[rule.kv_handle]
+regex = '(?m)^[ \t]*[A-ZÀ-ÞΑ-ΩА-ЯĀ-Ž][a-zß-ÿα-ωа-яā-ž][^[^\p{L}\p{N}_]\p{Nd}_]{1,29}(?: [^[^\p{L}\p{N}_]\p{Nd}_]{2,20}){0,3}[ \t]*:[ \t]*(@?[a-z]{2,}(?:[._][a-z]{2,}){1,2}\d{0,4})[ \t]*'
+followed_by = '\n|\z|[,(–|]| - '
+
+[rule.label]
+regex = '''(?:(?P<plat>ig|tg|snap|vk|qq|x|line(?: id)?|signal|wire|session id|matrix|element|threads|psn(?: id)?|epic(?: id)?)|instagram[a-z]*|tiktok[a-z]*|twitter[a-z]*|telegram[a-z]*|discord[a-z]*|skype[a-z]*|snapchat[a-z]*|reddit[a-z]*|twitch[a-z]*|bluesky|mastodon[a-z]*|wechat|weixin|kakao(?:talk)?(?: id)?|viber|github[a-z]*|gitlab[a-z]*|roblox[a-z]*|minecraft[a-z]*|fortnite|pinterest[a-z]*|tumblr[a-z]*|onlyfans|soundcloud|spotify[a-z]*|youtube[a-z]*|weibo|douyin|xiaohongshu|bilibili|insta|threema|keybase|steam(?: id)?|xbox(?: live)?|playstation|инстаграм[а-яёіїєґ]*|телеграм[а-яёіїєґ]*|тикток[а-яёіїєґ]*|дискорд[а-яёіїєґ]*|вконтакте|انستغرام|إنستغرام|انستقرام|تيك توك|تيكتوك|تويتر|سناب ?شات|تلغرام|تيليجرام|ट\x{0947}ल\x{0940}ग\x{094D}र\x{093E}म|इ\x{0902}स\x{094D}ट\x{093E}(?:ग\x{094D}र\x{093E}म)?|ट\x{094D}व\x{093F}टर|इ\x{0902}स\x{094D}ट\x{093E}ग\x{094D}र\x{093E}म|微博|抖音|小红书|カカオ|카카오톡|라인|インスタ|ツイッター|ティックトック|인스타(?:그램)?|틱톡|friend request|freundschaftsanfrage|demande d'ami|solicitud de amistad|richiesta di amicizia|pedido de amizade|zaproszenie do znajomych|vriendschapsverzoek|vanneyskyndingspyynto|ystavapyynto|vanforfragan|venneforesporsel|αιτημα φιλιασ|запрос в друзья|заявка в друзья|запит у друзі|好友请求|好友申请|友達申請|친구 요청|follow request|volgverzoek|folgeanfrage|demande d'abonnement|solicitud de seguimiento|richiesta di follow|reply from|reponse de|antwort von|respuesta de|resposta de|risposta di|odpowiedz od|antwoord van|connexion de|anmeldung von|inicio de sesion de|accesso di|logowanie|joined|beigetreten|a rejoint|se ha unido|se unio|si e unito|dolaczyl(?:a)?|pievienojas|prisijunge|liitus|liittyi|gick med|ble med|meldte sig ind|присоединил[а-яёіїєґ]*|приєдна[а-яёіїєґ]*|присъедини[а-яёіїєґ]*|user ?names?|user ?id|userid|user|users|login(?: name| id)?|log in|account(?: name)?|handle|nick(?:name)?|screen ?name|gamer ?tag|gamertag|battle ?tag|riot id|member(?: id| name)?|alias|author|owner|assignee|reporter|posted by|reported by|created by|uploaded by|added by|invited by|friend request from|follower|seller|buyer|vendor|moderator|admin|uploader|player|gamer|jugador(?:a)?|joueu(?:r|se)|giocatore|giocatrice|spieler(?:in)?|gracz|hrac|igrac|jatekos|pelaaja|spelare|spiller|jogador(?:a)?|benutzer[a-z]*|nutzer[a-z]*|anmelde ?name|kundenkonto|verkauferkonto|handlerkonto|spielerkonto|mitgliedskonto|konto|spitzname|verkaufer[a-z]*|kaufer[a-z]*|mitglied|veroffentlicht von|gepostet von|gebruiker[a-z]*|bijnaam|verkoper|koper|geplaatst door|nom d'utilisateur|utilisat(?:eur|rice)s?|identifiant|pseudo(?:nyme)?|compte|vendeu(?:r|se)|acheteu(?:r|se)|membre|auteur|publie par|nombre de usuario|usuari[oa]?s?|cuenta|apodo|vendedor(?:a)?|comprador(?:a)?|miembro|autor(?:a)?|publicado por|nome de usuario|nome de utilizador|utilizador(?:a)?|conta|apelido|membro|nome utente|utent[ei]|soprannome|venditore|venditrice|acquirente|pubblicato da|nazwa uzytkownika|uzytkowni[a-z]*|pseudonim|sprzedajac[a-z]*|kupujac[a-z]*|sprzedawc[a-z]*|czlonek|opublikowane przez|uzivatel[a-z]*|prihlasovaci jmeno|ucet|prezdivka|prodejce|kupujici|pouzivatel[a-z]*|predajca|predavajuci|kupujuci|prezyvka|uporabni(?:k|sk|c)[a-z]*|prodajal[a-z]*|kupec|korisni(?:k|ck|c)[a-z]*|nadimak|prodavac[a-z]*|kupac|felhasznalo[a-z]*|becenev|elado|vevo|fiok|nume de utilizator|utilizator[a-z]*|contul|vanzator|cumparator|kayttaja[a-z]*|nimimerkki|myyja|ostaja|moderaattori|yllapitaja|anvandar[a-z]*|anvandare[a-z]*|smeknamn|saljare[a-z]*|kopare[a-z]*|bruger[a-z]*|kaelenavn|saelger|kober|bruker[a-z]*|kallenavn|selger|kjoper|notand[a-z]*|seljand[a-z]*|kaupand[a-z]*|kasutaja[a-z]*|muuja|ostja|lietotaj[a-z]*|konts|pardevej[a-z]*|pircej[a-z]*|vartotoj[a-z]*|naudotoj[a-z]*|slapyvard[a-z]*|pardavej[a-z]*|pirkej[a-z]*|kullanici adi|kullanici[a-z]*|takma ad[a-z]*|hesap[a-z]*|satici[a-z]*|alici[a-z]*|ονομα χρηστη|χρηστ[ηε][σςν]?|λογαριασμο[σς]|ψευδωνυμο|πωλητη[σς]?|αγοραστη[σς]?|имя пользователя|пользовател[а-яёіїєґ]*|логин[а-яёіїєґ]*|ник(?:нейм)?|аккаунт[а-яёіїєґ]*|учетн[а-яёіїєґ]* запис[а-яёіїєґ]*|продав[а-яёіїєґ]*|покупател[а-яёіїєґ]*|ім'я користувача|користувач[а-яёіїєґ]*|логін[а-яёіїєґ]*|акаунт[а-яёіїєґ]*|покупц[а-яёіїєґ]*|покупець|потребителско име|потребител[а-яёіїєґ]*|корисничко име|корисник[а-яёіїєґ]*|用户名|用戶名|用户|用戶|帳號|账号|账户|帳戶|昵称|暱稱|网名|会员名|会员|卖家|买家|微信号|微信|qq号|ユーザー名|ユーザーid|ユーザid|ユーザー|アカウント名|アカウント|ハンドルネーム|ハンドル名|ニックネーム|会員id|会員名|ログインid|出品者|購入者|아이디|사용자 이름|사용자명|사용자|계정|닉네임|판매자|구매자|ช\x{0E37}\x{0E48}อผ\x{0E39}\x{0E49}ใช\x{0E49}|ผ\x{0E39}\x{0E49}ใช\x{0E49}|บ\x{0E31}ญช\x{0E35}|ช\x{0E37}\x{0E48}อเล\x{0E48}น|उपय\x{094B}गकर\x{094D}त\x{093E} न\x{093E}म|उपय\x{094B}गकर\x{094D}त\x{093E}|य\x{0942}ज\x{093C}रन\x{0947}म|य\x{0942}जरन\x{0947}म|य\x{0942}ज\x{093C}र आईड\x{0940}|य\x{0942}जर आईड\x{0940}|य\x{0942}ज\x{093C}र|य\x{0942}जर|य\x{0942}ज\x{093C}र आईड\x{0940}|य\x{0942}जर आईड\x{0940}|य\x{0942}ज\x{093C}र|य\x{0942}जर|שם משתמש|משתמש|כינוי|החשבון|חשבון|החשבון|חשבון|اسم المستخدم|المستخدم|مستخدم|الحساب|حساب|ten dang nhap|ten nguoi dung|tai khoan|nama pengguna|pengguna|akun)'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[a-z0-9À-ɏͰ-ϿЀ-ӿ]' },
+]
+followed_by = '(?:[^a-z0-9À-ɏͰ-ϿЀ-ӿ]|\z)'
+
+[rule.line_end]
+regex = '[ \t]*(?:\n|\z)'
+
+[rule.name_handle]
+regex = '[A-ZÀ-ÖØ-ÞĀ-Ž][a-zß-öø-ÿā-ž]+(?:[ \-][A-ZÀ-ÖØ-ÞĀ-Ž][a-zß-öø-ÿā-ž]+){1,3} \((@?[A-Za-z0-9][A-Za-z0-9._\-]{1,38}[A-Za-z0-9_])\)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_]' },
+]
+
+[rule.next_only]
+regex = 'users?|account|member|admin|owner|author|alias|seller|buyer|vendor'
+
+[rule.non_spaced]
+regex = '[֐-\x{08FF}\x{0900}-෿฀-໿぀-鿿가-힯]'
+
+[rule.platform]
+regex = '''(?:https?://)?(?:www\.|m\.|mob[iIİı]le\.|web\.|[a-ziI\u{130}\u{131}]{2}(?:-[a-ziI\u{130}\u{131}]{2})?\.)?((?P<d0>(?:[a-ziI\u{130}\u{131}]{2,3}\.)?l[iIİı]nked[iIİı]n\.com)/(?P<p0>(?:[iIİı]n|pub)/[^\s\x1c-\x1f/?#"'<>]{2,100}/?)|(?P<d1>g[iIİı]thub\.com)/(?P<p1>[A-Za-z0-9iI\u{130}\u{131}][A-Za-z0-9._\-iI\u{130}\u{131}]{0,60}/?(?:\?tab=[a-ziI\u{130}\u{131}]+)?)|(?P<d2>g[iIİı]tlab\.com)/(?P<p2>[A-Za-z0-9iI\u{130}\u{131}][A-Za-z0-9._\-iI\u{130}\u{131}]{0,60}/?)|(?P<d3>(?:b[iIİı]tbucket\.org|codeberg\.org|sr\.ht|hugg[iIİı]ngface\.co|kaggle\.com|keybase\.[iIİı]o|about\.me|l[iIİı]nktr\.ee|behance\.net|dr[iIİı]bbble\.com|soundcloud\.com|tw[iIİı]tch\.tv|patreon\.com|onlyfans\.com|ko-f[iIİı]\.com|buymeacoffee\.com|p[iIİı]nterest\.(?:com|[a-ziI\u{130}\u{131}]{2})|note\.com|ameblo\.jp|dev[iIİı]antart\.com|artstat[iIİı]on\.com|500px\.com|v[iIİı]meo\.com|letterboxd\.com|goodreads\.com/user/show|last\.fm/user|myspace\.com|tumblr\.com|substack\.com/@?|leetcode\.com/u|codepen\.[iIİı]o|repl[iIİı]t\.com/@|devpost\.com|producthunt\.com/@|angel\.co/u|wellfound\.com/u|blog\.naver\.com|space\.b[iIİı]l[iIİı]b[iIİı]l[iIİı]\.com|zh[iIİı]hu\.com/people|douban\.com/people|x[iIİı]aohongshu\.com/user/prof[iIİı]le|douy[iIİı]n\.com/user|ok\.ru/prof[iIİı]le|my\.ma[iIİı]l\.ru/ma[iIİı]l|steamcommun[iIİı]ty\.com/(?:[iIİı]d|prof[iIİı]les)|d[iIİı]scord\.com/users|fl[iIİı]ckr\.com/(?:people|photos)|redd[iIİı]t\.com/(?:user|u)|old\.redd[iIİı]t\.com/(?:user|u)|stackoverflow\.com/users(?:/\d+)?|bsky\.app/prof[iIİı]le|snapchat\.com/add|l[iIİı]ne\.me/(?:t[iIİı]/p|R/t[iIİı]/p)|open\.kakao\.com/o|x[iIİı]ng\.com/prof[iIİı]le|we[iIİı]bo\.com/u|we[iIİı]bo\.com|vk\.com|vkontakte\.ru|[iIİı]nstagram\.com|facebook\.com|fb\.com|m\.facebook\.com|t[iIİı]ktok\.com|youtube\.com/(?:c|user|channel)|youtube\.com|x\.com|tw[iIİı]tter\.com|mob[iIİı]le\.tw[iIİı]tter\.com|threads\.net|threads\.com|t\.me|telegram\.me|wa\.me|s[iIİı]gnal\.me/#p|med[iIİı]um\.com|quora\.com/prof[iIİı]le|tr[iIİı]padv[iIİı]sor\.com/Prof[iIİı]le|a[iIİı]rbnb\.[a-z.iI\u{130}\u{131}]+/users/show|couchsurf[iIİı]ng\.com/people|strava\.com/athletes|duol[iIİı]ngo\.com/prof[iIİı]le|chess\.com/member|l[iIİı]chess\.org/@|untappd\.com/user|myan[iIİı]mel[iIİı]st\.net/prof[iIİı]le))/(?P<p3>@?[A-Za-z0-9iI\u{130}\u{131}][A-Za-z0-9._\-%iI\u{130}\u{131}]{0,80}(?:\.\d+)?/?(?:\?(?:[iIİı]d|lang|hl|[iIİı]gsh|utm_[a-ziI\u{130}\u{131}]+|s|t)=[^\s\x1c-\x1f"'<>]*)?))'''
+ignore_case = true
+followed_by = '''\n?\z|[\s\x1c-\x1f"'<>)\]},;!?。、，）」』]|[.:]+(?:\n?\z|[\s\x1c-\x1f"'<>)\]}])'''
+
+[rule.sep]
+regex = '''["'\]]?[ \t]*(?:[:=：]|=>|->)[ \t]*["'\[(]?[ \t]*'''
+
+[rule.speaker]
+regex = '(?m)^[ \t]*(?:\[\d{1,2}[:.]\d{2}(?::\d{2})?\][ \t]*|\d{1,2}:\d{2}[ \t]+|\[)(@?[a-z0-9][a-z0-9._\-]{1,38}[a-z0-9_])'
+followed_by = '[,:]?[ \t]+[^\s\x1c-\x1f]|:|,[ \t]*\d'
+
+[rule.stop_after]
+regex = '[ \t]+(?:[a-zß-ɏ]{2,}[ \t]+){2}[a-zß-ɏ]{2,}'
+
+[rule.url_hint]
+regex = '(?:l[iIİı]nked[iIİı]n|g[iIİı]thub|g[iIİı]tlab|b[iIİı]tbucket|codeberg|sr\.ht|hugg[iIİı]ngface|kaggle|keybase|about\.me|l[iIİı]nktr|behance|dr[iIİı]bbble|soundcloud|tw[iIİı]tch|patreon|onlyfans|ko-f[iIİı]|buymeacoffee|p[iIİı]nterest|note\.com|ameblo|dev[iIİı]antart|artstat[iIİı]on|500px|v[iIİı]meo|letterboxd|goodreads|last\.fm|myspace|tumblr|substack|leetcode|codepen|repl[iIİı]t|devpost|producthunt|angel\.co|wellfound|naver|b[iIİı]l[iIİı]b[iIİı]l[iIİı]|zh[iIİı]hu|douban|x[iIİı]aohongshu|douy[iIİı]n|ok\.ru|ma[iIİı]l\.ru|steamcommun[iIİı]ty|d[iIİı]scord|fl[iIİı]ckr|redd[iIİı]t|stackoverflow|bsky|snapchat|l[iIİı]ne\.me|kakao|x[iIİı]ng|we[iIİı]bo|vk\.com|vkontakte|[iIİı]nstagram|facebook|fb\.com|t[iIİı]ktok|youtube|x\.com|tw[iIİı]tter|threads|t\.me|telegram\.me|wa\.me|s[iIİı]gnal\.me|med[iIİı]um|quora|tr[iIİı]padv[iIİı]sor|a[iIİı]rbnb|couchsurf[iIİı]ng|strava|duol[iIİı]ngo|chess\.com|l[iIİı]chess|untappd|myan[iIİı]mel[iIİı]st)'
+ignore_case = true
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_]' },
+]
+
+[rule.version]
+regex = 'v?\d+(?:\.\d+)+[a-z]?'
+
+[rule.vk_group]
+regex = '(?:club|public|event|wall|photo|video|album|topic)\d'
+
+[rule.weak_label]
+regex = 'account|konto|konts|compte|cuenta|conta|ucet|fiok|hesap|tili|member|membre|miembro|membro|mitglied|czlonek|author|auteur|autor|autora|owner|assignee|reporter|seller|buyer|vendor|admin|moderator|alias|handle|[a-z]+ (?:by|von|de|door|da|por|par|przez)|.*(?:request|anfrage|connexion|reponse|antwort|respuesta|resposta|risposta|joined).*'
+
+[rule.word]
+regex = '[^\s\x1c-\x1f，；。、：（）「」『』【】،؛]+'
+
+[rule.word_start]
+regex = '''[a-zÀ-ɏͰ-ϿЀ-ӿ']'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[a-z0-9À-ɏͰ-ϿЀ-ӿ]' },
+]
+
+[rule.wrote]
+regex = '(?m)^[ \t]*(@?[a-z0-9][a-z0-9._\-]{1,38}[a-z0-9_])[ \t]+(?:wrote|schrieb|a ecrit|escribio|escreveu|ha scritto|napisal(?:a)?|schreef|skrev|kirjoitti|irta|написал(?:а)?|написав|έγραψε|εγραψε|yazdi|napsal(?:a)?)[ \t]*:'
+
+[alternation]
+domainish = ['domainish_sep', 'domainish_end']
+
+[words]
+at_not = [
+    'abstractmethod', 'after', 'aftereach', 'all', 'alpha', 'angular', 'app', 'apply', 'author', 'autowired',
+    'available', 'babel', 'bean', 'before', 'beforeeach', 'beta', 'cache', 'callback', 'canary', 'channel',
+    'charset', 'classmethod', 'column', 'component', 'container', 'controller', 'dataclass', 'delete', 'deprecated',
+    'documented', 'each', 'echo', 'else', 'end', 'entity', 'everybody', 'everyone', 'example', 'extend', 'fixme',
+    'fixture', 'font-face', 'forward', 'function', 'functionalinterface', 'get', 'getmapping', 'group', 'here',
+    'hostlistener', 'id', 'if', 'implementation', 'import', 'include', 'inheritdoc', 'inherited', 'injectable',
+    'input', 'interface', 'keyframes', 'latest', 'layer', 'link', 'lru_cache', 'lts', 'media', 'mixin', 'mock',
+    'namespace', 'native', 'nestjs', 'next', 'nonnull', 'note', 'nullable', 'objc', 'off', 'output', 'override',
+    'page', 'param', 'params', 'patch', 'post', 'postmapping', 'private', 'prop', 'property', 'protected', 'public',
+    'put', 'pytest', 'repeatable', 'repository', 'requestmapping', 'retention', 'return', 'returns', 'room',
+    'router', 'safevarargs', 'see', 'selector', 'service', 'since', 'stable', 'staticmethod', 'supports',
+    'suppresswarnings', 'synthesize', 'table', 'tailwind', 'target', 'team', 'test', 'testing', 'throw', 'throws',
+    'todo', 'transactional', 'type', 'typedef', 'types', 'use', 'value', 'version', 'viewchild', 'vue', 'warning',
+]
+generic = [
+    'account', 'admin', 'administrator', 'all', 'anon', 'anonymous', 'api', 'app', 'apps', 'bot', 'bots', 'centos',
+    'changeme', 'channel', 'client', 'daemon', 'debian', 'default', 'demo', 'ec2-user', 'email', 'empty',
+    'everyone', 'example', 'false', 'guest', 'handle', 'here', 'host', 'hostmaster', 'id', 'info', 'login', 'mail',
+    'me', 'mod', 'moderator', 'mods', 'mysql', 'n/a', 'na', 'name', 'nickname', 'no', 'no-reply', 'nobody', 'none',
+    'noreply', 'null', 'official', 'operator', 'optional', 'owner', 'password', 'pi', 'postgres', 'postmaster',
+    'private', 'public', 'required', 'root', 'sa', 'sample', 'server', 'service', 'staff', 'support', 'system',
+    'team', 'test', 'tester', 'testuser', 'them', 'true', 'ubuntu', 'unknown', 'user', 'username', 'users',
+    'webmaster', 'www', 'www-data', 'yes', 'you',
+]
+label_prefixes = [
+    'a ', 'ac', 'ad', 'ak', 'al', 'an', 'ap', 'as', 'au', 'ba', 'be', 'bi', 'bl', 'br', 'bu', 'co', 'cr', 'cu',
+    'cz', 'de', 'di', 'do', 'el', 'ep', 'fe', 'fi', 'fo', 'fr', 'ga', 'ge', 'gi', 'gr', 'ha', 'he', 'hr', 'id',
+    'ig', 'in', 'ja', 'jo', 'ju', 'ka', 'ke', 'kj', 'ko', 'ku', 'li', 'lo', 'ma', 'me', 'mi', 'mo', 'mu', 'my',
+    'na', 'ni', 'no', 'nu', 'od', 'on', 'op', 'os', 'ow', 'pa', 'pe', 'pi', 'pl', 'po', 'pr', 'ps', 'pu', 'qq',
+    're', 'ri', 'ro', 'sa', 'sc', 'se', 'si', 'sk', 'sl', 'sm', 'sn', 'so', 'sp', 'st', 'ta', 'te', 'tg', 'th',
+    'ti', 'tu', 'tw', 'uc', 'up', 'us', 'ut', 'uz', 'va', 've', 'vi', 'vk', 'vo', 'vr', 'we', 'wi', 'x', 'xb', 'xi',
+    'yl', 'yo', 'ys', 'za', 'αγ', 'αι', 'λο', 'ον', 'πω', 'χρ', 'ψε', 'ак', 'вк', 'ди', 'за', 'им', 'ин', 'ко',
+    'ло', 'ни', 'по', 'пр', 'те', 'ти', 'уч', 'ім', 'הח', 'חש', 'כי', 'מש', 'שם', 'إن', 'اس', 'ال', 'ان', 'تل',
+    'تو', 'تي', 'حس', 'سن', 'مس', 'इं', 'उप', 'टे', 'ट्', 'यू', 'ชื', 'บั', 'ผู', 'アカ', 'イン', 'カカ', 'ツイ', 'ティ',
+    'ニッ', 'ハン', 'ユー', 'ログ', '买家', '会员', '会員', '出品', '卖家', '友達', '好友', '小红', '帳戶', '帳號', '微信', '微博', '抖音', '昵称',
+    '暱稱', '用戶', '用户', '网名', '購入', '账号', '账户', '계정', '구매', '닉네', '라인', '사용', '아이', '인스', '친구', '카카', '틱톡', '판매',
+]
+meta = [
+    'abc', 'account', 'bar', 'baz', 'demo', 'dummy', 'example', 'foo', 'handle', 'login', 'my', 'name', 'new',
+    'nick', 'nickname', 'old', 'our', 'qux', 'sample', 'temp', 'test', 'their', 'tmp', 'user', 'username', 'x',
+    'xx', 'xxx', 'your',
+]
+org = [
+    'alerts', 'app', 'bot', 'careers', 'company', 'corp', 'dev', 'devs', 'gmbh', 'help', 'helpdesk', 'hq', 'inc',
+    'info', 'jobs', 'llc', 'ltd', 'marketing', 'news', 'noreply', 'notifications', 'official', 'ops', 'press',
+    'sales', 'service', 'services', 'shop', 'store', 'support', 'team',
+]
+reserved_github = [
+    'about', 'apps', 'codespaces', 'collections', 'contact', 'copilot', 'customer-stories', 'dashboard',
+    'education', 'enterprise', 'events', 'explore', 'features', 'git-guides', 'github-copilot', 'home', 'issues',
+    'join', 'login', 'logout', 'marketplace', 'mobile', 'new', 'nonprofit', 'notifications', 'organizations',
+    'orgs', 'partners', 'password_reset', 'premium-support', 'pricing', 'pulls', 'readme', 'resources', 'search',
+    'security', 'settings', 'signup', 'site', 'solutions', 'sponsors', 'stars', 'team', 'topics', 'trending',
+    'watching',
+]
+reserved_gitlab = ['-', 'admin', 'dashboard', 'explore', 'groups', 'help', 'projects', 'search', 'users']
+reserved_social = [
+    'about', 'accounts', 'addstickers', 'ads', 'apps', 'ar', 'audio', 'away.php', 'blog', 'business', 'c',
+    'careers', 'channel', 'club', 'compose', 'contact', 'creators', 'de', 'developer', 'developers', 'dialog',
+    'direct', 'discover', 'download', 'embed', 'en', 'es', 'event', 'events', 'explore', 'feed', 'followers',
+    'following', 'foryou', 'fr', 'friends', 'gaming', 'group', 'groups', 'hashtag', 'help', 'hi', 'home',
+    'home.php', 'i', 'im', 'intent', 'intl', 'it', 'iv', 'ja', 'jobs', 'joinchat', 'ko', 'l.php', 'legal', 'live',
+    'login', 'login.php', 'marketplace', 'media', 'messages', 'music', 'news', 'nl', 'notes', 'notifications', 'p',
+    'pages', 'permalink.php', 'photo', 'photo.php', 'photos', 'pl', 'playlist', 'plugins', 'policies', 'press',
+    'privacy', 'proxy', 'pt', 'public', 'reel', 'reels', 'register', 'results', 'ru', 's', 'search', 'settings',
+    'share', 'sharer', 'sharer.php', 'shop', 'shorts', 'signup', 'status', 'store', 'story.php', 'support', 'sv',
+    'tag', 'tags', 'terms', 'topics', 'tos', 'tr', 'trending', 'tv', 'upload', 'user', 'video', 'video.php',
+    'videos', 'wall', 'watch', 'watch?v', 'zh',
+]
+tld = [
+    '7z', 'ae', 'ai', 'al', 'apk', 'app', 'at', 'au', 'avi', 'avro', 'ba', 'bak', 'bat', 'be', 'bg', 'bin', 'biz',
+    'blog', 'br', 'by', 'bz2', 'ca', 'cc', 'cfg', 'ch', 'cjs', 'cloud', 'cn', 'co', 'com', 'conf', 'corp', 'cpp',
+    'crt', 'cs', 'csr', 'css', 'csv', 'cz', 'dart', 'dat', 'db', 'db3', 'de', 'dev', 'dk', 'dll', 'dmg', 'doc',
+    'docx', 'dump', 'edu', 'ee', 'env', 'es', 'eu', 'exe', 'fi', 'fr', 'gg', 'gif', 'gl', 'go', 'gov', 'gr', 'gz',
+    'heic', 'hpp', 'hr', 'htm', 'html', 'hu', 'ie', 'il', 'img', 'in', 'info', 'ini', 'int', 'internal', 'io',
+    'ipa', 'ipynb', 'iso', 'it', 'jar', 'java', 'jp', 'jpeg', 'jpg', 'js', 'json', 'jsonl', 'jsx', 'key', 'kr',
+    'kt', 'kz', 'lan', 'local', 'lock', 'log', 'lt', 'lua', 'lv', 'ly', 'md', 'mdb', 'me', 'mil', 'mjs', 'mk',
+    'mkv', 'mov', 'mp3', 'mp4', 'ndjson', 'net', 'nl', 'no', 'ods', 'odt', 'online', 'org', 'p12', 'parquet', 'pdf',
+    'pem', 'pfx', 'php', 'pl', 'png', 'ppt', 'pptx', 'ps1', 'pt', 'py', 'pyc', 'rar', 'rb', 'ro', 'rs', 'rtf', 'ru',
+    'sa', 'scss', 'se', 'sh', 'shop', 'si', 'site', 'sk', 'so', 'sql', 'sqlite', 'store', 'svg', 'swift', 'swp',
+    'tar', 'tech', 'tgz', 'tmp', 'to', 'toml', 'tr', 'ts', 'tsv', 'tsx', 'tv', 'txt', 'ua', 'uk', 'us', 'vue',
+    'war', 'wasm', 'wav', 'webp', 'ws', 'xls', 'xlsx', 'xml', 'xyz', 'xz', 'yaml', 'yml', 'zip',
+]

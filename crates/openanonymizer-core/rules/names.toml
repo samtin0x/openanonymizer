@@ -1,0 +1,626 @@
+# People's names in running text (PERSON).
+#
+# `given` holds the most frequent given names of people with the citizenship of the countries of six languages
+# (English, Spanish, German, French, Italian, Portuguese), of people born since 1985 in five English-speaking
+# countries, and of ten countries of origin of their residents, counted from Wikidata (CC0; see THIRD_PARTY_NOTICES):
+# the 700 most frequent per language, 400 recent and 80 per country of origin, folded, without hyphenated names and
+# "real" (tools/names/ rebuilds it; its README has the settings and the date). Every other list is written from the
+# languages' own conventions: forms of address, verbs of speaking and writing, place and building nouns, legal forms.
+# No evaluation text. Some brand, character and placeholder entries come from false positives on the PIIMark
+# development split; results are reported on its test split only. Words are compared folded (lower case, no accents) unless a comment says
+# otherwise.
+
+[words]
+# Given names that are also common words, months, virtues, flowers, places, brands or products ("May", "Will",
+# "Grace", "Mark", "Florence", "Mercedes"): such a name is a name only before a surname, and never at the start of a
+# sentence. Folded.
+given_common = [
+    # English: months, seasons, virtues, flowers, colours, nature words and surnames that are also words
+    'april', 'may', 'june', 'august', 'dawn', 'eve', 'faith', 'hope', 'grace', 'joy', 'rose', 'lily', 'daisy', 'iris',
+    'violet', 'ruby', 'amber', 'holly', 'hazel', 'olive', 'jasmine', 'heather', 'bill', 'bob', 'rob', 'pat', 'sue',
+    'don', 'art', 'chase', 'sterling', 'rich', 'sandy', 'miles', 'major', 'prince', 'king', 'duke', 'earl', 'bishop',
+    'dean', 'grant', 'glen', 'dale', 'cliff', 'forest', 'lane', 'wade', 'brook', 'reed', 'rod', 'buck', 'colt', 'jean',
+    'penny', 'robin', 'jay', 'will', 'mark', 'max', 'norm', 'basil', 'sage', 'angel', 'cash', 'gray', 'grey', 'bear',
+    'fox', 'hawk', 'lark', 'wren', 'page', 'price', 'royal', 'rex', 'sonny', 'stone', 'story', 'pierce', 'rocco',
+    'early', 'young', 'long', 'little', 'small', 'short', 'white', 'black', 'brown', 'green', 'golden', 'noble',
+    'gentle', 'flora', 'moon', 'wolf', 'buddy', 'banks', 'booker', 'brooks', 'cannon', 'ford', 'lincoln', 'marshall',
+    'porter', 'stanley', 'tucker', 'walker', 'york', 'kent', 'devon', 'chester',
+    # English: other words and units that are also given names
+    'gene', 'beat', 'chuck', 'german', 'junior',
+    'lance', 'pastor', 'newton', 'wellington', 'octave', 'aura',
+    'valentine', 'kelvin', 'dalton', 'lambert', 'constant', 'eros', 'ludo', 'lode', 'tine',
+    'else', 'ester', 'kerry', 'jan',
+    # places: countries, regions and cities that are also given names
+    'india', 'jordan', 'savannah', 'orlando', 'santiago',
+    'alexandria',
+    'troy', 'eugene', 'florencia', 'lorraine', 'brittany',
+    'israel', 'africa', 'america', 'chad', 'france',
+    'dakota', 'cheyenne',
+    'leon',
+    'bethany', 'eden',
+    # brands, products, software and characters that are also given names
+    'mercedes', 'tesla', 'alexa', 'siri', 'apple', 'amazon', 'oracle', 'opera', 'safari', 'chrome', 'samba', 'romeo',
+    'corona', 'hermes', 'valentino', 'zara', 'lola', 'octavia',
+    # Spanish
+    'consuelo', 'paz', 'luz', 'sol', 'mar', 'rocio', 'amparo', 'soledad', 'remedios', 'socorro', 'esperanza', 'gloria',
+    'reyes', 'cruz', 'santos', 'domingo', 'jesus', 'alba', 'nieves', 'rosa', 'blanca', 'clara', 'celeste',
+    'franco', 'flor', 'perla', 'estrella', 'milagros', 'piedad', 'caridad', 'gracia',
+    'trinidad', 'montserrat', 'natividad', 'reina', 'sierra',
+    'candela', 'salvo',
+    # French
+    'marguerite', 'constance', 'clemence', 'victoire', 'noel', 'desire', 'aime',
+    'prosper', 'aimee',
+    # Italian
+    'gioia', 'primo', 'bianca', 'natale', 'felice', 'luce',
+    'vittoria', 'leone', 'santo', 'giusto',
+    'severo',
+    # Portuguese
+    'graca', 'cristal',
+    'abril', 'domingos',
+    # given names of the list that are also words of the six languages
+    'alpha', 'baba', 'blanche', 'costa', 'ever', 'hertha', 'jock', 'pir', 'sultan', 'viola', 'ward',
+    # more given names that are common words of the six languages ("Frank", "Drew", "Said", "Pilar", "Vera")
+    'sante', 'angelica', 'blessing', 'can', 'carol', 'drew', 'frank', 'guy', 'jack', 'jade', 'ken',
+    'lee',
+    'nick', 'ray', 'said', 'slim', 'ted', 'terry', 'rowan', 'pier', 'ram', 'rim', 'reg', 'pol', 'ion',
+    'warren', 'mason', 'tanner', 'hunter', 'taylor', 'carter', 'parker', 'paige', 'bailey',
+    'riley', 'blake', 'morgan', 'ernst', 'horst', 'dirk', 'amar', 'alma', 'pilar', 'justo', 'pascual',
+    'blas', 'rosario', 'dolores', 'angeles', 'inmaculada', 'asuncion', 'concepcion', 'encarnacion',
+    'purificacion', 'pascal', 'germain', 'aparecida', 'conceicao', 'lino', 'pino', 'mino',
+    'pia', 'vera', 'marina', 'margarita', 'aurora', 'pape', 'hind', 'ger', 'kai', 'clement', 'curt',
+    'sally', 'toby', 'jerry', 'rick', 'jimmy', 'joey', 'cole', 'tory',
+    'lea', 'tara', 'maya', 'kelly', 'nelson', 'victor', 'regula', 'pau',
+    # Function words of the six languages that are also given names (an article, a pronoun, a conjunction)
+    'ella', 'pero', 'una', 'les', 'des', 'con', 'els',
+]
+
+# Capitalised words that end a name before them: a name followed by one of them names a place, a building, a
+# school, a ship or a thing after a person ("Florence Nightingale Museum", "Victoria Station", "Maria Montessori
+# School"). Folded.
+place_nouns = [
+    'street', 'st', 'road', 'rd', 'avenue', 'ave', 'drive', 'way', 'close', 'crescent', 'place',
+    'square', 'terrace', 'garden', 'gardens', 'grove', 'palace', 'castle', 'corner', 'court', 'house', 'gate', 'row',
+    'sponge', 'cake', 'cakes', 'sauce', 'pudding', 'pie', 'tart', 'salad', 'soup', 'cocktail', 'parkway', 'boulevard', 'bridge', 'station', 'airport',
+    'harbour', 'harbor', 'port', 'pier', 'tower', 'towers', 'building', 'centre', 'center', 'mall',
+    'market', 'arena', 'stadium', 'theatre', 'theater', 'cinema', 'museum', 'gallery', 'library', 'cathedral',
+    'chapel', 'abbey', 'mosque', 'synagogue', 'temple', 'hospital', 'infirmary', 'clinic', 'hospice',
+    'school', 'academy', 'college', 'university', 'institute', 'foundation', 'trust', 'fund', 'prize', 'award',
+    'medal', 'cup', 'trophy', 'lecture', 'memorial', 'monument', 'statue', 'island', 'islands', 'lake', 'river',
+    'bay', 'beach', 'coast', 'valley', 'mountain', 'mount', 'falls', 'forest', 'county', 'city', 'town', 'village',
+    'express', 'hotel', 'inn', 'lodge', 'pub', 'bar', 'cafe', 'restaurant', 'kitchen', 'bakery', 'shop',
+    'store', 'stores', 'boutique', 'salon', 'spa', 'studio', 'studios', 'records', 'books', 'press', 'publishing',
+    'magazine', 'journal', 'gazette', 'times', 'post', 'herald', 'tribune', 'chronicle', 'review', 'news', 'radio',
+    'tv', 'zeitung', 'revista', 'rivista', 'revue', 'diario', 'jornal', 'giornale', 'podcast', 'channel', 'blog',
+    'show', 'syndrome', 'disease', 'effect', 'principle', 'theorem', 'equation', 'method', 'test', 'scale',
+    'index', 'number', 'model', 'project', 'programme', 'program', 'collection', 'estate', 'farm', 'vineyard',
+    'winery', 'brewery', 'distillery', 'nursery', 'kindergarten', 'primary', 'secondary', 'grammar', 'high',
+    'middle', 'elementary', 'bank', 'partnership', 'fellowship', 'scholarship', 'festival', 'party',
+    'strasse', 'str', 'weg', 'platz', 'allee', 'gasse', 'damm', 'ufer', 'brucke', 'bahnhof', 'hauptbahnhof', 'see',
+    'denkmal', 'turm', 'markt', 'brunnen', 'schloss', 'burg',
+    'flughafen', 'klinikum', 'krankenhaus', 'schule', 'gymnasium', 'grundschule', 'realschule', 'gesamtschule',
+    'universitat', 'hochschule', 'stiftung', 'halle', 'kirche', 'dom', 'preis', 'calle', 'avenida', 'paseo',
+    'camino', 'carretera', 'estacion', 'aeropuerto',
+    'colegio', 'instituto', 'escuela', 'universidad', 'fundacion', 'premio', 'teatro', 'museo', 'iglesia',
+    'catedral', 'rue', 'chemin', 'impasse', 'quai', 'gare', 'aeroport',
+    'hopital', 'clinique', 'ecole', 'lycee', 'universite', 'fondation', 'prix', 'musee',
+    'eglise', 'via', 'viale', 'piazza', 'vicolo', 'largo', 'stazione', 'aeroporto', 'ospedale',
+    'scuola', 'liceo', 'universita', 'fondazione', 'duomo', 'rua', 'travessa',
+    'praca', 'estrada', 'estacao', 'escola', 'faculdade', 'fundacao', 'igreja', 'huis', 'kerk', 'kirke',
+]
+
+# Place nouns that are also frequent family or given names ("Victoria Park", "Albert Hall"; "Grace Park", "Anna
+# Hall", "Line Hansen"): after a given name they end a person's name unless the given name is also a common word or
+# a place, or the name follows a preposition of place or an English "the" ("at Albert Hall", "in Victoria Park").
+# Folded.
+place_surnames = ['park', 'hall', 'church', 'hill', 'green', 'field', 'fields', 'lane', 'wood', 'woods', 'line']
+
+# Prepositions of place before a name of a place: a given name and a word of `place_surnames` after one name the
+# place ("at Albert Hall"). Folded.
+at_words = ['at', 'in', 'near', 'inside', 'outside', 'behind', 'opposite', 'around', 'past', 'via', 'the']
+
+# Given names that are also cities, countries or regions ("Sofia", "Florence", "Victoria", "Georgia", "Austin"): a
+# name before a surname, after a greeting or a verb of asking, telling or speaking, but not after "from", "with",
+# "for" or "visited", and not before an English auxiliary ("Florence is lovely"). Folded.
+given_places = [
+    'florence', 'sofia', 'charlotte', 'victoria', 'augusta', 'salvador', 'madison', 'elizabeth', 'nancy', 'tyler',
+    'hamilton', 'vitoria', 'lujan', 'marilia', 'jackson', 'georgia', 'carolina', 'virginia', 'chelsea', 'lourdes',
+    'adelaide', 'austin', 'regina', 'fatima', 'sydney', 'olinda', 'clermont', 'laval', 'lorraine', 'jena',
+    'washington', 'darwin',
+]
+
+# Given names that are also programming languages or plants ("Julia is fast", "Rosemary is drought tolerant"):
+# treated as `given_places`, so the cues that also go with a thing do not make them a person. Folded.
+given_things = ['julia', 'ada', 'rosemary']
+
+# Cues of `before` and `after` that also go with a place, so they do not make a place name of `given_places` a
+# person: "flights from Sofia", "visited Florence", "Victoria is lovely". Folded.
+place_cues = [
+    'from', 'with', 'for', 'visited', 'visit', 'visiting', 'is', "isn't", 'was', "wasn't", 'has', "hasn't", 'had',
+    "hadn't", 'did', "didn't", 'does', "doesn't", 'will', "won't", 'would', "wouldn't", 'can', "can't", 'cannot',
+    'could', "couldn't", 'should', "shouldn't", 'might', 'must', 'may', 'lives', 'lived', 'works', 'worked', 'came',
+    'went', 'left', 'joined', 'started', 'finished', 'needs', 'needed', 'wants', 'wanted', 'and i', 'and me',
+]
+
+# Nouns of places, buildings, institutions and vehicles that are named after a person, with the name after them
+# ("Estadi Pau Ferrer", "calle de Tomás Berrocal", "Flughafen Neustadt Karl Wendel", "Aeroportul Ion Vlădescu",
+# "liceo Pietro Malvezzi", "nave scuola Bruno Ardenzi"): a name after one, in the same run of capitalised words, names
+# the place. Written in any case. Folded.
+named_after = [
+    # English
+    'street', 'road', 'avenue', 'square', 'bridge', 'station', 'airport', 'stadium', 'arena', 'hospital', 'school',
+    'college', 'university', 'academy', 'institute', 'museum', 'library', 'theatre', 'theater', 'hall', 'park',
+    'city', 'town', 'centre', 'center', 'ship', 'hms', 'rms', 'uss', 'prize', 'award', 'trophy', 'cup', 'lecture', 'professorship', 'chair',
+    # Spanish and Catalan
+    'calle', 'avenida', 'plaza', 'paseo', 'puente', 'estadio', 'estacion', 'aeropuerto', 'colegio', 'instituto',
+    'escuela', 'universidad', 'museo', 'biblioteca', 'teatro', 'parque', 'palacio', 'polideportivo', 'pabellon',
+    'buque', 'premio', 'fundacion', 'carrer', 'placa', 'avinguda', 'passeig', 'pont', 'estadi', 'estacio', 'aeroport',
+    'escola', 'institut', 'universitat', 'museu', 'parc', 'palau', 'pavello', 'teatre',
+    # Portuguese
+    'rua', 'praca', 'largo', 'travessa', 'ponte', 'estacao', 'aeroporto', 'liceu', 'faculdade', 'universidade',
+    'navio', 'fundacao', 'bairro', 'centro',
+    # French
+    'rue', 'boulevard', 'place', 'quai', 'gare', 'stade', 'hopital', 'lycee', 'ecole', 'universite', 'musee',
+    'bibliotheque', 'palais', 'fondation', 'prix', 'navire', 'paquebot',
+    # Italian
+    'via', 'viale', 'corso', 'piazza', 'piazzale', 'stazione', 'stadio', 'ospedale', 'liceo', 'scuola', 'universita',
+    'politecnico', 'palazzo', 'nave', 'fondazione', 'porto', 'istituto', 'parco',
+    # Towns named with a prefix ("Vila Rosa do Monte", "Villa Ada", "Ciudad Real")
+    'vila', 'villa', 'ciudad', 'cidade', 'citta', 'ville',
+    # Polish and Slovak "named after" ("Szpital im. Jana Kowalika")
+    'im', 'imienia', 'imeni',
+    # German
+    'strasse', 'str', 'platz', 'allee', 'gasse', 'brucke', 'bahnhof', 'flughafen', 'stadion', 'klinikum', 'klinik',
+    'krankenhaus', 'schule', 'gymnasium', 'realschule', 'gesamtschule', 'grundschule', 'universitat', 'hochschule',
+    'bibliothek', 'halle', 'stiftung', 'preis', 'schiff', 'kaserne',
+    # Dutch, Scandinavian, Central and Eastern European languages of the same convention
+    'straat', 'plein', 'laan', 'brug', 'ziekenhuis', 'luchthaven', 'gymnazium', 'gymnazia', 'gymnaziu', 'gimnazjum',
+    'gimnazija', 'gimnazium', 'liceum', 'liceul', 'colegiul', 'aeroportul', 'stadionul', 'spitalul', 'strada',
+    'bulevardul', 'piata', 'podul', 'parcul', 'teatrul', 'universitatea', 'scoala', 'namesti', 'ulice', 'ulica',
+    'nemocnice', 'nemocnica', 'letiste', 'letisko', 'lotnisko', 'szpital', 'most', 'trg', 'bolnica', 'zracna',
+    'sveuciliste', 'univerzita', 'uniwersytet', 'lufthavn', 'flygplats', 'sykehus', 'sjukhus',
+]
+
+
+# Street and place nouns written in lower case after the name they carry ("Nils Berges plass", "Ingrid Holms torg",
+# "Kovács Béla utca"). Folded.
+street_after = [
+    'gate', 'gata', 'gatan', 'gade', 'vei', 'veien', 'vej', 'vegen', 'vag', 'vagen', 'plass', 'plassen', 'plads',
+    'plats', 'platsen', 'torg', 'torget', 'torv', 'alle', 'allee', 'bro', 'bron', 'park', 'parken', 'utca', 'ut',
+    'ter', 'korut', 'straat', 'plein', 'laan', 'gracht', 'kade', 'weg', 'strasse', 'platz', 'tie', 'katu', 'kuja',
+    'iela', 'gatve', 'tanav', 'caddesi', 'sokak', 'bulvari',
+]
+
+# Stems of place and building nouns that take case endings or suffixes in the languages that write them after a
+# name ("Repülőtérről", "Gimnázium", "Köprüsü'nü", "Caddesi"): a capitalised word after a name that starts with one
+# names a place. Folded.
+place_stems = [
+    'repuloter', 'gimnazium', 'korhaz', 'egyetem', 'iskola', 'stadion', 'palyaudvar', 'koprusu', 'caddesi',
+    'sokagi', 'bulvari', 'meydani', 'camii', 'lisesi', 'hastanesi', 'universitesi', 'stadyumu', 'havalimani',
+    'central', 'junction', 'gebouw', 'skole', 'skola', 'kyrka', 'gatan',
+]
+
+# Saint and title words that may also be given names ("Santo", "Don"): a name that starts with one names a saint, a
+# feast, a place or a brand ("Santo António", "Don Simón"), not a person. Folded.
+# Honorifics written after a given name ("Mehmet Efendi", "Ali Bey", "Ayşe Hanım", "Tanaka-san"): never a surname.
+# Folded.
+post_titles = [
+    'efendi', 'bey', 'hanim', 'pasa', 'pasha', 'aga', 'agha', 'sahib', 'sahiba', 'ji', 'san', 'sama', 'kun', 'chan',
+    'sensei',
+]
+
+saint_words = ['santo', 'santa', 'san', 'sao', 'saint', 'sainte', 'sankt', 'don', 'dona', 'dom', 'sant', 'santi']
+
+# Weekdays and months: never a surname ("Anna Monday", "Paul Montag"). Folded.
+calendar = [
+    'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'january', 'february', 'march',
+    'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december', 'montag', 'dienstag',
+    'mittwoch', 'donnerstag', 'freitag', 'samstag', 'sonnabend', 'sonntag', 'januar', 'februar', 'marz', 'mai',
+    'juni', 'juli', 'oktober', 'dezember', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo',
+    'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'setiembre', 'octubre',
+    'noviembre', 'diciembre', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche', 'janvier',
+    'fevrier', 'mars', 'avril', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre', 'lunedi',
+    'martedi', 'mercoledi', 'giovedi', 'venerdi', 'sabato', 'domenica', 'gennaio', 'febbraio', 'aprile', 'maggio',
+    'giugno', 'luglio', 'settembre', 'ottobre', 'dicembre', 'segunda', 'terca', 'quarta', 'quinta', 'sexta',
+    'janeiro', 'fevereiro', 'marco', 'maio', 'junho', 'julho', 'setembro', 'outubro', 'novembro', 'dezembro',
+    'today', 'tomorrow', 'yesterday', 'tonight', 'morning', 'afternoon', 'evening', 'night', 'christmas', 'easter',
+]
+
+# Forms of address and titles that put a name after them (the title itself joins the name's span). Folded, with
+# their dots; a title of this list must be written with a capital.
+titles = [
+    'mr', 'mr.', 'mrs', 'mrs.', 'ms', 'ms.', 'mx', 'mx.', 'dr', 'dr.', 'prof', 'prof.', 'herr', 'frau', 'sr.', 'sra.',
+    'srta.', 'dra.', 'dña.', 'mme', 'mme.', 'mlle', 'mlle.', 'monsieur', 'madame', 'mademoiselle', 'sig.',
+    'sig.ra', 'sig.na', 'signor', 'signora', 'signorina', 'dott.', 'dott.ssa', 'avv.', 'senhor', 'senhora', 'sr',
+    'sra', 'srta', 'dra', 'doutor', 'doutora', 'señor', 'senor', 'señora', 'senora', 'señorita', 'senorita',
+]
+
+# Names after a title of this list are brands, products or characters ("Dr Pepper", "Dr. Oetker", "Mr. Bean").
+title_brands = ['pepper', 'oetker', 'martens', 'bean', 'clean', 'muscle', 'proper', 'who', 'strange', 'no', 'right']
+
+# Royal, religious, vessel and storm titles: a name after one is a public figure, a saint, a ship or a storm ("King
+# Charles", "Santa Lucia", "Queen Mary", "Storm Isabel"). Folded.
+royal = [
+    'king', 'queen', 'prince', 'princess', 'pope', 'saint', 'st', 'st.', 'ste', 'ste.', 'san', 'santa', 'santo',
+    'sao', 'sankt', 'sainte', 'emperor', 'empress', 'tsar', 'czar', 'sultan', 'lord', 'lady', 'sir', 'dame', 'rey',
+    'reina', 'principe', 'princesa', 'papa', 'konig', 'konigin', 'kaiser', 'kaiserin', 'prinz', 'prinzessin',
+    'papst', 'roi', 'reine', 'pape', 're', 'regina', 'imperatore', 'sant', 'santi', 'sv', 'sw', 'hms', 'rms', 'uss',
+    'ss', 'mv', 'ms',
+    'archduke', 'duchess', 'archbishop', 'cardinal', 'blessed', 'beato', 'beata', 'beato', 'don', 'dona',
+    # storms, which are given people's names ("Storm Isabel", "Hurricane Milton")
+    'storm', 'hurricane', 'typhoon', 'cyclone', 'sturm', 'orkan', 'tormenta', 'huracan', 'tempete', 'ouragan',
+    'uragano', 'ciclone', 'ciclon', 'tifon', 'tempestade', 'furacao', 'tufao',
+]
+
+# Words before a single given name that make it a person in running text, in the six languages: greetings and
+# thanks, verbs of speaking, asking, writing, calling and meeting, copying and mentioning, and "according to".
+# Folded phrases of one to three words, matched just before the name (a comma or colon may stand between).
+before = [
+    # English
+    'dear', 'hi', 'hello', 'hey', 'thanks', 'thank you', 'cheers', 'congrats', 'congratulations', 'cc', 'bcc',
+    'ping', 'pinged', 'ask', 'asked', 'tell', 'told', 'remind', 'reminded', 'call', 'called', 'phone', 'phoned',
+    'text', 'texted', 'email', 'emailed', 'e-mail', 'e-mailed', 'message', 'messaged', 'contact', 'contacted',
+    'talked to', 'talk to', 'talking to', 'talked with', 'talk with', 'spoke to', 'spoke with', 'speak to',
+    'speak with', 'speaking to', 'speaking with', 'spoken to', 'spoken with', 'met with', 'meet with',
+    'meeting with', 'met', 'meet', 'according to', 'asked by', 'sent by', 'signed by', 'written by', 'reported by',
+    'approved by', 'reviewed by', 'confirmed by', 'assigned to', 'forwarded to', 'reply to', 'replied to',
+    'wrote to', 'write to', 'writing to', 'sent to', 'send to', 'mention', 'mentioned', 'invite', 'invited', 'let',
+    'thank', 'loop in', 'looped in', "cc'd", "cc'ing", 'checked with', 'check with', 'married', 'visited',
+    'from', 'with', 'for',
+    # Spanish
+    'querido', 'querida', 'queridos', 'queridas', 'estimado', 'estimada', 'hola', 'buenas', 'gracias',
+    'muchas gracias', 'felicidades', 'enhorabuena', 'segun', 'hable con', 'hablé con', 'hablar con', 'hablo con',
+    'habla con', 'hablado con', 'pregunta a', 'pregunte a', 'pregunté a', 'preguntale a', 'pregúntale a',
+    'preguntar a', 'dile a', 'decirle a', 'avisa a', 'avisar a', 'avise a', 'llama a', 'llamar a', 'llamé a',
+    'llame a', 'escribe a', 'escribí a', 'escribir a', 'me reuni con', 'me reuní con', 'reunion con', 'reunión con',
+    'quedé con', 'quede con', 'con copia a', 'firmado por', 'enviado por', 'de parte de',
+    # German
+    'liebe', 'lieber', 'hallo', 'servus', 'moin', 'danke', 'vielen dank', 'dank an', 'grüße an', 'grusse an',
+    'laut', 'gemaß', 'gemäß', 'sprach mit', 'gesprochen mit', 'rede mit', 'redete mit', 'telefonierte mit',
+    'telefoniert mit', 'treffen mit', 'traf', 'frag', 'frage', 'fragte', 'gefragt', 'sag', 'sagte', 'schreib',
+    'schrieb', 'ruf', 'rief', 'cc an', 'unterschrieben von', 'gesendet von', 'im auftrag von',
+    # French
+    'cher', 'chère', 'chere', 'chers', 'bonjour', 'salut', 'coucou', 'merci', 'merci à', 'merci a', 'bravo',
+    'selon', "d'après", "d'apres", 'parlé à', 'parle a', 'parlé avec', 'parle avec', 'parler à', 'parler avec',
+    'demande à', 'demandé à', 'demande a', 'demander à', 'dis à', 'dit à', 'dire à', 'écris à', 'ecris a',
+    'écrit à', 'appelle', 'appelé', 'appeler', 'rencontré', 'rencontre', 'réunion avec', 'reunion avec',
+    'signé par', 'signe par', 'envoyé par', 'envoye par', 'de la part de',
+    # Italian
+    'caro', 'cara', 'cari', 'care', 'gentile', 'ciao', 'salve', 'grazie', 'grazie a', 'secondo', 'parlato con',
+    'parla con', 'parlare con', 'parlo con', 'chiedi a', 'chiesto a', 'chiedere a', 'chiedo a', "di' a", 'dì a',
+    'dire a', 'scrivi a', 'scritto a', 'scrivere a', 'chiama', 'chiamato', 'chiamare', 'incontrato', 'incontro con',
+    'riunione con', 'firmato da', 'inviato da', 'da parte di',
+    # Portuguese
+    'prezado', 'prezada', 'olá', 'ola', 'oi', 'obrigado', 'obrigada',
+    'segundo', 'de acordo com', 'falei com', 'falar com', 'falou com', 'fala com', 'pergunta a', 'pergunte a',
+    'perguntei a', 'perguntar a', 'pergunta à', 'pergunte à', 'pergunta ao', 'pergunte ao', 'diz a', 'diga a',
+    'diz à', 'diga à', 'escreve a', 'escreva a', 'escrevi a', 'liga para', 'ligue para', 'liguei para',
+    'encontrei', 'reunião com', 'reuniao com', 'assinado por', 'da parte de',
+]
+
+# Words after a single given name that make it a person: verbs of speaking, writing, thinking and wanting, and the
+# auxiliaries of an English subject. Folded phrases of one or two words, matched just after the name.
+after = [
+    # English
+    'said', 'says', 'wrote', 'writes', 'mentioned', 'mentions', 'asked', 'asks', 'told', 'tells', 'replied',
+    'replies', 'answered', 'responded', 'explained', 'explains', 'confirmed', 'confirms', 'called', 'calls',
+    'emailed', 'texted', 'messaged', 'phoned', 'rang', 'thinks', 'thought', 'believes', 'believed', 'feels', 'felt',
+    'wants', 'wanted', 'needs', 'needed', 'agreed', 'agrees', 'suggested', 'suggests', 'promised', 'complained',
+    'admitted', 'apologised', 'apologized', 'decided', 'noted', 'added', 'reported', 'recommended', 'prefers',
+    'preferred', 'knows', 'knew', 'forgot', 'remembered', 'signed', 'approved', 'insisted', 'claims', 'claimed',
+    'argued', 'warned', 'reminded', 'shared', 'posted', 'tagged', 'invited', 'booked', 'paid', 'joined', 'left',
+    'arrived', 'came', 'went', 'lives', 'lived', 'works', 'worked', 'started', 'finished', 'missed', 'cancelled',
+    'canceled', 'is', "isn't", 'was', "wasn't", 'has', "hasn't", 'had', "hadn't", 'did', "didn't", 'does', "doesn't",
+    'will', "won't", 'would', "wouldn't", 'can', "can't", 'cannot', 'could', "couldn't", 'should', "shouldn't",
+    'might', 'must', 'may', 'and i', 'and me', 'and her', 'and his',
+    # Spanish
+    'dijo', 'dice', 'escribió', 'escribio', 'escribe', 'mencionó', 'menciono', 'preguntó', 'pregunto', 'comentó',
+    'comento', 'contestó', 'contesto', 'respondió', 'respondio', 'explicó', 'explico', 'confirmó', 'confirmo',
+    'llamó', 'llamo', 'quiere', 'quería', 'queria', 'piensa', 'cree', 'opina', 'avisó', 'aviso', 'comenta',
+    'propuso', 'sugirió', 'sugirio', 'firmó', 'firmo', 'prefiere', 'sabe', 'pidió', 'pidio', 'dice que',
+    'me dijo', 'me escribió', 'me escribio', 'nos dijo', 'ha dicho', 'ha escrito',
+    # German
+    'sagt', 'sagte', 'schrieb', 'schreibt', 'meinte', 'meint', 'fragte', 'fragt', 'erwähnte', 'erwahnte',
+    'antwortete', 'erklärte', 'erklarte', 'bestätigte', 'bestatigte', 'rief', 'möchte', 'mochte', 'denkt', 'findet',
+    'glaubt', 'bat', 'unterschrieb', 'hat gesagt', 'hat geschrieben', 'hat gefragt', 'hat angerufen',
+    # French
+    'a dit', 'dit', 'disait', 'a écrit', 'a ecrit', 'écrit', 'ecrit', 'a mentionné', 'a mentionne', 'a demandé',
+    'a demande', 'demande', 'a répondu', 'a repondu', 'a expliqué', 'a explique', 'a confirmé', 'a confirme',
+    'a appelé', 'a appele', 'pense', 'croit', 'veut', 'voudrait', 'souhaite', 'propose', 'a proposé',
+    'a propose', 'a signé', 'a signe', 'préfère', 'prefere', 'sait', "m'a dit", "m'a écrit", "m'a ecrit",
+    # Italian
+    'ha detto', 'diceva', 'ha scritto', 'scrive', 'ha chiesto', 'chiede', 'ha risposto', 'ha spiegato',
+    'ha confermato', 'ha chiamato', 'pensa', 'crede', 'vuole', 'vorrebbe', 'preferisce', 'ha firmato',
+    'ha proposto', 'mi ha detto', 'mi ha scritto',
+    # Portuguese
+    'disse', 'diz', 'escreveu', 'escreve', 'mencionou', 'perguntou', 'respondeu', 'explicou', 'confirmou', 'ligou',
+    'acha', 'quer', 'assinou', 'propôs', 'propos', 'pediu', 'me disse',
+    'me escreveu',
+]
+
+# Nouns of a person's family, body, health, documents and belongings: a given name in the possessive before one
+# is a person ("Harriet's visa", "Rafael's parents"), and so is a given name after one and "of", "de", "di",
+# "da", "do", "von" ("la madre de Ana"). Folded.
+possessed = [
+    'parents', 'parent', 'mother', 'father', 'mom', 'mum', 'dad', 'wife', 'husband', 'son', 'daughter', 'brother',
+    'sister', 'partner', 'boyfriend', 'girlfriend', 'fiance', 'fiancee', 'kids', 'children', 'child', 'baby',
+    'family', 'friend', 'friends', 'grandmother', 'grandfather', 'grandma', 'grandpa', 'aunt', 'uncle', 'cousin',
+    'birthday', 'passport', 'visa', 'phone', 'mobile', 'number', 'address', 'email', 'account', 'appointment', 'doctor',
+    'gp', 'teacher', 'manager', 'boss', 'desk', 'car', 'house', 'flat', 'apartment', 'room', 'laptop', 'salary',
+    'contract', 'leave', 'surgery', 'diagnosis', 'medication', 'results', 'file', 'record', 'records', 'licence',
+    'license', 'card', 'health', 'condition', 'treatment', 'schedule', 'shift', 'wedding', 'funeral',
+    'death', 'birth', 'age', 'name', 'surname', 'signature', 'consent', 'case', 'claim', 'application', 'request',
+    'complaint', 'behaviour', 'behavior', 'progress', 'grades', 'homework', 'class', 'mood', 'pregnancy', 'blood',
+    'test', 'scan', 'injury', 'bike', 'bag', 'wallet', 'keys', 'dog', 'cat', 'idea', 'question', 'message', 'mail',
+    'reply', 'note', 'letter', 'cv', 'resume', 'interview', 'review', 'performance', 'absence', 'sick', 'visit',
+    'madre', 'padre', 'hijo', 'hija', 'hermano', 'hermana', 'marido', 'mujer', 'esposa', 'esposo', 'novio', 'novia',
+    'abuela', 'abuelo', 'pasaporte', 'telefono', 'móvil', 'movil', 'cumpleaños', 'cumpleanos', 'cita', 'medico',
+    'médico', 'expediente', 'contrato', 'mère', 'mere', 'père', 'pere', 'fils', 'fille', 'frère', 'frere', 'soeur',
+    'sœur', 'mari', 'femme', 'passeport', 'téléphone', 'telephone', 'anniversaire', 'rendez-vous', 'dossier',
+    'contrat', 'figlio', 'figlia', 'fratello', 'sorella', 'marito', 'moglie', 'passaporto',
+    'compleanno', 'appuntamento', 'pratica', 'contratto', 'mãe', 'mae', 'pai', 'filho', 'filha', 'irmão',
+    'irmao', 'irmã', 'irma', 'passaporte', 'telemóvel', 'telemovel', 'celular', 'aniversário',
+    'aniversario', 'consulta', 'processo', 'mutter', 'vater', 'sohn', 'tochter', 'bruder', 'schwester',
+    'frau', 'mann', 'eltern', 'reisepass', 'geburtstag', 'termin', 'akte', 'vertrag',
+]
+
+# The words of "X of Y": a given name after a possessed noun and one of these is a person. Folded.
+of_words = ['of', 'de', 'del', 'di', 'da', 'do', 'della', 'du', 'des', 'von', 'vom']
+
+# Conjunctions between two names: a given name joined to a person's name by one of them is a person too. Folded.
+and_words = ['and', 'or', 'y', 'o', 'e', 'und', 'oder', 'et', 'ou', '&']
+
+# Function words of German, which writes every noun with a capital (a few are words of another language too, but
+# seldom two in one text): a text that writes two of them in lower case capitalises its nouns, so a second
+# capitalised word after a given name and a surname is a noun unless it is a given name or follows a particle ("Anna
+# Schmidt Bescheid gesagt"). Folded.
+noun_capitals = [
+    'und', 'nicht', 'ich', 'ist', 'wir', 'sind', 'habe', 'haben', 'hat', 'auch', 'oder', 'wird', 'wurde', 'auf', 'bei',
+    'einen', 'eine', 'sich', 'noch', 'schon', 'gibt', 'bitte', 'zum', 'zur', 'vom', 'dass', 'aber', 'heute', 'nach',
+    'sehr', 'kann', 'muss', 'soll', 'mit', 'im', 'wie', 'uns', 'mir', 'dir', 'mich', 'dich', 'ihr', 'ihm',
+]
+
+# English words before a capitalised name that make it a thing's name ("the John Lewis store", "The Mary Rose was
+# raised"), written in either case. Folded.
+thing_articles = ['the']
+
+# Full names of brands, companies, products and characters written like a given name and a surname ("Calvin Klein",
+# "Morgan Stanley", "Harry Potter"): never a person in running text. Folded.
+brand_names = [
+    'morgan stanley', 'john lewis', 'john deere', 'tommy hilfiger', 'calvin klein', 'hugo boss', 'ralph lauren',
+    'louis vuitton', 'christian dior', 'yves saint laurent', 'jack daniels', "jack daniel's",
+    'ronald mcdonald', 'betty crocker', 'sara lee', 'william hill', 'charles schwab', 'edward jones', 'john hancock',
+    'marc jacobs', 'michael kors', 'kate spade', 'vera wang', 'stella mccartney', 'paul smith',
+    'ted baker', 'karl lagerfeld', 'carolina herrera', 'oscar de la renta', 'jean paul gaultier', 'giorgio armani',
+    'salvatore ferragamo', 'roberto cavalli', 'max mara', 'fred perry', 'tom ford',
+    'jimmy choo', 'alexander mcqueen', 'harry potter',
+    'mickey mouse', 'donald duck', 'james bond', 'luke skywalker', 'peter pan',
+    'don quijote', 'don quixote', 'ben & jerry',
+    'carl zeiss', 'ernst young', 'pierre cardin', 'thomas cook',
+    'mercedes benz',
+    'albert heijn', 'jack daniel', 'ben jerry',
+    # fashion and drink brands named after a person
+    'massimo dutti', 'adolfo dominguez', 'pedro del hierro', 'ermenegildo zegna', 'rebecca minkoff', 'jack wolfskin',
+    'tom tailor', "marc o'polo", 'marc o polo', 'paul hewitt', 'tory burch', 'vivienne westwood', 'emilio pucci',
+    'gerry weber', 'bruno banani', 'elie saab', 'giuseppe zanotti', 'tommy bahama',
+    'jim beam', 'pedro ximenez', 'ramon bilbao', 'william lawson', 'robert mondavi', 'paul masson', 'jack russell',
+    'madame bovary', 'annie hall',
+    # characters of literature, film and children's books that are named like people
+    'anna karenina', 'emma bovary', 'jean valjean', 'tom sawyer',
+    'oliver twist', 'david copperfield', 'jane eyre', 'elizabeth bennet',
+    'jay gatsby', 'robinson crusoe', 'emil i lonneberga',
+    'alfons aberg', 'albert aberg', 'nils holgersson',
+    'ron weasley',
+    'john wick', 'jack sparrow', 'lara croft', 'mario bros', 'bruce wayne', 'peter parker',
+    'clark kent', 'tony stark', 'bart simpson', 'lisa simpson', 'charlie brown',
+    'mary poppins', 'willy wonka', 'romeo y julieta', 'don juan', 'don juan tenorio',
+    'martin fierro', 'tom buddenbrook',
+    'gregor samsa', 'renzo tramaglino',
+    'mattia pascal', 'emma woodhouse', 'anne shirley',
+    'nancy drew', 'jules maigret', 'arsene lupin',
+    'salvo montalbano', 'cosimo piovasco',
+]
+
+# The given names (see the header), folded, separated by blanks. A hyphenated given name is a name when each part
+# is one ("Jean-Marc"). "Real" ("Real Madrid", "Real Decreto") is left out.
+given = '''
+aamir aaron ababacar abbas abby abdelaziz abdelhamid abdelilah abdelkader abdelkarim abdellah abdellatif abdelmadjid
+abdelmalek abderrahim abderrahmane abdou abdoul abdoulaye abdourahmane abdul abdullah abdullahi abel abelardo abhishek
+abid abigail abilio abiola abraham abubakar abul acacio achille achim achraf ada adalbert adalberto adam adama adamu
+adan adao adebayo adel adela adelaide adele adelheid adelino adelio adelmo ademar ademir adil adilson aditi aditya
+adnan adolf adolfo adolph adolphe adrian adriana adriano adrien adrienne affonso afonso agata agenor agnaldo agnes
+agnese agnieszka agostinho agostino agusti agustin agustina ahmad ahmadou ahmed ahmet aicha aida aidan ailton aime
+aine ainhoa aires airton aisha aisling aissa aissatou aitor ajay ajit akhtar akshay alain alan alana alassane alastair
+alba albano albert alberta alberto albin albino albrecht alcide alcides alda aldo alec alejandra alejandro alejo
+aleksander aleksandra aleksej alessandra alessandro alessia alessio alex alexander alexandra alexandre alexandru
+alexis alf alfio alfons alfonso alfred alfredo ali alice alicia alicja alin alina aline aliou alioune alison alistair
+allan allen allison alma almir alois aloisio alonso aloys alper alpha alphonse alvaro alvin alvise alyssa alzira
+amadeu amado amador amadou amalia amanda amandio amar amaro amaury amber ambra ambrogio ambrosio amedee amedeo amel
+amelia amelie americo amerigo amilcar amilcare amina aminata amine amir amira amit amjad amleto ammar amos amparo amy
+ana anabela anand anas anderson andre andrea andreas andree andreea andrei andreia andres andressa andreu andrew
+andrzej andy angel angela angeles angelica angelika angelo angie angiolo angus anibal aniello anil anis anita anja
+anke ann anna annalisa annamaria annarita anne annelies anneliese annemarie annette annibale annick annie anselmo anta
+antero anthony antoine antoinette anton antonella antonello antoni antonia antonietta antonino antonio antony antoon
+anwar aoife aparecida araceli arcangelo archibald archie arda arezki ari ariane arianna ariel arif aristide aristides
+arjun arlindo armand armando armin armindo arnaldo arnaud arno arnold arnoldo arnulfo arrigo arsalan arsene arsenio
+art arthur artur arturo arun arvind ary asad ashleigh ashley ashok asif asim asma assane assunta astou astrid athos
+atilio attila attilio aubrey audrey august augusta auguste augustin augusto augustus aura aurel aureliano aurelie
+aurelien aurelio aurora austin avelino awa axel ayhan aymen ayoub aziz azzedine baba babacar babatunde bachir bailey
+baldomero baltasar balthasar bamba baptiste barbara barney barry bart bartolome bartolomeo bartolomeu bartomeu bartosz
+bashir basil basilio battista bautista baye beat beata beate beatrice beatrix beatriz begona belen belinda belisario
+ben benedetta benedetto benedikt benedito beniamino benigno benito benjamin benno benny benoit bento benvenuto beppe
+bernabe bernadette bernard bernardino bernardo bernat bernd bernhard bernie bert berta bertha berthe berthold bertrand
+beth beto bettina betty beverley biagio bianca bice bilal bilel bill billy bineta birgit bjorn blair blake blanca
+blanche blas blessing bob bobby bodo bogdan bonaventura bonifacio boris borja boualem boubacar bouchra brad bradley
+brahim bram brandon braulio brayan brenda brendan brendon breno brent brett brian brianna bridget brigitta brigitte
+brittany brooke bruce bruna brunella bruno bryan bryce buenaventura bulent burak burcu burkhard byron caetano caio
+caitlin caleb calixto callum calogero calvin cameron camila camilla camille camillo camilo campbell can candido carina
+carl carla carles carlo carlos carlota carlotta carme carmela carmelo carmen carmine carol carola carole carolina
+caroline carolyn carsten casey casimiro caspar cassiano cassio catalina catarina caterina cathal catherine cathy catia
+cayetano cecil cecile cecilia cecilio cedric celeste celestino celia celina celine celio celso cem cemal cengiz cesar
+cesare cezar chad chandra chantal charles charlie charlotte cheikh chelsea cherif cheryl chester chiara chico chioma
+chloe chokri chris christa christian christiane christina christine christof christoph christophe christopher christy
+chuck cian ciara ciaran cicero cihan cindy cinzia ciprian cipriano ciro claire clara clare clarence clark claude
+claudia claudine claudio claudiu claus clayton cleiton clelia clemens clement clemente cliff clifford clinton clive
+clovis clyde cody cole colette colin colleen colm con conceicao concepcion concetta concetto connor conor conrad
+conrado constance constant constantin constantino constanza consuelo corey corinna corinne cormac cornel cornelia
+cornelio corneliu cornelius corrado cory cosimo cosme cosmin costa costantino costanza costanzo coumba courtney craig
+cristian cristiana cristiane cristiano cristina cristobal cristoforo cristovao curt curtis custodio cynthia cyril
+cyrille dagmar daisy dale damian damiano damien dan dana dane dani daniel daniela daniele danielle danilo danny dante
+danuta dany daouda daphne darci darcy daria dario dariusz darragh darrell darren darryl darwin daryl dave davi david
+davide dawn dean debbie debora deborah debra decio declan deepak deirdre delfim delfina delia delphine demetrio denis
+denise deniz dennis derek dermot derrick des desire desmond detlef devin devon diamantino diana diane dianne diarmuid
+dick didier diego dieter dietmar dietrich diletta dimas dimitri dina dinesh dinis dino diogo dionisio dirceu dirk
+djalma djamel djamila djibril djilali dolores domenico domingo domingos dominic dominik dominique don donal donald
+donata donatella donato donna dora dorin doris dorota dorothea dorothy doug douglas drew dries driss duarte duccio
+dudley duilio dulce dumitru duncan durval dustin dylan eamon eamonn earl eberhard ebru eckart eckhard edda eddie eddy
+eder edgar edgard edgardo edilson edison edith edivaldo edmar edmilson edmond edmondo edmund edmundo edna edoardo
+edouard edson eduard eduarda eduardo edvaldo edward edwin efrain efren egidio egisto egon eileen ekkehard eladio
+elaine elda eleanor elena elenora eleonora eleonore elettra elfriede elhadji elia eliana eliane elias elie elif elijah
+elio elisa elisabete elisabeth elisabetta elise eliseo eliseu eliza elizabeth elke elkin ella ellen ellie elliot
+elliott ellis elmar elmer eloy els elsa else elsie elton elvio elvira elza emanuel emanuela emanuele emeka emerson
+emidio emiel emil emile emili emilia emiliano emilie emilio emily emin emine emma emmanuel emmanuele emmanuelle
+emmerich emmy emrah emre enda enea engelbert engin ennio enric enrica enrico enrique enriqueta enza enzo eoghan eoin
+eraldo erasmo ercole erdal erhan erhard eric erica erich erick erik erika erin erkan ermanno ermenegildo erminia
+erminio erna ernani ernest ernesto ernie ernst erol eros erwin esmeralda esperanza esra estanislao esteban estefania
+estela ester estevao esther ethan ethel etienne ettore euclides eugen eugene eugenia eugenie eugenio eugeniusz eulogio
+eunice eurico eusebio eva evaldo evan evandro evaristo eve evelina evelyn ever everaldo everton ewa ewald exequiel
+ezequiel ezio fabian fabiana fabiano fabien fabienne fabio fabiola fabrice fabricio fabrizia fabrizio facundo faical
+faisal fanny faouzi farhan farid farida faruk fathi fatih fatiha fatima fatimata fatma fatou fatoumata fausta faustino
+fausto fedele federica federico felice feliciano felicity feliks felipe felisberto felix femi ferdinand ferdinando
+ferenc fergal fergus fermin fernand fernanda fernando fernao ferran ferruccio fethi fidel filip filipa filipe filippo
+filomena finn fiona fiorella fiorenza fiorenzo firmin firmino flaminia flavia flavio flor flora florence florencia
+florencio florent florentino florian floriana floriano florin fortunato fouad franca france frances francesc francesca
+francesco francine francis francisca francisco franciscus franciszek franck franco francois francoise frank frankie
+franklin frans franz franziska fraser fred freddie freddy frederic frederick frederico frederik frederique fredy
+fridolin frieda friederike friedhelm friedrich fritz fulvia fulvio furio furkan gabino gabriel gabriela gabriele
+gabriella gabrielle gaetan gaetano gaia gail gareth garry gary gaspar gaspard gaspare gastao gaston gastone gaudenzio
+gaurav gavin gebhard geert geeta gelson gemma genaro gene genevieve gennaro gentil geoff geoffrey georg george georges
+georgette georgia georgina ger gerald geraldine geraldo gerard gerardo gerd gerda gerhard gerlinde germain germaine
+german germana germano gernot gerold geronimo gerry gerson gert gertraud gertrud gertrude gheorghe gherardo ghislain
+ghislaine ghulam giacinto giacomo giada giambattista giampaolo giampiero gian giancarlo giandomenico gianfranco
+gianluca gianluigi gianmarco gianmaria gianmario gianna gianni gianpaolo gianpiero gigi gigliola gil gilbert gilberto
+gilda gilles gillian gilmar gilson gilvan gina ginette ginevra gino gioacchino gioia giordano giorgia giorgio giosue
+giovanna giovanni girolamo gisela gisele gisella giuditta giulia giuliana giuliano giulio giuseppe giuseppina giusi
+giusto giusy gladys glauco glen glenn gloria godfrey godwin goffredo gokhan goncalo gonzaga gonzalo gopal gordon
+gottfried gotthard gottlieb gottlob graca grace graciela graeme graham grant grazia graziano graziella greg gregoire
+gregor gregorio gregory greta grete grigore grzegorz guadalupe gualtiero gudrun guerrino guglielmo guida guido
+guilherme guillaume guillem guillermo gunter gunther gus gustaaf gustav gustave gustavo guy habib hakan hakim hal
+halil halina hamadi hamdi hameed hamid hamilton hamish hamza hanane hanif hanna hannah hannelore hannes hanns hans
+hansjorg hanspeter harald harold haroldo harriet harrison harry hartmut harvey hasan hassan hatem hatice hauwa hayden
+hayley hazel heather hector hedi hedwig heidi heike heiko heiner heinrich heinz heitor helder helen helena helene
+helga helio hellmut hellmuth helmut helmuth heloisa hendrik henning henri henriette henrique henry henryk herbert
+herculano heribert heriberto herman hermann hermes hermine hernan hernando hernani herta hertha herve herwig hicham
+hichem hieronymus hilario hilary hilda hilde hildegard hind hipolito hippolyte hocine holger holly homero honore
+horace horacio horst houssem howard hubert hubertus hugh hugo hugues humberto hunter huseyin hyacinthe iacopo iain ian
+ibrahim ibrahima ida idrissa ifeanyi igino ignace ignacio ignasi ignaz ignazio igor ijaz ilaria ilario ilda ildefonso
+ilenia ilie ilse iman imane imed imtiaz ina inacio inaki ines inge ingeborg ingo ingrid inocencio ioan ioana ion ionel
+iosif ippolito iqbal irena irene irfan irineu iris irma irmgard isaac isabel isabela isabella isabelle isaiah isaias
+isidor isidora isidore isidoro isidro ismael isobel israel issa issam istvan italo itamar iulian ivan ivana ivano ivo
+ivonne iwona jaak jacek jacinto jack jackie jackson jacky jacob jacobo jacopo jacqueline jacques jade jadwiga jaime
+jair jairo jake jakob jakub jalen jamal jamel james jamie jan jana jane janet janice janina janine janos janusz jaouad
+jaqueline jared jasmin jasmine jason jaume javier javiera jay jayden jayme jean jeanne jef jeferson jeff jefferson
+jeffrey jeison jelle jenna jennifer jenny jens jeremiah jeremy jeroen jerome jeronimo jerry jerzy jesse jessica jessie
+jesus jhon jhonatan jill jim jimena jimmy joachim joan joana joanna joanne joannes joao joaquim joaquin jocelyn
+jocelyne jochen jock joe joel joelle joey johan johann johanna johanne johannes john johnny jolanda jolanta jole jon
+jonas jonathan jordan jordi jorg jorge joris jos jose josee josef josefa josefina josefine josep joseph josephine
+josephus josh joshua jost josue joy joyce jozef jozsef juan juana juanita juarez judith judy jules julia julian
+juliana juliane juliano julie julien juliet julieta juliette julio julius june junior jurg jurgen justin justine
+justino justo justus justyna jutta juvenal kaan kai kaitlyn kamal kamel kamran karan karel karen karim karin karina
+karine karl karla karlheinz karol karolina karoline karsten kaspar katarzyna kate katharina katharine kathe katherine
+kathleen kathrin kathryn kathy katia katie katja katrien katrin katrina kay kayla kazi kazimierz keith kelly kelsey
+kemal ken kenan kenneth kenny kerem kerry kerstin kevin khadija khady khaled khalid khalil kieran kilian killian kim
+kingsley kiran kirsten klara klaus kleber klemens koen konrad konstantin kris krishna kristina kristof krystyna
+krzysztof kumar kurt kyle lachlan lahcen laia laila lal lambert lamberto lamine lance lanfranco lara larbi larissa
+larry lars lassaad laszlo latifa laura laure laureano lauren laurence laurent laurenz laurie lauro lautaro lavinia
+lawrence lazaro lea leah leandro lech lee leen leigh leila lelio len lena leo leon leonard leonardo leonce leone
+leonel leonhard leonie leonor leopold leopoldine leopoldo les lesley leslie lester leszek leticia letizia levent lewis
+lia liam liana libardo libero licia lidia lieve lieven ligia lilia lilian liliana liliane lilly lily lina linda
+lindsay lino lionel lionello lisa lisandro lise liselotte livia livio liviu liz lloyd lluis lode lodewijk lodovico
+logan loic lola loredana lorella lorena lorenz lorenza lorenzo loreto loretta loris lorna lorne lorraine lotfi lothar
+lotte louis louisa louise lourdes lourenco luan luana luc luca lucas lucia lucian luciana luciano lucie lucien
+lucienne lucila lucilla lucinda lucio lucrezia lucy ludo ludovic ludovica ludovico ludwig ludwik luigi luigia luigina
+luis luisa luise luisella luiz luiza lukas luke lutz luz lydia lynn lynne maarten mabel macarena maciej mackenzie
+madalena maddalena madeleine madeline madison maeve mafalda magda magdalena magnus maguette mahendra maher mahesh
+mahmoud mahmud mahmut maicon maimouna maire maite maja malcolm malick malik malika mamadou manel manfred manfredi
+manfredo manish manlio manoel manoj manolo manon mansour manuel manuela manuele mara marc marcel marcela marcelino
+marcella marcelle marcello marcelo marcia marcial marcin marcio marco marcos marcus marek margaret margarete
+margaretha margarethe margarida margarita margherita margit margot margret margrit marguerite maria mariagrazia mariam
+mariama marian mariana mariangela marianna marianne mariano maribel marica marie mariela mariella marika marilena
+marilia marilyn marin marina marinella marino mario marion marisa marisol maritza marius mariusz marjorie mark marko
+markus marleen marlene marlies marlon marshall marta martha marthe marti martim martin martina martine martinho
+martino marty martyn marwa mary maryam marzia marzio mason massimiliano massimo mateo mateus mateusz matheus mathew
+mathias mathieu mathilde matias matilde matt matteo matthaus matthew matthias matthieu mattia maud maura maureen
+maurice mauricio maurilio maurits maurizio mauro max maxime maximilian maximiliano maximilien maximo maxwell may maya
+mayara mayra mbaye megan mehdi mehmet meinrad mel melanie melchior melchor melissa meltem merce mercedes meriem mert
+merve mervyn meryem messaoud metin mia micaela michael michaela micheal michel michela michelangelo michele micheline
+michelle mick mickey micol mieke miguel mihaela mihai mike mikel mikhail milagros milena miles miloud milton mimmo
+mino miquel mircea mirco mireia mireille mirella miriam mirjam mirko mirta misael mitch mitchell moacir moacyr modesto
+moez mohamed mohammad mohammed mohand moises mokhtar molly moncef mongi monica monika monique montserrat moreno morgan
+moritz morris moses mouhamadou mouhamed mouloud mouna mounir mourad moussa moustapha mubashir muhammad muhammed
+muhammet murat muriel murilo murray musa mustafa mustapha myriam nabil nadia nadine nadja nahuel najat nancy naomi
+napoleon napoleone narayan narciso narendra nassim natale natalia natalie natalino natascha natasha nate nathalie
+nathan nathaniel nazzareno ndeye ned neha neil nejib nele nella nello nelly nelson nerea nereo nestor neville newton
+ney nezha ngozi niall niamh niccolo nicholas nick nicky nico nicola nicolae nicolas nicolau nicolaus nicole nicoletta
+nicolo niels nigel nikhil nikki niklas niklaus nikolaus nilo nils nilson nilton nina nino nivaldo noah noel noelia
+noemi noor nora norbert norberto norma norman normand nour noureddine nuno nunzia nunzio nuria obinna octave octavian
+octavio odette ofelia oisin olaf olavo olfa olga olindo olive oliver oliverio olivia olivier oliviero olivio ollie
+omar omer omero onofrio onur orazio oreste orhan oriana oriol orla orlando ornella osama oscar oskar osman osmar
+osvaldo oswald oswaldo otavio otello othmar otmar ottavio ottilie otto ottorino oumar ousmane ousseynou ovidiu owen
+ozge ozgur ozlem pablo paco paddy padraig paige paloma pamela pankaj paola paolo pape paride pascal pascale pascual
+pasquale pat patrice patricia patricio patrick patrik patrizia patrizio pau paul paula paulina pauline paulinho
+paulino paulo paz peadar pedro peggy pellegrino penda penelope pepe percival percy pere pero pete peter petra petre
+petru petrus phil philip philipp philippa philippe phillip phyllis pia pier piera pierangelo pierfrancesco piergiorgio
+pierino pierluigi piero pierpaolo pierre piet pieter pietro pilar pina pino pio piotr pippo pir pius placido plinio
+pol pompeo prakash prem primo priscila priscilla priya prosper prudencio qasim quentin quirino rabah rachael rachel
+rachele rachid radu raf rafael rafaela raffaele raffaella raffaello rafik rahel rahul raimondo raimund raimundo rainer
+raj rajesh rajiv raju rakesh ralf ralph ram ramesh ramiro ramon ramona randy ranieri raoul raphael raquel rashid raul
+ravi ray raymond raymundo rebeca rebecca recep reda redouane reece reg regina reginald reginaldo regine regis regula
+reinaldo reiner reinhard reinhold remi remigio remo remy renan renata renate renato renaud rene renee renzo reto rex
+reynaldo rhys riadh ricard ricardo riccardo richard richie rick ricky ridha rigoberto rik riley rim rina rinaldo rino
+rita rizwan rob robbie robert roberta roberto robin robinson robson robyn rocco rocio rod roderick rodney rodolfo
+rodolphe rodrigo rogelio roger rogerio roland rolando rolf romain roman romana romano romario romeo romeu romina
+romolo romulo ron ronald ronaldo ronan ronnie ronny roque rory rosa rosalba rosalia rosana rosanna rosaria rosario
+rose rosemarie rosemary rosendo rosetta rosie ross rossana rossano rossella roswitha roxana roy ruben rubens rubina
+ruby rudi rudiger rudolf rudolph rudy ruedi rufino ruggero rui rupert ruperto russell rute ruth ruy ryan ryszard
+sabina sabine sabrina sachin sadia sadok saeed said sajid salah salih salim sally salman salomon salvador salvatore
+salvo sam samantha samba sami samina samir samira samson samuel samuele sandeep sandor sandra sandrine sandro sandy
+sanjay sanjeev sante santi santiago santino santo santos santosh sara sarah sardar sarmad sarra sascha satish
+saturnino saul saulo sauro saverio savino scott seamus sean sebastian sebastiano sebastiao sebastien secondo seema
+segundo selcuk selim selina sepp serafim serafino serdar serena serge sergi sergio serigne serkan settimio severin
+severino seynabou shabbir shahid shane shankar shannon sharon shaukat shaun shauna shawn sheila shirley sibylle sid
+sidnei sidney siegfried siegmund sigmund sigrid silke silvana silvano silvestre silvestro silvia silvina silvino
+silvio silviu simao simon simona simone simonetta sinan sinead sirio siro slaheddine slim slimane soeiro sofia sofiane
+sofie sokhna sol solange soledad solomon sonia sonja sophia sophie soraia sorin souad soufiane souleymane spartaco
+spencer stacey stan stanislas stanley stefaan stefan stefania stefanie stefano steffen stelio stella stephan stephane
+stephanie stephen steve steven stewart stijn stuart sudhir sue suleyman sultan sunday sunil suresh susan susana
+susanna susanne suzana suzanne sven sydney syed sylvain sylvia sylvie sylvio tadeu tadeusz tadhg tahar tahir taiwo
+tamara tania tanja tanner tara tarcisio tarek tarik tariq tatiana tatjana tawfik taylor ted telma telmo teodor teodoro
+teofilo terence teresa tereza terry thais theo theodor theodore theophil theophile theresa therese theresia thiago
+thierno thierry thomas thorsten tiago tidiane tiffany tim timo timothy tina tine tino tito tiziana tiziano tobias toby
+todd tolga tom tomas tomaso tomasz tomaz tome tommaso tommy toni toninho tonino tony torsten tracey tracy traian
+traugott travis trent trevor trinidad tristan tristao troy tudor tulio tullio tunde tyler tyrone tyson ubaldo uberto
+udo ueli ugo ulf uli ulises ulisse ulisses ulrich ulrike uma umar umberto umit umut urbain urbano uriel urs ursula
+urszula usman ute uwe vagner valdemar valdir valentin valentina valentino valeria valeriano valerie valerio valeriu
+valmir valter vanda vanderlei vanesa vanessa vania vanni vasco vasile veerle vera verena vernon veronica veronika
+veronique vic vicenc vicent vicente victor victoria victoriano victorino vijay vikram viktor viktoria vince vincent
+vincenza vincenzo vinicio vinicius vinod vinzenz viola violet violeta viorel virgil virgilio virginia virginie
+virginio vitaliano vito vitor vitoria vitorino vittore vittoria vittorino vittorio vivian viviana viviane vlad
+vladimir vladimiro volkan volker wafaa wagner waldemar waldir waldo waleed wallace walter walther waltraud wanda
+wanderley wanderson ward warren warwick washington wasim wayne wellington wenceslao wendy werner wesley wiktor wilfred
+wilfried wilhelm wilhelmine will willem willi william willian willibald willie willy wilmar wilmer wilson wim winfried
+winifred witold wladimir wojciech wolf wolfgang wolfram wouter xabier xaver xavier ximena yacine yann yannick yara
+yasemin yasmine yassine yavuz yeison yolanda youcef younes youssef yunus yuri yusuf yvan yves yvette yvon yvonne zac
+zach zachary zack zafer zainab zakaria zbigniew zeki zeynep zineb zoe zofia zohra zoltan zubair zygmunt
+'''
+
+# Generic mailbox and handle words: never a person's name part in an e-mail address or a handle, with the
+# generic, organisation and placeholder handles of `contact.toml` (`generic`, `org`, `meta`). Folded.
+mailbox_words = [
+    'contact', 'hello', 'hi', 'office', 'billing', 'accounts', 'hr', 'media', 'newsletter', 'donotreply', 'reply',
+    'web', 'abuse', 'security', 'privacy', 'legal', 'dpo', 'gdpr', 'it', 'mailer', 'orders', 'order', 'booking',
+    'bookings', 'reservations', 'finance', 'payroll', 'invoice', 'invoices', 'reception', 'frontdesk', 'ventas',
+    'soporte', 'kontakt', 'buchhaltung', 'verwaltung', 'personal', 'bewerbung', 'contacto', 'administracion',
+    'facturacion', 'contato', 'atendimento', 'vendas', 'commercial', 'compta', 'assistance', 'accueil',
+    'amministrazione', 'segreteria', 'assistenza', 'ufficio', 'clinic', 'school', 'family', 'home', 'work', 'real',
+    'the', 'its', 'mr', 'mrs', 'dr', 'online', 'club', 'fan', 'fans',
+]

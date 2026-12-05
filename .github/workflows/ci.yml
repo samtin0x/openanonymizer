@@ -1,0 +1,523 @@
+name: CI
+
+on:
+  # CI runs only for pull requests opened by maintainers (see the gate job) and on demand. Pushes to main, merge
+  # queues and schedules do not run it.
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      all_platforms:
+        description: "Also run the macOS and Windows jobs in a private copy (public repositories always run them)"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  CARGO_NET_RETRY: "10"
+  RUST_BACKTRACE: short
+  # Tool versions, pinned so CI is reproducible (Dependabot does not track these; bump them by hand).
+  WASM_PACK_VERSION: "0.15.1"
+  CBINDGEN_VERSION: "0.29.4"
+  MATURIN_VERSION: "1.16.0"
+  # Shared smoke texts (synthetic); every binding must reproduce bindings/smoke/expected.jsonl byte for byte.
+  SMOKE_TEXTS: bindings/smoke/texts.json
+  # The same texts with keyed placeholders: a synthetic key and the JSON every binding must give under it.
+  SMOKE_KEY: bindings/smoke/placeholder.key
+  SMOKE_EXPECTED_KEYED: bindings/smoke/expected_keyed.jsonl
+  SMOKE_EXPECTED_SURROGATE: bindings/smoke/expected_surrogate.jsonl
+  # Surrogate releases, mappings, manifest and the chat result of a synthetic request, under the same key.
+  SMOKE_MESSAGES: bindings/smoke/messages.json
+  SMOKE_EXPECTED_RELEASE: bindings/smoke/expected_release_surrogate.jsonl
+
+jobs:
+  # Maintainer gate: every job needs it, so a pull request from anyone else runs nothing. A maintainer can still run
+  # CI for such a branch with workflow_dispatch.
+  gate:
+    name: maintainer gate
+    if: github.event_name == 'workflow_dispatch' || contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association)
+    runs-on: ubuntu-latest
+    permissions: {}
+    # Public repositories run the macOS and Windows jobs always; a private copy (a mirror or a private fork) runs
+    # them only when a manual run asks for all_platforms.
+    outputs:
+      os: ${{ steps.platforms.outputs.os }}
+    steps:
+      - name: Maintainer pull request or manual run
+        env:
+          ASSOCIATION: ${{ github.event.pull_request.author_association }}
+        run: echo "event=$GITHUB_EVENT_NAME association=${ASSOCIATION:-n/a}"
+      - name: Platforms
+        id: platforms
+        env:
+          PRIVATE: ${{ github.event.repository.private }}
+          ALL: ${{ inputs.all_platforms }}
+        run: |
+          if [[ "$PRIVATE" == "true" && "$ALL" != "true" ]]; then
+            echo 'os=["ubuntu-latest"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'os=["ubuntu-latest","macos-latest","windows-latest"]' >> "$GITHUB_OUTPUT"
+          fi
+
+  fmt:
+    needs: gate
+    name: rustfmt
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain from rust-toolchain.toml (stable, rustfmt, clippy, wasm32)
+        run: rustup toolchain install --no-self-update
+      - run: cargo fmt --all --check
+      - name: Versions agree across Cargo.toml, Cargo.lock and bindings/node (cargo xtask release-check)
+        run: cargo xtask release-check
+
+  clippy:
+    needs: gate
+    name: clippy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain from rust-toolchain.toml (stable, rustfmt, clippy, wasm32)
+        run: rustup toolchain install --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: clippy (workspace, all targets, all features)
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - name: clippy (core without default features, as the WASM build uses it)
+        run: cargo clippy -p openanonymizer-core --no-default-features --all-targets --locked -- -D warnings
+      - name: clippy (WASM binding on wasm32)
+        run: cargo clippy -p openanonymizer-wasm --target wasm32-unknown-unknown --locked -- -D warnings
+
+  test:
+    needs: gate
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(needs.gate.outputs.os) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain from rust-toolchain.toml (stable, rustfmt, clippy, wasm32)
+        run: rustup toolchain install --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: cargo test (default members, default features)
+        run: cargo test --locked
+      - name: cargo test (core without default features)
+        run: cargo test --locked -p openanonymizer-core --no-default-features
+      - name: cargo test (all features; tracing, rx-stats and count-alloc compiled in)
+        if: runner.os == 'Linux'
+        run: cargo test --locked --all-features
+
+  # Every crate is checked with the toolchain named by its own `rust-version` (the workspace MSRV, or a higher one
+  # such as the model, CLI and binding crates'), and the crates at the workspace MSRV (the core, stdnum and the
+  # facade among them) are tested with it. Linux only: the
+  # platform-specific code paths are covered by the stable test matrix. `cargo +<version>` overrides
+  # rust-toolchain.toml.
+  msrv:
+    needs: gate
+    name: MSRV
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: cargo check per rust-version, cargo test of the crates at the workspace MSRV
+        run: |
+          # one line per rust-version (none: stable): "VERSION NAME..."
+          plan=$(cargo metadata --no-deps --format-version 1 --locked | jq -r '
+            .workspace_members as $members
+            | [.packages[] | select(.id as $id | $members | index($id))]
+            | group_by(.rust_version // "stable")[]
+            | "\(.[0].rust_version // "stable") \(map(.name) | sort | join(" "))"
+          ')
+          echo "$plan"
+          while read -r version names; do
+            rustup toolchain install "$version" --profile minimal --no-self-update
+            args=()
+            for n in $names; do args+=(-p "$n"); done
+            echo "::group::cargo +$version check ${args[*]}"
+            cargo "+$version" check --locked --all-targets "${args[@]}"
+            echo "::endgroup::"
+          done <<< "$plan"
+          # the workspace MSRV, which the library crates inherit
+          msrv=$(cargo metadata --no-deps --format-version 1 --locked \
+            | jq -r '.packages[] | select(.name == "openanonymizer-core") | .rust_version')
+          # the library crates: the CLI, a default member, needs a newer toolchain (its own rust-version)
+          cargo "+$msrv" test --locked -p openanonymizer -p openanonymizer-core -p openanonymizer-stdnum
+
+  deny:
+    needs: gate
+    name: cargo-deny (licenses, bans, sources)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          command: check bans licenses sources
+          arguments: --all-features --config .cargo/deny.toml
+
+  # Kept out of "CI result": a RustSec advisory published today must not block unrelated PRs. The job still
+  # shows red on the PR, and the weekly scheduled run reports it on main. The release workflow runs it as a gate.
+  advisories:
+    name: cargo-deny (advisories)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          command: check advisories
+          arguments: --all-features --config .cargo/deny.toml
+
+  docs:
+    needs: gate
+    name: cargo doc
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      RUSTDOCFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain from rust-toolchain.toml (stable, rustfmt, clippy, wasm32)
+        run: rustup toolchain install --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: cargo doc --no-deps --locked --all-features
+
+  # fuzz/ is its own workspace (cargo-fuzz), so no other job builds it; c_abi_bytes.rs compiles bindings/c's source
+  # through #[path]. Running the targets needs nightly (cargo fuzz); checking that they build does not.
+  fuzz:
+    needs: gate
+    name: Fuzz targets build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain from rust-toolchain.toml (stable, rustfmt, clippy, wasm32)
+        run: rustup toolchain install --no-self-update
+      - run: cargo check --manifest-path fuzz/Cargo.toml --bins --locked
+
+  wasm:
+    needs: gate
+    name: WASM (wasm-pack web + nodejs)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain from rust-toolchain.toml (stable, rustfmt, clippy, wasm32)
+        run: rustup toolchain install --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: wasm-pack@${{ env.WASM_PACK_VERSION }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: wasm-pack build --target web
+        run: wasm-pack build bindings/wasm --release --target web --out-dir pkg-web --out-name openanonymizer
+      - name: wasm-pack build --target nodejs
+        run: wasm-pack build bindings/wasm --release --target nodejs --out-dir pkg-node --out-name openanonymizer
+      - name: npm metadata (tools/set_wasm_package_name.js)
+        run: node tools/set_wasm_package_name.js bindings/wasm/pkg-web bindings/wasm/pkg-node
+      - name: Smoke test (nodejs package)
+        run: node bindings/smoke/smoke_wasm_node.js "$SMOKE_TEXTS" | .github/scripts/smoke-compare.sh wasm
+      - name: Smoke test, keyed placeholders
+        run: |
+          node bindings/smoke/smoke_wasm_node.js "$SMOKE_TEXTS" "$SMOKE_KEY" \
+            | .github/scripts/smoke-compare.sh "wasm keyed" "$SMOKE_EXPECTED_KEYED"
+      - name: Smoke test, surrogates
+        run: |
+          node bindings/smoke/smoke_wasm_node.js "$SMOKE_TEXTS" "$SMOKE_KEY" surrogate \
+            | .github/scripts/smoke-compare.sh "wasm surrogate" "$SMOKE_EXPECTED_SURROGATE"
+      - name: Smoke test, surrogate releases
+        run: |
+          node bindings/smoke/smoke_wasm_node.js "$SMOKE_TEXTS" "$SMOKE_KEY" release "$SMOKE_MESSAGES" \
+            | .github/scripts/smoke-compare.sh "wasm release" "$SMOKE_EXPECTED_RELEASE"
+      - name: node:test (bindings/wasm/tests, nodejs package)
+        run: node --test bindings/wasm/tests/*.test.js
+      - name: Assemble the npm package (both targets) and check it packs
+        run: |
+          node .github/scripts/assemble-wasm-package.mjs bindings/wasm/pkg-web bindings/wasm/pkg-node "$RUNNER_TEMP/wasm-pkg"
+          cat "$RUNNER_TEMP/wasm-pkg/package.json"
+          (cd "$RUNNER_TEMP/wasm-pkg" && npm pack --dry-run)
+          node -e 'const m = require(process.argv[1]); if (typeof m.Redactor !== "function") process.exit(1)' "$RUNNER_TEMP/wasm-pkg"
+      - name: Size report and budget (docs/design.md, WASM section)
+        run: |
+          status=0
+          cargo xtask wasm-size bindings/wasm/pkg-*/*.wasm > "$RUNNER_TEMP/wasm-size.txt" || status=$?
+          cat "$RUNNER_TEMP/wasm-size.txt" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+  python:
+    needs: gate
+    name: Python ${{ matrix.python }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        # abi3-py311: one wheel serves every CPython >= 3.11; test the oldest and newest supported versions.
+        python: ["3.11", "3.13"]
+        # plus Python 3.13 on macOS and Windows when the gate allows those platforms
+        include: ${{ fromJSON(needs.gate.outputs.os == '["ubuntu-latest"]' && '[]' || '[{"os":"macos-latest","python":"3.13"},{"os":"windows-latest","python":"3.13"}]') }}
+    env:
+      PYTHONUTF8: "1"
+      PYTEST_VERSION: "9.2.0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain from rust-toolchain.toml (stable, rustfmt, clippy, wasm32)
+        run: rustup toolchain install --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install maturin
+        run: python -m pip install "maturin==${MATURIN_VERSION}"
+      - name: Build the wheel
+        run: |
+          maturin build --release --locked --manifest-path bindings/python/Cargo.toml --out "$RUNNER_TEMP/dist"
+      - name: Install the wheel (not the source tree)
+        run: python -m pip install --no-index --find-links "$RUNNER_TEMP/dist" openanonymizer
+      - name: pytest (bindings/python/tests, against the installed wheel)
+        run: |
+          python -m pip install "pytest==${PYTEST_VERSION}"
+          python -m pytest bindings/python/tests -q
+      - name: Smoke test
+        run: python bindings/python/tests/smoke.py "$SMOKE_TEXTS" | .github/scripts/smoke-compare.sh python
+      - name: Smoke test, keyed placeholders
+        run: |
+          python bindings/python/tests/smoke.py "$SMOKE_TEXTS" "$SMOKE_KEY" \
+            | .github/scripts/smoke-compare.sh "python keyed" "$SMOKE_EXPECTED_KEYED"
+      - name: Smoke test, surrogates
+        run: |
+          python bindings/python/tests/smoke.py "$SMOKE_TEXTS" "$SMOKE_KEY" surrogate \
+            | .github/scripts/smoke-compare.sh "python surrogate" "$SMOKE_EXPECTED_SURROGATE"
+      - name: Smoke test, surrogate releases
+        run: |
+          python bindings/python/tests/smoke.py "$SMOKE_TEXTS" "$SMOKE_KEY" release "$SMOKE_MESSAGES" \
+            | .github/scripts/smoke-compare.sh "python release" "$SMOKE_EXPECTED_RELEASE"
+
+  node:
+    needs: gate
+    name: Node ${{ matrix.node }} napi (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(needs.gate.outputs.os) }}
+        node: [24]
+        include:
+          - { os: ubuntu-latest, node: 22 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain from rust-toolchain.toml (stable, rustfmt, clippy, wasm32)
+        run: rustup toolchain install --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Build the addon
+        run: cargo build --release --locked -p openanonymizer-node
+      - name: Install it where bindings/node/index.js looks for a local build
+        run: |
+          case "$RUNNER_OS" in
+            Linux)   src=target/release/libopenanonymizer_node.so ;;
+            macOS)   src=target/release/libopenanonymizer_node.dylib ;;
+            Windows) src=target/release/openanonymizer_node.dll ;;
+          esac
+          cp "$src" bindings/node/openanonymizer.node
+      - name: Smoke test
+        run: node bindings/smoke/smoke_node.js "$SMOKE_TEXTS" | .github/scripts/smoke-compare.sh node
+      - name: Smoke test, keyed placeholders
+        run: |
+          node bindings/smoke/smoke_node.js "$SMOKE_TEXTS" "$SMOKE_KEY" \
+            | .github/scripts/smoke-compare.sh "node keyed" "$SMOKE_EXPECTED_KEYED"
+      - name: Smoke test, surrogates
+        run: |
+          node bindings/smoke/smoke_node.js "$SMOKE_TEXTS" "$SMOKE_KEY" surrogate \
+            | .github/scripts/smoke-compare.sh "node surrogate" "$SMOKE_EXPECTED_SURROGATE"
+      - name: Smoke test, surrogate releases
+        run: |
+          node bindings/smoke/smoke_node.js "$SMOKE_TEXTS" "$SMOKE_KEY" release "$SMOKE_MESSAGES" \
+            | .github/scripts/smoke-compare.sh "node release" "$SMOKE_EXPECTED_RELEASE"
+      - name: node:test (bindings/node/test)
+        run: node --test bindings/node/test/*.test.js
+      - name: Package contents
+        working-directory: bindings/node
+        run: npm pack --dry-run --ignore-scripts
+
+  go:
+    needs: gate
+    name: Go ${{ matrix.go }} via cgo (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(needs.gate.outputs.os == '["ubuntu-latest"]' && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest"]') }}
+        go: [stable]
+        include:
+          # the minimum in bindings/go/go.mod (keep the two in step)
+          - { os: ubuntu-latest, go: "1.26.0" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain from rust-toolchain.toml (stable, rustfmt, clippy, wasm32)
+        run: rustup toolchain install --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      # install-action has no cbindgen manifest (it would fall back to an unpinned cargo-binstall download)
+      - name: Install cbindgen
+        run: cargo install --locked "cbindgen@${CBINDGEN_VERSION}"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false
+      - name: Build the C ABI static library
+        run: cargo build --release --locked -p openanonymizer-c
+      - name: Unit tests of the C ABI functions
+        run: cargo test --locked -p openanonymizer-c
+      - name: Generate the C header (and fail if a committed copy is stale)
+        run: |
+          cbindgen --config bindings/c/cbindgen.toml --crate openanonymizer-c --output bindings/c/openanonymizer.h bindings/c
+          if git ls-files --error-unmatch bindings/c/openanonymizer.h >/dev/null 2>&1; then
+            git diff --exit-code -- bindings/c/openanonymizer.h
+          fi
+      - name: go vet + go test
+        working-directory: bindings/go
+        run: |
+          go vet ./...
+          go test -race -count=1 ./...
+      - name: Smoke test
+        run: (cd bindings/go && go run ./cmd/smoke "../smoke/texts.json") | .github/scripts/smoke-compare.sh go
+      - name: Smoke test, keyed placeholders
+        run: |
+          (cd bindings/go && go run ./cmd/smoke "../smoke/texts.json" "../smoke/placeholder.key") \
+            | .github/scripts/smoke-compare.sh "go keyed" "$SMOKE_EXPECTED_KEYED"
+      - name: Smoke test, surrogates
+        run: |
+          (cd bindings/go && go run ./cmd/smoke "../smoke/texts.json" "../smoke/placeholder.key" surrogate) \
+            | .github/scripts/smoke-compare.sh "go surrogate" "$SMOKE_EXPECTED_SURROGATE"
+      - name: Smoke test, surrogate releases
+        run: |
+          (cd bindings/go && go run ./cmd/smoke "../smoke/texts.json" "../smoke/placeholder.key" release \
+            "../smoke/messages.json") | .github/scripts/smoke-compare.sh "go release" "$SMOKE_EXPECTED_RELEASE"
+
+  smoke:
+    needs: gate
+    name: Smoke (all bindings, byte-identical JSON)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain from rust-toolchain.toml (stable, rustfmt, clippy, wasm32)
+        run: rustup toolchain install --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: wasm-pack@${{ env.WASM_PACK_VERSION }}
+      - name: Install cbindgen
+        run: cargo install --locked "cbindgen@${CBINDGEN_VERSION}"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      # run_all.sh compares the Rust core and every binding with the committed expectation and never rewrites it
+      - name: bindings/smoke/run_all.sh
+        run: bindings/smoke/run_all.sh
+
+  # Single required check for branch protection: add "CI result" as the only required status check.
+  ci-result:
+    name: CI result
+    if: always()
+    needs: [gate, fmt, clippy, test, msrv, deny, docs, fuzz, wasm, python, node, go, smoke]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Fail if the gate did not pass or any required job failed or was cancelled
+        env:
+          GATE: ${{ needs.gate.result }}
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "gate: $GATE, results: $RESULTS"
+          [[ $GATE == success ]] || { echo "not a maintainer pull request: CI did not run"; exit 1; }
+          for r in $RESULTS; do
+            [[ $r == success || $r == skipped ]] || exit 1
+          done

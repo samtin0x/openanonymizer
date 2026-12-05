@@ -1,0 +1,582 @@
+# National registry layouts and bare registry numbers.
+
+[rule.group]
+regex = '[0-9A-Z]+'
+
+[rule.reg_unit]
+regex = '[\s\x1c-\x1f]?(?:[kMG]?Wh|[kMG]?W|[kmM]?V|[kMG]?Hz|[mk]?A|[KMGT]i?B|bytes?|байт[\p{L}\p{N}_]*|bits?|[lL]|ml|m[23²³]|litr[\p{L}\p{N}_]*|liter[\p{L}\p{N}_]*|litre[\p{L}\p{N}_]*|литр[\p{L}\p{N}_]*|sec|min|ns|µs|us|°C?|rpm|ppm|dB|(?i:un[iIİı]ts?|pcs|p[iIİı]eces?|[iIİı]tems?|un[iIİı]dad(?:es)?|un[iIİı]tes?|p[iIİı]eces|pezz[iIİı]|stuck|stk|stuks|kpl|kus[\p{L}\p{N}_]{0,2}|szt|darab|db|adet|шт[\p{L}\p{N}_]{0,3}|штук[\p{L}\p{N}_]{0,2})|個|件|개|本|枚|ชิ้น)'
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[rule.round]
+regex = '0000'
+at_start = [
+    { at = 4, negate = false, rule = { regex = '\n?\z' } },
+]
+
+[rule.unit_after]
+regex = '[\s\x1c-\x1f]?(?:[$€£¥₩₹₺₪₽%]|eur|usd|kr|kn|zl|ft|czk|kc|tl|rub|руб|円|元|원|บาท|km|kg|mb|gb|ms|px)'
+ignore_case = true
+followed_by = '(?:[^a-ziI\u{130}\u{131}]|\z)'
+
+[rule.rx_bare]
+regex = '\d\d{7,14}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+    { at = 1, width = 2, negate = true, regex = '[+].' },
+    { at = 1, width = 3, negate = true, regex = '[0-9] .' },
+]
+followed_by = '(?:\z|[.\-/ ](?:\z|[^[\d]])|[^[A-Za-z0-9][.\-/ ]])'
+
+[rule.date8_ref]
+regex = '(?:19|20)\d{6}([\-_./][0-9A-Za-z]{1,8})?'
+
+[[layout]]
+type = 'IT_CODICE_FISCALE'
+tier = 'strong'
+shape_tier = 'medium'
+shape = true
+stamp = false
+[layout.rule]
+regex = '[A-Z][A-Z]{5}[0-9LMNP-V]{2}[A-EHLMPR-T][0-9LMNP-V]{2}[A-Z][0-9LMNP-V]{3}[A-Z]'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 16, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 16, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'IN_PAN'
+tier = 'strong'
+shape_tier = 'medium'
+shape = true
+stamp = false
+[layout.rule]
+regex = '[A-Z][A-Z]{2}[ABCFGHLJPT][A-Z]\d{4}[A-Z]'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 10, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 10, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'CN_USCC'
+tier = 'strong'
+shape_tier = 'medium'
+shape = false
+stamp = false
+[layout.rule]
+regex = '[0-9A-HJ-NPQRTUWXY][0-9A-HJ-NPQRTUWXY]{1}\d{6}[0-9A-HJ-NPQRTUWXY]{10}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 8, negate = false, rule = { regex = '[0-9]*[A-Z]' } },
+    { at = 18, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 18, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'TW_NATIONAL_ID'
+tier = 'weak'
+shape_tier = 'weak'
+shape = true
+stamp = false
+[layout.rule]
+regex = '[A-Z][1289]\d{8}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 10, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 10, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'DE_PERSONALAUSWEIS'
+tier = 'weak'
+shape_tier = 'medium'
+shape = false
+stamp = false
+[layout.rule]
+regex = '[CFGHJKLMNPRTVWXYZ][CFGHJKLMNPRTVWXYZ0-9]{8}\d'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 1, negate = false, rule = { regex = '(?:[A-Z]*\d){3}' } },
+    { at = 10, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 10, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'PT_CARTAO_CIDADAO'
+tier = 'strong'
+shape_tier = 'medium'
+shape = true
+stamp = false
+[layout.rule]
+regex = '\d\d{7}[ \-]?\d[ \-]?[A-Z]{2}\d'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+    { at = 1, width = 3, negate = true, regex = '[0-9] .' },
+    { at = 1, width = 4, negate = true, regex = '[0-9][.\-] .' },
+]
+followed_by = '(?:\z|[.\-/](?:\z|[^[A-Za-z0-9]])| (?:\z|[A-Za-z](?:\z|[^[\d]])|[^[\d][A-Za-z]])|[^[A-Za-z0-9][.\-/][ ]])'
+
+[[layout]]
+type = 'BR_CPF'
+tier = 'strong'
+shape_tier = 'medium'
+shape = true
+stamp = false
+[layout.rule]
+regex = '\d\d{2}\.\d{3}\.\d{3}-\d{2}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 14, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 14, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'BR_CNPJ'
+tier = 'strong'
+shape_tier = 'medium'
+shape = true
+stamp = false
+[layout.rule]
+regex = '\d\d{1}\.\d{3}\.\d{3}/\d{4}-\d{2}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 18, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 18, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'FI_HETU'
+tier = 'strong'
+shape_tier = 'medium'
+shape = true
+stamp = false
+[layout.rule]
+regex = '\d\d{5}(?:[+A-FU-Y]\d{3}[0-9A-FHJ-NPR-Y]|-\d{3}[A-FHJ-NPR-Y])'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 11, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 11, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'FI_YTUNNUS'
+tier = 'weak'
+shape_tier = 'medium'
+shape = false
+stamp = false
+[layout.rule]
+regex = '\d\d{6}-\d'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 9, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 9, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'KR_RRN'
+tier = 'medium'
+shape_tier = 'medium'
+shape = true
+stamp = true
+[layout.rule]
+regex = '\d\d{5}-\d{7}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 14, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 14, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'KR_BRN'
+tier = 'weak'
+shape_tier = 'medium'
+shape = false
+stamp = false
+[layout.rule]
+regex = '\d\d{2}-\d{2}-\d{5}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 12, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 12, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'SE_PERSONNUMMER'
+tier = 'medium'
+shape_tier = 'medium'
+shape = true
+stamp = true
+shape_type = 'NATIONAL_ID'
+[layout.rule]
+regex = '\d\d{5}(?:\d\d)?[\-+]\d{4}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+followed_by = '(?:\z|[.\-/](?:\z|[^[A-Za-z0-9]])|[^[A-Za-z0-9][.\-/]])'
+
+[[layout]]
+type = 'CZ_RODNE_CISLO'
+tier = 'medium'
+shape_tier = 'medium'
+shape = true
+stamp = true
+[layout.rule]
+regex = '\d\d{5}/\d{3,4}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+followed_by = '(?:\z|[.\-/](?:\z|[^[A-Za-z0-9]])|[^[A-Za-z0-9][.\-/]])'
+
+[[layout]]
+type = 'HU_SZEMELYI_AZONOSITO'
+tier = 'medium'
+shape_tier = 'medium'
+shape = true
+stamp = true
+[layout.rule]
+regex = '[1-8]-\d{6}-\d{4}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 13, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 13, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'NO_FODSELSNUMMER'
+tier = 'strong'
+shape_tier = 'medium'
+shape = true
+stamp = false
+[layout.rule]
+regex = '\d\d{5} \d{5}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+    { at = 1, width = 3, negate = true, regex = '[0-9] .' },
+    { at = 1, width = 4, negate = true, regex = '[0-9][.\-] .' },
+]
+at_start = [
+    { at = 12, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 12, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+    { at = 12, negate = true, rule = { regex = ' [A-Za-z]?\d' } },
+]
+
+[[layout]]
+type = 'TH_PIN'
+tier = 'strong'
+shape_tier = 'medium'
+shape = true
+stamp = false
+[layout.rule]
+regex = '[1-8][ \-]\d{4}[ \-]\d{5}[ \-]\d{2}[ \-]\d'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+    { at = 1, width = 3, negate = true, regex = '[0-9] .' },
+    { at = 1, width = 4, negate = true, regex = '[0-9][.\-] .' },
+]
+at_start = [
+    { at = 17, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 17, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+    { at = 17, negate = true, rule = { regex = ' [A-Za-z]?\d' } },
+]
+
+[[layout]]
+type = 'RU_SNILS'
+tier = 'strong'
+shape_tier = 'medium'
+shape = true
+stamp = false
+[layout.rule]
+regex = '\d\d{2}-\d{3}-\d{3}[ \-]\d{2}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+    { at = 1, width = 3, negate = true, regex = '[0-9] .' },
+    { at = 1, width = 4, negate = true, regex = '[0-9][.\-] .' },
+]
+at_start = [
+    { at = 14, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 14, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+    { at = 14, negate = true, rule = { regex = ' [A-Za-z]?\d' } },
+]
+
+[[layout]]
+type = 'FR_NIR'
+tier = 'strong'
+shape_tier = 'medium'
+shape = true
+stamp = false
+[layout.rule]
+regex = '[12][ \-]\d{2}[ \-]\d{2}[ \-](?:\d{2}|2[AB])[ \-]\d{3}[ \-]\d{3}(?:[ \-]\d{2})?'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+    { at = 1, width = 3, negate = true, regex = '[0-9] .' },
+    { at = 1, width = 4, negate = true, regex = '[0-9][.\-] .' },
+]
+followed_by = '(?:\z|[.\-/](?:\z|[^[A-Za-z0-9]])| (?:\z|[A-Za-z](?:\z|[^[\d]])|[^[\d][A-Za-z]])|[^[A-Za-z0-9][.\-/][ ]])'
+
+[[layout]]
+type = 'CN_RIC'
+tier = 'strong'
+shape_tier = 'medium'
+shape = true
+stamp = false
+[layout.rule]
+regex = '[1-8]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[0-9Xx]'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 18, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 18, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'IN_AADHAAR'
+tier = 'weak'
+shape_tier = 'medium'
+shape = false
+stamp = false
+[layout.rule]
+regex = '[2-9]\d{3}[ \-]\d{4}[ \-]\d{4}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+    { at = 1, width = 3, negate = true, regex = '[0-9] .' },
+    { at = 1, width = 4, negate = true, regex = '[0-9][.\-] .' },
+]
+at_start = [
+    { at = 14, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 14, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+    { at = 14, negate = true, rule = { regex = ' [A-Za-z]?\d' } },
+]
+
+[[layout]]
+type = 'JP_MY_NUMBER'
+tier = 'weak'
+shape_tier = 'medium'
+shape = false
+stamp = false
+[layout.rule]
+regex = '\d\d{3}[ \-]\d{4}[ \-]\d{4}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+    { at = 1, width = 3, negate = true, regex = '[0-9] .' },
+    { at = 1, width = 4, negate = true, regex = '[0-9][.\-] .' },
+]
+at_start = [
+    { at = 14, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 14, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+    { at = 14, negate = true, rule = { regex = ' [A-Za-z]?\d' } },
+]
+
+[[layout]]
+type = 'CA_SIN'
+tier = 'weak'
+shape_tier = 'medium'
+shape = false
+stamp = false
+[layout.rule]
+regex = '\d\d{2}[ \-]\d{3}[ \-]\d{3}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+    { at = 1, width = 3, negate = true, regex = '[0-9] .' },
+    { at = 1, width = 4, negate = true, regex = '[0-9][.\-] .' },
+]
+at_start = [
+    { at = 11, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 11, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+    { at = 11, negate = true, rule = { regex = ' [A-Za-z]?\d' } },
+]
+
+[[layout]]
+type = 'CH_AHV'
+tier = 'strong'
+shape_tier = 'medium'
+shape = true
+stamp = false
+[layout.rule]
+regex = '756[.\- ]\d{4}[.\- ]\d{4}[.\- ]\d{2}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+    { at = 1, width = 3, negate = true, regex = '[0-9] .' },
+    { at = 1, width = 4, negate = true, regex = '[0-9][.\-] .' },
+]
+at_start = [
+    { at = 16, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 16, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+    { at = 16, negate = true, rule = { regex = ' [A-Za-z]?\d' } },
+]
+
+[[layout]]
+type = 'CH_UID'
+tier = 'strong'
+shape_tier = 'medium'
+shape = true
+stamp = false
+[layout.rule]
+regex = 'CHE[\- ]?\d{3}[.\- ]?\d{3}[.\- ]?\d{3}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+    { at = 1, width = 3, negate = true, regex = '[0-9] .' },
+    { at = 1, width = 4, negate = true, regex = '[0-9][.\-] .' },
+]
+followed_by = '(?:\z|[.\-/](?:\z|[^[A-Za-z0-9]])| (?:\z|[A-Za-z](?:\z|[^[\d]])|[^[\d][A-Za-z]])|[^[A-Za-z0-9][.\-/][ ]])'
+
+[[layout]]
+type = 'LV_PERSONAS_KODS'
+tier = 'medium'
+shape_tier = 'medium'
+shape = true
+stamp = true
+[layout.rule]
+regex = '[0-3]\d{5}-\d{5}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 12, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 12, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'BE_NATIONAL_NUMBER'
+tier = 'strong'
+shape_tier = 'medium'
+shape = true
+stamp = false
+[layout.rule]
+regex = '\d\d{1}\.\d{2}\.\d{2}[\-–]\d{3}\.\d{2}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 15, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 15, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'PL_NIP'
+tier = 'weak'
+shape_tier = 'medium'
+shape = false
+stamp = false
+[layout.rule]
+regex = '\d\d{2}-(?:\d{3}-\d{2}-\d{2}|\d{2}-\d{2}-\d{3})'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+at_start = [
+    { at = 13, negate = true, rule = { regex = '[A-Za-z0-9]' } },
+    { at = 13, negate = true, rule = { regex = '[.\-/][A-Za-z0-9]' } },
+]
+
+[[layout]]
+type = 'PL_ID_CARD'
+tier = 'weak'
+shape_tier = 'medium'
+shape = false
+stamp = false
+[layout.rule]
+regex = '[A-Z][A-Z]{2} ?\d{6}'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+    { at = 1, width = 3, negate = true, regex = '[0-9] .' },
+    { at = 1, width = 4, negate = true, regex = '[0-9][.\-] .' },
+]
+followed_by = '(?:\z|[.\-/](?:\z|[^[A-Za-z0-9]])| (?:\z|[A-Za-z](?:\z|[^[\d]])|[^[\d][A-Za-z]])|[^[A-Za-z0-9][.\-/][ ]])'
+
+[[layout]]
+type = 'UK_NINO'
+tier = 'weak'
+shape_tier = 'medium'
+shape = false
+stamp = false
+[layout.rule]
+regex = '[A-CEGHJ-PR-TW-Z][A-CEGHJ-PR-TW-Z]{1} ?\d{2} ?\d{2} ?\d{2} ?[A-D]'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+    { at = 1, width = 3, negate = true, regex = '[0-9] .' },
+    { at = 1, width = 4, negate = true, regex = '[0-9][.\-] .' },
+]
+followed_by = '(?:\z|[.\-/](?:\z|[^[A-Za-z0-9]])| (?:\z|[A-Za-z](?:\z|[^[\d]])|[^[\d][A-Za-z]])|[^[A-Za-z0-9][.\-/][ ]])'
+
+[[layout]]
+type = 'IE_PPS'
+tier = 'weak'
+shape_tier = 'medium'
+shape = false
+stamp = false
+[layout.rule]
+regex = '\d\d{6}[A-W][A-IW]?'
+before = [
+    { at = 1, width = 2, negate = true, regex = '[A-Za-z0-9].' },
+    { at = 1, width = 3, negate = true, regex = '[A-Za-z0-9][.\-/_].' },
+]
+followed_by = '(?:\z|[.\-/](?:\z|[^[A-Za-z0-9]])|[^[A-Za-z0-9][.\-/]])'
+
+[words]
+doc_number_kinds = ['DRIVER_LICENSE', 'PASSPORT', 'RESIDENCE_PERMIT']
+speakers = ['asiakas', 'client', 'cliente', 'customer', 'klient', 'kund', 'kunde', 'musteri']
+types = [
+    'AT_SOCIAL_SECURITY', 'BE_NATIONAL_NUMBER', 'BG_EGN', 'BR_CNPJ', 'BR_CPF', 'CA_SIN', 'CH_AHV', 'CH_UID',
+    'CN_RIC', 'CN_USCC', 'CZ_RODNE_CISLO', 'DE_PERSONALAUSWEIS', 'DE_STEUER_ID', 'EE_LT_PERSONAL_CODE', 'FI_HETU',
+    'FI_YTUNNUS', 'FR_NIR', 'FR_SIREN', 'FR_SIRET', 'GR_AMKA', 'HU_SZEMELYI_AZONOSITO', 'HU_TAJ', 'HU_TAX_ID',
+    'IE_PPS', 'IL_ID', 'IN_AADHAAR', 'IN_PAN', 'IT_CODICE_FISCALE', 'IT_PARTITA_IVA', 'JP_CORPORATE_NUMBER',
+    'JP_MY_NUMBER', 'KR_BRN', 'KR_RRN', 'LV_PERSONAS_KODS', 'NL_BSN', 'NO_FODSELSNUMMER', 'NO_ORGNR', 'PL_ID_CARD',
+    'PL_NIP', 'PL_PESEL', 'PT_CARTAO_CIDADAO', 'PT_NIF', 'RO_CNP', 'RU_INN', 'RU_SNILS', 'SA_NATIONAL_ID',
+    'SE_PERSONNUMMER', 'SI_EMSO', 'TH_PIN', 'TR_TCKN', 'TW_NATIONAL_ID', 'TW_UBN', 'UK_NINO', 'YU_JMBG',
+]

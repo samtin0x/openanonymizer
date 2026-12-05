@@ -1,0 +1,57 @@
+name: Bug report
+description: Wrong detection, crash, binding mismatch or packaging problem
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not paste real personal data. Reduce the input to a synthetic example that still shows the problem.
+        Security issues: use "Report a vulnerability" under the Security tab instead of a public issue.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Rust crate (openanonymizer)
+        - CLI (openanonymizer)
+        - Python (openanonymizer on PyPI)
+        - WASM (@openanonymizer/wasm)
+        - Node (openanonymizer on npm)
+        - Go (bindings/go)
+        - C ABI
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Package version, or the commit if built from source
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: macOS 15 arm64, Python 3.12 / Node 24 / Go 1.25
+  - type: textarea
+    id: input
+    attributes:
+      label: Synthetic input that reproduces it
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected output
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual output (JSON, error or traceback)
+      render: text
+    validations:
+      required: true

@@ -1,0 +1,38 @@
+[package]
+name = "openanonymizer-cli"
+description = "Command-line interface for OpenAnonymizer: redaction, the golden gate and benchmarks"
+version.workspace = true
+edition.workspace = true
+# the judge model (openanonymizer-model: ort) requires Rust 1.92
+rust-version = "1.92"
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories = ["command-line-utilities", "text-processing"]
+
+[[bin]]
+name = "openanonymizer"
+path = "src/main.rs"
+# The facade crate documents the library of the same name.
+doc = false
+
+[features]
+# Per-pattern regex timings for `openanonymizer profile` (with OPENANONYMIZER_RX_STATS=1).
+rx-stats = ["openanonymizer-core/rx-stats"]
+# A `tracing` span per pipeline stage (the CLI installs no subscriber: for measuring the feature's cost).
+tracing = ["openanonymizer-core/tracing"]
+# A counting global allocator for `openanonymizer allocs` (allocation calls and bytes per text).
+count-alloc = []
+
+[dependencies]
+openanonymizer-core = { workspace = true, features = ["parallel", "model"] }
+# the name tagger of a judge model, for `ner-dump` and `ner-parity`
+openanonymizer-model = { workspace = true }
+rayon = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

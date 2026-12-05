@@ -1,0 +1,54 @@
+{
+  "name": "openanonymizer",
+  "version": "0.1.0",
+  "description": "Rules-first PII detection and redaction (Rust engine, native Node.js addon)",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "runtime.js",
+    "*.node",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES",
+    "COPYING.LESSER"
+  ],
+  "license": "(BUSL-1.1 AND LGPL-2.1-or-later)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samtin0x/openanonymizer.git",
+    "directory": "bindings/node"
+  },
+  "keywords": [
+    "pii",
+    "redaction",
+    "anonymization",
+    "privacy",
+    "dlp",
+    "napi"
+  ],
+  "engines": {
+    "node": ">= 22"
+  },
+  "napi": {
+    "name": "openanonymizer",
+    "triples": {
+      "defaults": true,
+      "additional": [
+        "aarch64-apple-darwin",
+        "aarch64-unknown-linux-gnu"
+      ]
+    }
+  },
+  "scripts": {
+    "prepack": "node -e \"for (const f of ['LICENSE', 'THIRD_PARTY_NOTICES', 'COPYING.LESSER']) require('fs').copyFileSync('../../' + f, f)\"",
+    "build": "napi build --platform --release",
+    "build:debug": "napi build --platform"
+  },
+  "optionalDependencies": {
+    "onnxruntime-node": "^1.31.1"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^2.18.4"
+  }
+}

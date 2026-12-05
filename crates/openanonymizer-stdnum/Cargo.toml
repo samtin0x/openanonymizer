@@ -1,0 +1,26 @@
+[package]
+name = "openanonymizer-stdnum"
+description = "Checksum and structure validators for national identifiers, ported from python-stdnum 2.2 (is_valid semantics)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+# python-stdnum-derived parts (NOTICE) are LGPL-2.1-or-later
+license = "BUSL-1.1 AND LGPL-2.1-or-later"
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords = ["stdnum", "checksum", "validation", "iban", "national-id"]
+categories.workspace = true
+# the parity fixture (0.96 MB gzip, 6.9 MB of JSON Lines) is for this repository's tests only
+exclude = ["tests/fixtures/"]
+
+[dependencies]
+
+[dev-dependencies]
+# reads tests/fixtures/stdnum.jsonl.gz (pure-Rust backend; the crate itself has no dependencies)
+flate2 = { workspace = true }
+proptest = { workspace = true }
+
+[lints]
+workspace = true

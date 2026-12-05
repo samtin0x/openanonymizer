@@ -1,0 +1,289 @@
+# Phone numbers: the national and international phone finders (detectors/phone/) and the phone hints of the cues
+# (cues/hints.rs).
+
+[rule.contact_verb]
+regex = 'call(?:ed|ing|s)?(?: (?:me|us|him|her|them))?(?: (?:at|on))?|dial[\p{L}\p{N}_]*|ring(?:e|er|a)?(?: (?:me|us))?(?: on)?|text(?: me)?(?: at)?|sms|reach(?:ed)?(?: (?:me|us|him|her|them))? (?:at|on)|contact(?:ed)? [\p{L}\p{N}_]+ (?:at|on)|appel[\p{L}\p{N}_]*|rappel[\p{L}\p{N}_]*|joindre|joint[\p{L}\p{N}_]{0,2} [\p{L}\p{N}_]+|contacter|composer|llam[\p{L}\p{N}_]*|marcar|contactar|lig(?:ue|ar|a|ue-me|ar-me|uem)|chiam[\p{L}\p{N}_]*|contatta[\p{L}\p{N}_]*|contattar[\p{L}\p{N}_]*|anruf[\p{L}\p{N}_]*|anrufen|erreich[\p{L}\p{N}_]*|rufen sie.*|kontaktier.*|bel(?:len|t|)|bereiken|terugbellen|soit[\p{L}\p{N}_]*|volej[\p{L}\p{N}_]*|zavolej[\p{L}\p{N}_]*|volaj[\p{L}\p{N}_]*|zavolaj[\p{L}\p{N}_]*|hivj[\p{L}\p{N}_]*|hivjon|felhiv[\p{L}\p{N}_]*|arayin|arayabilirsiniz|звон[\p{L}\p{N}_]*|позвон[\p{L}\p{N}_]*|звъне[\p{L}\p{N}_]*|обад[\p{L}\p{N}_]*|смс|na(?:s| [\p{L}\p{N}_]+) pa|fange? [\p{L}\p{N}_]+ pa|zadzwon[\p{L}\p{N}_]*|dzwon[\p{L}\p{N}_]*|nazov[\p{L}\p{N}_]*|nazvati|zovite|poklic[\p{L}\p{N}_]*|kontaktir.*|pozov.*|позови[\p{L}\p{N}_]*|назови[\p{L}\p{N}_]*|τηλεφωνηστ[\p{L}\p{N}_]*|καλεστ[\p{L}\p{N}_]*|καλεσ[\p{L}\p{N}_]*|skambin[\p{L}\p{N}_]*|paskambin[\p{L}\p{N}_]*|zvan[\p{L}\p{N}_]*|piezvan[\p{L}\p{N}_]*|helista[\p{L}\p{N}_]*|sunati|suna[^\p{L}\p{N}_]?ma|sunati-ne|התקשר[\p{L}\p{N}_]*|اتصل|الاتصال|تواصل|التواصل|拨打|撥打|致电|致電|联系|聯繫|ติดต่อ|통화|연락'
+
+[rule.mobile_abbr_rx]
+regex = 'mob\.?|kom\.'
+
+[rule.own_rx]
+regex = '(?:moje|me) cislo|moj (?:numer|nr\.?)|moj broj|мој број|moja stevilka|mano (?:numeris|nr\.?)|mans (?:numurs|nr\.?)|minu (?:number|nr\.?)|mit+ (?:nummer|nr\.?)|meu numero|mio numero|(?:το )?νουμερο μου|(?:ο |τον )?αριθμ(?:οσ|ο) μου'
+
+[rule.rx_hint_after]
+regex = '[ \t]{1,2}(?:(?P<hu>(?:telefon|mobil)?szam(?:on|ra|ot|omon|omra))|(?P<tr>ara(?:yin|yiniz|yabilirsiniz)?)|(?P<hi>पर (?:कॉल|फोन|फ़ोन|संपर्क|मैसेज)))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[rule.rx_hint_after_cjk]
+regex = '[ \t]{0,2}(?:(?P<ja>(?:まで|に|へ)(?:お|ご)?(?:電話|でんわ|連絡|れんらく))|(?P<zh>(?:联系|聯繫|聯絡|致电|致電))|(?P<ko>(?:로|으로|에)[ \t]?(?:전화|연락)))'
+
+[rule.short_abbr_rx]
+regex = 't\.'
+
+[rule.rx_nat]
+regex = '(?:(?:\d{1,4}[ \-.]?)?\((?:\d{1,5}|(?:0\d?|8)[ \-]\d{1,4})\)[ \-]?\d{1,8}|\d{1,12})(?:(?:[ \-./−‐ー]| - )\d{1,8}){0,5}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9_+#@\&/\\.,]' },
+    { at = 0, width = 2, negate = true, regex = '[A-Za-z0-9]-' },
+    { at = 0, width = 3, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]{2}-' },
+    { at = 0, width = 2, negate = true, regex = '\d[ :]' },
+]
+followed_by = '(?:\z|[.,/\-−](?:\z|[^[\d]])|[^[A-Za-z0-9_@][.,/\-−]])'
+
+[rule.rx_phone_intl]
+regex = '(?:\+|00)\d[\p{Nd} ().\-]{6,18}\d'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_+]' },
+    { at = 0, width = 2, negate = true, regex = '[\p{L}\p{N}_][\-/.]' },
+]
+followed_by = '(?:[^\d]|\z)'
+
+[rule.acronym]
+regex = '[A-Z]{2,}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[rule.amount]
+regex = '\+ ?\d{1,3}(?: \d{3})* 000 000'
+
+[rule.bare_phone]
+regex = '0\d{8,11}|[2-9]\d\d[2-9]\d{6}|1[3-9]\d{9}'
+
+[rule.br_mobile]
+regex = '\(?\d\d\)? 9\d{4}-\d{4}'
+
+[rule.call_gap]
+backtrack = '(?:[ \t]*[:,]?[ \t]*(?:me|us|him|her|them|now|please|just|mig|meg|dig|deg|os|oss|honom|henne|ham|hende|dem|pa|gerne|gjerne|garna|bare|bara|venligst|mij|ons|op|naar|even|gerust|mich|uns|ihn|ihm|sie|an|unter|bitte|moi|nous|au|sur|mi|ci|al|allo|alla|a|nos|para|mnie|pod|na|nam|nama|la|στο|στον|μου|μας|мне|нам|по|на|man|mums|mulle|meile|mind|meid)(?![^[^\p{L}\p{N}_]_])){0,3}[ \t]*[:,]?[ \t]*'
+prefilter = '(?:[ \t]*[:,]?[ \t]*(?:me|us|him|her|them|now|please|just|mig|meg|dig|deg|os|oss|honom|henne|ham|hende|dem|pa|gerne|gjerne|garna|bare|bara|venligst|mij|ons|op|naar|even|gerust|mich|uns|ihn|ihm|sie|an|unter|bitte|moi|nous|au|sur|mi|ci|al|allo|alla|a|nos|para|mnie|pod|na|nam|nama|la|στο|στον|μου|μας|мне|нам|по|на|man|mums|mulle|meile|mind|meid)){0,3}[ \t]*[:,]?[ \t]*'
+
+[rule.cn_mobile]
+regex = '1[3-9]\d{9}'
+
+[rule.compound]
+regex = '[ _\-]{0,2}(?:[^[^\p{L}\p{N}_]_]|[ऀ-ॣั-๎])+'
+
+[rule.currency]
+regex = '(?:[$€£¥₩₹₺₪₽]|[A-Z]{3}\b)[\s\x1c-\x1f]?'
+followed_by = '\n?\z'
+
+[rule.date_head]
+regex = '(?:\d{1,4}[/.\-]\d{1,2}[/.\-]\d{1,4}|\d{1,2}[:h.]\d\d)(?:[ ,]+\d{1,2}[:h]\d\d)?'
+
+[rule.dm_range]
+regex = '\d{1,2}[/.]\d{1,2} ?[\-–] ?\d{1,2}[/.]\d{1,2}'
+
+[rule.es9]
+backtrack = '[6-9]\d\d ?\d\d\d ?\d\d\d|[6-9]\d\d?([ .])\d\d\d?\1\d\d\1\d\d'
+prefilter = '[6-9]\d\d ?\d\d\d ?\d\d\d|[6-9]\d\d?([ .])\d\d\d?.*?\d\d.*?\d\d'
+
+[rule.ext]
+regex = '[\s\x1c-\x1f]{0,2}[,;]?[\s\x1c-\x1f]{0,2}(?:ext\.?|extens[iIİı]on|x|poste|ramal|[iIİı]nterno|[iIİı]nt\.|durchwahl|доб\.?|分機|分机|内線|內線|내선|שלוחה|تحويلة|ต่อ)[\s\x1c-\x1f]{0,2}[:：.]?[\s\x1c-\x1f]{0,2}\d{1,6}'
+ignore_case = true
+followed_by = '(?:[^\d]|\z)'
+
+[rule.groups]
+regex = '\d+'
+
+[rule.hours]
+regex = '[0-2]\d[0-5]\d ?- ?[0-2]\d[0-5]\d'
+
+[rule.intl_groups]
+regex = '\d+'
+
+[rule.ip4]
+regex = '\d{1,3}(?:\.\d{1,3}){3}'
+
+[rule.label_end]
+regex = '''[^[^\p{L}\p{N}_]\p{Nd}_]{4,}["']?[\s\x1c-\x1f]*[:=：][^\p{L}\p{N}_]*'''
+followed_by = '\n?\z'
+
+[rule.link_word]
+regex = 'de|di|do|da|del|della|dello|dei|degli|des|du|d|dos|das|of|van|af|av|la|le|el|il|lo|l|the'
+
+[rule.long_word]
+regex = '[^[^\p{L}\p{N}_]\p{Nd}_]{4,}'
+
+[rule.lottery]
+regex = '(?:lott?o|lottery|lotteries|draw|drawn|winning numbers|loteria|sorteo|tirage|ziehung|lottozahlen|estrazione|sorteio|trekking|dragning|trekning|arvonta|lottonumer[\p{L}\p{N}_]*|losovani|sorsolas|lottoszam[\p{L}\p{N}_]*|cekilis|тираж[\p{L}\p{N}_]*|лотере[\p{L}\p{N}_]*|ロト|抽選|로또|추첨|彩票|双色球|开奖|開獎|หวย|ลอตเตอรี่|לוטו|הגרלה|يانصيب|سحب|लॉटरी)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[a-z0-9]' },
+]
+followed_by = '(?:[^a-z0-9]|\z)'
+
+[rule.mit]
+regex = 'mit (?:nummer|nr\.?)'
+
+[rule.month_year]
+backtrack = '(?:\A|[/.\-])(?:0?[1-9]|1[0-2])[/.\-](?:19|20)\d\d(?!\d)|(?:19|20)\d\d[/.\-](?:0?[1-9]|1[0-2])(?:(?=\n?\z)|[/.\-])'
+prefilter = '(?:\A|[/.\-])(?:0?[1-9]|1[0-2])[/.\-](?:19|20)\d\d|(?:19|20)\d\d[/.\-](?:0?[1-9]|1[0-2])(?:|[/.\-])'
+
+[rule.nanp]
+regex = '(?:1[ \-.])?(?:\([2-9]\d\d\) ?|[2-9]\d\d[\-.])[2-9]\d\d[\-.]\d{4}'
+
+[rule.of_next]
+backtrack = '[ \t]+(?:(?:of|de|di|do|da|du|del|della|des|van|von|af|av|pa|na|на|του|της|των)(?![^[^\p{L}\p{N}_]\p{Nd}_])|(?!(?:is|ist|est|er|ar|je|jest|on|e|es|era|was|nicht|not|nie|ne|ni|niet|inte|ikke)(?![^[^\p{L}\p{N}_]\p{Nd}_]))[^[^\p{L}\p{N}_]\p{Nd}_]{4,}(?=[ \t:=#№.,]*(?=\n?\z)))'
+prefilter = '[ \t]+(?:(?:of|de|di|do|da|du|del|della|des|van|von|af|av|pa|na|на|του|της|των)|[^[^\p{L}\p{N}_]\p{Nd}_]{4,})'
+
+[rule.own_gap]
+backtrack = '[ \t]*(?:(?P<cop>is|are|was|were|es|son|era|est|sont|etait|e|eh|sao|ist|sind|war|zijn|ar|er|var|on|oli|ja|je|jest|to|byl|bylo|byla|sa|este|yra|buvo|ir|bija|ira|ειναι|ηταν|е|је|это|был|была|是|為|为|は)(?![^[^\p{L}\p{N}_]\p{Nd}_])[ \t]*)?[:=]?[ \t]*'
+prefilter = '[ \t]*(?:(?P<cop>is|are|was|were|es|son|era|est|sont|etait|e|eh|sao|ist|sind|war|zijn|ar|er|var|on|oli|ja|je|jest|to|byl|bylo|byla|sa|este|yra|buvo|ir|bija|ira|ειναι|ηταν|е|је|это|был|была|是|為|为|は)[ \t]*)?[:=]?[ \t]*'
+
+[rule.pairs8]
+backtrack = '\d\d([ .\-])\d\d\1\d\d\1\d\d'
+prefilter = '\d\d([ .\-])\d\d.*?\d\d.*?\d\d'
+
+[rule.ru_trunk]
+regex = '8[ \-]?\(?\d{3,4}\)?[ \-]?\d'
+
+[rule.sep_pos]
+backtrack = ' - | |(?<=\))'
+prefilter = ' - | |'
+
+[rule.slash_year]
+regex = '/(?:19|20|25)\d\d'
+followed_by = '(?:[^\d]|\z)'
+
+[rule.ssn]
+regex = '\d{3}-\d\d-\d{4}'
+
+[rule.thousands]
+backtrack = '\d{1,3}([ .,])\d{3}(?:\1\d{3})*'
+prefilter = '\d{1,3}([ .,])\d{3}(?:.*?\d{3})*'
+
+[rule.time_after]
+regex = '[:h]\d\d'
+
+[rule.trunk_area]
+regex = '0\d{3}/\d'
+
+[rule.year_head]
+regex = '(?:19|20)\d\d[\-/ ]'
+
+[words]
+# chat speaker labels: a negative cue that is the speaker's label does not name the number after it
+speakers = ['asiakas', 'client', 'cliente', 'customer', 'klient', 'kund', 'kunde', 'musteri']
+
+# The numbering plans (phonenumbers regions) of each phone hint language: a number only a weak hint supports is
+# checked against its language's plans ("pod numerem" -> PL, "ring på" -> DK / NO / SE). "mob" is where it is the
+# usual label of a mobile number; "t" (the "T." of letterheads) has the plans of every language.
+[words.hint_regions]
+en = ['GB', 'IE', 'US', 'CA', 'AU', 'NZ', 'MT']
+fr = ['FR', 'BE', 'CH', 'LU', 'CA']
+es = ['ES', 'MX', 'AR', 'CO']
+pt = ['PT', 'BR']
+it = ['IT', 'CH', 'SM']
+de = ['DE', 'AT', 'CH', 'LU', 'LI']
+nl = ['NL', 'BE']
+nordic = ['DK', 'NO', 'SE', 'IS']
+fi = ['FI']
+cs = ['CZ', 'SK']
+hu = ['HU']
+tr = ['TR']
+ru = ['RU', 'BG', 'UA', 'BY', 'KZ']
+pl = ['PL']
+hr = ['HR', 'RS', 'BA', 'ME', 'SI']
+el = ['GR', 'CY']
+lt = ['LT']
+lv = ['LV']
+et = ['EE']
+ro = ['RO', 'MD']
+ja = ['JP']
+zh = ['CN', 'TW', 'HK']
+ko = ['KR']
+hi = ['IN']
+mob = ['GB', 'IE', 'DK', 'NO', 'SE', 'PL', 'CZ', 'SK', 'HR', 'RS', 'BA', 'ME', 'SI', 'DE', 'AT', 'NL', 'BE']
+t = ['GB', 'IE', 'US', 'CA', 'AU', 'NZ', 'MT', 'FR', 'BE', 'CH', 'LU', 'ES', 'MX', 'AR', 'CO', 'PT', 'BR', 'IT', 'SM', 'DE', 'AT', 'LI', 'NL', 'DK', 'NO', 'SE', 'IS', 'FI', 'CZ', 'SK', 'HU', 'TR', 'RU', 'BG', 'UA', 'BY', 'KZ', 'PL', 'HR', 'RS', 'BA', 'ME', 'SI', 'GR', 'CY', 'LT', 'LV', 'EE', 'RO', 'MD', 'JP', 'CN', 'TW', 'HK', 'KR', 'IN']
+
+# The phone hints of each language (the per-language lists the "hint" dispatch table merges). A hint names the
+# numbering plans of every language whose list matches all of it ("numer" is Polish and Lithuanian).
+[hint_language.en]
+regex = '(?:numbers?|call(?:ed|ing|s)?(?: (?:me|us|him|her|them))?(?: (?:at|on))?|dial(?:led|ed)?|sms|text(?: me)?(?: at)?|reach(?:ed)?(?: (?:me|us|him|her|them))? at|contact(?:ed)?(?: (?:me|us|him|her|them))? (?:at|on)|ring(?: me| us)?(?: on)?|office|landline|line|reach(?:ed)?(?: (?:me|us|him|her|them))? on)'
+
+[hint_language.fr]
+regex = '(?:numeros?|appel[\p{L}\p{N}_]{0,5}|rappel[\p{L}\p{N}_]{0,5}|joindre|contacter|composer|ligne|poste|joint[\p{L}\p{N}_]{0,2} (?:au|sur))'
+
+[hint_language.es]
+regex = '(?:numeros?|llam[\p{L}\p{N}_]{0,5}|marcar|linea|contactar|extension)'
+
+[hint_language.pt]
+regex = '(?:numeros?|lig[\p{L}\p{N}_]{0,5}|contato|contacto|linha|meu numero)'
+
+[hint_language.it]
+regex = '(?:numeros?|numeri|chiam[\p{L}\p{N}_]{0,5}|interno|contattare|contatt[\p{L}\p{N}_]{0,6}|mio numero)'
+
+[hint_language.de]
+regex = '(?:nummer|anruf[\p{L}\p{N}_]{0,3}|anrufen|erreichbar|zentrale|durchwahl|erreich[\p{L}\p{N}_]{0,5}|rufen sie(?: (?:mich|uns))?(?: (?:an|unter))?|kontaktier[\p{L}\p{N}_]{0,4}(?: sie)?(?: (?:mich|uns))?(?: unter)?)'
+
+[hint_language.nl]
+regex = '(?:nummer|bel[\p{L}\p{N}_]{0,4}|terugbellen|bereik(?:en|baar))'
+
+[hint_language.nordic]
+regex = '(?:nummer[\p{L}\p{N}_]{0,3}|ring[\p{L}\p{N}_]{0,3}|telefonnr\.?|vaxel|sentralbord|hovednummer|na(?:s| (?:meg|mig|oss|os)) pa|fange? (?:mig|meg|os|oss) pa|mit+ (?:nummer|nr\.?))'
+
+[hint_language.fi]
+regex = '(?:numero[\p{L}\p{N}_]{0,5}|soit[\p{L}\p{N}_]{0,6}|vaihde)'
+
+[hint_language.cs]
+regex = '(?:cisl[\p{L}\p{N}_]{0,3}|volej[\p{L}\p{N}_]{0,4}|zavolej[\p{L}\p{N}_]{0,4}|(?:moje|me) cislo)'
+
+[hint_language.hu]
+regex = '(?:szam[\p{L}\p{N}_]{0,4}|hiv[\p{L}\p{N}_]{0,5}|kozpont[\p{L}\p{N}_]{0,3})'
+
+[hint_language.tr]
+regex = '(?:numara[\p{L}\p{N}_]{0,5}|arayin|arayabilirsiniz|hat[\p{L}\p{N}_]{0,4})'
+
+[hint_language.ru]
+regex = '(?:номер[\p{L}\p{N}_]{0,3}|звон[\p{L}\p{N}_]{0,4}|позвон[\p{L}\p{N}_]{0,4}|смс)'
+
+[hint_language.he]
+regex = '(?:מספר|למספר|במספר|התקשר[\p{L}\p{N}_]{0,2}|הטלפון|המספר)'
+
+[hint_language.ar]
+regex = '(?:رقم|الرقم|رقمي|اتصل|الاتصال|تواصل|التواصل)'
+
+[hint_language.hi]
+regex = '(?:नंबर|नम्बर|संपर्क|कॉल)'
+
+[hint_language.ja]
+regex = '(?:番号|連絡先|代表|問い合わせ|お問合せ)'
+
+[hint_language.ko]
+regex = '(?:번호|연락|문의|센터|통화)'
+
+[hint_language.zh]
+regex = '(?:号码|號碼|联系|聯繫|联络|聯絡|拨打|撥打|致电|致電|来电|來電|客服)'
+
+[hint_language.th]
+regex = '(?:หมายเลข|ติดต่อ|เบอร์)'
+
+[hint_language.pl]
+regex = '(?:zadzwon[\p{L}\p{N}_]{0,4}|dzwon[\p{L}\p{N}_]{0,4}|numer[\p{L}\p{N}_]{0,3}|moj (?:numer|nr\.?)|kom\.)'
+
+[hint_language.hr]
+regex = '(?:nazov[\p{L}\p{N}_]{0,4}|nazvati|zovite|poklic[\p{L}\p{N}_]{0,4}|позови[\p{L}\p{N}_]{0,3}|назови[\p{L}\p{N}_]{0,3}|broj[\p{L}\p{N}_]{0,2}|број[\p{L}\p{N}_]{0,2}|stevilk[\p{L}\p{N}_]{0,2}|kontaktir[\p{L}\p{N}_]{0,5}(?: (?:nas|me|mene))?(?: na)?|pozov[\p{L}\p{N}_]{0,4}(?: (?:nas|me))?(?: na)?|moj broj|мој број|moja stevilka)'
+
+[hint_language.el]
+regex = '(?:τηλεφωνηστ[\p{L}\p{N}_]{0,3}|καλεστ[\p{L}\p{N}_]{0,3}|καλεσ(?:τε|ε)|αριθμ[\p{L}\p{N}_]{0,4}|νουμερ[\p{L}\p{N}_]{0,2}|(?:το )?νουμερο μου|(?:ο |τον )?αριθμ(?:οσ|ο) μου)'
+
+[hint_language.lt]
+regex = '(?:skambin[\p{L}\p{N}_]{0,5}|paskambin[\p{L}\p{N}_]{0,5}|numer[\p{L}\p{N}_]{0,3}|mano (?:numeris|nr\.?))'
+
+[hint_language.lv]
+regex = '(?:zvan[\p{L}\p{N}_]{0,5}|piezvan[\p{L}\p{N}_]{0,5}|numur[\p{L}\p{N}_]{0,3}|mans (?:numurs|nr\.?))'
+
+[hint_language.et]
+regex = '(?:helista[\p{L}\p{N}_]{0,4}|numbri[\p{L}\p{N}_]{0,3}|minu (?:number|nr\.?))'
+
+[hint_language.ro]
+regex = '(?:sunati|suna(?:-| )ma|sunati-ne|numar[\p{L}\p{N}_]{0,4})'
+
+[hint_language.contact]
+regex = '(?:contact(?:s|o|os)?|contatt[oi]|kontakt(?:i|ai|s|u|y|e)?|kapcsolat|επικοινωνια|контакт[\p{L}\p{N}_]{0,2})'
+
+[hint_language.mob]
+regex = '(?:mob\.?)'
+
+[hint_language.t]
+regex = '(?:t\.)'

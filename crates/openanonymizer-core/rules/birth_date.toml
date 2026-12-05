@@ -1,0 +1,320 @@
+# Dates of birth: date candidates (numeric, month names in 34 languages, CJK and Japanese eras) and the
+# context that makes a date a birth date (labels, birth verbs, birthday nouns, table headers, stated ages).
+
+[[rule.age.any_of]]
+regex = '(?P<age>[1-9][0-9]?|1[01][0-9])[\s\x1c-\x1f]?-?[\s\x1c-\x1f]?(?:years?(?: old)?|yrs?|y/o|jahre?n?|jaar|ar|år|ans|anos|anni|años|anys|vuotta|vuotias[\p{L}\p{N}_]*|ara|aasta[\p{L}\p{N}_]*|gadi|gadus|metu|metai|lat|let|rokov|roky|leta|godin[\p{L}\p{N}_]*|eves|ev|ani|години|годин[\p{L}\p{N}_]*|років|роки|рік|лет|года|ετων|χρονων|yas[\p{L}\p{N}_]*|שנים|سنة|عاما|歳|岁|살|वर्ष|ปี)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[0-9]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[[rule.age.any_of]]
+regex = '(?:aged?|alter|edad|eta|idade|age|leeftijd|alder|alder|ika|vanus|vecums|amzius|wiek|vek|starost|kor|varsta|възраст|вік|возраст|ηλικια|yas|גיל|العمر|年齢|年龄|나이|आयु|อายุ)[\s\x1c-\x1f]?[:=]?[\s\x1c-\x1f]?(?P<age2>[1-9][0-9]?|1[01][0-9])'
+followed_by = '(?:[^0-9]|\z)'
+
+[rule.answer_break]
+regex = '\A[^.!?;。！？\n]{0,30}[?;？；][^.!?;。！？\n]{0,24}'
+followed_by = '\n?\z'
+
+[[rule.birthday.any_of]]
+regex = '(?:dzimsanas dien[\p{L}\p{N}_]{1,2}|syntymapaiva[\p{L}\p{N}_]{0,3}|szuletesnap[\p{L}\p{N}_]{0,4}|rojstn[\p{L}\p{N}_]{1,2} dan|sunnipaev[\p{L}\p{N}_]{0,2}|narodenin[\p{L}\p{N}_]{0,3}|narozenin[\p{L}\p{N}_]{0,3}|dogum gun[\p{L}\p{N}_]{1,4}|gimtadien[\p{L}\p{N}_]{1,3}|день народження|rodendan[\p{L}\p{N}_]{0,3}|ziua de nastere|γενεθλι[\p{L}\p{N}_]{1,2}|urodzin[\p{L}\p{N}_]{0,3}|день рождения|zi de nastere|anniversaire|aniversario|fodelsedag|рожден ден|fodselsdag|geburtstag|cumpleanos|compleanno|verjaardag|aniversari|birthday|afmali|b-?day)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[[rule.birthday.any_of]]
+regex = 'عيد ميلاد[\p{L}\p{N}_]{0,3}|יום (?:ה)?הולדת|जन्मदिन|誕生日|생일'
+
+[rule.cjk]
+before = [
+    { at = 0, width = 1, negate = true, regex = '[0-9]' },
+]
+backtrack = '(?<![0-9])(?:(?P<era>明治|大正|昭和|平成|令和)[\s\x1c-\x1f]*(?P<ey>[0-9]{1,2}|元)|(?P<y>(?:1[89]|20|2[45])[0-9]{2}))[\s\x1c-\x1f]*[年년][\s\x1c-\x1f]*(?P<m>0?[1-9]|1[0-2])[\s\x1c-\x1f]*[月월][\s\x1c-\x1f]*(?P<d>0?[1-9]|[12][0-9]|3[01])(?![0-9])[\s\x1c-\x1f]*(?:[日일号號])?'
+prefilter = '(?:(?P<era>明治|大正|昭和|平成|令和)[\s\x1c-\x1f]*(?P<ey>[0-9]{1,2}|元)|(?P<y>(?:1[89]|20|2[45])[0-9]{2}))[\s\x1c-\x1f]*[年년][\s\x1c-\x1f]*(?P<m>0?[1-9]|1[0-2])[\s\x1c-\x1f]*[月월][\s\x1c-\x1f]*(?P<d>0?[1-9]|[12][0-9]|3[01])[\s\x1c-\x1f]*(?:[日일号號])?'
+
+[rule.clause_break]
+regex = '[\n.;!?。！？；]'
+
+[rule.dmy]
+regex = '''(?P<d>0?[1-9]|[12]\d|3[01])(?:\.[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*(?:de[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]+|d'|del[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]+)?|(?:º|er|st|nd|rd|th)(?:[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]+(?:de[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]+|d'|del[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]+)?|(?:de[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]+|d'|del[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]+))|[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*(?:de[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]+|d'|del[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]+)?)(?:ב)?(?P<mon>septembr(?:is|a|i)|φεβρουαρι(?:ου|οσ)|σεπτεμβρι(?:ου|οσ)|novembr(?:is|a|i)|februar(?:is|a|i)|decembr(?:is|a|i)|δεκεμβρι(?:ου|οσ)|ιανουαρι(?:ου|οσ)|οκτωβρι(?:ου|οσ)|oktobr(?:is|a|i)|marraskuu(?:ta)?|αυγουστ(?:ου|οσ)|detsember(?:il)?|janvar(?:is|a|i)|maaliskuu(?:ta)?|νοεμβρι(?:ου|οσ)|huhtikuu(?:ta)?|veebruar(?:il)?|toukokuu(?:ta)?|heinakuu(?:ta)?|mart(?:s|a|a|i)|julij(?:s|a|a)?|junij(?:s|a|a)?|oktoober(?:il)?|januar(?:ja|a)?|helmikuu(?:ta)?|απριλι(?:ου|οσ)|joulukuu(?:ta)?|tammikuu(?:ta)?|aprili(?:s|a)?|syyskuu(?:ta)?|ιουνι(?:ου|οσ)|kesakuu(?:ta)?|ιουλι(?:ου|οσ)|lokakuu(?:ta)?|μαρτι(?:ου|οσ)|jaanuar(?:il)?|aprill(?:il)?|maij(?:s|a|a)|elokuu(?:ta)?|μαι(?:ου|οσ)|avgust(?:a)?|كانون الثاني|تشرين الثاني|pazdziernika|كانون الاول|juuni(?:l)?|juuli(?:l)?|फ(?:़)?रवरी|pazdziernik|تشرين الاول|septiembre|szeptember|septembrie|กุมภาพันธ์|septembre|februarja|diciembre|september|листопада|listopada|lapkricio|balandzio|studenoga|septembra|noviembre|rugpjutis|พฤศจิกายน|fevereiro|rugpjucio|listopadu|octombrie|augusztus|септември|decembrie|februarie|noiembrie|settembre|lapkritis|setiembre|decembra|augusts?|november|cervence|birzelis|листопад|ianuarie|febbraio|sijecanj|desembre|grudzien|martsil?|prosinca|wrzesnia|novembro|dezember|balandis|januarja|augustus|prosinec|novembra|birzelio|сентябрь|октомври|december|rugsejis|desember|มิถุนายน|czerwiec|kolovoza|setembro|februari|prosince|studenog|вересень|февруари|februara|сентября|stycznia|gruodzio|sijecnja|dicembre|kwietnia|february|декември|setembre|dezembro|decembre|wrzesien|sierpnia|prosinac|novembre|sierpien|cervenec|березень|listopad|kwiecien|березня|marrask|февраля|gennaio|rugsejo|svibanj|มิ\.ย\.|aprilie|augusti|अक्टूबर|दिसम्बर|กันยายน|janeiro|outubro|octubre|grudnia|january|พฤษภาคม|janvier|veljaca|maalisk|agustos|декабрь|veljace|czerwca|декабря|вересня|october|เม\.ย\.|жовтень|февраль|มี\.ค\.|februar|грудень|styczen|octobre|januari|สิงหาคม|октябрь|oktober|travnja|सितम्बर|kolovoz|ottobre|серпень|augusta|ноември|oktobra|vasaris|अक्तूबर|vasario|aprilja|travanj|febrero|studeni|червень|januara|aprilis|กรกฎาคม|ธันวาคม|квітень|svibnja|marcius|gruodis|августа|травень|haziran|juillet|אוקטובר|geguzes|октября|fevrier|नवम्बर|липень|temmuz|เมษายน|junija|huhtik|грудня|agosto|ก\.ย\.|kveten|ноябрь|квітня|febrer|พ\.ค\.|jouluk|апрель|juliol|נובמבר|cerven|spalio|lipiec|ตุลาคม|sausio|heinak|มกราคม|martie|lutego|januar|janner|spalis|aprila|brezna|marzec|ก\.พ\.|січень|червня|luglio|พ\.ย\.|ธ\.ค\.|มีนาคม|سبتمبر|حزيران|cervna|giugno|אוגוסט|srpanj|सितंबर|януари|январь|jan\.?|ก\.ค\.|апреля|серпня|aralik|января|פברואר|август|ozujka|جويلية|kvetna|lipnja|julija|august|geguze|ozujak|اكتوبر|brezen|травня|ноября|ต\.ค\.|жовтня|srpnja|ديسمبر|aprile|toukok|ספטמבר|лютого|ม\.ค\.|نوفمبر|lipanj|अप्रैल|helmik|maggio|julius|दिसंबर|tammik|sausis|junius|ส\.ค\.|فبراير|liepos|जनवरी|april|liepa|דצמבר|iulie|srpen|марта|يونيو|فيفري|lokak|stycz|اغسطس|يوليو|ינואר|leden|subat|kwiec|ايلول|majus|junio|dubna|marec|enero|січня|април|kesak|rijen|rijna|agust|ledna|lipca|kasim|ابريل|rujna|maerz|srpna|नवंबर|يناير|kovas|marca|rujan|gener|eylul|मार्च|julho|אפריל|μαϊου|duben|जुलाई|лютий|unora|avril|julio|marts|iunie|mayis|липня|abril|maart|نيسان|agost|अगस्त|marco|feber|nisan|junho|جانفي|marzo|syysk|march|maig|mayo|יולי|июнь|aout|اذار|juny|sept|июль|ocak|juil|jula|mars|elok|تموز|janv|marc|июня|ايار|juna|unor|juin|شباط|مايو|ιουν|kovo|март|fevr|marz|juni|juli|mart|maio|جوان|maja|july|june|zari|יוני|مارس|июля|ιουλ|luty|ekim|majа|ماي|ott|mei|feb|out|fev|mar|sie|nov|lis|ιαν|апр|мая|dez|जून|фев|авг|paz|mai|σεπ|lug|дек|apr|מאי|νοε|wrz|ноя|اوت|jun|οκτ|okt|юни|απρ|giu|מרץ|maj|abr|lip|gen|αυγ|δεκ|aug|φεβ|янв|mag|cze|set|ian|oct|jan|dic|מרס|мар|сен|ene|gru|юли|may|ago|окт|mrt|май|μαρ|jul|sep|dec|lut|avr|اب|मई)\.?(?:(?:[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]+,?[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*|,[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*)(?:de[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]+|del[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]+)?(?:(?:พ|ค)\.[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]?ศ\.[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*)?)?(?P<y>(?:1[89]|20|2[45])\d\d)'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[0-9]' },
+]
+followed_by = '(?:[^0-9]|\z)'
+
+[rule.fixed_cell]
+regex = '[^\s\x1c-\x1f]+(?: [^\s\x1c-\x1f]+)*'
+
+[rule.fr_ne]
+regex = 'nee?s?(?:\(e\))?(?: le)?'
+
+[rule.has_numeric]
+regex = '\d[ \x{a0}\x{202f}\x{2009}]*[./\-．／－]'
+
+[rule.header_abbr]
+regex = '''[\s\x1c-\x1f]*["']?(?:s|f|b|n|synt|sz|szul|nar|ur|roj|rod|geb|gim|dz|dzim|nac|nasc|naiss|naix|d\.o\.b)\.["']?[\s\x1c-\x1f]*'''
+
+[rule.hu_day_suffix]
+regex = '\.|-?[^[^\p{L}\p{N}_]\p{Nd}_]{1,3}\.?|[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]?d\.'
+
+[[rule.identity.any_of]]
+regex = '(?:personal (?:details|data|information)|kisisel bilgiler[\p{L}\p{N}_]{0,3}|identification details|kimlik bilgiler[\p{L}\p{N}_]{0,3}|tunnistetie[dt][\p{L}\p{N}_]{1,6}|henkilotie[dt][\p{L}\p{N}_]{1,6}|szemelyes adat[\p{L}\p{N}_]{0,4}|donnees personnelles|date de identificare|προσωπικα στοιχεια|personopplysninger|personoplysninger|personliche daten|datos personales|persoonsgegevens|identity details|asmens duomenys|personuppgifter|osebni podatki|dati personali|dados pessoais|date personale|personas dati|личные данные|особисті дані|osobni podaci|osobne udaje|osobni udaje|dane osobowe|personalien|лични данни|isikuandmed|personalia)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[[rule.identity.any_of]]
+regex = 'البيانات الشخصية|व्यक्तिगत विवरण|ข้อมูลส่วนตัว|פרטים אישיים|個人情報|个人信息|인적사항|개인정보|本人確認|身份信息'
+
+[rule.json_after]
+regex = '[\s\x1c-\x1f]*[:,;=]'
+
+[rule.json_pair]
+regex = '''\A[^"\n]{0,30}["'][\s\x1c-\x1f]*[,;][\s\x1c-\x1f]*["'][^"'\n]{1,24}["'][\s\x1c-\x1f]*[:=][\s\x1c-\x1f]*["']?'''
+followed_by = '\n?\z'
+
+[rule.keyish]
+regex = '''[,;|\t·•"{(\[][\s\x1c-\x1f]*[^[^\p{L}\p{N}_]\p{Nd}_][\p{L}\p{N}_ .\-/]{0,25}["']?[\s\x1c-\x1f]*[:=：]'''
+
+[rule.kv_line]
+regex = '''[\s\x1c-\x1f]*["']?[^"':=\n;|\t]{1,40}["']?[\s\x1c-\x1f]*[:=][\s\x1c-\x1f]*["']?[^\s\x1c-\x1f]'''
+
+[[rule.label.any_of]]
+regex = '(?:(?:f|fec|fecha)\.? ?(?:de )?nac(?:\.|imiento)?|szul\.(?: ?(?:ido|dat(?:\.|um)?))?|szuletesi (?:datum|ido|ideje|nap)|ημ(?:/νια|\.)? ?γεννησ(?:ησ|εωσ)|data de naix(?:ement|enca|\.)?|dzim\.(?: ?dat(?:\.|ums?)?)?|data naix(?:ement|enca|\.)?|dt\.? ?(?:de )?nasc[\p{L}\p{N}_]{0,7}|dt\.? ?(?:de )?naix[\p{L}\p{N}_]{0,6}|dz\. ?dat(?:\.|ums?)?|fechas? de nacimiento|datas? de nascimento|ημερομηνια γεννησεωσ|data (?:de )?nasc\.?|дата (?:на )?раждане|sz\. ?(?:datum|ido)|ημερομηνια γεννησησ|dates? de naissance|dogum tarih[\p{L}\p{N}_]{0,5}|dates? de naiss\.?|faðingardagsetning|faðingardag[\p{L}\p{N}_]{0,3}|d\. ?tarih[\p{L}\p{N}_]{0,5}|dzimsanas datums?|d\.? ?o\.? ?b\.?|fecha nacimiento|data di nascita|datum narodenia|geb\.? ?-?datum|data de nastere|дата народження|data nascimento|dates? of birth|date di nascita|ημ\.? ?γεννησησ|data urodzenia|dzimsanas dati|date naissance|datum narozeni|дата рождения|rojstni datum|date naiss\.?|datum rodenja|dog\. ?tar\.?|geb\. ?dat\.?|datum rojstva|geb\.(?: am)?|geboortedatum|birth ?dates?|data nasterii|fodselsdatoen|geburtsdatum|syntymapaiva|fodelsedatum|data nastere|d\. ?nascita|data nascita|рождена дата|sunnikuupaev|dateofbirth|syntymaaika|fodselsdato|gimimo data|gim\. ?data|дата нар\.)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[[rule.label.any_of]]
+regex = 'f\.'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+at_start = [
+    { at = 2, negate = false, rule = { regex = ' ?:' } },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[[rule.label.any_of]]
+regex = '(?:f\. ?dato|date born|data ur\.|д\. ?н\.|sunniaeg|d\. ?n\.|d\. ?t\.|д\. ?р\.|γενν\.|synt\.|rod\.|nar\.|geb\.|roj\.|род\.|gim\.|нар\.|birth|d/o/b|fnac|ur\.|ddn|dob)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[[rule.label.any_of]]
+regex = 'วัน ?/? ?เดือน ?/? ?ปี ?เกิด|تاريخ (?:ال)?ميلاد[\p{L}\p{N}_]{0,3}|जन्म की (?:तारीख|तिथि)|تاريخ (?:ال)?ولادة|ت\. ?(?:ال)?ميلاد|תאריך (?:ה)?לידה|जन्म ?दिनांक|תאריך לידתה|ว/ด/ป ?เกิด|תאריך לידתו|תאריך לידתי|जन्म ?तिथि|เกิดวันที่|ת\. ?לידה|जन्मतिथि|วันเกิด|ת\.ל\.|出生年月日|出生日期|생년월일|出生年月|生年月日|출생일|出生日|生日'
+
+[rule.mdy]
+regex = '(?:ב)?(?P<mon>septembr(?:is|a|i)|φεβρουαρι(?:ου|οσ)|σεπτεμβρι(?:ου|οσ)|novembr(?:is|a|i)|februar(?:is|a|i)|decembr(?:is|a|i)|δεκεμβρι(?:ου|οσ)|ιανουαρι(?:ου|οσ)|οκτωβρι(?:ου|οσ)|oktobr(?:is|a|i)|marraskuu(?:ta)?|αυγουστ(?:ου|οσ)|detsember(?:il)?|janvar(?:is|a|i)|maaliskuu(?:ta)?|νοεμβρι(?:ου|οσ)|huhtikuu(?:ta)?|veebruar(?:il)?|toukokuu(?:ta)?|heinakuu(?:ta)?|mart(?:s|a|a|i)|julij(?:s|a|a)?|junij(?:s|a|a)?|oktoober(?:il)?|januar(?:ja|a)?|helmikuu(?:ta)?|απριλι(?:ου|οσ)|joulukuu(?:ta)?|tammikuu(?:ta)?|aprili(?:s|a)?|syyskuu(?:ta)?|ιουνι(?:ου|οσ)|kesakuu(?:ta)?|ιουλι(?:ου|οσ)|lokakuu(?:ta)?|μαρτι(?:ου|οσ)|jaanuar(?:il)?|aprill(?:il)?|maij(?:s|a|a)|elokuu(?:ta)?|μαι(?:ου|οσ)|avgust(?:a)?|كانون الثاني|تشرين الثاني|pazdziernika|كانون الاول|juuni(?:l)?|juuli(?:l)?|फ(?:़)?रवरी|pazdziernik|تشرين الاول|septiembre|szeptember|septembrie|กุมภาพันธ์|septembre|februarja|diciembre|september|листопада|listopada|lapkricio|balandzio|studenoga|septembra|noviembre|rugpjutis|พฤศจิกายน|fevereiro|rugpjucio|listopadu|octombrie|augusztus|септември|decembrie|februarie|noiembrie|settembre|lapkritis|setiembre|decembra|augusts?|november|cervence|birzelis|листопад|ianuarie|febbraio|sijecanj|desembre|grudzien|martsil?|prosinca|wrzesnia|novembro|dezember|balandis|januarja|augustus|prosinec|novembra|birzelio|сентябрь|октомври|december|rugsejis|desember|มิถุนายน|czerwiec|kolovoza|setembro|februari|prosince|studenog|вересень|февруари|februara|сентября|stycznia|gruodzio|sijecnja|dicembre|kwietnia|february|декември|setembre|dezembro|decembre|wrzesien|sierpnia|prosinac|novembre|sierpien|cervenec|березень|listopad|kwiecien|березня|marrask|февраля|gennaio|rugsejo|svibanj|มิ\.ย\.|aprilie|augusti|अक्टूबर|दिसम्बर|กันยายน|janeiro|outubro|octubre|grudnia|january|พฤษภาคม|janvier|veljaca|maalisk|agustos|декабрь|veljace|czerwca|декабря|вересня|october|เม\.ย\.|жовтень|февраль|มี\.ค\.|februar|грудень|styczen|octobre|januari|สิงหาคม|октябрь|oktober|travnja|सितम्बर|kolovoz|ottobre|серпень|augusta|ноември|oktobra|vasaris|अक्तूबर|vasario|aprilja|travanj|febrero|studeni|червень|januara|aprilis|กรกฎาคม|ธันวาคม|квітень|svibnja|marcius|gruodis|августа|травень|haziran|juillet|אוקטובר|geguzes|октября|fevrier|नवम्बर|липень|temmuz|เมษายน|junija|huhtik|грудня|agosto|ก\.ย\.|kveten|ноябрь|квітня|febrer|พ\.ค\.|jouluk|апрель|juliol|נובמבר|cerven|spalio|lipiec|ตุลาคม|sausio|heinak|มกราคม|martie|lutego|januar|janner|spalis|aprila|brezna|marzec|ก\.พ\.|січень|червня|luglio|พ\.ย\.|ธ\.ค\.|มีนาคม|سبتمبر|حزيران|cervna|giugno|אוגוסט|srpanj|सितंबर|януари|январь|jan\.?|ก\.ค\.|апреля|серпня|aralik|января|פברואר|август|ozujka|جويلية|kvetna|lipnja|julija|august|geguze|ozujak|اكتوبر|brezen|травня|ноября|ต\.ค\.|жовтня|srpnja|ديسمبر|aprile|toukok|ספטמבר|лютого|ม\.ค\.|نوفمبر|lipanj|अप्रैल|helmik|maggio|julius|दिसंबर|tammik|sausis|junius|ส\.ค\.|فبراير|liepos|जनवरी|april|liepa|דצמבר|iulie|srpen|марта|يونيو|فيفري|lokak|stycz|اغسطس|يوليو|ינואר|leden|subat|kwiec|ايلول|majus|junio|dubna|marec|enero|січня|април|kesak|rijen|rijna|agust|ledna|lipca|kasim|ابريل|rujna|maerz|srpna|नवंबर|يناير|kovas|marca|rujan|gener|eylul|मार्च|julho|אפריל|μαϊου|duben|जुलाई|лютий|unora|avril|julio|marts|iunie|mayis|липня|abril|maart|نيسان|agost|अगस्त|marco|feber|nisan|junho|جانفي|marzo|syysk|march|maig|mayo|יולי|июнь|aout|اذار|juny|sept|июль|ocak|juil|jula|mars|elok|تموز|janv|marc|июня|ايار|juna|unor|juin|شباط|مايو|ιουν|kovo|март|fevr|marz|juni|juli|mart|maio|جوان|maja|july|june|zari|יוני|مارس|июля|ιουλ|luty|ekim|majа|ماي|ott|mei|feb|out|fev|mar|sie|nov|lis|ιαν|апр|мая|dez|जून|фев|авг|paz|mai|σεπ|lug|дек|apr|מאי|νοε|wrz|ноя|اوت|jun|οκτ|okt|юни|απρ|giu|מרץ|maj|abr|lip|gen|αυγ|δεκ|aug|φεβ|янв|mag|cze|set|ian|oct|jan|dic|מרס|мар|сен|ene|gru|юли|may|ago|окт|mrt|май|μαρ|jul|sep|dec|lut|avr|اب|मई)\.?[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*(?P<d>0?[1-9]|[12]\d|3[01])(?:st|nd|rd|th)?\.?[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*,?[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*(?P<y>(?:1[89]|20|2[45])\d\d)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[^0-9]|\z)'
+
+[rule.month_1]
+regex = '(?:ιανουαρι(?:ου|οσ)|janvar(?:is|a|i)|tammikuu(?:ta)?|januar(?:ja|a)?|jaanuar(?:il)?|كانون الثاني|stycznia|sijecnja|sijecanj|ianuarie|januarja|gennaio|janeiro|january|styczen|janvier|januari|januara|sausio|январь|มกราคม|jan\.?|tammik|января|janner|sausis|januar|ม\.ค\.|січень|януари|gener|جانفي|जनवरी|ledna|يناير|stycz|ינואר|enero|січня|leden|janv|ocak|ιαν|янв|ene|gen|jan|ian)\.?'
+
+[rule.month_10]
+regex = '(?:οκτωβρι(?:ου|οσ)|oktobr(?:is|a|i)|oktoober(?:il)?|lokakuu(?:ta)?|pazdziernika|تشرين الاول|pazdziernik|octombrie|listopada|октомври|listopad|octubre|ottobre|oktober|жовтень|октября|outubro|октябрь|अक्टूबर|october|अक्तूबर|oktobra|octobre|אוקטובר|spalis|ต\.ค\.|ตุลาคม|اكتوبر|spalio|жовтня|rijna|rijen|lokak|ekim|οκτ|ott|out|okt|paz|oct|окт)\.?'
+
+[rule.month_11]
+regex = '(?:novembr(?:is|a|i)|νοεμβρι(?:ου|οσ)|marraskuu(?:ta)?|تشرين الثاني|листопада|studenoga|noviembre|lapkricio|lapkritis|listopada|พฤศจิกายน|noiembrie|listopadu|studenog|november|novembra|листопад|novembro|listopad|novembre|ноември|marrask|studeni|नवम्बर|ноября|נובמבר|نوفمبر|ноябрь|พ\.ย\.|नवंबर|kasim|lis|nov|ноя|νοε)\.?'
+
+[rule.month_12]
+regex = '(?:δεκεμβρι(?:ου|οσ)|decembr(?:is|a|i)|detsember(?:il)?|joulukuu(?:ta)?|كانون الاول|diciembre|decembrie|decembre|dezember|desembre|decembra|prosinac|prosinca|grudzien|desember|dezembro|декември|dicembre|december|prosince|gruodzio|prosinec|декабря|грудень|grudnia|декабрь|gruodis|दिसम्बर|ธันวาคม|грудня|दिसंबर|jouluk|ธ\.ค\.|ديسمبر|aralik|דצמבר|gru|dic|dec|дек|dez|δεκ)\.?'
+
+[rule.month_2]
+regex = '(?:φεβρουαρι(?:ου|οσ)|februar(?:is|a|i)|helmikuu(?:ta)?|veebruar(?:il)?|फ(?:़)?रवरी|กุมภาพันธ์|februarie|februarja|fevereiro|februara|febbraio|februari|february|февруари|fevrier|februar|февраль|febrero|veljaca|veljace|vasario|февраля|vasaris|lutego|فبراير|лютого|פברואר|febrer|helmik|ก\.พ\.|subat|فيفري|лютий|feber|unora|unor|luty|شباط|fevr|lut|fev|фев|feb|φεβ)\.?'
+
+[rule.month_3]
+regex = '(?:maaliskuu(?:ta)?|mart(?:s|a|a|i)|μαρτι(?:ου|οσ)|martsil?|березень|maalisk|มี\.ค\.|березня|marcius|brezna|brezen|marzec|มีนาคม|ozujak|ozujka|martie|maerz|kovas|marca|march|marzo|marec|марта|marts|marco|maart|मार्च|mars|март|مارس|mart|kovo|marc|marz|اذار|מרץ|mrt|מרס|μαρ|мар|mar)\.?'
+
+[rule.month_4]
+regex = '(?:απριλι(?:ου|οσ)|huhtikuu(?:ta)?|aprili(?:s|a)?|aprill(?:il)?|balandzio|kwietnia|kwiecien|balandis|aprilie|travanj|aprilis|travnja|квітень|เม\.ย\.|aprilja|апрель|aprila|апреля|huhtik|квітня|aprile|เมษายน|अप्रैल|ابريل|nisan|אפריל|نيسان|април|april|duben|abril|dubna|avril|kwiec|απρ|apr|avr|abr|апр)\.?'
+
+[rule.month_5]
+regex = '(?:toukokuu(?:ta)?|maij(?:s|a|a)|μαι(?:ου|οσ)|geguzes|svibanj|svibnja|травень|พฤษภาคม|maggio|kveten|geguze|kvetna|toukok|травня|พ\.ค\.|majus|mayis|μαϊου|maja|maig|مايو|maio|majа|ايار|mayo|ماي|mag|מאי|may|mei|мая|май|maj|mai|मई)\.?'
+
+[rule.month_6]
+regex = '(?:junij(?:s|a|a)?|ιουνι(?:ου|οσ)|kesakuu(?:ta)?|juuni(?:l)?|มิถุนายน|czerwiec|birzelis|birzelio|มิ\.ย\.|czerwca|червень|haziran|حزيران|junija|lipanj|cervna|giugno|cerven|червня|lipnja|junius|kesak|junho|junio|يونيو|iunie|ιουν|juny|juna|יוני|juni|جوان|june|июнь|juin|июня|юни|cze|जून|jun|giu)\.?'
+
+[rule.month_7]
+regex = '(?:julij(?:s|a|a)?|heinakuu(?:ta)?|ιουλι(?:ου|οσ)|juuli(?:l)?|cervence|cervenec|กรกฎาคม|juillet|липень|srpanj|heinak|julija|temmuz|luglio|جويلية|srpnja|liepos|ก\.ค\.|lipiec|juliol|julius|liepa|липня|julho|julio|iulie|जुलाई|lipca|يوليو|jula|juli|июль|יולי|ιουλ|تموز|july|juil|июля|юли|jul|lug|lip)\.?'
+
+[rule.month_8]
+regex = '(?:αυγουστ(?:ου|οσ)|elokuu(?:ta)?|avgust(?:a)?|rugpjucio|rugpjutis|augusztus|kolovoza|sierpnia|sierpien|augusts?|augustus|สิงหาคม|agustos|augusti|kolovoz|серпень|августа|augusta|серпня|ส\.ค\.|אוגוסט|august|agosto|август|agust|अगस्त|srpen|اغسطس|agost|srpna|aout|elok|sie|αυγ|aug|اوت|авг|ago|اب)\.?'
+
+[rule.month_9]
+regex = '(?:σεπτεμβρι(?:ου|οσ)|septembr(?:is|a|i)|syyskuu(?:ta)?|szeptember|septembrie|septiembre|septembre|setiembre|settembre|september|septembra|септември|сентябрь|вересень|setembro|сентября|wrzesien|setembre|wrzesnia|rugsejis|rugsejo|вересня|กันยายน|सितम्बर|سبتمبر|ספטמבר|ก\.ย\.|सितंबर|rujan|syysk|eylul|ايلول|rujna|zari|sept|sep|wrz|сен|set|σεπ)\.?'
+
+[rule.numeric]
+regex = '(?P<a>\d{1,4})(?P<s1>[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*[./\-．／－][ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*)(?P<b>\d{1,2})(?P<s2>[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*[./\-．／－][ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*|[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]+)(?P<c>\d{1,4})'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[0-9A-Za-z]' },
+    { at = 0, width = 2, negate = true, regex = '[0-9][./\-]' },
+    { at = 0, width = 2, negate = true, regex = '[0-9]:' },
+]
+followed_by = '(?:\z|[.,:/\-](?:\z|[^[\d]])|[^[0-9][.,:/\-]])'
+
+[rule.numeric_dot]
+regex = '\.'
+followed_by = '(?:[^0-9A-Za-z]|\z)'
+
+[rule.only_punct]
+regex = '''\A[\s\x1c-\x1f!?:：;.\-–—•*)(\]\["'«»“”。．、，！？；]*'''
+followed_by = '\n?\z'
+
+[[rule.org.any_of]]
+regex = '(?:przedsiebiorstw[\p{L}\p{N}_]{1,2}|stowarzyszeni[\p{L}\p{N}_]{1,2}|virksomhe[dt][\p{L}\p{N}_]{0,3}|organizacion[\p{L}\p{N}_]{0,3}|vallalkozas[\p{L}\p{N}_]{0,4}|підприємств[\p{L}\p{N}_]{1,3}|restavracij[\p{L}\p{N}_]{1,2}|unternehmen[\p{L}\p{N}_]{0,2})'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[[rule.org.any_of]]
+regex = '[\p{L}\p{N}_]{0,8}park[\p{L}\p{N}_]{0,2}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[[rule.org.any_of]]
+regex = '(?:организаци[\p{L}\p{N}_]{1,3}|restaurang[\p{L}\p{N}_]{0,3}|spolocnost[\p{L}\p{N}_]{0,2}|συλλογ(?:οσ|ου|ο)|предприяти[\p{L}\p{N}_]{1,3}|organizacj[\p{L}\p{N}_]{1,2}|spolecnost[\p{L}\p{N}_]{0,2}|selska[bp][\p{L}\p{N}_]{0,3}|restauracj[\p{L}\p{N}_]{1,2}|asociacion[\p{L}\p{N}_]{0,3}|організаці[\p{L}\p{N}_]{1,3}|alapitvany[\p{L}\p{N}_]{0,4}|ресторант[\p{L}\p{N}_]{0,3}|συγκροτημ[\p{L}\p{N}_]{1,3}|επιχειρησ[\p{L}\p{N}_]{1,3}|restaurac[\p{L}\p{N}_]{1,3}|szervezet[\p{L}\p{N}_]{0,4}|egyesulet[\p{L}\p{N}_]{0,4}|товариств[\p{L}\p{N}_]{1,3}|εστιατορι[\p{L}\p{N}_]{1,2}|stiftelse[\p{L}\p{N}_]{0,2}|organizac[\p{L}\p{N}_]{1,3}|sociedade[\p{L}\p{N}_]{0,2}|fundacion[\p{L}\p{N}_]{0,3}|ravintola[\p{L}\p{N}_]{0,3}|companhia[\p{L}\p{N}_]{0,2}|fyrirtak[\p{L}\p{N}_]{0,3}|hochzeit[\p{L}\p{N}_]{0,2}|geschaft[\p{L}\p{N}_]{0,2}|prodotto[\p{L}\p{N}_]{0,2}|tarsasag[\p{L}\p{N}_]{0,4}|prosjekt[\p{L}\p{N}_]{0,3}|producte[\p{L}\p{N}_]{0,2}|compan(?:y|ies)|projekti[\p{L}\p{N}_]{0,3}|vallalat[\p{L}\p{N}_]{0,4}|projecte[\p{L}\p{N}_]{0,2}|restoran[\p{L}\p{N}_]{0,6}|verkefni[\p{L}\p{N}_]{0,2}|companie[\p{L}\p{N}_]{0,2}|οργανισμ[\p{L}\p{N}_]{1,3}|piekarni[\p{L}\p{N}_]{1,2}|asociati[\p{L}\p{N}_]{1,3}|restoran[\p{L}\p{N}_]{0,2}|organi[sz]ation|дружеств[\p{L}\p{N}_]{1,3}|uygulama[\p{L}\p{N}_]{0,6}|producto[\p{L}\p{N}_]{0,2}|ресторан[\p{L}\p{N}_]{0,3}|forening[\p{L}\p{N}_]{0,3}|societat[\p{L}\p{N}_]{1,3}|jarjesto[\p{L}\p{N}_]{0,3}|institut[\p{L}\p{N}_]{0,2}|proyecto[\p{L}\p{N}_]{0,2}|projecto[\p{L}\p{N}_]{0,2}|асоціаці[\p{L}\p{N}_]{1,3}|progetto[\p{L}\p{N}_]{0,2}|sociedad[\p{L}\p{N}_]{0,3}|zdruzenj[\p{L}\p{N}_]{1,2}|compania[\p{L}\p{N}_]{0,2}|сдружени[\p{L}\p{N}_]{1,3}|fundati[\p{L}\p{N}_]{1,3}|fundacj[\p{L}\p{N}_]{1,2}|стартъп[\p{L}\p{N}_]{0,3}|yhdisty[\p{L}\p{N}_]{1,4}|εταιρει[\p{L}\p{N}_]{1,2}|betrieb[\p{L}\p{N}_]{0,2}|etterem[\p{L}\p{N}_]{0,4}|proiect[\p{L}\p{N}_]{0,3}|σωματει[\p{L}\p{N}_]{1,2}|butikk?[\p{L}\p{N}_]{0,3}|uznemum[\p{L}\p{N}_]{1,3}|verband[\p{L}\p{N}_]{0,2}|empresa[\p{L}\p{N}_]{0,2}|produto[\p{L}\p{N}_]{0,2}|draugij[\p{L}\p{N}_]{1,2}|компани[\p{L}\p{N}_]{1,3}|trgovin[\p{L}\p{N}_]{1,2}|продукт[\p{L}\p{N}_]{0,3}|стартап[\p{L}\p{N}_]{0,3}|kurulus[\p{L}\p{N}_]{0,6}|produit[\p{L}\p{N}_]{0,2}|podjetj[\p{L}\p{N}_]{1,2}|projeto[\p{L}\p{N}_]{0,2}|isletme[\p{L}\p{N}_]{0,6}|girisim[\p{L}\p{N}_]{0,6}|projekt[\p{L}\p{N}_]{0,3}|organizzazione|tidning[\p{L}\p{N}_]{0,3}|bedrijf[\p{L}\p{N}_]{0,2}|фондаци[\p{L}\p{N}_]{1,3}|dernegi[\p{L}\p{N}_]{0,6}|stadion[\p{L}\p{N}_]{0,2}|brutari[\p{L}\p{N}_]{1,3}|genossenschaft|компані[\p{L}\p{N}_]{1,3}|poduzec[\p{L}\p{N}_]{1,2}|ettevot[\p{L}\p{N}_]{1,3}|foretag[\p{L}\p{N}_]{0,3}|zenekar[\p{L}\p{N}_]{0,4}|biedrib[\p{L}\p{N}_]{1,2}|projekt[\p{L}\p{N}_]{1,3}|leipomo[\p{L}\p{N}_]{0,3}|rorelse[\p{L}\p{N}_]{0,2}|produkt[\p{L}\p{N}_]{0,2}|bendrov[\p{L}\p{N}_]{1,3}|zaklad[\p{L}\p{N}_]{1,2}|mascot[\p{L}\p{N}_]{0,2}|χορωδι[\p{L}\p{N}_]{1,2}|проект[\p{L}\p{N}_]{0,3}|tunnel[\p{L}\p{N}_]{0,3}|пекарн[\p{L}\p{N}_]{1,3}|маскот[\p{L}\p{N}_]{0,2}|albumi[\p{L}\p{N}_]{0,3}|klubb?[\p{L}\p{N}_]{0,3}|dernek[\p{L}\p{N}_]{0,6}|bakeri[\p{L}\p{N}_]{0,3}|verein[\p{L}\p{N}_]{0,2}|saatio[\p{L}\p{N}_]{0,3}|pomysl[\p{L}\p{N}_]{0,2}|podnik[\p{L}\p{N}_]{0,2}|clube?[\p{L}\p{N}_]{0,2}|pekarn[\p{L}\p{N}_]{1,3}|marque[\p{L}\p{N}_]{0,2}|drustv[\p{L}\p{N}_]{1,2}|projet[\p{L}\p{N}_]{0,2}|orkest[\p{L}\p{N}_]{0,2}|pekseg[\p{L}\p{N}_]{0,4}|весілл[\p{L}\p{N}_]{1,2}|альбом[\p{L}\p{N}_]{0,3}|puisto[\p{L}\p{N}_]{0,3}|maskot[\p{L}\p{N}_]{0,2}|проєкт[\p{L}\p{N}_]{0,3}|sirket[\p{L}\p{N}_]{0,6}|bageri[\p{L}\p{N}_]{0,3}|zespol[\p{L}\p{N}_]{0,2}|бренд[\p{L}\p{N}_]{0,3}|marca[\p{L}\p{N}_]{0,2}|tvrtk[\p{L}\p{N}_]{1,2}|sklep[\p{L}\p{N}_]{0,2}|otlet[\p{L}\p{N}_]{0,4}|dugun[\p{L}\p{N}_]{0,6}|kulup[\p{L}\p{N}_]{0,6}|gesellschaft|сватб[\p{L}\p{N}_]{1,3}|vakif[\p{L}\p{N}_]{0,6}|organisation|firma[\p{L}\p{N}_]{0,3}|bolag[\p{L}\p{N}_]{0,3}|proje[\p{L}\p{N}_]{0,6}|kulub[\p{L}\p{N}_]{0,6}|udrug[\p{L}\p{N}_]{1,2}|kuoro[\p{L}\p{N}_]{0,3}|felag[\p{L}\p{N}_]{0,3}|tunel[\p{L}\p{N}_]{0,2}|nadac[\p{L}\p{N}_]{1,3}|ιδρυμ[\p{L}\p{N}_]{1,3}|selts[\p{L}\p{N}_]{0,2}|yhtio[\p{L}\p{N}_]{0,3}|pekar[\p{L}\p{N}_]{1,2}|firin[\p{L}\p{N}_]{0,6}|yrity[\p{L}\p{N}_]{1,4}|napad[\p{L}\p{N}_]{0,2}|yhtye[\p{L}\p{N}_]{0,3}|organitzacio|γαμ(?:οσ|ου)|kapel[\p{L}\p{N}_]{1,2}|spolk[\p{L}\p{N}_]{1,2}|associazione|korus[\p{L}\p{N}_]{0,3}|druzb[\p{L}\p{N}_]{1,2}|албум[\p{L}\p{N}_]{0,3}|gazet[\p{L}\p{N}_]{1,2}|seura[\p{L}\p{N}_]{0,3}|organisatie|maskottchen|avis[\p{L}\p{N}_]{0,2}|фирм[\p{L}\p{N}_]{1,3}|organizacao|cooperativa|boulangerie|anniversary|nunt[\p{L}\p{N}_]{1,3}|restaurante|vakf[\p{L}\p{N}_]{0,6}|koor[\p{L}\p{N}_]{0,2}|association|koro[\p{L}\p{N}_]{0,3}|tijdschrift|onderneming|imon[\p{L}\p{N}_]{1,3}|chor[\p{L}\p{N}_]{0,2}|klub[\p{L}\p{N}_]{1,3}|гурт[\p{L}\p{N}_]{0,3}|zbor[\p{L}\p{N}_]{0,2}|cooperative|клуб[\p{L}\p{N}_]{0,3}|urun[\p{L}\p{N}_]{0,6}|foundation|ceg[\p{L}\p{N}_]{0,4}|ristorante|vereniging|fondazione|restaurant|associacao|sihtasutus|хор[\p{L}\p{N}_]{0,2}|associacio|matrimonio|иде[\p{L}\p{N}_]{1,2}|panetteria|entreprise|aplicacion|repository|plattform|institute|orchestra|stichting|ідея|ідеї|panaderia|casamento|orchestre|periodico|newspaper|orchester|community|fondation|aplicacao|tradition|start-?up|fundacao|giornale|bakkerij|boutique|marriage|magazine|batiment|casament|mascotte|bewegung|stiftung|backerei|building|beweging|edificio|fundacio|movement|bruiloft|orquesta|festival|platform|business|mascota|agentur|wedding|societe|project|stadium|negozio|societa|marchio|bryllup|journal|impresa|αλμπουμ|estadio|charity|squadra|brollop|podcast|website|chorale|padaria|gebaude|society|product|azienda|zeitung|magasin|mariage|equipa|stadio|winkel|agency|spolok|botiga|bridge|brucke|estadi|parque|equipe|spolek|jornal|museum|tienda|equipo|puente|bakery|league|ideia|trupa|marke|album|laden|krant|diari|parco|store|ditta|ponte|stade|choir|brand|orfeo|fleca|band|coro|loja|idee|chor|club|shop|firm|boda|brug|blog|idea|forn|app)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[[rule.org.any_of]]
+regex = 'شرك(?:ة|ه|ت)[\p{L}\p{N}_]{0,3}|โปรเจ(?:ก|ค)[\p{L}\p{N}_]*|מאפי(?:יה|ה)|مشروع[\p{L}\p{N}_]{0,3}|الشرك(?:ة|ه)|עמות(?:ה|ת)|منتج[\p{L}\p{N}_]{0,2}|מסעד(?:ה|ת)|החברה שלנו|סטארט-?אפ|स्टार्टअप|प्रोजेक्ट|ผลิตภัณฑ์|परियोजना|โครงการ|המועדון|อัลบั้ม|มูลนิธิ|הפרויקט|المشروع|องค์กร|उत्पाद|מועדון|संस्था|कम्पनी|แบรนด์|ब्रांड|פרויקט|ธุรกิจ|プロジェクト|النادي|บริษัท|מקהלה|สมาคม|कंपनी|مؤسسة|جمعية|חתונה|สโมสร|تطبيق|दुकान|אלבום|ארגון|एल्बम|फिल्म|संगठन|המיזם|البوم|マスコット|منظمة|فرقة|مخبز|프로젝트|חברת|جوقة|להקה|마스코트|زفاف|ブランド|فكرة|מותג|מיזם|ร้าน|مطعم|ชมรม|क्लब|アルバム|نادي|アプリ|แอป|吉祥物|합창단|동호회|合唱团|クラブ|俱乐部|브랜드|バンド|基金会|合唱団|項目|品牌|협회|밴드|앨범|회사|企业|会社|ऐप|製品|当社|एप|企業|가게|项目|식당|제품|乐队|弊社|協会|专辑|协会|기업|재단|클럽|产品|產品|財団|公司|餐厅|앱'
+
+[[rule.sentence_end.any_of]]
+regex = '[.!?。！？][\s\x1c-\x1f]'
+
+[[rule.sentence_end.any_of]]
+regex = '[.!?。！？]'
+at_start = [
+    { at = 1, negate = false, rule = { regex = '\n?\z' } },
+]
+
+[[rule.sentence_end.any_of]]
+regex = '[;؛][\s\x1c-\x1f]'
+
+[[rule.sentence_end.any_of]]
+regex = '[;؛]'
+at_start = [
+    { at = 1, negate = false, rule = { regex = '\n?\z' } },
+]
+
+[[rule.sentence_end.any_of]]
+regex = '\n'
+
+[rule.speaker]
+regex = '\A[ \t]*(?:[\-–—•*>][ \t]*)?(?:[^[^\p{L}\p{N}_]\p{Nd}][^\n:：]{0,24}[:：][ \t]*)?(?:[^[^\p{L}\p{N}_]\p{Nd}_]{1,4}[ \t]+){0,2}'
+followed_by = '\n?\z'
+
+[rule.value_key]
+regex = '''(?:\A|[\s\x1c-\x1f"'{,;|(])(?:value|val|wert|waarde|valeur|valor|valore|wartosc|hodnota|vrednost|vrijednost|arvo|verdi|varde|vaerdi|ertek|deger|valoare|значение|значення|стойност|τιμη|値|值|값|[a-z]{1,2}\d{1,4})["']?[\s\x1c-\x1f]*[:=：]'''
+
+[[rule.verb.any_of]]
+regex = '''(?:(?:roden|rojen|rodjen|narozen|narodeny|urodzony|nascut|nacido|nascido|nato|geboren|fodt|fodd|syntynyt|szuletett|ne)(?:/[a-z]{1,3}|\([a-z]{1,3}\))|(?:our|my) (?:baby|son|daughter|little one)(?: boy| girl)?(?: has| had)? arrived|megerkezett (?:a |az )?[\p{L}\p{N}_]{0,12}(?:kislany|kisfiu|baba|fiunk|lanyunk|gyermek)[\p{L}\p{N}_]*|(?:unser|unsere) (?:sohn|tochter|baby|kleine[\p{L}\p{N}_]?) ist da|dos(?:ao|la|li|le)(?: je| sam| si| su| smo)? na svijet|(?:suis|es|est|sommes|etes|sont|etait|fut|etes) nee?s?|erblickte[\p{L}\p{N}_]{0,2}(?: [^\s\x1c-\x1f!?]+){0,4} das licht der welt|nat[oa](?:/[ao])?(?: a [^[^\p{L}\p{N}_]\p{Nd}_]+(?: [^[^\p{L}\p{N}_]\p{Nd}_]+)?)? il|(?:e|sono|sei|era|fu|siamo|sono stati) nat[oa]|welcomed (?:our|a|my) (?:baby|son|daughter)|kam[\p{L}\p{N}_]{0,2}(?: [^\s\x1c-\x1f!?]+){0,4} zur welt|народ(?:ився|илася|илась|жений|жена)|(?:veio|vim|chegou|cheguei) ao mundo|(?:vin[\p{L}\p{N}_]{0,2}|lleg[\p{L}\p{N}_]{1,2}) al mundo|wurde[\p{L}\p{N}_]{0,2}(?: [\p{L}\p{N}_]+){0,3} geboren|kam[\p{L}\p{N}_]{0,2} (?:[\p{L}\p{N}_]+ ){0,3}zur welt|(?:s|m|ne)-am nascut|s-a nascut|γεννημεν[\p{L}\p{N}_]{0,3}(?: στισ| την)?|naci(?:o|mos|ste|steis|eron)?|atej[\p{L}\p{N}_]{1,4} i (?:si )?pasauli|nascut[a]?(?: la| pe| in)?|prijokal[\p{L}\p{N}_]{0,2} na svet|przysz[\p{L}\p{N}_]{1,6} na swiat|latta meg a napvilagot|родил(?:ся|ась|ись|а)?|prisl?[ae]?l? na svet|nacid[oa]s? (?:el|en)|nascud?[ta]? (?:el|a)|ηρθ[\p{L}\p{N}_]{1,3} στον κοσμο|nascid[oa]s? (?:em|a)|появи[\p{L}\p{N}_]{1,4} на свет|saw the light of day|з'яви[\p{L}\p{N}_]{1,4} на світ|nee?s?(?:\(e\))? le|came into the world|dunyaya geld[\p{L}\p{N}_]{0,4}|come into the world|venut[oa] al mondo|nac[\p{L}\p{N}_]{0,2} pasaule|ter wereld gekomen|das licht der welt|urodzi[\p{L}\p{N}_]{1,4} sie|napvilagot latott|zur welt gekommen|роден[а]?(?: на)?|entered the world|dosa?o na svijet|kom till varlden|naki paivanvalon|dosla na svijet|народжен[\p{L}\p{N}_]{0,2}|het levenslicht|venue? au monde|γεννηθηκ[\p{L}\p{N}_]{1,3}|prisiel na svet|γεννημεν[\p{L}\p{N}_]{1,3}|sag dagens ljus|kwam ter wereld|narodil[\p{L}\p{N}_]{0,2}|narozen[\p{L}\p{N}_]{0,2}|urodzon[\p{L}\p{N}_]{1,3}|kom til verden|tuli maailmaan|piedzim[\p{L}\p{N}_]{1,3}|narozen[aey]?|urodzi[\p{L}\p{N}_]{1,4}|nascut[\p{L}\p{N}_]{0,2}|synnyi[\p{L}\p{N}_]{0,2}|venit pe lume|народи[\p{L}\p{N}_]{1,4}|syntyi[\p{L}\p{N}_]{0,3}|fodd(?: den)?|fodt(?: den)?|szulet[\p{L}\p{N}_]{2,6}|syntyn[\p{L}\p{N}_]{1,4}|rojen[\p{L}\p{N}_]{0,2}|sundi[\p{L}\p{N}_]{1,4}|роден[\p{L}\p{N}_]{0,2}|roden[\p{L}\p{N}_]{0,2}|nascid[oa]s?|nasce[\p{L}\p{N}_]{0,2}|rodil[\p{L}\p{N}_]{0,2}|vilagra jott|vaig neixer|nacid[oa]s?|на бял свят|nascud?[ta]|fodd(?:es)?|dogd[\p{L}\p{N}_]{1,4}|gime[\p{L}\p{N}_]{0,3}|urodzon[ya]|tuli ilmale|geboren op|geboren am|van neixer|va neixer|were born|rodila se|szuletett|roden[a]?|rojen[a]?|родих се|narodeny|syntynyt|was born|sundinud|narodena|rodio se|geboren|dzimusi|faddist|born on|се роди|dogumlu|роди се|nacque|faddur|naquit|gimusi|dzimis|neixer|gimes|nasci|fadd|fodt|born)'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[[rule.verb.any_of]]
+regex = '(?:ات|و)?ولد(?:ت|نا|و)?'
+before = [
+    { at = 0, width = 1, negate = true, regex = "[\u0600-ۿ]" },
+]
+followed_by = "(?:[^\u0600-ۿ]|\\z)"
+
+[[rule.verb.any_of]]
+regex = '(?:جت|جات|جاءت|جاء) (?:الى |ل)?الدنيا'
+before = [
+    { at = 0, width = 1, negate = true, regex = "[\u0600-ۿ]" },
+]
+
+[[rule.verb.any_of]]
+regex = 'وُلِ?دَ?(?:ت)?'
+before = [
+    { at = 0, width = 1, negate = true, regex = "[\u0600-ۿ]" },
+]
+followed_by = "(?:[^\u0600-ۿ]|\\z)"
+
+[[rule.verb.any_of]]
+regex = 'المولود(?:ة)? (?:في|بتاريخ)|נולד(?:/ה|\(ה\)|ה|תי|ת|ו)?'
+
+[[rule.verb.any_of]]
+regex = 'เกิด'
+before = [
+    { at = 0, width = 3, negate = true, regex = 'ให้' },
+]
+at_start = [
+    { at = 4, negate = true, rule = { regex = 'ขึ้น' } },
+]
+
+[[rule.verb.any_of]]
+regex = 'पैदा हु(?:ए|ई|आ)'
+
+[[rule.verb.any_of]]
+regex = 'जन्म'
+at_start = [
+    { at = 4, negate = false, rule = { backtrack = '[ ,।]|(?=\n?\z)', prefilter = '[ ,।]|' } },
+]
+
+[[rule.verb.any_of]]
+regex = 'पैदा हु[\p{L}\p{N}_]{1,2}|יליד(?:ת|ה)?|ลืมตาดูโลก|태어[\p{L}\p{N}_]{0,2}'
+
+[[rule.verb.any_of]]
+regex = '誕生'
+followed_by = '(?:[^[祭][日]]|\z)'
+
+[[rule.verb.any_of]]
+regex = 'ถือกำเนิด|المولود|مواليد|जन्मे|जन्मा|जन्मी|คลอด|生まれ|産まれ|诞生|탄생|出生|生于|生於|출생'
+
+[rule.wide_gap]
+regex = '[^\s\x1c-\x1f] {2,}[^\s\x1c-\x1f]'
+
+[rule.ydm_lv]
+regex = '(?P<y>(?:1[89]|20|2[45])\d\d)\.[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*gada[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]+(?P<d>0?[1-9]|[12]\d|3[01])\.[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*(?:ב)?(?P<mon>septembr(?:is|a|i)|φεβρουαρι(?:ου|οσ)|σεπτεμβρι(?:ου|οσ)|novembr(?:is|a|i)|februar(?:is|a|i)|decembr(?:is|a|i)|δεκεμβρι(?:ου|οσ)|ιανουαρι(?:ου|οσ)|οκτωβρι(?:ου|οσ)|oktobr(?:is|a|i)|marraskuu(?:ta)?|αυγουστ(?:ου|οσ)|detsember(?:il)?|janvar(?:is|a|i)|maaliskuu(?:ta)?|νοεμβρι(?:ου|οσ)|huhtikuu(?:ta)?|veebruar(?:il)?|toukokuu(?:ta)?|heinakuu(?:ta)?|mart(?:s|a|a|i)|julij(?:s|a|a)?|junij(?:s|a|a)?|oktoober(?:il)?|januar(?:ja|a)?|helmikuu(?:ta)?|απριλι(?:ου|οσ)|joulukuu(?:ta)?|tammikuu(?:ta)?|aprili(?:s|a)?|syyskuu(?:ta)?|ιουνι(?:ου|οσ)|kesakuu(?:ta)?|ιουλι(?:ου|οσ)|lokakuu(?:ta)?|μαρτι(?:ου|οσ)|jaanuar(?:il)?|aprill(?:il)?|maij(?:s|a|a)|elokuu(?:ta)?|μαι(?:ου|οσ)|avgust(?:a)?|كانون الثاني|تشرين الثاني|pazdziernika|كانون الاول|juuni(?:l)?|juuli(?:l)?|फ(?:़)?रवरी|pazdziernik|تشرين الاول|septiembre|szeptember|septembrie|กุมภาพันธ์|septembre|februarja|diciembre|september|листопада|listopada|lapkricio|balandzio|studenoga|septembra|noviembre|rugpjutis|พฤศจิกายน|fevereiro|rugpjucio|listopadu|octombrie|augusztus|септември|decembrie|februarie|noiembrie|settembre|lapkritis|setiembre|decembra|augusts?|november|cervence|birzelis|листопад|ianuarie|febbraio|sijecanj|desembre|grudzien|martsil?|prosinca|wrzesnia|novembro|dezember|balandis|januarja|augustus|prosinec|novembra|birzelio|сентябрь|октомври|december|rugsejis|desember|มิถุนายน|czerwiec|kolovoza|setembro|februari|prosince|studenog|вересень|февруари|februara|сентября|stycznia|gruodzio|sijecnja|dicembre|kwietnia|february|декември|setembre|dezembro|decembre|wrzesien|sierpnia|prosinac|novembre|sierpien|cervenec|березень|listopad|kwiecien|березня|marrask|февраля|gennaio|rugsejo|svibanj|มิ\.ย\.|aprilie|augusti|अक्टूबर|दिसम्बर|กันยายน|janeiro|outubro|octubre|grudnia|january|พฤษภาคม|janvier|veljaca|maalisk|agustos|декабрь|veljace|czerwca|декабря|вересня|october|เม\.ย\.|жовтень|февраль|มี\.ค\.|februar|грудень|styczen|octobre|januari|สิงหาคม|октябрь|oktober|travnja|सितम्बर|kolovoz|ottobre|серпень|augusta|ноември|oktobra|vasaris|अक्तूबर|vasario|aprilja|travanj|febrero|studeni|червень|januara|aprilis|กรกฎาคม|ธันวาคม|квітень|svibnja|marcius|gruodis|августа|травень|haziran|juillet|אוקטובר|geguzes|октября|fevrier|नवम्बर|липень|temmuz|เมษายน|junija|huhtik|грудня|agosto|ก\.ย\.|kveten|ноябрь|квітня|febrer|พ\.ค\.|jouluk|апрель|juliol|נובמבר|cerven|spalio|lipiec|ตุลาคม|sausio|heinak|มกราคม|martie|lutego|januar|janner|spalis|aprila|brezna|marzec|ก\.พ\.|січень|червня|luglio|พ\.ย\.|ธ\.ค\.|มีนาคม|سبتمبر|حزيران|cervna|giugno|אוגוסט|srpanj|सितंबर|януари|январь|jan\.?|ก\.ค\.|апреля|серпня|aralik|января|פברואר|август|ozujka|جويلية|kvetna|lipnja|julija|august|geguze|ozujak|اكتوبر|brezen|травня|ноября|ต\.ค\.|жовтня|srpnja|ديسمبر|aprile|toukok|ספטמבר|лютого|ม\.ค\.|نوفمبر|lipanj|अप्रैल|helmik|maggio|julius|दिसंबर|tammik|sausis|junius|ส\.ค\.|فبراير|liepos|जनवरी|april|liepa|דצמבר|iulie|srpen|марта|يونيو|فيفري|lokak|stycz|اغسطس|يوليو|ינואר|leden|subat|kwiec|ايلول|majus|junio|dubna|marec|enero|січня|април|kesak|rijen|rijna|agust|ledna|lipca|kasim|ابريل|rujna|maerz|srpna|नवंबर|يناير|kovas|marca|rujan|gener|eylul|मार्च|julho|אפריל|μαϊου|duben|जुलाई|лютий|unora|avril|julio|marts|iunie|mayis|липня|abril|maart|نيسان|agost|अगस्त|marco|feber|nisan|junho|جانفي|marzo|syysk|march|maig|mayo|יולי|июнь|aout|اذار|juny|sept|июль|ocak|juil|jula|mars|elok|تموز|janv|marc|июня|ايار|juna|unor|juin|شباط|مايو|ιουν|kovo|март|fevr|marz|juni|juli|mart|maio|جوان|maja|july|june|zari|יוני|مارس|июля|ιουλ|luty|ekim|majа|ماي|ott|mei|feb|out|fev|mar|sie|nov|lis|ιαν|апр|мая|dez|जून|фев|авг|paz|mai|σεπ|lug|дек|apr|מאי|νοε|wrz|ноя|اوت|jun|οκτ|okt|юни|απρ|giu|מרץ|maj|abr|lip|gen|αυγ|δεκ|aug|φεβ|янв|mag|cze|set|ian|oct|jan|dic|מרס|мар|сен|ene|gru|юли|may|ago|окт|mrt|май|μαρ|jul|sep|dec|lut|avr|اب|मई)\.?'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[0-9]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[rule.year_suffix]
+regex = '[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]?(?:r|г|р|god|m|y)\.|[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]?(?:гр|рік|року|godine)\b|[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]?م'
+
+[rule.yearish]
+regex = '(?:1[89]|20|2[45])[0-9]{2}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[0-9]' },
+]
+followed_by = '(?:[^0-9]|\z)'
+
+[rule.ymd_hu]
+regex = '(?P<y>(?:1[89]|20|2[45])\d\d)\.?[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*(?:m\.[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*)?(?:ב)?(?P<mon>septembr(?:is|a|i)|φεβρουαρι(?:ου|οσ)|σεπτεμβρι(?:ου|οσ)|novembr(?:is|a|i)|februar(?:is|a|i)|decembr(?:is|a|i)|δεκεμβρι(?:ου|οσ)|ιανουαρι(?:ου|οσ)|οκτωβρι(?:ου|οσ)|oktobr(?:is|a|i)|marraskuu(?:ta)?|αυγουστ(?:ου|οσ)|detsember(?:il)?|janvar(?:is|a|i)|maaliskuu(?:ta)?|νοεμβρι(?:ου|οσ)|huhtikuu(?:ta)?|veebruar(?:il)?|toukokuu(?:ta)?|heinakuu(?:ta)?|mart(?:s|a|a|i)|julij(?:s|a|a)?|junij(?:s|a|a)?|oktoober(?:il)?|januar(?:ja|a)?|helmikuu(?:ta)?|απριλι(?:ου|οσ)|joulukuu(?:ta)?|tammikuu(?:ta)?|aprili(?:s|a)?|syyskuu(?:ta)?|ιουνι(?:ου|οσ)|kesakuu(?:ta)?|ιουλι(?:ου|οσ)|lokakuu(?:ta)?|μαρτι(?:ου|οσ)|jaanuar(?:il)?|aprill(?:il)?|maij(?:s|a|a)|elokuu(?:ta)?|μαι(?:ου|οσ)|avgust(?:a)?|كانون الثاني|تشرين الثاني|pazdziernika|كانون الاول|juuni(?:l)?|juuli(?:l)?|फ(?:़)?रवरी|pazdziernik|تشرين الاول|septiembre|szeptember|septembrie|กุมภาพันธ์|septembre|februarja|diciembre|september|листопада|listopada|lapkricio|balandzio|studenoga|septembra|noviembre|rugpjutis|พฤศจิกายน|fevereiro|rugpjucio|listopadu|octombrie|augusztus|септември|decembrie|februarie|noiembrie|settembre|lapkritis|setiembre|decembra|augusts?|november|cervence|birzelis|листопад|ianuarie|febbraio|sijecanj|desembre|grudzien|martsil?|prosinca|wrzesnia|novembro|dezember|balandis|januarja|augustus|prosinec|novembra|birzelio|сентябрь|октомври|december|rugsejis|desember|มิถุนายน|czerwiec|kolovoza|setembro|februari|prosince|studenog|вересень|февруари|februara|сентября|stycznia|gruodzio|sijecnja|dicembre|kwietnia|february|декември|setembre|dezembro|decembre|wrzesien|sierpnia|prosinac|novembre|sierpien|cervenec|березень|listopad|kwiecien|березня|marrask|февраля|gennaio|rugsejo|svibanj|มิ\.ย\.|aprilie|augusti|अक्टूबर|दिसम्बर|กันยายน|janeiro|outubro|octubre|grudnia|january|พฤษภาคม|janvier|veljaca|maalisk|agustos|декабрь|veljace|czerwca|декабря|вересня|october|เม\.ย\.|жовтень|февраль|มี\.ค\.|februar|грудень|styczen|octobre|januari|สิงหาคม|октябрь|oktober|travnja|सितम्बर|kolovoz|ottobre|серпень|augusta|ноември|oktobra|vasaris|अक्तूबर|vasario|aprilja|travanj|febrero|studeni|червень|januara|aprilis|กรกฎาคม|ธันวาคม|квітень|svibnja|marcius|gruodis|августа|травень|haziran|juillet|אוקטובר|geguzes|октября|fevrier|नवम्बर|липень|temmuz|เมษายน|junija|huhtik|грудня|agosto|ก\.ย\.|kveten|ноябрь|квітня|febrer|พ\.ค\.|jouluk|апрель|juliol|נובמבר|cerven|spalio|lipiec|ตุลาคม|sausio|heinak|มกราคม|martie|lutego|januar|janner|spalis|aprila|brezna|marzec|ก\.พ\.|січень|червня|luglio|พ\.ย\.|ธ\.ค\.|มีนาคม|سبتمبر|حزيران|cervna|giugno|אוגוסט|srpanj|सितंबर|януари|январь|jan\.?|ก\.ค\.|апреля|серпня|aralik|января|פברואר|август|ozujka|جويلية|kvetna|lipnja|julija|august|geguze|ozujak|اكتوبر|brezen|травня|ноября|ต\.ค\.|жовтня|srpnja|ديسمبر|aprile|toukok|ספטמבר|лютого|ม\.ค\.|نوفمبر|lipanj|अप्रैल|helmik|maggio|julius|दिसंबर|tammik|sausis|junius|ส\.ค\.|فبراير|liepos|जनवरी|april|liepa|דצמבר|iulie|srpen|марта|يونيو|فيفري|lokak|stycz|اغسطس|يوليو|ינואר|leden|subat|kwiec|ايلول|majus|junio|dubna|marec|enero|січня|април|kesak|rijen|rijna|agust|ledna|lipca|kasim|ابريل|rujna|maerz|srpna|नवंबर|يناير|kovas|marca|rujan|gener|eylul|मार्च|julho|אפריל|μαϊου|duben|जुलाई|лютий|unora|avril|julio|marts|iunie|mayis|липня|abril|maart|نيسان|agost|अगस्त|marco|feber|nisan|junho|جانفي|marzo|syysk|march|maig|mayo|יולי|июнь|aout|اذار|juny|sept|июль|ocak|juil|jula|mars|elok|تموز|janv|marc|июня|ايار|juna|unor|juin|شباط|مايو|ιουν|kovo|март|fevr|marz|juni|juli|mart|maio|جوان|maja|july|june|zari|יוני|مارس|июля|ιουλ|luty|ekim|majа|ماي|ott|mei|feb|out|fev|mar|sie|nov|lis|ιαν|апр|мая|dez|जून|фев|авг|paz|mai|σεπ|lug|дек|apr|מאי|νοε|wrz|ноя|اوت|jun|οκτ|okt|юни|απρ|giu|מרץ|maj|abr|lip|gen|αυγ|δεκ|aug|φεβ|янв|mag|cze|set|ian|oct|jan|dic|מרס|мар|сен|ene|gru|юли|may|ago|окт|mrt|май|μαρ|jul|sep|dec|lut|avr|اب|मई)\.?[ \t\x{a0}\x{202f}\x{2009}\x{200b}\x{200c}\x{200d}\x{2060}\x{feff}]*(?P<d>0?[1-9]|[12]\d|3[01])'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[0-9]' },
+]
+followed_by = '(?:[^0-9]|\z)'
+[words]
+# Japanese era name -> the Gregorian year before its first year (元年, year 1, is that year + 1)
+era = { '明治' = 1867, '大正' = 1911, '昭和' = 1925, '平成' = 1988, '令和' = 2018 }
+# quotes that open / close a title around a cue word ('Born to Run')
+open_quotes = '''"'«„“‘‚「『《〈'''
+close_quotes = '''"'»“”’‘」』》〉'''
+# a field separator between a birth verb and the date's own clause
+field_marks = ':;|•·'

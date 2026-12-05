@@ -1,0 +1,68 @@
+# Company identifiers: VAT, company register and business tax numbers (detectors/company.rs).
+
+[words]
+# (type, python-stdnum scheme) in the order they are tried: the first scheme that validates names the value
+schemes = [
+    ['EU_VAT', 'eu.vat'], ['DK_CVR', 'dk.cvr'], ['GB_VAT', 'gb.vat'], ['US_EIN', 'us.ein'],
+    ['EE_REGISTRIKOOD', 'ee.registrikood'], ['EE_KMKR', 'ee.kmkr'], ['HU_ADOSZAM', 'hu.anum'], ['PT_NIPC', 'pt.nif'],
+    ['TR_VKN', 'tr.vkn'], ['UA_EDRPOU', 'ua.edrpou'], ['CZ_ICO', 'cz.dic'], ['SK_ICDPH', 'sk.dph'],
+    ['LV_REGNR', 'lv.pvn'], ['FI_YTUNNUS', 'fi.ytunnus'], ['FI_ALV', 'fi.alv'], ['IL_HP', 'il.hp'],
+    ['NL_BTW', 'nl.btw'], ['ES_CIF', 'es.cif'], ['AT_UID', 'at.uid'], ['AT_FIRMENBUCH', 'at.businessid'],
+    ['DE_USTID', 'de.vat'], ['FR_SIRET', 'fr.siret'], ['FR_SIREN', 'fr.siren'], ['FR_TVA', 'fr.tva'],
+    ['IT_PIVA', 'it.iva'], ['NO_ORGNR', 'no.orgnr'], ['NO_MVA', 'no.mva'], ['SE_ORGNR', 'se.orgnr'],
+    ['SE_VAT', 'se.vat'], ['PL_NIP', 'pl.nip'], ['PL_REGON', 'pl.regon'], ['RO_CUI', 'ro.cui'],
+    ['RO_ONRC', 'ro.onrc'], ['BG_EIK', 'bg.vat'], ['GR_AFM', 'gr.vat'], ['HR_OIB', 'hr.oib'], ['SI_DDV', 'si.ddv'],
+    ['SI_MATICNA', 'si.maticna'], ['LT_PVM', 'lt.pvm'], ['IS_KT', 'is_.kennitala'], ['IS_VSK', 'is_.vsk'],
+    ['IN_GSTIN', 'in_.gstin'], ['TH_TIN', 'th.tin'], ['JP_CORPORATE', 'jp.cn'], ['KR_BRN', 'kr.brn'],
+    ['CN_USCC', 'cn.uscc'], ['BE_VAT', 'be.vat'], ['CH_UID', 'ch.uid'], ['IE_VAT', 'ie.vat'],
+]
+
+# the label words on the folded text: `label_word` (bounded by non-letters) or `label_script` (scripts written
+# without spaces between words), tried in that order at each position
+[alternation]
+label_f = ['label_word', 'label_script']
+
+[rule.gap]
+regex = '''[\s\x1c-\x1f:=#.,;'"()\[\]«»„“”‚‘’\-–—/№]*(?:(?:no|nr|n°|nº|number|nummer|numero|номер|is|es|ist|est|é|è|är|er|on|je|jest|е|є|είναι|:)[\s\x1c-\x1f:=#.,'"]*){0,2}'''
+
+[rule.label_cs]
+regex = '(?:EIN|E\.I\.N\.?|UTR|CRN|ABN|IČO|IČ|DIČ|VKN|OIB|NIF|CIF|CUI|PIB)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z]' },
+]
+followed_by = '(?:[^A-Za-z]|\z)'
+
+[rule.label_word]
+regex = '(?:vat(?:[ \-]?(?:reg[\p{L}\p{N}_]*|id|no|nr|number|#|code|tunniste|nummer|numero))?|company (?:registration )?(?:number|no)|registered (?:company )?number|employer identification number|tax id[\p{L}\p{N}_]*|business (?:number|id)|ust[ \-.]?id[\p{L}\p{N}_]*|umsatzsteuer[ \-]?identifikationsnummer|steuernummer|handelsregister[\p{L}\p{N}_]*|firmenbuch[\p{L}\p{N}_]*|uid[ \-]?nummer|atu[ \-]?nummer|s\.?i\.?r\.?e\.?[nt]\.?|tva(?: intracommunautaire)?|numero de tva|numero d.entreprise|rcs|c\.?i\.?f|n\.?i\.?f|partita iva|p\.? ?iva|codice fiscale(?: azienda[\p{L}\p{N}_]*)?|n\.?i\.?p\.?c|numero de pessoa coletiva|contribuinte|btw[ \-]?[\p{L}\p{N}_]*|kvk[ \-]?[\p{L}\p{N}_]*|kamer van koophandel|rsin|cvr[ \-.]?[\p{L}\p{N}_]*|se[ \-]nr|moms[ \-]?(?:nr|nummer|reg[\p{L}\p{N}_]*)|org\.? ?nr\.?|organisa[st]ions?nummer|mva|y[ \-]?tunnus|alv[ \-]?[\p{L}\p{N}_]*|kennitala|kt\.|vsk[ \-]?[\p{L}\p{N}_]*|registrikood|registri kood|ariregistri kood|reg\.? ?kood|kmkr[\p{L}\p{N}_]*|registracijas numur[\p{L}\p{N}_]*|reg\.? ?nr\.?|pvn[\p{L}\p{N}_]*|imones kod[\p{L}\p{N}_]*|pvm(?: moketojo kod[\p{L}\p{N}_]*)?|n\.?i\.?p|regon|krs|ico|ic(?: pre)? dph|dic|identifikacni cislo(?: osoby)?|maticn[\p{L}\p{N}_]*\.? st\.?|mat\.? st\.?|maticn[\p{L}\p{N}_]* stevilk[\p{L}\p{N}_]*|davcn[\p{L}\p{N}_]* stevilk[\p{L}\p{N}_]*|id za ddv|ddv|o\.?i\.?b|mbs|adoszam[\p{L}\p{N}_]*|adosz\.|cegjegyzekszam[\p{L}\p{N}_]*|kozossegi adoszam|c\.?u\.?i|cod fiscal|nr\.? reg\.? com[\p{L}\p{N}_]*|еик|булстат|ддс номер|идентификационен номер|єдрпоу|код за єдрпоу|αφμ|(?:αρ\.? )?φπα|γεμη|vergi (?:no|numarasi|kimlik[\p{L}\p{N}_]*)|v\.?k\.?n|mersis(?: no)?)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[^\p{L}\p{N}]|\p{Nd}|\z)'
+
+[rule.label_script]
+regex = 'ח\.פ|ח"פ|ח״פ|מספר חברה|ע\.מ|עוסק מורשה|سجل تجاري|السجل التجاري|رقم ضريبي|الرقم الضريبي|الرقم الموحد|gstin|जीएसटी|เลขประจำตัวผู้เสียภาษี|เลขภาษี|เลขทะเบียนนิติบุคคล|法人番号|適格請求書発行事業者登録番号|事業者登録番号|사업자[\s\x1c-\x1f]?등록[\s\x1c-\x1f]?번호|사업자번호|법인[\s\x1c-\x1f]?등록[\s\x1c-\x1f]?번호|统一社会信用代码|信用代码|税号|纳税人识别号'
+
+[rule.quick]
+regex = '\d{4}'
+
+[rule.value]
+regex = '(?:[A-Z]{2,3}[ \-]?)?[0-9A-Z](?:[ .\-/]?[0-9A-Za-z]){5,19}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9]' },
+]
+followed_by = '(?:[^A-Za-z0-9]|\z)'
+
+[rule.ymd]
+regex = '(?:19|20)\d\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])'
+
+# what may stand between a value and a label right after it ("67914005 (ЄДРПОУ)", "979621337, our org.nr."), folded
+[rule.label_after]
+regex = '[\s\x1c-\x1f(\[\-–—:,]*(?:(?:is|es|ist|est|e|è|é|är|er|on|je|jest|our|my|the|el|la|le|il|der|die|das)[\s\x1c-\x1f]+){0,3}'
+
+# a country-prefixed EU VAT number, checked without a label
+[rule.eu_vat]
+regex = '(?:ATU|BE|BG|CY|CZ|DE|DK|EE|EL|ES|FI|FR|HR|HU|IE|IT|LT|LU|LV|MT|NL|PL|PT|RO|SE|SI|SK|XI|CHE)(?:CHE-| )?[0-9][0-9A-Z .]{6,16}[0-9A-Z]'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9]' },
+]
+followed_by = '(?:[^A-Za-z0-9\-]|\z)'

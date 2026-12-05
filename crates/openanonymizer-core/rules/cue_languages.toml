@@ -1,0 +1,931 @@
+# Per-language cue patterns: the cue words of one kind in one language.
+
+[SOCIAL_SECURITY.fr]
+regex = '''(?:(?:numero (?:de |d ?')?)?(?:securite|secu) sociale|secu|n[°º] ?ss|n\.?i\.?r\.?|carte vitale|(?:numero (?:d ?')?)?assurance sociale|nas|avs|no avs)[\p{L}\p{N}_]{0,4}'''
+
+[SOCIAL_SECURITY.de]
+regex = '(?:sozialversicherungs ?(?:nummer|nr\.?)|sv ?(?:nummer|nr\.?)|rentenversicherungs ?(?:nummer|nr\.?)|(?:sozial)?versicherungsnummer|ahv ?(?:nummer|nr\.?)?|sozialversicherungs ?ausweis[\p{L}\p{N}_]{0,2}|vsnr|sv ?-?nr\.?)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.pt]
+regex = '(?:pis(?: ?/ ?pasep)?|pasep|nis|niss|(?:numero (?:de |da )?)?seguranca social|inss)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.it]
+regex = '(?:(?:numero (?:di )?)?previdenza sociale|inps|codice (?:di )?previdenza)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.nl]
+regex = '(?:sofi ?nummer|insz(?: ?nummer)?|sociaa?le? ?zekerheid[\p{L}\p{N}_]{0,3}(?: ?nummer)?|sociaal ?zekerheidsnummer|socialezekerheidsnummer)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.sv]
+regex = '(?:samordningsnummer|socialforsakringsnummer|social ?forsakrings ?nummer)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.tr]
+regex = '(?:sgk(?: ?(?:no|sicil))?|sosyal guvenlik(?: no| numarasi)?|ssk)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.ru]
+regex = '(?:снилс|страхов[\p{L}\p{N}_]* номер)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.ja]
+regex = '(?:基礎年金番号|年金番号)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.zh]
+regex = '(?:社保卡号|社会保障号码?|社會保險號碼?)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.en]
+regex = '(?:social insurance(?: number| no)?|sin(?: number| no)?)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.pl]
+regex = '(?:ubezpieczeni[\p{L}\p{N}_]{0,3} spoleczn[\p{L}\p{N}_]{0,3}|(?:numer[\p{L}\p{N}_]{0,3}|nr\.?) ubezpieczeni[\p{L}\p{N}_]{0,3}|numer[\p{L}\p{N}_]{0,3} zus)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.hr]
+regex = '(?:socijaln[\p{L}\p{N}_]{0,3} osiguranj[\p{L}\p{N}_]{0,3}|socijaln[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3}|osigurani[\p{L}\p{N}_]{0,3}c[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3}|maticn[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3} osigurani[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.sr]
+regex = '(?:социјалн[\p{L}\p{N}_]{0,3} осигурањ|социјалн[\p{L}\p{N}_]{0,3} број|лбо)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.sl]
+regex = '(?:socialn[\p{L}\p{N}_]{0,3} (?:stevilk[\p{L}\p{N}_]{0,3}|zavarovanj[\p{L}\p{N}_]{0,3})|stevilk[\p{L}\p{N}_]{0,3} socialnega zavarovanj[\p{L}\p{N}_]{0,3}|zavarovaln[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.sk]
+regex = '(?:socialn[\p{L}\p{N}_]{0,3} poisten[\p{L}\p{N}_]{0,3}|socialn[\p{L}\p{N}_]{0,3} pojisten[\p{L}\p{N}_]{0,3}|cisl[\p{L}\p{N}_]{0,3} (?:socialneho )?poistenc[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.bg]
+regex = '(?:социалн[\p{L}\p{N}_]{0,3} осигур[\p{L}\p{N}_]{0,6}|осигурителен номер|осигурителн[\p{L}\p{N}_]{0,3} (?:номер|№)|социалн[\p{L}\p{N}_]{0,3} осигурителн[\p{L}\p{N}_]{0,3} (?:номер|№))[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.el]
+regex = '(?:κοινωνικ[\p{L}\p{N}_]{0,3} ασφαλισ[\p{L}\p{N}_]{0,3}|αμκα|α\.?μ\.?κ\.?α\.?|ασφαλιστικ[\p{L}\p{N}_]{0,3} αριθμ[\p{L}\p{N}_]{0,3}|αριθμ[\p{L}\p{N}_]{0,3} μητρωου ασφαλισ[\p{L}\p{N}_]{0,3}|amka|α\.?μ\.?κ\.?α\.?)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.lt]
+regex = '(?:socialin[\p{L}\p{N}_]{0,3} draudim[\p{L}\p{N}_]{0,3}|sodros (?:numer[\p{L}\p{N}_]{0,3}|kod[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.lv]
+regex = '(?:socialas apdrosinasan[\p{L}\p{N}_]{0,3}|apdrosinasanas (?:numur[\p{L}\p{N}_]{0,3}|kod[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.et]
+regex = '(?:sotsiaalkindlustus[\p{L}\p{N}_]{0,8}|sotsiaal ?kindlustuse (?:number|kood)[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.ro]
+regex = '(?:asigurar[\p{L}\p{N}_]{0,3} social[\p{L}\p{N}_]{0,3}|securitat[\p{L}\p{N}_]{0,3} social[\p{L}\p{N}_]{0,3}|numar[\p{L}\p{N}_]{0,3} de asigurat)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.da]
+regex = '(?:socialsikringsnummer|sociale? ?sikrings ?nummer)[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.fi]
+regex = 'sosiaaliturva[\p{L}\p{N}_]{0,8}[\p{L}\p{N}_]{0,4}'
+
+[SOCIAL_SECURITY.hu]
+regex = '(?:tarsadalombiztosit[\p{L}\p{N}_]{0,8}|tb ?azonosito[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.fr]
+regex = '''(?:assurance maladie|ramq|carte soleil|numero d ?'? ?assurance maladie|nam)[\p{L}\p{N}_]{0,4}'''
+
+[HEALTH_ID.de]
+regex = '(?:(?:kranken)?versichertennummer|krankenversicherungsnummer|krankenkassennummer|versicherten ?(?:nr\.?|nummer))[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.it]
+regex = '(?:tessera sanitaria|codice sanitario|tessera assicurativ[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.pt]
+regex = '(?:(?:numero de )?utente (?:do |de )?sns|numero de utente|cartao (?:do )?sus|cns|sns)[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.da]
+regex = '(?:sundhedskort|sygesikrings(?:bevis|kort|nummer))[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.fi]
+regex = 'kela ?kortti[\p{L}\p{N}_]{0,4}[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.cs]
+regex = '(?:cislo pojistence|pojistenec|cislo pojisten[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.hu]
+regex = '(?:taj(?: ?szam[\p{L}\p{N}_]{0,4})?|tb ?szam[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.ru]
+regex = '(?:полис(?: омс)?|омс)[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.ja]
+regex = '(?:被保険者番号|保険証番号)[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.ko]
+regex = '(?:건강보험(?:증)? ?번호|보험번호)[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.zh]
+regex = '(?:医保卡号|健保卡號|醫保卡號)[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.en]
+backtrack = '(?:health (?:card|insurance)(?: number| no| id)?|medicare(?: number| no)?|insurance (?:number|id)|phn|personal health number|patient id[\p{L}\p{N}_]{0,2}|patient (?:number|no)(?! of ))[\p{L}\p{N}_]{0,4}'
+prefilter = '(?:health (?:card|insurance)(?: number| no| id)?|medicare(?: number| no)?|insurance (?:number|id)|phn|personal health number|patient id[\p{L}\p{N}_]{0,2}|patient (?:number|no))[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.pl]
+regex = 'ubezpieczeni[\p{L}\p{N}_]{0,3} zdrowotn[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.hr]
+regex = '(?:zdravstven[\p{L}\p{N}_]{0,3} osiguranj[\p{L}\p{N}_]{0,3}|mbo|zdravstven[\p{L}\p{N}_]{0,3} iskaznic[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.sr]
+regex = '(?:здравствен[\p{L}\p{N}_]{0,3} осигурањ|здравствен[\p{L}\p{N}_]{0,3} књижиц)[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.sl]
+regex = '(?:zdravstven[\p{L}\p{N}_]{0,3} zavarovanj[\p{L}\p{N}_]{0,3}|stevilk[\p{L}\p{N}_]{0,3} (?:zavarovane osebe )?(?:pri )?zzzs|zzzs stevilk[\p{L}\p{N}_]{0,3}|zdravstven[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.sk]
+regex = '(?:zdravotn[\p{L}\p{N}_]{0,3} poisten[\p{L}\p{N}_]{0,3}|preukaz[\p{L}\p{N}_]{0,3} poistenc[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.bg]
+regex = '(?:здравноосигурителн|здравн[\p{L}\p{N}_]{0,3} осигур|здравна книжка)[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.el]
+regex = '(?:ευρωπαικ[\p{L}\p{N}_]{0,3} καρτ[\p{L}\p{N}_]{0,3} ασφαλισ[\p{L}\p{N}_]{0,3}|βιβλιαρι[\p{L}\p{N}_]{0,3} υγει[\p{L}\p{N}_]{0,3}|ασφαλιστικ[\p{L}\p{N}_]{0,3} καρτ[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.lt]
+regex = 'sveikatos draudim[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.lv]
+regex = 'veselibas (?:apdrosinasan[\p{L}\p{N}_]{0,3}|kart[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.et]
+regex = 'ravikindlustus[\p{L}\p{N}_]{0,6}[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.ro]
+regex = '(?:asigurar[\p{L}\p{N}_]{0,3} de sanatate|card[\p{L}\p{N}_]{0,3} de sanatate|card[\p{L}\p{N}_]{0,3} european de sanatate)[\p{L}\p{N}_]{0,4}'
+
+[HEALTH_ID.nl]
+regex = 'zorg ?verzekerings ?nummer[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.fr]
+regex = '''(?:numero fiscal(?: de reference)?|numero d ?'? ?identification fiscale|identifiant fiscal|spi)[\p{L}\p{N}_]{0,4}'''
+
+[TAX_ID.at]
+regex = 'abgabenkontonummer[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.li]
+regex = 'peid[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.sk]
+regex = '(?:ic ?dph|danov[\p{L}\p{N}_]{0,3} identifikacn[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|danov[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|danov[\p{L}\p{N}_]{0,3} identifikator[\p{L}\p{N}_]{0,3}|danov[\p{L}\p{N}_]{0,3} registrac[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.mz]
+regex = '(?:nuit|numero unico de identificacao tributaria)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.latam]
+regex = '(?:ruc|r\.u\.c\.|registro unico (?:de|del) contribuyentes?|rif|r\.i\.f\.|registro de informacion fiscal|rnc|registro nacional del contribuyente)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.vi]
+regex = '(?:mst|ma so thue|ma số thuế)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.en_r2]
+regex = '(?:ird(?: (?:number|no\.?))?|atin|adoption taxpayer identification number)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.de]
+regex = '(?:steuer ?id(?: ?nr\.?)?|steuer ?identifikationsnummer|steuerliche identifikationsnummer|steuer ?(?:nummer|nr\.?)|st\. ?nr\.?|tin|steuer ?identifikationsnr\.?|steuer ?nr\.?)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.it]
+regex = '(?:codice fiscale|cod\. ?fisc\.?|c\.?f\.?|numer[\p{L}\p{N}_]{0,3} fiscal[\p{L}\p{N}_]{0,3}|identificazione fiscale|codic[\p{L}\p{N}_]{0,3} fiscal[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.pt]
+regex = '(?:numero de contribuinte|contribuinte|numero de identificacao fiscal|nif|numero de identificacao fiscal|identificacao fiscal)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.nl]
+regex = '(?:fiscaal nummer|rsin|belasting ?(?:nummer|id[\p{L}\p{N}_]{0,3}|identificatie[\p{L}\p{N}_]{0,8})|belastingsnummer|fiscaal identificatienummer|fiscale identificatie[\p{L}\p{N}_]{0,8})[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.sv]
+regex = 'skatte ?(?:nummer|registreringsnummer)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.fi]
+regex = '(?:verotunniste[\p{L}\p{N}_]{0,4}|veronumero[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.cs]
+regex = '(?:d\.?i\.?c\.?|danov[\p{L}\p{N}_]{0,3} identifikacn[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|danov[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|danov[\p{L}\p{N}_]{0,3} identifikator[\p{L}\p{N}_]{0,3}|danov[\p{L}\p{N}_]{0,3} registrac[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.hu]
+regex = '(?:adoazonosito(?: ?jel| ?szam)?[\p{L}\p{N}_]{0,6}|adoszam[\p{L}\p{N}_]{0,6}|kozossegi adoszam[\p{L}\p{N}_]{0,4}|adoigazolvany[\p{L}\p{N}_]{0,4}|adoaz\.? ?jel|adoazon\.?)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.tr]
+regex = '(?:vergi ?(?:kimlik )?(?:no|numarasi|numara)|vkn)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.ru]
+regex = 'инн[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.uk]
+backtrack = '(?:іпн|рнокпп|ідентифікаційн[\p{L}\p{N}_]{0,2} (?:код|номер)(?! юридичн))[\p{L}\p{N}_]{0,4}'
+prefilter = '(?:іпн|рнокпп|ідентифікаційн[\p{L}\p{N}_]{0,2} (?:код|номер))[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.he]
+regex = '(?:תיק ?ה?מס|מספר נישום|מס הכנסה)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.ar]
+regex = '(?:الرقم الضريبي|رقم ضريبي|رقم التعريف الضريبي|الرقم الضريبي الموحد)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.hi]
+regex = '(?:पैन(?: कार्ड| नंबर| संख्या)?|pan(?: card| number| no)?|टैक्स (?:रेफरेंस )?(?:नंबर|संख्या))[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.zh]
+regex = '(?:纳税人识别号|納稅人識別號|税号|稅號)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.th]
+regex = 'เลขประจำตัวผู้เสียภาษี[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.en]
+regex = '(?:tax (?:reference|ref|file|identification|registration)(?: number| no)?|tfn|ptin|utr|gstin|tan|tax (?:payer )?(?:id|identifier|code)|taxpayer identification number)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.pl]
+regex = '(?:nip|numer[\p{L}\p{N}_]{0,3} (?:identyfikacji )?podatkow[\p{L}\p{N}_]{0,3}|identyfikac[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3} podatkow[\p{L}\p{N}_]{0,3}|numer[\p{L}\p{N}_]{0,3} identyfikacyjn[\p{L}\p{N}_]{0,3} podatnika)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.hr]
+regex = '(?:oib|osobn[\p{L}\p{N}_]{0,3} identifikacijsk[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3}|porezn[\p{L}\p{N}_]{0,3} (?:identifikacijsk[\p{L}\p{N}_]{0,3} )?broj[\p{L}\p{N}_]{0,3}|pdv (?:identifikacijsk[\p{L}\p{N}_]{0,3} )?broj[\p{L}\p{N}_]{0,3}|porezn[\p{L}\p{N}_]{0,3} (?:identifikator[\p{L}\p{N}_]{0,3}|broj[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.sr]
+regex = '(?:pib|poresk[\p{L}\p{N}_]{0,3} (?:identifikacion[\p{L}\p{N}_]{0,3} )?broj[\p{L}\p{N}_]{0,3}|пиб|порески[\p{L}\p{N}_]{0,2} (?:идентификациони )?број|poresk[\p{L}\p{N}_]{0,3} identifikator[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.sl]
+regex = '(?:davcn[\p{L}\p{N}_]{0,3} stevil[\p{L}\p{N}_]{0,3}|davcn[\p{L}\p{N}_]{0,3} identifikac[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}|davcn[\p{L}\p{N}_]{0,3} identifikator[\p{L}\p{N}_]{0,3}|identifikacijsk[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3} za ddv|id za ddv|davcn[\p{L}\p{N}_]{0,3} id)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.bg]
+regex = '(?:данъчен номер|данъчн[\p{L}\p{N}_]{0,3} идентификат|данъчен идентификационен номер|булстат|еик)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.el]
+regex = '(?:αφμ|α\.φ\.μ\.?|φορολογικ[\p{L}\p{N}_]{0,3} μητρω[\p{L}\p{N}_]{0,3}|αριθμ[\p{L}\p{N}_]{0,3} φορολογ[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}|φορολογικ[\p{L}\p{N}_]{0,3} αριθμ[\p{L}\p{N}_]{0,3}|φορολογικ[\p{L}\p{N}_]{0,3} αναγνωριστικ[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.lt]
+regex = '(?:mokesc[\p{L}\p{N}_]{0,3} (?:moketojo )?(?:kod[\p{L}\p{N}_]{0,3}|numer[\p{L}\p{N}_]{0,3}|identifikac[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3})|pvm (?:moketojo )?kod[\p{L}\p{N}_]{0,3}|mokesc[\p{L}\p{N}_]{0,3} identifika[\p{L}\p{N}_]{0,6})[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.lv]
+regex = '(?:nodoklu (?:maksataja )?(?:numur[\p{L}\p{N}_]{0,3}|kod[\p{L}\p{N}_]{0,3}|identifikac[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}|nr\.)|pvn (?:maksataja )?(?:numur[\p{L}\p{N}_]{0,3}|kod[\p{L}\p{N}_]{0,3})|pvn (?:registracijas )?numur[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.et]
+regex = '(?:maksukood[\p{L}\p{N}_]{0,3}|maksukohustuslase (?:number|registreerimisnumber|kood)[\p{L}\p{N}_]{0,3}|maksunumb[\p{L}\p{N}_]{0,3}|kmkr (?:number|nr\.?)[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.ro]
+regex = '(?:cnp(?: ?/ ?id)?|cod[\p{L}\p{N}_]{0,3} numeric personal|cod[\p{L}\p{N}_]{0,3} fiscal[\p{L}\p{N}_]{0,3}|cod[\p{L}\p{N}_]{0,3} de identificare fiscala|numar[\p{L}\p{N}_]{0,3} de identificare fiscala|numar[\p{L}\p{N}_]{0,3} fiscal[\p{L}\p{N}_]{0,3}|cui|cod[\p{L}\p{N}_]{0,3} de inregistrare fiscala)[\p{L}\p{N}_]{0,4}'
+
+[TAX_ID.da]
+regex = '(?:skatte ?(?:nummer|id)|skatteidentifikationsnummer)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.fr]
+regex = '(?:siret|siren|tvq|tps(?: ?/ ?tvh)?|tvh|numero (?:de )?tva(?: intracommunautaire)?|tva intracommunautaire|neq|rcs)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.de]
+regex = '(?:ust ?id ?nr\.?|ust ?id|umsatzsteuer ?(?:identifikationsnummer|id)|handelsregister ?(?:nummer|nr\.?)?|hrb|uid ?(?:nummer|nr\.?))[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.it]
+regex = '(?:partita iva|p\. ?iva|codice ditta)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.pt]
+regex = '(?:cnpj|nipc|inscricao estadual)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.nl]
+regex = '(?:kvk(?: ?nummer)?|btw(?: ?(?:identificatienummer|nummer|id|nr\.?))?|kamer van koophandel)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.sv]
+regex = '(?:organisations ?(?:nummer|nr\.?)|org\.? ?nr\.?|orgnr|momsregistreringsnummer|momsnummer)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.no]
+regex = '(?:organisasjons ?(?:nummer|nr\.?)|mva ?nummer)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.da]
+regex = '(?:cvr(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?|se ?nummer)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.fi]
+regex = '(?:y ?tunnus[\p{L}\p{N}_]{0,4}|ly ?tunnus[\p{L}\p{N}_]{0,4}|alv ?tunniste[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.cs]
+regex = 'i\.?c\.?o\.?[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.hu]
+regex = 'cegjegyzekszam[\p{L}\p{N}_]{0,6}[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.ru]
+regex = '(?:огрн(?:ип)?|кпп|окпо)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.he]
+regex = '(?:ח\.?"?פ\.?|עוסק מורשה|מע"מ)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.ar]
+regex = '(?:السجل التجاري|رقم السجل التجاري)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.ja]
+regex = '(?:法人番号|登録番号)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.ko]
+regex = '(?:사업자 ?(?:등록)? ?번호|법인 ?등록 ?번호)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.zh]
+regex = '(?:统一社会信用代码|統一社會信用代碼|统一编号|統一編號|統編)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.en]
+regex = '(?:vat (?:id|reg[\p{L}\p{N}_]*)(?: number| no)?|company (?:registration )?(?:number|no)|(?:business|biz) reg(?:istration)?(?: (?:number|no|num))?|business id|ein|abn)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.pl]
+regex = '(?:regon|krs)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.hr]
+regex = 'mbs[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.sk]
+regex = '(?:i\.?c\.?o\.?|dic)[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.ro]
+regex = 'cod[\p{L}\p{N}_]{0,3} unic de inregistrare[\p{L}\p{N}_]{0,4}'
+
+[COMPANY_ID.el]
+regex = 'γεμη[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.fr]
+regex = '(?:titre de sejour|carte de sejour|carte de resident(?: permanent)?|rp)[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.de]
+regex = 'aufenthalts ?(?:titel|erlaubnis|genehmigung)[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.it]
+regex = 'permesso di soggiorno[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.pt]
+regex = '(?:rne|rnm|titulo de residencia|autorizacao de residencia)[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.nl]
+regex = 'verblijfs ?(?:vergunning|document)[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.sv]
+regex = 'uppehallstillstand[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.no]
+regex = 'oppholdstillatelse[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.da]
+regex = 'opholdstilladelse[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.fi]
+regex = '(?:oleskelulupa[\p{L}\p{N}_]{0,4}|oleskeluluvan[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.cs]
+regex = 'povoleni k pobytu[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.hu]
+regex = 'tartozkodasi engedely[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.tr]
+regex = 'ikamet (?:izni|karti)[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.ru]
+regex = '(?:вид на жительство|внж|рвп)[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.ar]
+regex = '(?:رقم الإقامة|رقم الاقامة|بطاقة الإقامة|بطاقة الاقامة|إقامة رقم|اقامة رقم|هوية مقيم)[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.ja]
+regex = '在留カード(?:番号)?[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.ko]
+regex = '(?:외국인 ?등록 ?번호|외국인등록증)[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.zh]
+regex = '(?:居留证(?:号码?)?|居留證(?:號碼?)?|居住证)[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.en]
+regex = '(?:residen(?:t|ce) (?:permit|card)(?: number| no)?|iqama)[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.es_r2]
+regex = '(?:cedula de residencia|dimex)[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.pl]
+regex = '(?:kart[\p{L}\p{N}_]{0,3} pobytu|zezwoleni[\p{L}\p{N}_]{0,3} na pobyt)[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.hr]
+regex = 'dozvol[\p{L}\p{N}_]{0,3} (?:boravka|za boravak)[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.sl]
+regex = 'dovoljenj[\p{L}\p{N}_]{0,3} za prebivanje[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.sk]
+regex = 'povoleni[\p{L}\p{N}_]{0,3} na pobyt[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.bg]
+regex = 'разрешени[\p{L}\p{N}_]{0,3} за пребиваване[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.el]
+regex = 'αδει[\p{L}\p{N}_]{0,3} διαμονησ[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.lt]
+regex = 'leidim[\p{L}\p{N}_]{0,3} gyventi[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.lv]
+regex = 'uzturesanas atlauj[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.et]
+regex = '(?:elamisloa[\p{L}\p{N}_]{0,3}|elamisluba[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[RESIDENCE_PERMIT.ro]
+regex = 'permis[\p{L}\p{N}_]{0,3} de sedere[\p{L}\p{N}_]{0,4}'
+
+[ID_SERIES.ru]
+regex = '(?:серия|серии|серию)[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.fr]
+regex = '(?:passeports?|numero de passeport)[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.de]
+regex = '(?:reisepass(?:es)?(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?|pass ?(?:nummer|nr\.?))[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.it]
+regex = 'passaport[oi][\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.pt]
+regex = 'passaportes?[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.nl]
+regex = '(?:paspoort(?:nummer)?|paspoortnr\.?)[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.sv]
+regex = '(?:pass(?:et)? ?(?:nummer|nr\.?)(?:et)?|passnummer(?:et)?|pass)[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.da]
+regex = '(?:pas ?(?:nummer|nr\.?)|pas(?:set)?|pas[\p{L}\p{N}_]{0,3} ?(?:nummer|nr\.?))[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.fi]
+regex = '(?:passi(?:n|ni|si|nsa|mme|nne)?(?: ?numero[\p{L}\p{N}_]{0,3})?|passinumero[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.cs]
+regex = '(?:cislo (?:cestovniho )?pasu|cestovni pas[\p{L}\p{N}_]{0,3}|pas)[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.hu]
+regex = 'utlevel(?: ?szam)?[\p{L}\p{N}_]{0,6}[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.tr]
+regex = 'pasaport[\p{L}\p{N}_]{0,6}[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.ru]
+regex = '(?:загран ?паспорт[\p{L}\p{N}_]{0,3}|паспорт[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.he]
+regex = 'דרכון[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.ar]
+regex = '(?:جواز(?: ال)?(?:سفر)?|رقم الجواز)[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.hi]
+regex = 'पासपोर्ट[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.ja]
+regex = '(?:パスポート|旅券)[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.ko]
+regex = '여권[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.zh]
+regex = '(?:护照|護照|通行证|通行證)[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.th]
+regex = '(?:หนังสือเดินทาง|พาสปอร์ต)[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.en]
+regex = 'travel doc(?:ument)?(?: number| no)?[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.pl]
+regex = 'paszport[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.hr]
+regex = '(?:putovnic[\p{L}\p{N}_]{0,3}|pasos[aeu][\p{L}\p{N}_]{0,3}|pasos|putn[\p{L}\p{N}_]{0,3} isprav[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.sr]
+regex = 'пасош[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.sl]
+regex = 'potn[\p{L}\p{N}_]{0,3} list[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.sk]
+regex = '(?:cisl[\p{L}\p{N}_]{0,3}\.? pasu|pasov[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|kopi[\p{L}\p{N}_]{0,3} (?:vaseho |sveho |meho |mojho |jeho |jej )?pasu|pasport[\p{L}\p{N}_]{0,3}|cestovn[\p{L}\p{N}_]{0,3} pas[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.bg]
+regex = 'задграничен паспорт[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.el]
+regex = 'διαβατηρι[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.lt]
+regex = '(?:pasas|pasa|paso|paso (?:numer[\p{L}\p{N}_]{0,3}|nr\.?|kopij[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.lv]
+regex = '(?:pase|pasi|pases (?:numur[\p{L}\p{N}_]{0,3}|nr\.?|kopij[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.et]
+regex = '(?:passi (?:number|numb[\p{L}\p{N}_]{0,3}|nr\.?)[\p{L}\p{N}_]{0,3}|passinumb[\p{L}\p{N}_]{0,3}|passi[\p{L}\p{N}_]{0,3} numbri[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[PASSPORT.ro]
+regex = '(?:pasaport[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}|seri[ae] si (?:numar[\p{L}\p{N}_]{0,3}|nr\.?) pasaport[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.fr]
+regex = '(?:permis (?:de )?conduire|numero d[ue] permis|permis|licence de conduite|numero de permis de conduire)[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.de]
+regex = '(?:f(?:u|ue)hrerschein(?:s)?(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?|fahrerlaubnis[\p{L}\p{N}_]{0,8}|f(?:u|ue)hrerausweis[\p{L}\p{N}_]{0,8}|fahrerlizenz[\p{L}\p{N}_]{0,8})[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.it]
+regex = '(?:patente(?: di guida)?|numero (?:della |di )?patente)[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.pt]
+regex = '(?:cnh|carteira (?:nacional )?de (?:habilitacao|motorista)|carta de conducao|habilitacao|licenca de (?:conducao|condutor|motorista)|carteira de motorista)[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.nl]
+regex = '(?:rijbewijs(?:nummer)?|rijbewijs[\p{L}\p{N}_]{0,8})[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.sv]
+regex = '(?:korkorts? ?(?:nummer|nr\.?)(?:et)?|korkort(?:et)?|korkorts[\p{L}\p{N}_]{0,12})[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.no]
+regex = 'forerkort(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.da]
+regex = '(?:korekort(?:s?nummer|s? nr\.?)?(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?|korekort[\p{L}\p{N}_]{0,14})[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.fi]
+regex = '(?:ajokortti[\p{L}\p{N}_]{0,4}|ajokortin[\p{L}\p{N}_]{0,4}|ajokortti[\p{L}\p{N}_]{0,12})[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.cs]
+regex = '(?:ridicsk[\p{L}\p{N}_]{0,3} prukaz[\p{L}\p{N}_]{0,3}|ridicak)[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.hu]
+regex = '(?:jogositvany[\p{L}\p{N}_]{0,6}|vezetoi engedely[\p{L}\p{N}_]{0,6})[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.tr]
+regex = '(?:ehliyet[\p{L}\p{N}_]{0,6}|surucu belgesi[\p{L}\p{N}_]{0,6})[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.ru]
+regex = 'водительск[\p{L}\p{N}_]{0,4} удостоверени[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.he]
+regex = 'רי?שיון נהיגה[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.ar]
+regex = 'رخصة (?:ال)?(?:قيادة|سياقة)[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.hi]
+regex = '(?:ड्राइविंग लाइसें?न्?स|लाइसें?न्?स (?:नंबर|संख्या))[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.ja]
+regex = '(?:運転免許(?:証)?|免許証)[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.ko]
+regex = '(?:운전 ?면허|면허 ?번호)[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.zh]
+regex = '(?:驾驶证|驾照|駕照|駕駛執照|驾驶执照)[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.th]
+regex = '(?:ใบขับขี่|ใบอนุญาตขับ(?:รถ|ขี่))[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.pl]
+regex = '(?:praw[\p{L}\p{N}_]{0,2} jazdy|licencj[\p{L}\p{N}_]{0,3} kierowc[\p{L}\p{N}_]{0,3}|kart[\p{L}\p{N}_]{0,3} kierowc[\p{L}\p{N}_]{0,3}|numer[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3} kierowc[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.hr]
+regex = 'vozack[\p{L}\p{N}_]{0,3} dozvol[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.sr]
+regex = 'возачк[\p{L}\p{N}_]{0,3} дозвол[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.sl]
+regex = 'voznisk[\p{L}\p{N}_]{0,3} dovoljenj[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.sk]
+regex = '(?:vodicsk[\p{L}\p{N}_]{0,3} preukaz[\p{L}\p{N}_]{0,3}|vodicsk[\p{L}\p{N}_]{0,3} opravneni[\p{L}\p{N}_]{0,3}|ridicsk[\p{L}\p{N}_]{0,3} opravneni[\p{L}\p{N}_]{0,3}|ridicsk[\p{L}\p{N}_]{0,3} prukaz[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.bg]
+regex = '(?:шофьорск[\p{L}\p{N}_]{0,3} книжк|шофьорск[\p{L}\p{N}_]{0,3} карт|шофьорск[\p{L}\p{N}_]{0,3} номер|свидетелств[\p{L}\p{N}_]{0,3} за управлени)[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.el]
+regex = '(?:αδει[\p{L}\p{N}_]{0,3} οδηγησ[\p{L}\p{N}_]{0,3}|διπλωμ[\p{L}\p{N}_]{0,4} οδηγησ[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.lt]
+regex = 'vairuotojo (?:pazymejim[\p{L}\p{N}_]{0,3}|liudijim[\p{L}\p{N}_]{0,3}|teis[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.lv]
+regex = '(?:(?:auto)?vaditaja apliecib[\p{L}\p{N}_]{0,3}|autovaditaja aplieciba[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.et]
+regex = '(?:juhil(?:uba|oa|oas)[\p{L}\p{N}_]{0,3}|juhtimisoigus[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.ro]
+regex = '(?:permis[\p{L}\p{N}_]{0,4} de conducere|permis[\p{L}\p{N}_]{0,4} auto)[\p{L}\p{N}_]{0,4}'
+
+[DRIVER_LICENSE.en]
+regex = 'driv(?:er|ing) ?licen[sc]e(?: (?:number|no|id))?[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.fr]
+regex = '''(?:carte (?:nationale )?(?:d ?' ?|d )?identite(?: nationale)?|piece d ?' ?identite|c\.?n\.?i\.?|numero (?:d ?' ?)?identi(?:te|fication)(?: nationale)?|identifiant national|titre d ?' ?identite|code permanent|(?:numero de )?registre national|numero d ?' ?identifiant[\p{L}\p{N}_]{0,2}|identifiant officiel|carte d ?' ?identite[\p{L}\p{N}_]{0,2}|numero de (?:la )?carte (?:nationale )?d ?' ?identite(?: nationale)?)[\p{L}\p{N}_]{0,4}'''
+
+[NATIONAL_ID.de]
+regex = '(?:personalausweis(?:es)?(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?|ausweis(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?|ausweisnr\.?|identitatskarte|perso ?(?:nr\.?|nummer)|id ?nummer|ausweis[\p{L}\p{N}_]{0,10}|personalausweis[\p{L}\p{N}_]{0,8})[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.it]
+regex = '''(?:carta d ?' ?identita|carta di identita|documento d ?' ?identita|c\.?i\.?|documento di identita|carta d ?' ?identita[\p{L}\p{N}_]{0,2}|numero (?:di |della )?carta d ?' ?identita)[\p{L}\p{N}_]{0,4}'''
+
+[NATIONAL_ID.pt]
+regex = '(?:c\.?p\.?f\.?|r\.?g\.?|cartao (?:de |do )?cidadao|cc|bilhete de identidade|b\.?i\.?|carteira de identidade|numero de identificacao civil|documento de identificacao|numero de identificacao (?:pessoal|civil)|cartao de identifica[\p{L}\p{N}_]{0,4}|cartao de identidade|documento de identidade|bilhete de identidade|numero do cartao (?:de |do )?cidadao|numero de identidade|(?:numero|n\.? ?[oº°]\.?) do bi)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.nl]
+regex = '(?:bsn|burger ?service ?nummer|identiteitskaart|identiteitsbewijs|id ?kaart|documentnummer|rijksregister ?nummer|onderwijsnummer|big ?(?:nummer|registratie)|id ?kaart ?nummer|identiteitskaart[\p{L}\p{N}_]{0,6})[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.sv]
+regex = '(?:person ?(?:nummer|nr\.?)(?:et|s)?|pers\. ?nr\.?|id ?kort|identitetskort)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.no]
+regex = '(?:f(?:o|oe)dsels ?(?:nummer|nr\.?)(?:et)?|personnr\.?|d ?nummer|fnr|nasjonalt? ?id[\p{L}\p{N}_]{0,3}|f\. ?nr\.?|f\. ?nummer)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.da]
+regex = '(?:cpr(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?|personnumre|sygesikringsnummer)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.fi]
+regex = '(?:henkilo ?tunnu[\p{L}\p{N}_]{0,6}|hetu[\p{L}\p{N}_]{0,3}|hlo ?tunnus[\p{L}\p{N}_]{0,3}|henkilo ?numero[\p{L}\p{N}_]{0,3}|henkilokortti[\p{L}\p{N}_]{0,3}|henkilotodistus[\p{L}\p{N}_]{0,8}|henkilokortti[\p{L}\p{N}_]{0,8}|sotu[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.cs]
+regex = '(?:rodne(?:ho)? cisl[oa]|r\.?c\.?|obcansk[\p{L}\p{N}_]{0,3} prukaz[\p{L}\p{N}_]{0,3}|cislo op|c\. ?op|op c\.|op cislo|obcansk[\p{L}\p{N}_]{0,3} prukaz[\p{L}\p{N}_]{0,3}|rodn[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|narodn[\p{L}\p{N}_]{0,3} identifikacn[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|rodne c\.|r\. ?c\.)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.hu]
+regex = '(?:szem\. ?ig\. ?sz(?:am[\p{L}\p{N}_]{0,2}|\.)|szemely(?:i ?szam|i ?igazolvany|igazolvany)[\p{L}\p{N}_]{0,6}|szemelyi[\p{L}\p{N}_]{0,2} (?:ig(?:azolvany)?[\p{L}\p{N}_]{0,2} )?szam[\p{L}\p{N}_]{0,2}|szemelyazonosito(?: ?jel| ?szam)?[\p{L}\p{N}_]{0,4}|szig(?: ?sz[\p{L}\p{N}_]{0,4})?|nemzeti azonosito[\p{L}\p{N}_]{0,4}|azonosito ?szam[\p{L}\p{N}_]{0,4}|szemelyazonosito igazolvany[\p{L}\p{N}_]{0,4}|szemelyi azonosito[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.tr]
+regex = '(?:t\.? ?c\.? ?kimlik[\p{L}\p{N}_]{0,4}(?: ?(?:no|numarasi|numara|numarasi))?|kimlik ?(?:no|numarasi|numara)[\p{L}\p{N}_]{0,4}|tckn|t\.? ?c\.? (?:no|numarasi)[\p{L}\p{N}_]{0,4}|nufus cuzdani[\p{L}\p{N}_]{0,4}|t\.c\.?|tc)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.ru]
+regex = '(?:удостоверени[\p{L}\p{N}_]{0,3} личности|серия и номер)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.be]
+regex = '(?:bis|numero bis|bis ?nummer)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.is]
+regex = '(?:kennitala[\p{L}\p{N}_]{0,2}|kt\.)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.lt]
+backtrack = '(?:a\. ?k\.(?! ?a\.)|asmens kod[\p{L}\p{N}_]{0,3}|asmens tapatyb[\p{L}\p{N}_]{0,3} (?:kortel[\p{L}\p{N}_]{0,3}|numer[\p{L}\p{N}_]{0,3}|dokument[\p{L}\p{N}_]{0,3})|tapatyb[\p{L}\p{N}_]{0,3} kortel[\p{L}\p{N}_]{0,3}|id kortel[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}|asmens dokument[\p{L}\p{N}_]{0,3}|asmens tapatyb[\p{L}\p{N}_]{0,3} kod[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+prefilter = '(?:a\. ?k\.|asmens kod[\p{L}\p{N}_]{0,3}|asmens tapatyb[\p{L}\p{N}_]{0,3} (?:kortel[\p{L}\p{N}_]{0,3}|numer[\p{L}\p{N}_]{0,3}|dokument[\p{L}\p{N}_]{0,3})|tapatyb[\p{L}\p{N}_]{0,3} kortel[\p{L}\p{N}_]{0,3}|id kortel[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}|asmens dokument[\p{L}\p{N}_]{0,3}|asmens tapatyb[\p{L}\p{N}_]{0,3} kod[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.lv]
+regex = '(?:p\. ?k\.|personas kod[\p{L}\p{N}_]{0,3}|identifikacijas (?:kart[\p{L}\p{N}_]{0,3}|dokument[\p{L}\p{N}_]{0,3})|personas aplieciba[\p{L}\p{N}_]{0,3}|e?id kart[\p{L}\p{N}_]{0,3}|personu apliecinos[\p{L}\p{N}_]{0,3} dokument[\p{L}\p{N}_]{0,3}|pers(?:onas)?\.? kods|personas kod[\p{L}\p{N}_]{0,2})[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.id]
+regex = '(?:nik|nomor induk kependudukan|ktp|no\.? ?ktp|nomor ktp)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.pk]
+regex = '(?:cnic|computeri[sz]ed national identity card(?: number| no)?)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.ms]
+regex = '(?:mykad|(?:nombor )?kad pengenalan)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.vi]
+regex = '(?:cccd|can cuoc cong dan|can cước cong dan|cmnd|chung minh nhan dan|chứng minh nhan dan)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.en_r2]
+regex = '(?:unique pupil number|virtual id(?: number| no)?|vid)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.uk]
+regex = '(?:id ?картк[\p{L}\p{N}_]{0,2}|унзр)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.he]
+regex = '''(?:תעודת ה?זהות|מספר ה?זיהוי|ת[".]ז\.?|מספר זהות|מס' זהות|מספר_זהות)[\p{L}\p{N}_]{0,4}'''
+
+[NATIONAL_ID.ar]
+regex = '(?:رقم الهوية|الهوية الوطنية|بطاقة الهوية|هوي[ةت]|الرقم الوطني|الرقم القومي|رقم قومي|الرقم المدني|الرقم_الوطني|رقم_الهوية|رقم وطني|السجل المدني|رقم السجل)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.hi]
+regex = '(?:आधार(?: संख्या| नंबर| कार्ड)?|मतदाता पहचान पत्र)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.ja]
+regex = '(?:マイナンバー|個人番号|住民票コード)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.ko]
+regex = '(?:주민 ?등록 ?번호|주민번호|신분증(?: ?번호)?|주민 번호)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.zh]
+regex = '(?:身份证|身分證|身份證|公民身份号码|統一證號|居留證號|证件号码?|證件號碼?)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.th]
+regex = '(?:บัตรประจำตัวประชาชน|บัตรประชาชน|เลขประจำตัวประชาชน|เลขบัตร)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.en]
+regex = '(?:aadh?aa?r(?: card| number| no)?|adhaar|nric|citizen id[\p{L}\p{N}_]*|resident registration(?: number| no)?|voter id|emirates id|tc kimlik[\p{L}\p{N}_]*|nid|nin|nationalid|pesel|teudat zehut|ine|clave de elector|id document|id doc(?:ument)?s?(?: (?:num(?:ber)?|no|nr|ref))?|doc(?:ument)? ?(?:num|number|no)|docnum|rrn|inn|snils|npi|national id(?:entification)? (?:number|no|card)|id card(?: number| no)?|ppsn?|personal public service(?: number| no)?|citizen(?:ship)? card(?: number| no)?)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.pl]
+backtrack = '(?:dowod[\p{L}\p{N}_]{0,3} osobist[\p{L}\p{N}_]{0,3}|dowod[\p{L}\p{N}_]{0,3} tozsamosci|numer[\p{L}\p{N}_]{0,3} ewidencyjn[\p{L}\p{N}_]{0,3}|pesel|(?:numer[\p{L}\p{N}_]{0,3}|nr\.?) dowodu(?! wplaty| zakupu| rejestracyjn| nadania| dostawy))[\p{L}\p{N}_]{0,4}'
+prefilter = '(?:dowod[\p{L}\p{N}_]{0,3} osobist[\p{L}\p{N}_]{0,3}|dowod[\p{L}\p{N}_]{0,3} tozsamosci|numer[\p{L}\p{N}_]{0,3} ewidencyjn[\p{L}\p{N}_]{0,3}|pesel|(?:numer[\p{L}\p{N}_]{0,3}|nr\.?) dowodu)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.hr]
+regex = '(?:osobn[\p{L}\p{N}_]{0,3} iskaznic[\p{L}\p{N}_]{0,3}|osobn[\p{L}\p{N}_]{0,3} (?:ispravu|isprav[\p{L}\p{N}_]{0,3})|licn[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3}|licn[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3}|jmbg|oi|maticn[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3}|identifikacijsk[\p{L}\p{N}_]{0,3} (?:isprav[\p{L}\p{N}_]{0,3}|dokument[\p{L}\p{N}_]{0,3})|jedinstven[\p{L}\p{N}_]{0,3} maticn[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3}|osobn[\p{L}\p{N}_]{0,3} identifikator[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.sr]
+regex = '(?:личн[\p{L}\p{N}_]{0,3} карт|личн[\p{L}\p{N}_]{0,3} број|јмбг|јединствен[\p{L}\p{N}_]{0,3} матичн[\p{L}\p{N}_]{0,3} број|матичн[\p{L}\p{N}_]{0,3} број|lk|id broj[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.sl]
+regex = '(?:osebn[\p{L}\p{N}_]{0,3} izkaznic[\p{L}\p{N}_]{0,3}|osebn[\p{L}\p{N}_]{0,3} dokument[\p{L}\p{N}_]{0,3}|emso|maticn[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3}|enotn[\p{L}\p{N}_]{0,3} maticn[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3}|osebn[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.sk]
+regex = '(?:obciansk[\p{L}\p{N}_]{0,3} preukaz[\p{L}\p{N}_]{0,3}|obcansk[\p{L}\p{N}_]{0,3} prukaz[\p{L}\p{N}_]{0,3}|rodn[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|id kart[\p{L}\p{N}_]{0,3}|cisl[\p{L}\p{N}_]{0,3}\.? (?:obcianskeho|obcanskeho) (?:preukazu|prukazu)|osobn[\p{L}\p{N}_]{0,3} doklad[\p{L}\p{N}_]{0,3}|doklad[\p{L}\p{N}_]{0,3} totoznosti|rodne c\.|r\. ?c\.)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.bg]
+regex = '(?:егн|единен граждански номер|личн[\p{L}\p{N}_]{0,3} (?:си )?карт|номер на лична карта|личен номер|лнч|национален идентификационен номер|документ за самоличност|л\. ?к\.|лк)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.el]
+backtrack = '(?:(?:αριθμ[\p{L}\p{N}_]{0,3} )?(?:δελτι[\p{L}\p{N}_]{0,3} )?ταυτοτητ[\p{L}\p{N}_]{0,3}(?! φυλου)|αστυνομικ[\p{L}\p{N}_]{0,3} ταυτοτητ[\p{L}\p{N}_]{0,3}|α\.δ\.τ\.?|αδτ|αριθμ[\p{L}\p{N}_]{0,3} ταυτοποιησ[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+prefilter = '(?:(?:αριθμ[\p{L}\p{N}_]{0,3} )?(?:δελτι[\p{L}\p{N}_]{0,3} )?ταυτοτητ[\p{L}\p{N}_]{0,3}|αστυνομικ[\p{L}\p{N}_]{0,3} ταυτοτητ[\p{L}\p{N}_]{0,3}|α\.δ\.τ\.?|αδτ|αριθμ[\p{L}\p{N}_]{0,3} ταυτοποιησ[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.et]
+regex = '(?:isikukood[\p{L}\p{N}_]{0,3}|isikutunnistus[\p{L}\p{N}_]{0,3}|isikut toendav[\p{L}\p{N}_]{0,3} dokument[\p{L}\p{N}_]{0,3}|id ?kaar[td][\p{L}\p{N}_]{0,6}|isikukaart[\p{L}\p{N}_]{0,3}|isikutuvastus[\p{L}\p{N}_]{0,3} numb[\p{L}\p{N}_]{0,4}|toendava dokumendi numb[\p{L}\p{N}_]{0,4}|isikukoodi?)[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.ro]
+backtrack = '(?:carte[\p{L}\p{N}_]{0,3} de identitate|cartii de identitate|buletin[\p{L}\p{N}_]{0,3} de identitate|act[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3} de identitate|buletin(?:ul|ului)?(?= seri[ae] )|document[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3} de identi(?:tate|ficare)|seri[ae] si (?:numar[\p{L}\p{N}_]{0,3}|nr\.?) (?:buletin[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}|cartii de identitate|actului de identitate|ci))[\p{L}\p{N}_]{0,4}'
+prefilter = '(?:carte[\p{L}\p{N}_]{0,3} de identitate|cartii de identitate|buletin[\p{L}\p{N}_]{0,3} de identitate|act[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3} de identitate|buletin(?:ul|ului)?|document[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3} de identi(?:tate|ficare)|seri[ae] si (?:numar[\p{L}\p{N}_]{0,3}|nr\.?) (?:buletin[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}|cartii de identitate|actului de identitate|ci))[\p{L}\p{N}_]{0,4}'
+
+[NATIONAL_ID.nordic]
+regex = '(?:id ?nummer[\p{L}\p{N}_]{0,3}|nationellt? id[\p{L}\p{N}_]{0,3}|nationalt id[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[IBAN.fr]
+regex = '(?:numero de compte|compte bancaire)[\p{L}\p{N}_]{0,4}'
+
+[IBAN.ja]
+regex = '口座番号[\p{L}\p{N}_]{0,4}'
+
+[IBAN.ko]
+regex = '계좌 ?번호[\p{L}\p{N}_]{0,4}'
+
+[IBAN.zh]
+regex = '(?:账号|帳號|帐号|账户|帳戶|银行账户|銀行帳戶)[\p{L}\p{N}_]{0,4}'
+
+[CARD.fr]
+regex = '(?:carte (?:bancaire|(?:de )?credit|de paiement|bleue)|numero de (?:la )?carte|cb)[\p{L}\p{N}_]{0,4}'
+
+[CARD.de]
+regex = '(?:kartennummer|kreditkarten?(?:nummer)?|ec ?karte|girocard|bank ?karte|debitkarte|kreditkarten[\p{L}\p{N}_]{0,8})[\p{L}\p{N}_]{0,4}'
+
+[CARD.it]
+regex = '(?:carta (?:di )?(?:credito|debito|pagamento)|numero (?:della |di )?carta|bancomat|carta prepagata|carta aziendale|carta di credito)[\p{L}\p{N}_]{0,4}'
+
+[CARD.pt]
+regex = '(?:cartao(?: de (?:credito|debito))?|cartoes(?: de)? (?:credito|debito)|numero do cartao)[\p{L}\p{N}_]{0,4}'
+
+[CARD.nl]
+regex = '(?:kaartnummer|creditcard(?:nummer)?|bankpas|pinpas|creditcard[\p{L}\p{N}_]{0,8}|betaalpas[\p{L}\p{N}_]{0,4}|betaalkaart[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+
+[CARD.sv]
+regex = '(?:kort ?(?:nummer|nr\.?|numre)(?:et|ne)?|kreditkort(?:et|snummer)?|betalkort(?:et)?|bankkort(?:et)?|dankort|visakort)[\p{L}\p{N}_]{0,4}'
+
+[CARD.fi]
+regex = '(?:kortti ?numero[\p{L}\p{N}_]{0,3}|kortin numero[\p{L}\p{N}_]{0,3}|luottokorti?n?[\p{L}\p{N}_]{0,4}|pankkikorti?n?[\p{L}\p{N}_]{0,4}|kortti[\p{L}\p{N}_]{0,4} numero[\p{L}\p{N}_]{0,3}|maksukortti[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+
+[CARD.cs]
+regex = '(?:cislo (?:platebni )?karty|platebni karta|kreditni karta|(?:kreditn|platebn|debetn)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3}|cisl[\p{L}\p{N}_]{0,3} (?:kreditni |platebni )?kart[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[CARD.hu]
+regex = '(?:kartyaszam[\p{L}\p{N}_]{0,4}|bankkartya[\p{L}\p{N}_]{0,4}|hitelkartya[\p{L}\p{N}_]{0,4}|fizetesi kartya[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+
+[CARD.tr]
+regex = '(?:kart ?(?:no|numarasi|numara)[\p{L}\p{N}_]{0,4}|kredi karti[\p{L}\p{N}_]{0,4}|banka karti[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+
+[CARD.ru]
+regex = '(?:номер карты|карт[аыу]|банковск[\p{L}\p{N}_]{0,3} карт[\p{L}\p{N}_]{0,2})[\p{L}\p{N}_]{0,4}'
+
+[CARD.he]
+regex = '(?:כרטיס אשראי|מספר כרטיס)[\p{L}\p{N}_]{0,4}'
+
+[CARD.ar]
+regex = '(?:بطاقة (?:ال)?ائتمان|البطاقة الائتمانية|رقم البطاقة)[\p{L}\p{N}_]{0,4}'
+
+[CARD.hi]
+regex = '(?:क्रेडिट कार्ड|डेबिट कार्ड)[\p{L}\p{N}_]{0,4}'
+
+[CARD.ja]
+regex = '(?:カード番号|クレジットカード)[\p{L}\p{N}_]{0,4}'
+
+[CARD.ko]
+regex = '(?:카드 ?번호|신용카드)[\p{L}\p{N}_]{0,4}'
+
+[CARD.zh]
+regex = '(?:卡号|卡號|信用卡|银行卡|銀行卡|借记卡|借記卡|储蓄卡|金融卡)[\p{L}\p{N}_]{0,4}'
+
+[CARD.th]
+regex = '(?:บัตรเครดิต|บัตรเดบิต)[\p{L}\p{N}_]{0,4}'
+
+[CARD.pl]
+regex = '(?:kart[\p{L}\p{N}_]{0,3} (?:kredytow|platnicz|debetow|bankow)[\p{L}\p{N}_]{0,3}|numer[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3}|kredytow[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[CARD.hr]
+regex = '(?:(?:kreditn|debitn|platn|bankovn)[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3}|broj[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3}|stevilk[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[CARD.sr]
+regex = '(?:(?:кредитн|дебитн|платн|банковн)[\p{L}\p{N}_]{0,3} картиц|број картиц)[\p{L}\p{N}_]{0,4}'
+
+[CARD.sk]
+regex = '(?:(?:kreditn|platobn|platebn|debetn|bankov)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3}|cisl[\p{L}\p{N}_]{0,3} (?:kreditnej |platobnej |platebni )?kart[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[CARD.bg]
+regex = '(?:(?:кредитн|дебитн|банков|платежн)[\p{L}\p{N}_]{0,3} карт|номер на карт)[\p{L}\p{N}_]{0,4}'
+
+[CARD.el]
+regex = '(?:(?:πιστωτικ|χρεωστικ|τραπεζικ|προπληρωμεν)[\p{L}\p{N}_]{0,3} καρτ[\p{L}\p{N}_]{0,3}|αριθμ[\p{L}\p{N}_]{0,3} (?:της )?(?:πιστωτικησ )?καρτ[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[CARD.lt]
+regex = '(?:(?:kredito|mokejimo|debeto|bankin[\p{L}\p{N}_]{0,3}) kortel[\p{L}\p{N}_]{0,3}|kortel[\p{L}\p{N}_]{0,3} numer[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[CARD.lv]
+regex = '(?:kreditkart[\p{L}\p{N}_]{0,3}|debetkart[\p{L}\p{N}_]{0,3}|maksajum[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3}|kartes numur[\p{L}\p{N}_]{0,3}|bankas kart[\p{L}\p{N}_]{0,3}|kredit[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[CARD.et]
+regex = '(?:krediitkaar[\p{L}\p{N}_]{0,5}|pangakaar[\p{L}\p{N}_]{0,5}|deebetkaar[\p{L}\p{N}_]{0,5}|maksekaar[\p{L}\p{N}_]{0,5}|kaardi (?:number|numb[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[CARD.ro]
+regex = '(?:card[\p{L}\p{N}_]{0,3} (?:de credit|de debit|bancar[\p{L}\p{N}_]{0,3})|card[\p{L}\p{N}_]{0,3} cu (?:numar[\p{L}\p{N}_]{0,3}|nr\.?)|numar[\p{L}\p{N}_]{0,3} (?:de )?card[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+
+[CARD.nordic]
+regex = '(?:kreditkort[\p{L}\p{N}_]{0,6}|betalingskort[\p{L}\p{N}_]{0,4}|kortnummer[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+
+[PHONE.fr]
+regex = '(?:telephone|portable|cellulaire|telecopieur|ligne (?:directe|principale)|sans frais)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.de]
+regex = '(?:telefon(?:nummer|nr\.?)?|handy(?:nummer|nr\.?)?|mobil(?:nummer|nr\.?|telefon)?|rufnummer|festnetz(?:nummer)?|durchwahl)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.it]
+regex = '(?:cellulare|recapito telefonico|numero verde)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.pt]
+regex = '(?:telefone|telemovel|tlm|ramal|linha (?:de apoio|verde|direta))[\p{L}\p{N}_]{0,4}'
+
+[PHONE.nl]
+regex = '(?:telefoon(?:nummer)?|mobiel(?:e)?(?: nummer)?|gsm)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.nordic]
+regex = '(?:mobilnr\.?|tfn|telefon(?:nummer|nr)?[\p{L}\p{N}_]{0,4}|mobil(?:nummer|nr|telefon)?[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+
+[PHONE.fi]
+regex = '(?:puhelin[\p{L}\p{N}_]{0,8}|matkapuhelin[\p{L}\p{N}_]{0,6}|puh\.?)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.cs]
+regex = '(?:telefon[\p{L}\p{N}_]{0,3}|mobil[\p{L}\p{N}_]{0,3}|(?:informacni |zakaznick[\p{L}\p{N}_]{0,3} )?link[ay])[\p{L}\p{N}_]{0,4}'
+
+[PHONE.hu]
+regex = '(?:telefon[\p{L}\p{N}_]{0,6}|mobil[\p{L}\p{N}_]{0,6})[\p{L}\p{N}_]{0,4}'
+
+[PHONE.tr]
+regex = '(?:telefon[\p{L}\p{N}_]{0,6}|cep telefon[\p{L}\p{N}_]{0,6}|gsm)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.ru]
+regex = '(?:телефон|тел\.?|мобильн[\p{L}\p{N}_]{0,3}|сотов[\p{L}\p{N}_]{0,3}|факс|доб\.)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.he]
+regex = '''(?:טלפון|טל['׳:]|נייד|פלאפון|פקס|שלוחה)[\p{L}\p{N}_]{0,4}'''
+
+[PHONE.ar]
+regex = '(?:هاتف|الهاتف|جوال|الجوال|موبايل|محمول|فاكس|تحويلة)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.hi]
+regex = '(?:फ़ोन|फोन|मोबाइल|दूरभाष)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.ja]
+regex = '(?:電話(?:番号)?|携帯(?:電話)?(?:番号)?|内線|直通|代表番号)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.ko]
+regex = '(?:전화(?: ?번호)?|휴대폰|핸드폰|연락처|휴대 ?전화|내선|직통|수신 ?번호|고객 ?센터|대표 ?번호|팩스|콜센터)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.zh]
+regex = '(?:电话(?:号码)?|電話(?:號碼)?|手机(?:号码?)?|手機(?:號碼)?|行动电话|行動電話|专线|專線|传真|傳真|座机|座機|总机|總機|直线|直線|直拨|直撥|热线|熱線|分机|分機)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.th]
+regex = '(?:โทรศัพท์(?:มือถือ)?|เบอร์(?:โทร(?:ศัพท์)?)?|มือถือ|โทร|แฟกซ์)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.lv]
+regex = '(?:talrun[\p{L}\p{N}_]{0,4}|talr\.)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.hr]
+regex = 'mobitel[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,4}'
+
+[PHONE.pl]
+regex = '(?:komork[\p{L}\p{N}_]{0,3}|tel\. kom\.?)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.el]
+regex = '(?:τηλεφων[\p{L}\p{N}_]{0,4}|κινητ(?:ο|ου)(?: τηλεφων[\p{L}\p{N}_]{0,3})?|τηλ\.?(?: επικοινωνιασ)?|κιν\.?)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.et]
+regex = '(?:mobiil[\p{L}\p{N}_]{0,4}|telefoninumb[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+
+[PHONE.is]
+regex = '(?:simi|farsimi|simanumer)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.mt]
+regex = '(?:mowbajl|numru tat-telefon)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.uk]
+regex = '(?:мобільн[\p{L}\p{N}_]{0,3}|моб\.)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.id]
+regex = '(?:telepon|ponsel|no\.? ?hp|nomor hp)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.vi]
+regex = '(?:di[eệ]n tho[aạ]i|sdt|s\.d\.t)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.tl]
+regex = '(?:telepono|numero ng telepono)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.ur]
+regex = '(?:فون|موبائل)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.bn]
+regex = '(?:ফোন|মোবাইল)[\p{L}\p{N}_]{0,4}'
+
+[PHONE.en]
+regex = '(?:direct (?:line|dial)|extension|hot ?line|help ?line|toll ?free|mob\.?|switchboard)[\p{L}\p{N}_]{0,4}'

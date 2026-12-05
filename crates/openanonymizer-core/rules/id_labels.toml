@@ -1,0 +1,73 @@
+# Document nouns and "ID number" labels that the cue table does not bind.
+
+[rule.code_segment]
+backtrack = '(?:\A|[\-./])[A-Za-z]{2,}(?:[\-./]|(?=\n?\z))'
+prefilter = '(?:\A|[\-./])[A-Za-z]{2,}(?:[\-./]|)'
+
+[rule.dateish]
+regex = '\d{4}[\-./]\d{1,2}[\-./]\d{1,2}|\d{1,2}[\-./]\d{1,2}[\-./]\d{2,4}|\d{1,2}:\d{2}|\d+\.\d+\.\d+(?:\.\d+)?'
+
+[rule.dgroups]
+regex = '\d{1,8}(?:[ \x{a0}]\d{1,6}){1,6}'
+followed_by = '(?:[^\p{Nd}]|\z)'
+
+[rule.doc]
+regex = '''(?:(?P<PASSPORT>passports?|reisepass[\p{L}\p{N}_]*|passeports?|pasaport[\p{L}\p{N}_]*|passaport[\p{L}\p{N}_]*|paspoort[\p{L}\p{N}_]*|passinumero[\p{L}\p{N}_]*|paszport[\p{L}\p{N}_]*|pasu|cestovn[\p{L}\p{N}_]* pas[\p{L}\p{N}_]*|putovnic[\p{L}\p{N}_]*|potn[\p{L}\p{N}_]* list[\p{L}\p{N}_]*|паспорт[\p{L}\p{N}_]*|пасош[\p{L}\p{N}_]*|διαβατηρι[\p{L}\p{N}_]*|utlevel[\p{L}\p{N}_]*|passnummer[\p{L}\p{N}_]*|pasnummer[\p{L}\p{N}_]*|passi ?numb[\p{L}\p{N}_]*|paso numer[\p{L}\p{N}_]*|pases numur[\p{L}\p{N}_]*|passport no)|(?P<NATIONAL_ID>personalausweis[\p{L}\p{N}_]*|ausweis[\p{L}\p{N}_]*|identitatskarte|carte d ?'? ?identite|carta d ?'? ?identita|carta di identita|documento d ?'? ?identita|documento de identidad|bilhete de identidade|cartao de cidadao|identiteitskaart[\p{L}\p{N}_]*|identiteitsbewijs[\p{L}\p{N}_]*|id kort[\p{L}\p{N}_]*|id kaart[\p{L}\p{N}_]*|id kaardi[\p{L}\p{N}_]*|henkilokortti[\p{L}\p{N}_]*|henkilotodistu[\p{L}\p{N}_]*|isikutunnistus[\p{L}\p{N}_]*|personas apliecib[\p{L}\p{N}_]*|personas kart[\p{L}\p{N}_]*|asmens tapatybes kortel[\p{L}\p{N}_]*|dowod[\p{L}\p{N}_]* osobist[\p{L}\p{N}_]*|obcansk[\p{L}\p{N}_]* prukaz[\p{L}\p{N}_]*|obciansk[\p{L}\p{N}_]* preukaz[\p{L}\p{N}_]*|osobn[\p{L}\p{N}_]* izkaznic[\p{L}\p{N}_]*|osobn[\p{L}\p{N}_]* iskaznic[\p{L}\p{N}_]*|licn[\p{L}\p{N}_]* kart[\p{L}\p{N}_]*|лична карта|личн[\p{L}\p{N}_]* карт[\p{L}\p{N}_]*|carte de identitate|buletin[\p{L}\p{N}_]* de identitate|szemelyi igazolvany[\p{L}\p{N}_]*|δελτι[\p{L}\p{N}_]* ταυτοτητας|ταυτοτητ[\p{L}\p{N}_]*|identity card|id card|identity document)|(?P<DRIVER_LICENSE>driv[\p{L}\p{N}_]* licen[cs]e[\p{L}\p{N}_]*|fuhrerschein[\p{L}\p{N}_]*|permis de conduire|permis[\p{L}\p{N}_]* de conducere|patente di guida|permesso di guida|licenza di guida|licencia de (?:conducir|conductor|conduccion|manejo)|carta de conducao|licenca de conducao|carne de conducir|rijbewijs[\p{L}\p{N}_]*|korkort[\p{L}\p{N}_]*|korekort[\p{L}\p{N}_]*|forerkort[\p{L}\p{N}_]*|ajokortti[\p{L}\p{N}_]*|ajokortin[\p{L}\p{N}_]*|juhiloa[\p{L}\p{N}_]*|juhiluba[\p{L}\p{N}_]*|vaditaja apliecib[\p{L}\p{N}_]*|vairuotojo pazymejim[\p{L}\p{N}_]*|prawo jazdy|prawa jazdy|ridicsk[\p{L}\p{N}_]* prukaz[\p{L}\p{N}_]*|vodicsk[\p{L}\p{N}_]* preukaz[\p{L}\p{N}_]*|vozack[\p{L}\p{N}_]* dozvol[\p{L}\p{N}_]*|voznisk[\p{L}\p{N}_]* dovoljenj[\p{L}\p{N}_]*|шофьорска книжка|возачк[\p{L}\p{N}_]* дозвол[\p{L}\p{N}_]*|jogositvany[\p{L}\p{N}_]*|αδεια οδηγησης|διπλωμα οδηγησης)|(?P<WEAK>pass|pas|pase|pases|paso|pasos|pasas|passi|pasa|pasi|passet|passen))'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[rule.gap]
+backtrack = ',?(?:[ \t]*(?:[:#=(\[]|n[°º]\.?|nr\.?|no\.?|num\.?|numbers?|nummer[\p{L}\p{N}_]*|numero[\p{L}\p{N}_]*|numer[\p{L}\p{N}_]*|numeris|numurs|numbri?|cisl[\p{L}\p{N}_]*|broj[\p{L}\p{N}_]*|stevilk[\p{L}\p{N}_]*|szam[\p{L}\p{N}_]*|номер[\p{L}\p{N}_]*|αριθμ[\p{L}\p{N}_]*|is|ist|est|es|er|ar|on|je|jest|este|e|are|of|my|your|the|del|de|di|da|do|du|des|della|van|von|der|with|mit|met|med|s|z|cu|con|avec|jonka|kurio|kura|ktery|ktory|whose|which|al|la|le|il|lo|el|o|a|following|folgende|suivant|lautet|-|–)(?![^[^\p{L}\p{N}_]\p{Nd}_]))*[ \t]*'
+prefilter = ',?(?:[ \t]*(?:[:#=(\[]|n[°º]\.?|nr\.?|no\.?|num\.?|numbers?|nummer[\p{L}\p{N}_]*|numero[\p{L}\p{N}_]*|numer[\p{L}\p{N}_]*|numeris|numurs|numbri?|cisl[\p{L}\p{N}_]*|broj[\p{L}\p{N}_]*|stevilk[\p{L}\p{N}_]*|szam[\p{L}\p{N}_]*|номер[\p{L}\p{N}_]*|αριθμ[\p{L}\p{N}_]*|is|ist|est|es|er|ar|on|je|jest|este|e|are|of|my|your|the|del|de|di|da|do|du|des|della|van|von|der|with|mit|met|med|s|z|cu|con|avec|jonka|kurio|kura|ktery|ktory|whose|which|al|la|le|il|lo|el|o|a|following|folgende|suivant|lautet|-|–))*[ \t]*'
+
+[rule.gen]
+regex = '(?:(?P<long>identity number|id (?:number|no\.?|nr\.?|num\.?)|personal id[\p{L}\p{N}_]*|id nummer[\p{L}\p{N}_]*|id numero[\p{L}\p{N}_]*|id kood[\p{L}\p{N}_]*|id numur[\p{L}\p{N}_]*|id numer[\p{L}\p{N}_]*|id cisl[\p{L}\p{N}_]*|cisl[\p{L}\p{N}_]* id|id stevilk[\p{L}\p{N}_]*|id broj[\p{L}\p{N}_]*|id номер[\p{L}\p{N}_]*|номер[\p{L}\p{N}_]* id|numar[\p{L}\p{N}_]* id|numer[\p{L}\p{N}_]* id|numero (?:de |di )?id|szemelyazonosito[\p{L}\p{N}_]*|αριθμος ταυτοτητας)|(?P<bare>id))'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[rule.hexonly]
+regex = '[0-9a-fA-F]{16,}'
+
+[rule.ipv4]
+regex = '(?:\d{1,3}\.){3}\d{1,3}'
+
+[rule.mark]
+backtrack = '[ \t]*(?:[:#=]|\(|\[|(?:is|ist|est|es|er|ar|on|je|jest|e|este|van|ειναι|е)(?![^[^\p{L}\p{N}_]\p{Nd}_])[ \t]*:?)'
+prefilter = '[ \t]*(?:[:#=]|\(|\[|(?:is|ist|est|es|er|ar|on|je|jest|e|este|van|ειναι|е)[ \t]*:?)'
+
+[rule.poss]
+regex = '(?:\A|[^\p{L}\p{N}_])(?:my|your|his|her|mijn|uw|zijn|haar|mein[\p{L}\p{N}_]*|ihr[\p{L}\p{N}_]*|sein[\p{L}\p{N}_]*|mon|ma|votre|ton|son|sa|mi|su|tu|mio|mia|meu|minha|seu|sua|min|mitt|din|ditt|hans|hennes|minun|sinun|moj[\p{L}\p{N}_]*|twoj[\p{L}\p{N}_]*|tvoj[\p{L}\p{N}_]*|mano|tavo|mans|tavs|minu|sinu|personal|personnel|persoonlijk[\p{L}\p{N}_]*|personlig[\p{L}\p{N}_]*|osobn[\p{L}\p{N}_]*|osobist[\p{L}\p{N}_]*|nacional|national[\p{L}\p{N}_]*|nazional[\p{L}\p{N}_]*|government|citizen)[ \t]*'
+followed_by = '\n?\z'
+
+[rule.ref]
+regex = '(?:orders?|invoices?|inv|reference|ref|refs|tickets?|tracking|track|sku|serial|s/n|sn|po|p\.o\.|purchase order|case|cases|booking|bookings|transaction|transactions|txn|tx|receipt|parcel|shipment|consignment|awb|container|batch|part ?(?:no|number|nr|#)|model|item|article|product|asin|ean|isbn|issn|upc|gtin|isin|version|build|commit|job|run|request|req|incident|chg|change|session|device|instance|account no|gl|cost centre|cost center|voucher|coupon|confirmation|pnr|flight|claim|policy|contract|patent|meter|customer|client|member|user|employee|staff|vendor|supplier|merchant|bestellung[\p{L}\p{N}_]*|bestell[\p{L}\p{N}_]*|auftrag[\p{L}\p{N}_]*|rechnung[\p{L}\p{N}_]*|sendung[\p{L}\p{N}_]*|artikel[\p{L}\p{N}_]*|kunden[\p{L}\p{N}_]*|vorgang[\p{L}\p{N}_]*|aktenzeichen|lieferschein[\p{L}\p{N}_]*|bestelling[\p{L}\p{N}_]*|factuur[\p{L}\p{N}_]*|zending[\p{L}\p{N}_]*|klantnummer[\p{L}\p{N}_]*|zaak[\p{L}\p{N}_]*|ordernummer[\p{L}\p{N}_]*|order[\p{L}\p{N}_]*|faktura[\p{L}\p{N}_]*|arende[\p{L}\p{N}_]*|kundnummer[\p{L}\p{N}_]*|ordre[\p{L}\p{N}_]*|forsendelse[\p{L}\p{N}_]*|sag|sagsnummer[\p{L}\p{N}_]*|tilaus[\p{L}\p{N}_]*|lasku[\p{L}\p{N}_]*|lahetys[\p{L}\p{N}_]*|asiakasnumero[\p{L}\p{N}_]*|tellimus[\p{L}\p{N}_]*|arve[\p{L}\p{N}_]*|saadetis[\p{L}\p{N}_]*|commande[\p{L}\p{N}_]*|facture[\p{L}\p{N}_]*|colis|suivi|dossier|pedido[\p{L}\p{N}_]*|factura[\p{L}\p{N}_]*|envio[\p{L}\p{N}_]*|seguimiento|expediente|localizador|ordine|fattura[\p{L}\p{N}_]*|spedizione[\p{L}\p{N}_]*|pratica|lotto|encomenda[\p{L}\p{N}_]*|fatura[\p{L}\p{N}_]*|protocolo|processo|comanda[\p{L}\p{N}_]*|factur[\p{L}\p{N}_]*|colet[\p{L}\p{N}_]*|zamowieni[\p{L}\p{N}_]*|faktur[\p{L}\p{N}_]*|przesylk[\p{L}\p{N}_]*|sprawa|sprawy|objednavk[\p{L}\p{N}_]*|zasilk[\p{L}\p{N}_]*|spis|spisov[\p{L}\p{N}_]* znack[\p{L}\p{N}_]*|narocil[\p{L}\p{N}_]*|racun[\p{L}\p{N}_]*|posiljk[\p{L}\p{N}_]*|narudzb[\p{L}\p{N}_]*|porudzbin[\p{L}\p{N}_]*|predmet|поръчк[\p{L}\p{N}_]*|фактур[\p{L}\p{N}_]*|пратк[\p{L}\p{N}_]*|rendeles[\p{L}\p{N}_]*|szamla[\p{L}\p{N}_]*|kuldemeny[\p{L}\p{N}_]*|ugyszam[\p{L}\p{N}_]*|παραγγελι[\p{L}\p{N}_]*|τιμολογι[\p{L}\p{N}_]*|αποστολ[\p{L}\p{N}_]*|uzsakym[\p{L}\p{N}_]*|saskait[\p{L}\p{N}_]*|siunt[\p{L}\p{N}_]*|pasutijum[\p{L}\p{N}_]*|rekin[\p{L}\p{N}_]*|sutijum[\p{L}\p{N}_]*)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[rule.token]
+backtrack = '[A-Za-z0-9](?:[A-Za-z0-9]|[\-./](?=[A-Za-z0-9])){5,23}(?![A-Za-z0-9])'
+prefilter = '[A-Za-z0-9](?:[A-Za-z0-9]|[\-./]){5,23}'
+
+[rule.tokens_before]
+regex = '(?:[^\s\x1c-\x1f]+[\s\x1c-\x1f]+){0,3}[^\s\x1c-\x1f]*'
+followed_by = '\n?\z'
+
+[rule.unit_after]
+regex = '[ \t]*(?:km|k[iIİı]lomet[\p{L}\p{N}_]*|k[iIİı]lom[\p{L}\p{N}_]*|met(?:er|re|ro|r[iIİı]|ry)s?[\p{L}\p{N}_]*|m|m[iIİı]les?|mal|t[iIİı]mes|x|uhr|h|hrs?|m[iIİı]n|m[iIİı]ns|people|personen|leute|personnes|personas|persone|pessoas|ludz[iIİı]|osob[\p{L}\p{N}_]*|stops?|blocks?|floors?|stock[\p{L}\p{N}_]*|etage[\p{L}\p{N}_]*|°|%|cm|mm|kg|g|l|ml|euros?|eur|€|\$|£|usd|gbp|chf|pln|czk|huf|sek|dkk|nok|ron|bgn)'
+ignore_case = true
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[rule.weak_block]
+regex = '(?:boarding|bus|day|season|ski|access|backstage|press|guest|visitor|hall|parking|weekly|monthly|annual|museum|rail|train|metro|gym|free|travel|transit|festival|vip|event|weekend|dags|tages|wochen|jahres|monats|zeit|bord|board|embarque|imbarco|instap|bording)[ \t]*'
+followed_by = '\n?\z'
+
+[rule.weak_mark]
+regex = '[ \t]*(?:[:#(\[]|n[°º]\.?|nr\.?|no\.?|(?:s |z |with )?(?:numbers?|nummer[\p{L}\p{N}_]*|numero|numer[\p{L}\p{N}_]*|cisl[\p{L}\p{N}_]*|broj[\p{L}\p{N}_]*))'

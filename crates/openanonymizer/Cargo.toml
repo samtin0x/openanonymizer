@@ -1,0 +1,26 @@
+[package]
+name = "openanonymizer"
+description = "Rules-first PII detection and redaction with deterministic placeholders"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+default = ["parallel"]
+# Batch APIs on all cores (rayon). Disable for wasm32 or single-threaded embedders.
+parallel = ["openanonymizer-core/parallel"]
+# A `tracing` span per pipeline stage (see the `observe` module of the core); off by default.
+tracing = ["openanonymizer-core/tracing"]
+
+[dependencies]
+openanonymizer-core = { workspace = true }
+
+[lints]
+workspace = true

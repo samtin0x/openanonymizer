@@ -1,0 +1,653 @@
+# People's names (PERSON): the label families of name and role fields, the vocabulary of letters and chats, and the
+# vetoes. Real-world form, letter and record conventions in the supported languages; no evaluation text. Terms are
+# matched folded (lower case, no accents); `term*` is a stem, `=term` a whole label.
+
+# Letters in scripts without spaces: a name before an honorific suffix (山田様, 김민수님께, 王先生), after 尊敬的 / 亲爱的,
+# and before a closing suffix (김민수 드림, 山田より).
+[rule.salutation_cjk]
+regex = '''\s*(?:尊敬的|亲爱的|敬愛する)?\s*(?P<n>[\x{3400}-\x{9FFF}\x{3040}-\x{30FF}\x{AC00}-\x{D7AF}]{2,5})\s?(?:様|さま|さん|殿|님께|님|씨|先生|女士|小姐)\s*(?:[,，、:：!！]|$)'''
+
+[rule.salutation_zh]
+regex = '''\s*(?:尊敬的|亲爱的)\s*(?P<n>[\x{3400}-\x{9FFF}]{2,4})\s*(?:[：:,，]|$)'''
+
+[rule.salutation_zh_title]
+regex = '''\s*(?:尊敬的|亲爱的)\s*(?P<n>[\x{3400}-\x{9FFF}]{1,3}(?:先生|女士|小姐|老师|医生))\s*(?:[：:,，!！]|$)'''
+
+[rule.closing_cjk]
+regex = '''(?P<n>[\x{3400}-\x{9FFF}\x{3040}-\x{30FF}\x{AC00}-\x{D7AF}]{2,5})\s?(?:드림|올림|배상|より|敬上|拝)\s*[.。]?\s*$'''
+
+# Chat speakers: "[10:02] Anna Berg: ...", "10:02 - Anna: ...", "Anna (09:14): ...", "<anna> ...", and a speaker line
+# of an export ("Anna Berg  10:02 AM") whose message follows on the next lines. Matched at a line start, up to its
+# end.
+[rule.speaker]
+regex = '''\s*(?P<ts>\[[^\]\n]{1,30}\]\s*|\(?\d{1,2}[:.]\d{2}(?::\d{2})?\s*(?:[ap]\.?m\.?)?\)?\s*[-–]?\s*)?(?P<n>[^\s:\[\]()<>][^:\n\[\]()<>]{0,40}?)\s*(?:\((?P<ts2>[^)\n]{0,30}?\d{1,2}[:.]\d{2}[^)\n]{0,10})\)|\([^)\n]{0,20}\))?\s*[:：]\s+\S'''
+
+[rule.speaker_irc]
+regex = '''\s*(?P<ts>\[[^\]\n]{1,30}\]\s*|\(?\d{1,2}[:.]\d{2}(?::\d{2})?\)?\s*)?<(?P<n>[^<>\n]{2,30})>\s+\S'''
+
+[rule.speaker_header]
+regex = '''(?P<n>\S[^\n]{0,30}?)\s+[-–—·]?\s*\d{1,2}[:.]\d{2}(?:\s*[ap]\.?m\.?)?\s*$'''
+ignore_case = true
+
+# A line that may open a transcript turn: an optional timestamp, a short label, an optional parenthesis, a colon and
+# the rest of the line.
+[rule.dialogue_line]
+regex = '''\s*(?:\[[^\]\n]{1,30}\]\s*|\(?\d{1,2}[:.]\d{2}(?::\d{2})?\)?\s*[-–]?\s*)?(?P<l>[^\s:：\[\]()][^:：\n\[\]()]{0,30}?)\s*(?:\([^)\n]{0,30}\))?\s*[:：]\s*(?P<v>\S.*)$'''
+
+[words]
+greetings = [
+    'afternoon', 'ahoj', 'basta', 'benvolguda', 'benvolgut', 'beste', 'boa', 'bok', 'bom', 'bon', 'bonjour',
+    'bonsoir', 'brangi', 'brangus', 'buenas', 'buenos', 'buna', 'buonasera', 'buongiorno', 'cara', 'caro', 'cher',
+    'chere', 'chers', 'ciao', 'cien.', 'cienijama', 'cienijamais', 'coucou', 'czesc', 'darga', 'dargais', 'dear',
+    'degerli', 'den', 'dia', 'dias', 'diena', 'dobar', 'dobry', 'draga', 'dragi', 'droga', 'drogi', 'dzien',
+    'egregia', 'egregio', 'estimada', 'estimado', 'estimados', 'estimat', 'evening', 'exma', 'exma.', 'exmo', 'exmo.',
+    'geachte', 'geehrte', 'geehrter', 'geehrtes', 'gentile', 'gentili', 'gerb.', 'gerbiama', 'gerbiamas',
+    'gerbiamoji', 'goddag', 'good', 'greetings', 'gruss', 'guten', 'hae', 'halla', 'hallaj', 'hallo', 'hea', 'hei',
+    'hej', 'hejsan', 'hello', 'hey', 'hi', 'hiya', 'hoi', 'hola', 'hyva', 'jo', 'kaera', 'kaere', 'kaeri', 'kallis',
+    'kara', 'kare', 'kedves', 'kjaere', 'laba', 'labas', 'labdien', 'liebe', 'lieber', 'liebes', 'lieve',
+    'lugupeetud', 'merhaba', 'miela', 'mielas', 'mila', 'milais', 'mily', 'moi', 'moin', 'morning', 'napot', 'oi',
+    'ola', 'postovana', 'postovani', 'pozdravljeni', 'prezada', 'prezado', 'querida', 'querido', 'sael', 'saell',
+    'salut', 'salve', 'sayin', 'sehr', 'selam', 'servus', 'sevgili', 'spostovana', 'spostovani', 'stimata', 'stimate',
+    'sveika', 'sveiki', 'sveiks', 'szanowna', 'szanowni', 'szanowny', 'szia', 'sziasztok', 'tag', 'tarde', 'tardes',
+    'tere', 'terve', 'tisztelt', 'vazena', 'vazeni', 'vazeny', 'witaj', 'witam', 'zdravim', 'zdravo', 'ziua',
+    'zivijo', 'αγαπητε', 'αγαπητη', 'αγαπητοι', 'αξιοτιμε', 'αξιοτιμη', 'αξιοτιμοι', 'γεια', 'καλημερα', 'σου',
+    'вітаю', 'ден', 'день', 'добрий', 'добър', 'дорога', 'дорогий', 'здравей', 'здравейте', 'привіт', 'скъпа',
+    'скъпи', 'уважаема', 'уважаеми', 'шановна', 'шановний', 'шановні', 'היי', 'יקר', 'יקרה', 'לכבוד', 'שלום', 'أهلا',
+    'أهلاً', 'حضرة', 'عزيزتي', 'عزيزي', 'مرحبا', 'مرحباً', 'आदरणीय', 'नमस्कार', 'नमस्ते', 'प्रिय', 'สวัสดี', 'เรียน'
+]
+greeting_times = [
+    'abend', 'aksamlar', 'akşamlar', 'avond', 'dag', 'dan', 'den', 'dia', 'dias', 'diena', 'dobry', 'dzien', 'estet',
+    'giorno', 'gunaydin', 'günaydın', 'hommikust', 'huomenta', 'iltaa', 'iyi', 'jutro', 'kvall', 'kväll', 'middag',
+    'morgen', 'morgon', 'nacht', 'napot', 'noches', 'noite', 'odpoledne', 'paeva', 'paivaa', 'päeva', 'päivää',
+    'rano', 'rits', 'rytas', 'ráno', 'rīts', 'sabah', 'seara', 'sera', 'tarde', 'tardes', 'utro', 'vakaras', 'vakars',
+    'vecer', 'vecher', 'večer', 'wieczor', 'õhtust', 'καλημερα', 'καλησπερα', 'вечер', 'вечір', 'ден', 'день',
+    'добрий', 'ранок', 'утро', 'בוקר', 'ערב', 'רב', 'صباح', 'مساء', 'शाम', 'सुबह', 'สวัสดีตอนเช้า', 'おはようございます',
+    'こんにちは', 'こんばんは', '下午好', '早上好', '晚上好'
+]
+honorifics = [
+    'arch.', 'asszony', 'avv.', 'bay', 'bayan', 'bc.', 'dhr.', 'dipl.-ing.', 'dl.', 'dna.', 'doamna', 'doc.',
+    'domnul', 'don', 'dona', 'dott.', 'dott.ssa', 'dr', 'dr.', 'drs.', 'fr.', 'frau', 'fru', 'g.', 'ga.', 'gospa',
+    'gospod', 'gospodin', 'gospodja', 'gospođa', 'harra', 'herr', 'herra', 'hr', 'hr.', 'ing.', 'ir.', 'judr.',
+    'kundze', 'kungs', 'lic.', 'm.', 'madam', 'madame', 'mag.', 'maitre', 'me', 'meneer', 'mevr.', 'mevrouw', 'mgr.',
+    'miss', 'mlle', 'mlle.', 'mme', 'mme.', 'monsieur', 'mr', 'mr.', 'mrs', 'mrs.', 'ms', 'ms.', 'mudr.', 'mx',
+    'neiti', 'pan', 'panem', 'pani', 'pania', 'panu', 'phdr.', 'ponas', 'ponia', 'prof', 'prof.', 'proua', 'rndr.',
+    'rouva', 'senor', 'senora', 'sig', 'sig.', 'sig.ra', 'signor', 'signora', 'sir', 'sr', 'sr.', 'sra', 'sra.',
+    'srta', 'srta.', 'ur', 'δρ', 'δρ.', 'κ.', 'κα', 'κος', 'κυρια', 'κυριε', 'κυριος', 'г-жа', 'г-н', 'господин',
+    'госпожа', 'д-р', 'пан', 'пані', "גב'", 'גברת', 'ד"ר', 'מר', 'الأستاذ', 'الأستاذة', 'الدكتور', 'الدكتورة',
+    'السيد', 'السيدة', 'डॉ.', 'श्री', 'श्रीमती', 'सुश्री', 'คุณ', 'นาง', 'นางสาว', 'นาย', 'med.', 'dent.', 'vet.',
+    'phil.', 'rer.', 'nat.', 'jur.', 'habil.', 'univ.'
+]
+addressees = [
+    'administrator', 'all', 'alle', 'allemaal', 'applicant', 'arkadaslar', 'asiakas', 'asiakkaat', 'authority',
+    'autoridad', 'autorita', 'autorite', 'baskan', 'baskanim', 'behorde', 'beyler', 'candidate', 'capo', 'chef',
+    'chefe', 'client', 'cliente', 'clientes', 'clienti', 'clients', 'colegas', 'colegi', 'colleague', 'colleagues',
+    "collega's", 'colleghi', 'collegues', 'community', 'comrades', 'customer', 'customers', 'damen', 'damer', 'dean',
+    'dekan', 'directeur', 'director', 'directora', 'directrice', 'direktor', 'direktorin', 'editor', 'efendiler',
+    'efendim', 'eltern', 'everybody', 'everyone', 'folks', 'friend', 'friends', 'gerente', 'geschaftsfuhrer',
+    'geschaftsfuhrerin', 'guest', 'guests', 'guys', 'hanimlar', 'hatosag', 'heren', 'herkes', 'herren', 'herrer',
+    'hiring', 'igazgato', 'igazgatono', 'ilgili', 'instantie', 'jefa', 'jefe', 'johtaja', 'juhataja', 'kaikki',
+    'kamraten', 'kierownik', 'klant', 'klanten', 'klienci', 'klient', 'klienti', 'koik', 'koledzy', 'kolegas',
+    'kolege', 'kolegos', 'kolegove', 'kolleegid', 'kolleg*innen', 'kollegaer', 'kollegak', 'kollegat', 'kollege',
+    'kollegen', 'kolleger', 'kollegin', 'kolleginnen', 'kollegor', 'kunde', 'kunden', 'kunder', 'kundin', 'leiter',
+    'leiterin', 'madam', 'madame', 'madams', 'manager', 'managerin', 'member', 'members', 'meslektaslar', 'mindenki',
+    'mitglieder', 'mudur', 'mudurum', 'musteri', 'musterilerimiz', 'musterimiz', 'neighbor', 'neighbors', 'neighbour',
+    'neighbours', 'pani', 'panie', 'panstwo', 'parent', 'parents', 'partner', 'partners', 'patient', 'patients',
+    'państwo', 'predseda', 'predsjednik', 'president', 'presidente', 'prezes', 'reader', 'readers', 'recruiter',
+    'recruiting', 'recruitment', 'rector', 'redakteur', 'reditel', 'reditelka', 'rektor', 'responsabile',
+    'responsable', 'riaditel', 'riaditelka', 'sayin', 'senhor', 'senhora', 'senhoras', 'senhores', 'senor', 'senora',
+    'senores', 'señores', 'signori', 'sir', 'sir/madam', 'sirs', 'sodelavci', 'sorumlu', 'staff', 'student',
+    'students', 'subscriber', 'subscribers', 'svi', 'team', 'there', 'todas', 'todos', 'toti', 'tous', 'toutes',
+    'tutte', 'tutti', 'ugyfel', 'ugyfeleink', 'ugyfelszolgalat', 'user', 'users', 'vaditajs', 'vadovas', 'vedouci',
+    'visi', 'visitor', 'visitors', 'vsi', 'vsichni', 'webmaster', 'world', 'wszyscy', 'yetkili', 'ředitel', 'κυριοι',
+    'πελατες', 'πελατη', 'συναδελφοι', 'όλοι', 'всички', 'всім', 'господа', 'господине', 'директор', 'директоре',
+    'клиент', 'клиенти', 'клієнт', 'клієнти', 'колеги', 'коллеги', 'управител', 'управителю', 'כולם', 'לקוח',
+    'לקוחות', 'עמיתים', 'الجميع', 'الزملاء', 'عملاء', 'عميل', 'अधिकारी', 'ग्राहक', 'महोदय', 'महोदया', 'श्रीमान',
+    'सभी', 'साथियों', 'ลูกค้า', 'お客様', '主任', '会長', '先生方', '各位', '同事', '同学', '客户', '局長', '御中', '所長', '担当', '担当者', '校長',
+    '用户', '皆さん', '皆様', '社長', '经理', '署長', '老师', '課長', '部長', '院長', '领导', '고객', '고객님', '귀하', '담당자', '부장', '사장', '여러분',
+    '원장', '팀장', 'mum', 'mom', 'mommy', 'mummy', 'dad', 'daddy', 'mother', 'father', 'mama', 'papa', 'mutti', 'vati',
+    'maman', 'papá', 'mamá', 'mamma', 'babbo'
+]
+possessives = [
+    'your', 'our', 'their', 'ihr', 'ihre', 'ihren', 'unser', 'unsere', 'votre', 'vos', 'notre', 'nos', 'su', 'sus',
+    'nuestro', 'nuestra', 'vuestro', 'vuestra', 'seu', 'sua', 'vosso', 'vossa', 'nosso', 'nossa', 'il', 'vostro',
+    'la', 'vostra', 'nostro', 'nostra', 'uw', 'jullie', 'ons', 'onze', 'din', 'ditt', 'dine', 'er', 'vores', 'deres',
+    'jeres', 'ert', 'era', 'vår', 'vart', 'vårt', 'teie', 'meie', 'jūsu', 'musu', 'jūsų', 'mūsų', 'wasz', 'wasza',
+    'nasz', 'nasza', 'váš', 'vaše', 'náš', 'naše', 'vaš', 'vaša', 'naš', 'naša', 'az', 'önök', 'vostru', 'vostră',
+    'nostru', 'nostră', 'вашият', 'вашата', 'нашият', 'ваш', 'ваша', 'наш', 'наша', 'σας', 'μας', 'sizin', 'bizim'
+]
+closings = [
+    'regards', 'best regards', 'kind regards', 'warm regards', 'warmest regards', 'best wishes', 'best', 'thanks',
+    'many thanks', 'thank you', 'cheers', 'sincerely', 'yours sincerely', 'sincerely yours', 'yours faithfully',
+    'yours truly', 'yours', 'all the best', 'respectfully', 'br', 'mit freundlichen grüßen',
+    'mit freundlichen grüssen', 'freundliche grüße', 'viele grüße', 'beste grüße', 'liebe grüße', 'herzliche grüße',
+    'lg', 'vg', 'mfg', 'gruß', 'grüße', 'danke', 'vielen dank', 'cordialement', 'bien à vous', 'bien cordialement',
+    'salutations', 'sincères salutations', 'amicalement', 'merci', 'bises', 'saludos', 'atentamente', 'un saludo',
+    'un abrazo', 'gracias', 'cordialmente', 'saludos cordiales', 'atenciosamente', 'cumprimentos',
+    'com os melhores cumprimentos', 'melhores cumprimentos', 'abraço', 'abraços', 'obrigado', 'obrigada', 'beijinhos',
+    'beijos', 'cordiali saluti', 'distinti saluti', 'saluti', 'grazie', 'un saluto', 'un abbraccio',
+    'met vriendelijke groet', 'vriendelijke groet', 'met vriendelijke groeten', 'groet', 'groeten',
+    'hartelijke groet', 'mvg', 'venlig hilsen', 'med venlig hilsen', 'hilsen', 'mvh', 'med vennlig hilsen',
+    'vennlig hilsen', 'med vänliga hälsningar', 'vänliga hälsningar', 'hälsningar', 'tack', 'takk', 'tak',
+    'ystävällisin terveisin', 'terveisin', 'kiitos', 'lugupidamisega', 'parimate soovidega', 'tervitades',
+    'tervitustega', 'aitäh', 'ar cieņu', 'ar labākajiem vēlējumiem', 'paldies', 'sveicieni', 'pagarbiai',
+    'su pagarba', 'linkėjimai', 'ačiū', 'z poważaniem', 'pozdrawiam', 'serdecznie pozdrawiam', 'dziękuję',
+    'pozdrowienia', 's pozdravem', 'děkuji', 's pozdravom', 's úctou', 'ďakujem', 'lep pozdrav', 'lp',
+    's spoštovanjem', 'hvala', 'srdačan pozdrav', 's poštovanjem', 'lijep pozdrav', 'pozdrav', 'pozdravi',
+    'üdvözlettel', 'tisztelettel', 'köszönettel', 'üdv', 'köszönöm', 'cu stimă', 'cu stima', 'cu respect',
+    'toate cele bune', 'mulțumesc', 'multumesc', 'с уважение', 'поздрави', 'благодаря', 'з повагою', 'дякую',
+    'με εκτίμηση', 'με φιλικούς χαιρετισμούς', 'ευχαριστώ', 'φιλικά', 'saygılarımla', 'saygılarımızla',
+    'iyi çalışmalar', 'teşekkürler', 'sevgiler', 'teşekkür ederim', 'مع التحية', 'مع خالص التحية', 'تحياتي', 'شكراً',
+    'شكرا', 'مع الشكر', 'مع أطيب التحيات', 'בברכה', 'תודה', 'בכבוד רב', 'סادر', 'सादर', 'धन्यवाद', 'भवदीय', 'भवदीया',
+    'ขอแสดงความนับถือ', 'ขอบคุณ', 'ด้วยความเคารพ', 'ขอบคุณครับ', 'ขอบคุณค่ะ', '敬具', 'よろしくお願いいたします', 'よろしくお願いします',
+    '감사합니다', '고맙습니다', '此致敬礼', '此致', '敬礼', '谢谢', '祝好', '顺祝商祺', 'kveðja', 'bestu kveðjur', 'með kveðju', 'kær kveðja',
+    'atentament', 'salutacions', 'cordialment', 'gràcies'
+]
+particles = [
+    'abu', 'af', 'al', 'av', 'bat', 'ben', 'bin', 'binti', 'da', 'das', 'de', 'del', 'della', 'den', 'der', 'di',
+    'do', 'dos', 'du', 'e', 'el', 'ibn', 'la', 'le', 'mac', 'op', 'ten', 'ter', 'van', 'von', 'y', 'zu'
+]
+job_words = [
+    'accountant', 'administrator', 'adviser', 'advisor', 'agent', 'analyst', 'asesor', 'asesora', 'asiantuntija',
+    'assessor', 'assessora', 'assistant', 'attorney', 'beauftragte', 'beauftragter', 'berater', 'beraterin',
+    'chairman', 'chairperson', 'chairwoman', 'chief', 'clerk', 'conseiller', 'conseillere', 'consulente',
+    'consultant', 'coordinator', 'counsellor', 'counselor', 'directeur', 'director', 'directora', 'directrice',
+    'diretor', 'diretora', 'direttore', 'direttrice', 'dispatcher', 'engineer', 'executive', 'geneticist',
+    'gestionnaire', 'gestor', 'gestora', 'handlaggare', 'head', 'inspector', 'konsulent', 'lawyer', 'lead', 'leiter',
+    'leiterin', 'manager', 'neuvoja', 'nurse', 'officer', 'operator', 'pharmacist', 'physician', 'president',
+    'psychologist', 'radgiver', 'radgiveren', 'receptionist', 'referent', 'referente', 'referentin', 'registrar',
+    'representative', 'responsable', 'rådgiver', 'sachbearbeiter', 'sachbearbeiterin', 'sagsbehandler',
+    'saksbehandler', 'secretary', 'specialist', 'supervisor', 'surgeon', 'teacher', 'technician', 'therapist',
+    'treasurer'
+]
+event_nouns = [
+    'championship', 'conference', 'congress', 'cup', 'expo', 'fair', 'festival', 'festivalen', 'festivali',
+    'festiwal', 'fesztivál', 'forum', 'marathon', 'parade', 'pride', 'summit', 'tournament', 'φεστιβαλ', 'фестивал',
+    'фестиваль'
+]
+org_nouns = [
+    'accounts', 'admin', 'administrator', 'agency', 'agentur', 'airlines', 'airways', 'amt', 'apotheke', 'asociacion',
+    'assicurazioni', 'associacao', 'associates', 'association', 'associazione', 'assurances', 'bank', 'behorde',
+    'billing', 'cafe', 'cargo', 'center', 'centre', 'clinic', 'club', 'college', 'consulting', 'correios', 'correos',
+    'council', 'customer', 'customers', 'department', 'desk', 'express', 'fondazione', 'foundation', 'fundacao',
+    'fundacion', 'gemeinde', 'group', 'gruppe', 'helpdesk', 'holding', 'holdings', 'hospital', 'hotel', 'info',
+    'institute', 'insurance', 'kanzlei', 'kargo', 'klinik', 'krankenhaus', 'kurier', 'labs', 'logistics', 'logistik',
+    'marketing', 'media', 'ministere', 'ministerio', 'ministero', 'ministry', 'newsletter', 'no-reply', 'noreply',
+    'office', 'partners', 'pharmacy', 'poczta', 'posta', 'poste', 'praxis', 'restaurant', 'sales', 'school',
+    'seguros', 'service', 'services', 'servicio', 'servico', 'servizio', 'shop', 'society', 'software', 'solutions',
+    'spedition', 'stadtwerke', 'stiftung', 'store', 'support', 'systems', 'team', 'technologies', 'technology',
+    'transport', 'universidad', 'universita', 'universite', 'universiteit', 'university', 'verein', 'versicherung',
+    'vertrieb', 'verkauf', 'einkauf', 'buchhaltung', 'personalwesen', 'kundendienst', 'kundenservice', 'versand',
+    'technik', 'entwicklung', 'geschaftsfuhrung', 'geschäftsführung', 'sekretariat', 'verwaltung', 'finanzen',
+    'controlling', 'recht', 'rechtsabteilung', 'it-abteilung', 'monitoring', 'operations', 'ops', 'devops',
+    'infrastructure', 'platform', 'engineering', 'finance', 'legal', 'procurement', 'payroll', 'security',
+    'compliance', 'recruitment', 'recruiting', 'hr', 'accounting', 'purchasing', 'servicedesk', 'frontdesk',
+    'reception', 'ventas', 'compras', 'contabilidad', 'administración', 'administracion', 'recursos', 'facturación',
+    'facturacion', 'atención', 'atencion', 'ventes', 'achats', 'comptabilité', 'comptabilite', 'juridique',
+    'facturation', 'accueil', 'vendite', 'acquisti', 'contabilità', 'contabilita', 'amministrazione', 'segreteria',
+    'verkoop', 'inkoop', 'boekhouding', 'administratie', 'klantenservice', 'salg', 'indkob', 'indkøb', 'regnskab',
+    'kundeservice', 'försäljning', 'forsaljning', 'inköp', 'inkop', 'ekonomi', 'kundtjänst', 'kundtjanst', 'myynti',
+    'hankinta', 'talous', 'asiakaspalvelu', 'sprzedaż', 'sprzedaz', 'zakupy', 'księgowość', 'ksiegowosc', 'kadry',
+    'prodej', 'nákup', 'nakup', 'účtárna', 'uctarna', 'értékesítés', 'ertekesites', 'beszerzés', 'beszerzes',
+    'könyvelés', 'konyveles', 'vânzări', 'vanzari', 'achiziții', 'achizitii', 'contabilitate', 'продажби',
+    'счетоводство', 'продажі', 'бухгалтерія', 'продажи', 'бухгалтерия', 'πωλήσεις', 'πωλησεις', 'λογιστήριο',
+    'λογιστηριο', 'satış', 'satis', 'muhasebe', 'cabinet', 'redaktion', 'editorial', 'acquisition', 'resources',
+    'relations', 'communications', 'affairs', 'gemeente', 'kommune', 'kommun', 'municipio', 'municipalidad', 'comune',
+    'ayuntamiento', 'mairie', 'commune', 'municipality', 'kunta', 'vald', 'savivaldybe', 'savivaldybė', 'pasvaldiba',
+    'gmina', 'obec', 'obcina', 'občina', 'opcina', 'općina', 'onkormanyzat', 'önkormányzat', 'primaria', 'primăria',
+    'obshtina', 'община', 'громада', 'δημος', 'δήμος', 'belediye'
+]
+org_stems = [
+    'avdeling', 'afdeling', 'abteilung', 'deild', 'osasto', 'osakond', 'nodala', 'skyrius', 'dzial', 'oddeleni',
+    'oddelenie', 'oddelek', 'odjel', 'osztaly', 'departament', 'department', 'departamento', 'dipartimento',
+    'departement', 'отдел', 'відділ', 'τμημα', 'departman', 'kontor', 'buro', 'office', 'oficina', 'ufficio',
+    'bureau', 'kancelaria', 'kancelar', 'sekretariat', 'secretaria', 'secretariat', 'segreteria', 'administra',
+    'direccio', 'direction', 'direzione', 'equipe', 'equipo', 'squadra', 'service', 'servicio', 'servizio', 'servico',
+    'kundeservice', 'kundenservice', 'kundtjanst', 'asiakaspalvelu', 'klienditeenindus', 'obsluga', 'reception',
+    'rezeption', 'recepcion', 'support', 'helpdesk', 'redaktion', 'redaction', 'redaccion', 'redazione', 'management',
+    'geschaftsleitung', 'leitung', 'vorstand', 'board', 'committee', 'komitee', 'comite', 'comitato', 'bestyrelse',
+    'styrelse', 'hallitus', 'juhatus', 'zarzad', 'vybor', 'vezetoseg', 'consiliu', 'съвет', 'рада', 'διοικηση',
+    'yonetim', 'kurul', 'إدارة', 'הנהלה', 'प्रबंधन', 'ฝ่าย', 'γραφειο', 'εξυπηρετηση', 'πελατων', 'hatosag',
+    'szolgalat', 'ugyfelszolg', 'kassen', 'lanekass', 'atendimento', 'kundesenter', 'υπηρεσια', 'λογιστηριο',
+    'mannaud', 'heilsugaesl', 'skrifstof', 'thjonust', 'kundendienst', 'sluzba'
+]
+legal_forms = [
+    'gmbh', 'ggmbh', 'mbh', 'ag', 'kg', 'kgaa', 'ohg', 'ev', 'ug', 'se', 'ltd', 'limited', 'llc', 'llp', 'lllp',
+    'inc', 'incorporated', 'corp', 'corporation', 'co', 'plc', 'pty', 'lp', 'sa', 'sas', 'sasu', 'sarl', 'eurl', 'sl',
+    'slu', 'sll', 'srl', 'srls', 'spa', 'sapa', 'snc', 'scs', 'sca', 'sc', 'scrl', 'bv', 'nv', 'vof', 'cv', 'bvba',
+    'sprl', 'aps', 'as', 'asa', 'ab', 'hb', 'kb', 'oy', 'oyj', 'ou', 'sia', 'uab', 'spzoo', 'spj', 'spk', 'sro',
+    'spol', 'vos', 'doo', 'dd', 'kft', 'zrt', 'nyrt', 'bt', 'ad', 'ead', 'ood', 'eood', 'ет', 'ооо', 'оао', 'зао',
+    'пао', 'ао', 'тов', 'пат', 'ат', 'пп', 'ае', 'επε', 'ικε', 'οε', 'ee', 'μικε', 'αε', 'sti', 'ltdsti', 'ehf', 'hf',
+    'ltda', 'eireli', 'me', 'cia', 'cie', 'kk', 'gk', 'yk', 'pte', 'bhd', 'sdn', '株式会社', '有限会社', '合同会社', '有限公司',
+    '股份有限公司', '公司', '集团', '주식회사', '(주)', 'บริษัท', 'จำกัด', 'בע"מ'
+]
+dept_cjk = [
+    '営業', '総務', '人事', '経理', '開発', '技術', '製造', '企画', '広報', '法務', '財務', '購買', '品質管理', '情報システム', '销售', '市场', '财务', '行政',
+    '技术', '研发', '客服', '采购', '法务', '영업', '인사', '총무', '재무', '기획', '개발', '마케팅', '고객지원', '구매'
+]
+dept_cjk_suffixes = [
+    '部门', '部門', '本部', '事業部', '事務局', '事务所', '事務所', 'チーム', 'センター', '課', '係', '팀', '부서', '센터', '사업부', '办公室', '中心', '小组',
+    'ฝ่าย', 'แผนก'
+]
+placeholders = [
+    'n/a', 'na', 'n.a', 'none', 'null', 'nil', 'tbd', 'tba', 'todo', 'unknown', 'anonymous', 'anon', 'redacted',
+    'removed', 'hidden', 'abc', 'test', 'testing', 'sample', 'example', 'placeholder', 'dummy', 'foo', 'bar', 'baz',
+    'lorem', 'ipsum', 'k.a', 'unbekannt', 'inconnu', 'desconocido', 'sconosciuto', 'onbekend', 'ukjent', 'okand',
+    'okänd', 'tuntematon', 'nieznany', 'neznamy', 'neznámý', 'ismeretlen', 'necunoscut', 'неизвестен', 'невідомо',
+    'άγνωστο', 'αγνωστο', 'bilinmiyor', 'अज्ञात', 'ไม่ทราบ', '不明', '未知', '미상', 'keine angabe', 'nicht angegeben',
+    'غير معروف', 'לא ידוע'
+]
+specimens = [
+    'fred bloggs', 'jan novak', 'jean dupont', 'jens hansen', 'kovacs janos', 'name surname', 'zutano',
+    'иван иванович иванов', 'فلان الفلاني', '李四', 'ad soyad', 'ahmet yilmaz', 'ali veli', 'anders andersson',
+    'anna kowalska', 'average joe', 'ayse yilmaz', 'beltrano', 'erika mustermann', 'first name last name',
+    'jon jonsson', 'gudrun jonsdottir', 'jonas jonaitis', 'petras petraitis', 'jan vzorovy', 'jozef mrkvicka',
+    'joao ninguem', 'ze ninguem', 'juan nadie', 'joao da silva', 'jose da silva', 'fulano da silva', 'jaan tamm',
+    'mari maasikas', 'janis berzins', 'gipsz jakab', 'ion ionescu', 'mette hansen', 'anders and', 'pera peric',
+    'jan janssens', 'joe sixpack', 'tommy atkins', 'piet pietersen', 'klaas klaassen', 'jan janssen',
+    'firstname lastname', 'fulano', 'fulano de tal', 'hans mustermann', 'ime prezime', 'imie nazwisko', 'ion popescu',
+    'ivan horvat', 'ivan ivanov', 'ivan ivanovich ivanov', 'jan jansen', 'jan kowalski', 'jan modaal', 'jan novák',
+    'jana novakova', 'jana nováková', 'jane bloggs', 'jane doe', 'janez novak', 'jean martin', 'jmeno prijmeni',
+    'joe bloggs', 'joe public', 'john doe', 'john q public', 'john q. public', 'john smith doe', 'juan perez',
+    'juan pérez', 'kari nordmann', 'maija meikalainen', 'maria mustermann', 'maria popescu', 'maria rossi',
+    'marie dupont', 'mario rossi', 'marko markovic', 'matti meikalainen', 'max mustermann', 'mengano',
+    'monsieur tout-le-monde', 'nagy janos', 'nom prenom', 'nombre apellido', 'nome cognome', 'nume prenume',
+    'ola nordmann', 'otto normalverbraucher', 'paolo rossi', 'petar petrovic', 'pierre dupont', 'piet jansen',
+    'richard roe', 'sicrano', 'sven svensson', 'tout-le-monde', 'vorname nachname', 'γιαννης παπαδοπουλος',
+    'иван иванов', 'иван петров', 'петро петренко', 'іван іваненко', 'ישראל ישראלי', 'פלוני אלמוני', 'فلان',
+    'राम कुमार', 'สมชาย ใจดี', '山田 太郎', '山田 花子', '山田太郎', '山田花子', '张三', '張三', '王五', '김철수', '홍길동'
+]
+speaker_roles = [
+    'a', 'acheteur', 'acquirente', 'admin', 'agent', 'agente', 'agentin', 'aiti', 'alici', 'anfitria', 'anfitrion',
+    'anfitriona', 'angajat', 'anketar', 'ankieter', 'anrufer', 'anruferin', 'ansat', 'ansatt', 'anstalld', 'answer',
+    'antwoord', 'antwort', 'anvandare', 'apa', 'apelant', 'apolo', 'appelant', 'appelante', 'arayan', 'arst', 'arsts',
+    'arzt', 'arztin', 'as', 'asiakas', 'asistencia', 'asistenta', 'asistente', 'assistant', 'assistencia',
+    'assistent', 'assistente', 'assistenza', 'atbilde', 'atsakymas', 'autista', 'baba', 'baskan', 'beller',
+    'benutzer', 'bestuurder', 'beteg', 'betjent', 'bot', 'bruger', 'bruker', 'bureau', 'buyer', 'calisan', 'caller',
+    'cevap', 'chair', 'chatbot', 'chauffeur', 'chiamante', 'client', 'cliente', 'comprador', 'conductor', 'corriere',
+    'courier', 'coursier', 'cumparator', 'curier', 'customer', 'delavec', 'dipendente', 'dispatch', 'dispatcher',
+    'dispecer', 'dispecere', 'dispecerka', 'dispecers', 'diszpecser', 'docteur', 'doctor', 'doktor', 'domacica',
+    'domacin', 'domanda', 'driver', 'du', 'dyspozytor', 'dzwoniacy', 'elado', 'elnok', 'eltern', 'emanta', 'empleado',
+    'employe', 'en', 'enfermera', 'enfermero', 'entrevistador', 'entrevistadora', 'es', 'esimees', 'eu', 'ev',
+    'fahrer', 'far', 'felhasznalo', 'formand', 'fraga', 'frage', 'futar', 'gast', 'gastgeber', 'gastgeberin',
+    'gastheer', 'gastvrouw', 'gazda', 'gebruiker', 'genitore', 'gospodarz', 'gospodyni', 'gostitelj', 'gostiteljica',
+    'guest', 'gydytojas', 'haastattelija', 'hasta', 'hekim', 'helistaja', 'helpdesk', 'hemsire', 'hivo', 'host',
+    'hostitel', 'hostitelka', 'hostiteľ', 'hostiteľka', 'hote', 'hotesse', 'ich', 'ik', 'infermiera', 'infermiere',
+    'infirmier', 'infirmiere', 'innringer', 'insegnante', 'intervievator', 'interviewee', 'interviewer',
+    'interviewerin', 'intervieweur', 'intervistatore', 'intrebare', 'io', 'isa', 'isanta', 'ja', 'jag', 'jautajums',
+    'jeg', 'jij', 'journalist', 'juht', 'kasutaja', 'kaufer', 'kayttaja', 'kerdes', 'kierowca', 'kjoper', 'klant',
+    'klausimas', 'klicatelj', 'klient', 'klientas', 'kober', 'koerier', 'kontor', 'kopare', 'koper', 'korisnik',
+    'krankenschwester', 'kuljettaja', 'kullanici', 'kuller', 'kund', 'kunde', 'kundin', 'kupac', 'kupec', 'kupujacy',
+    'kupujici', 'kurer', 'kurier', 'kuriiri', 'kurir', 'kurjeris', 'kurjers', 'kurye', 'kuryr', 'kusimus', 'kysymys',
+    'kérdező', 'laakari', 'laege', 'laerer', 'lakare', 'lege', 'lehrer', 'lehrerin', 'lekar', 'lekarz', 'leraar',
+    'lerare', 'lietotajs', 'lijecnik', 'llamante', 'ma', 'madre', 'mae', 'mama', 'matka', 'me', 'medecin',
+    'medewerker', 'medic', 'medica', 'medico', 'mensajero', 'mere', 'mitarbeiter', 'mod', 'moderator', 'moi',
+    'mokytojas', 'mor', 'muhabir', 'munkatars', 'musteri', 'mutter', 'muuja', 'myyja', 'nastavnik', 'nauczyciel',
+    'naudotojas', 'nurse', 'ode', 'odgovor', 'odpoved', 'odpowiedz', 'officer', 'ogretmen', 'ojciec', 'operaator',
+    'operaattori', 'operador', 'operadora', 'operateur', 'operator', 'operatore', 'operatorin', 'operatorius',
+    'operatrice', 'operatör', 'opetaja', 'opettaja', 'opkalder', 'ordforande', 'ordforer', 'orvos', 'ostaja',
+    'otazka', 'ouder', 'pacient', 'paciente', 'pacjent', 'padre', 'padrone', 'pai', 'pardavejas', 'pardevejs',
+    'parent', 'patient', 'patientin', 'patsient', 'paziente', 'pere', 'pergunta', 'personal', 'pfleger',
+    'pielegniarka', 'pircejs', 'pirkejas', 'pirmininkas', 'pitanje', 'policajt', 'policia', 'policier',
+    'policininkas', 'policist', 'policista', 'policists', 'policjant', 'poliisi', 'polis', 'politie', 'politist',
+    'politseinik', 'polizia', 'polizist', 'potilas', 'pozivatelj', 'pracownik', 'predseda', 'predsednik',
+    'predsjednik', 'pregunta', 'presedinte', 'president', 'presidente', 'priekssedetajs', 'prodajalec', 'prodavac',
+    'prodavajici', 'profesor', 'profesora', 'professeur', 'przewodniczacy', 'puheenjohtaja', 'pytanie', 'q',
+    'question', 'radnik', 'raspuns', 'recepcion', 'reception', 'receptionist', 'rendor', 'reponse', 'reporter',
+    'resposta', 'respuesta', 'rezeption', 'ridic', 'risposta', 'sa', 'saelger', 'sahibi', 'saimniece', 'saimnieks',
+    'sairaanhoitaja', 'saljare', 'satici', 'schriftfuhrer', 'secretaire', 'secretar', 'secretario', 'secretaris',
+    'secretary', 'segretario', 'seimininkas', 'seimininke', 'sekretaer', 'sekretar', 'sekretarz', 'sekreter',
+    'sekreterare', 'sekretorius', 'selger', 'seller', 'sen', 'service', 'servicio', 'servico', 'servis', 'servizio',
+    'serwis', 'sestra', 'sihteeri', 'sina', 'sistema', 'sjukskoterska', 'skambinantysis', 'skolotajs', 'sofer',
+    'sofor', 'soittaja', 'soru', 'sporgsmal', 'sporsmal', 'sprzedawca', 'staff', 'support', 'svar', 'sygeplejerske',
+    'sykepleier', 'system', 'systeme', 'szerviz', 'tajemnik', 'tajnik', 'tanar', 'tata', 'tazatel', 'te', 'teacher',
+    'ti', 'titkar', 'toi', 'tootaja', 'tu', 'ty', 'tyontekija', 'ucitel', 'ucitelj', 'ufficio', 'ugyfel', 'uporabnik',
+    'uppringare', 'user', 'usuario', 'utente', 'utilisateur', 'utilizator', 'uzivatel', 'uzytkownik', 'vaditajs',
+    'vaert', 'vairuotojas', 'valasz', 'vanzator', 'vard', 'vardinna', 'vastaus', 'vastus', 'vater', 'vendedor',
+    'vendeur', 'venditore', 'verkaufer', 'verkoper', 'verpleegkundige', 'vert', 'vevo', 'voce', 'vodic', 'volajici',
+    'volajuci', 'voorustaja', 'voorzitter', 'vorsitz', 'vozac', 'voznik', 'vprasanje', 'vraag', 'yanit', 'yo', 'you',
+    'zamestnanec', 'zdravnik', 'zvanitaja', 'zvanitajs', 'äiti', 'én', 'αγοραστης', 'απαντηση', 'ασθενης',
+    'αστυνομικος', 'γιατρος', 'γραμματεας', 'δασκαλος', 'εγω', 'ερωτηση', 'εσυ', 'καλων', 'κουριερ', 'μαμα',
+    'μπαμπας', 'νοσηλευτρια', 'οδηγος', 'οικοδεσποινα', 'οικοδεσποτης', 'πελατης', 'προεδρος', 'πωλητης',
+    'συνεντευκτης', 'τηλεφωνητης', 'υπαλληλος', 'χειριστης', 'χρηστης', 'абонент', 'абонентка', 'аз', 'водач',
+    'водій', 'вчитель', 'въпрос', 'відповідь', 'голова', 'господар', 'господиня', 'диспетчер', 'диспечер', 'домакин',
+    'домакиня', 'интервюиращ', 'клиент', 'клієнт', 'користувач', 'купувач', "кур'єр", 'куриер', 'лекар', 'лікар',
+    'мама', 'медсестра', 'обаждащ', 'оператор', 'отговор', 'пациент', 'пацієнт', 'питання', 'покупець', 'полицай',
+    'поліцейський', 'потребител', 'працівник', 'председател', 'продавач', 'продавець', 'секретар', 'сервиз', 'сервіс',
+    'служител', 'тато', 'ти', 'учител', 'я', "інтерв'юер", 'אבא', 'אחות', 'אמא', 'אני', 'אתה', 'יו"ר', 'לקוח', 'מארח',
+    'מארחת', 'מוכר', 'מוקדן', 'מוקדנית', 'מורה', 'מזכיר', 'מטופל', 'משתמש', 'מתקשר', 'נהג', 'עובד', 'קונה', 'רופא',
+    'שאלה', 'שוטר', 'שליח', 'תשובה', 'أب', 'أم', 'أنا', 'أنت', 'المتصل', 'بائع', 'جواب', 'رئيس', 'سؤال', 'سائق',
+    'ساعي', 'سكرتير', 'شرطي', 'طبيب', 'عميل', 'مريض', 'مستخدم', 'مشتري', 'مشغل', 'مضيف', 'معلم', 'ممرضة', 'موظف',
+    'अध्यक्ष', 'उत्तर', 'उपयोगकर्ता', 'ऑपरेटर', 'कर्मचारी', 'कूरियर', 'कॉलर', 'खरीदार', 'ग्राहक', 'चालक', 'डॉक्टर',
+    'तुम', 'नर्स', 'पिता', 'पुलिस', 'प्रश्न', 'मरीज', 'माँ', 'मेज़बान', 'मैं', 'विक्रेता', 'शिक्षक', 'सचिव', 'คนขับ',
+    'ครู', 'คำตอบ', 'คำถาม', 'คุณ', 'ฉัน', 'ตำรวจ', 'ประธาน', 'ผู้ขาย', 'ผู้ซื้อ', 'ผู้ป่วย', 'ผู้ส่งของ', 'ผู้โทร',
+    'ผู้ใช้', 'พนักงาน', 'พยาบาล', 'พ่อ', 'ลูกค้า', 'เจ้าภาพ', 'เจ้าหน้าที่', 'เลขานุการ', 'แพทย์', 'แม่', 'あなた',
+    'お客様', 'オペレーター', 'ホスト', 'ユーザー', '主席', '书记', '买家', '你', '先生', '医師', '医生', '卖家', '司机', '员工', '回答', '坐席', '売り手',
+    '妈妈', '客户', '客服', '快递员', '患者', '我', '房东', '护士', '書記', '来电者', '母', '父', '爸爸', '用户', '病人', '看護師', '私', '答', '老师',
+    '職員', '警察', '警察官', '議長', '買い手', '質問', '通報者', '運転手', '配達員', '问', '顧客', '간호사', '경찰', '고객', '교사', '구매자', '나', '너',
+    '답변', '사용자', '상담사', '상담원', '서기', '신고자', '아빠', '엄마', '운전자', '의사', '의장', '직원', '질문', '택배기사', '판매자', '호스트', '환자'
+]
+cjk_roles = [
+    '팀장', '부장', '과장', '사장', '원장', '담당', '고객', '회원', '관리자', '署長', '社長', '部長', '課長', '局長', '院長', '校長', '所長', '会長', '担当',
+    '御中', '各位', '顧客', '会員', '経理', '総務', '人事', '经理', '主任', '客服', '客户', '用户', '会员', '市長', '区長', '知事', '議員', '市长', '区长',
+    '시장님', '구청장', '财务', '行政', '部门', 'ฝ่าย', 'แผนก', 'ลูกค้า', 'สมาชิก', 'พนักงาน'
+]
+cjk_replies = [
+    '你好', '您好', '好的', '可以', '谢谢', '謝謝', '是的', '不是', '请问', '請問', '没有', '沒有', '对的', '收到', '明白', '知道', '不好意思', '麻烦',
+    'はい', 'いいえ', 'ありがとう', 'すみません', '了解', '承知', 'お願い', 'こんにちは', 'おはよう', '네', '아니요', '안녕하세요', '감사합니다', '알겠습니다', '죄송합니다',
+    '그럼', '좋아요', 'สวัสดี', 'ขอบคุณ', 'ครับ', 'ค่ะ', 'ได้', 'ไม่'
+]
+thing_nouns = [
+    'account_type', 'album', 'alias', 'animal', 'app', 'appareil', 'application', 'archivo', 'arquivo', 'article',
+    'azienda', 'banco', 'bank', 'banque', 'bedrijf', 'bestand', 'bolag', 'bolnica', 'bolnisnica', 'bolt', 'book',
+    'branch', 'brand', 'breed', 'building', 'business', 'butik', 'cadde', 'calle', 'campaign', 'car', 'cat',
+    'category', 'ceg', 'channel', 'cidade', 'citta', 'city', 'ciudad', 'clinic', 'college', 'column', 'companhia',
+    'compania', 'companie', 'company', 'corso', 'country', 'cours', 'course', 'csapat', 'curso', 'database',
+    'datoteka', 'department', 'dept', 'device', 'dienst', 'disease', 'dish', 'display', 'dispositivo', 'document',
+    'dog', 'domain', 'dosya', 'drug', 'echipa', 'ecole', 'empresa', 'entreprise', 'equipa', 'equipe', 'equipo',
+    'escola', 'escuela', 'ettevote', 'evenement', 'event', 'evento', 'fail', 'fajl', 'fichier', 'field', 'fil',
+    'file', 'filename', 'film', 'firm', 'firma', 'firmy', 'fisier', 'fiume', 'foretag', 'format', 'fund', 'gade',
+    'game', 'gata', 'gatve', 'grad', 'group', 'haigla', 'hastane', 'hold', 'hopital', 'horse', 'hospital', 'host',
+    'hostname', 'hotel', 'iela', 'imone', 'iskola', 'item', 'items', 'joukkue', 'katu', 'kauppa', 'kaupunki', 'kool',
+    'korhaz', 'koulu', 'kraj', 'lag', 'lake', 'land', 'ligonine', 'location', 'login', 'loja', 'maa', 'maerke',
+    'magasin', 'magaza', 'marca', 'marka', 'marke', 'marque', 'medicine', 'menu', 'merk', 'merkki', 'mesto', 'miasto',
+    'model', 'modele', 'modello', 'modelo', 'module', 'mokykla', 'montagne', 'montana', 'mountain', 'movie',
+    'negozio', 'nemocnice', 'network', 'nick', 'nickname', 'obchod', 'okul', 'oras', 'org', 'organisation',
+    'organization', 'ospedale', 'package', 'paese', 'page', 'pais', 'palvelu', 'pays', 'pet', 'place', 'plan',
+    'plant', 'playlist', 'plik', 'ploeg', 'podjetje', 'portfolio', 'printer', 'process', 'prodotto', 'product',
+    'product_name', 'producto', 'products', 'produit', 'produkt', 'produktas', 'produkts', 'produs', 'produto',
+    'progetto', 'proizvod', 'proje', 'project', 'projet', 'projeto', 'proyecto', 'queue', 'recipe', 'region',
+    'release', 'report', 'restaurant', 'rio', 'river', 'riviere', 'road', 'rua', 'rue', 'sairaala', 'school',
+    'scoala', 'screen', 'scuola', 'sehir', 'selskab', 'server', 'service', 'servicio', 'servico', 'servizio', 'ship',
+    'shop', 'show', 'sirket', 'site', 'sjukhus', 'sklep', 'skola', 'skole', 'slimnica', 'sluzba', 'societa',
+    'societe', 'sokak', 'sola', 'song', 'soubor', 'species', 'spital', 'spolecnost', 'spolka', 'squadra', 'ssid',
+    'stad', 'stage', 'station', 'store', 'straat', 'strada', 'street', 'substance', 'sygehus', 'szkola', 'szpital',
+    'table', 'tag', 'takim', 'tanav', 'tariff', 'task', 'team', 'template', 'termek', 'tiedosto', 'tienda', 'tjanst',
+    'tjeneste', 'toode', 'town', 'tuote', 'tvrtka', 'tym', 'ulica', 'ulice', 'university', 'urun', 'user', 'username',
+    'usluga', 'utca', 'uznemums', 'variable', 'varos', 'vehicle', 'venue', 'version', 'vessel', 'ville', 'virksomhed',
+    'website', 'wifi', 'winkel', 'yritys', 'zespol', 'ziekenhuis', 'znacka', 'αρχειο', 'εργο', 'εταιρεια',
+    'καταστημα', 'μαρκα', 'νοσοκομειο', 'οδος', 'ομαδα', 'πολη', 'προιον', 'σχολειο', 'болница', 'вулиця', 'град',
+    'команда', 'компания', 'компанія', 'лікарня', 'магазин', 'марка', 'місто', 'отбор', 'продукт', 'проект', 'проєкт',
+    'улица', 'училище', 'файл', 'фирма', 'школа', 'בית', 'בנק', 'חברה', 'חולים', 'חנות', 'מוצר', 'ספר', 'עיר',
+    'פרויקט', 'צוות', 'קובץ', 'רחוב', 'بنك', 'شارع', 'شركة', 'فريق', 'متجر', 'مدرسة', 'مدينة', 'مستشفى', 'مشروع',
+    'ملف', 'منتج', 'अस्पताल', 'उत्पाद', 'कंपनी', 'दुकान', 'परियोजना', 'फ़ाइल', 'बैंक', 'स्कूल'
+]
+thing_cjk = [
+    '会社', '社名', '商品', '製品', '品名', '店名', '学校', '病院', '銀行', 'ファイル', 'プロジェクト', '施設', '団体', '公司', '产品', '店铺', '医院', '银行',
+    '文件', '项目', '地名', '名称', '机构', '单位', '회사', '상품', '제품', '업체', '상호', '학교', '병원', '은행', '파일', '프로젝트', '매장', '기관',
+    'บริษัท', 'สินค้า', 'ร้าน', 'โรงเรียน', 'โรงพยาบาล', 'ธนาคาร', 'ไฟล์', 'โครงการ', 'หน่วยงาน', 'شركة', 'منتج',
+    'ملف', 'مشروع', 'مدرسة', 'مستشفى', 'بنك', 'متجر', 'חברה', 'מוצר', 'קובץ', 'פרויקט', 'कंपनी', 'उत्पाद', 'परियोजना',
+    'अस्पताल', 'बैंक'
+]
+thing_keys = [
+    'room', 'product', 'products', 'sku', 'capacity', 'price', 'prices', 'qty', 'quantity', 'stock', 'item', 'items',
+    'model', 'vehicle', 'device', 'host', 'server', 'file', 'project', 'team', 'group', 'department', 'dept',
+    'category', 'categories', 'brand', 'store', 'shop', 'venue', 'location', 'species', 'breed', 'color', 'colour',
+    'size', 'weight', 'length', 'unit', 'currency', 'amount', 'population', 'area', 'capital', 'founded', 'elevation',
+    'height', 'cuisine', 'rating', 'stars', 'menu', 'opening', 'hours', 'ingredients', 'servings', 'serves',
+    'calories', 'manufacturer', 'version', 'release', 'genre', 'isbn', 'publisher', 'prodotto', 'prezzo', 'categoria',
+    'marca', 'quantità', 'quantita', 'capienza', 'cucina', 'menù', 'valutazione', 'produit', 'prix', 'catégorie',
+    'categorie', 'marque', 'quantité', 'quantite', 'capacité', 'capacite', 'note', 'producto', 'precio', 'categoría',
+    'cantidad', 'capacidad', 'cocina', 'valoración', 'valoracion', 'produto', 'preço', 'preco', 'quantidade',
+    'capacidade', 'cozinha', 'produkt', 'preis', 'kategorie', 'marke', 'menge', 'kapazität', 'kapazitat', 'küche',
+    'kuche', 'bewertung', 'rasse', 'prijs', 'merk', 'aantal', 'capaciteit', 'keuken', 'pris', 'kategori', 'mærke',
+    'maerke', 'antal', 'kapacitet', 'kök', 'kok', 'hinta', 'kategoria', 'merkki', 'määrä', 'maara', 'cena', 'marka',
+    'ilość', 'ilosc', 'pojemność', 'pojemnosc', 'značka', 'znacka', 'množství', 'mnozstvi', 'ár', 'kategória',
+    'márka', 'preț', 'pret', 'marcă', 'цена', 'категория', 'марка', 'ціна', 'категорія', 'τιμή', 'τιμη', 'κατηγορία',
+    'κατηγορια', 'fiyat'
+]
+stats_nouns = [
+    'aantal', 'andel', 'antal', 'anteil', 'anzahl', 'atlag', 'atlagos', 'average', 'avg', 'celkem', 'common', 'count',
+    'distribucion', 'distribuicao', 'distribution', 'distribuzione', 'durchschnitt', 'durchschnittlich', 'fordeling',
+    'gemiddeld', 'gemiddelde', 'gennemsnit', 'gennemsnitlig', 'genomsnitt', 'genomsnittlig', 'gesamt', 'keskiarvo',
+    'keskimaarainen', 'keskmine', 'kokku', 'kopa', 'liczba', 'max', 'maximum', 'mean', 'media', 'mediaan', 'mediaani',
+    'median', 'mediana', 'medie', 'medio', 'medyan', 'min', 'minimum', 'mittel', 'most', 'moyen', 'moyenne', 'nombre',
+    'numar', 'number', 'numero', 'oran', 'ortalama', 'osszes', 'osuus', 'part', 'percent', 'percentage', 'pocet',
+    'podil', 'povprecje', 'povprecna', 'priemer', 'priemerny', 'promedio', 'prosjecna', 'prosjek', 'prumer',
+    'prumerny', 'range', 'rate', 'ratio', 'razem', 'repartition', 'sayi', 'share', 'snitt', 'sredni', 'srednia',
+    'statistics', 'stats', 'tasa', 'tasso', 'taux', 'taxa', 'toplam', 'totaal', 'total', 'totale', 'totalt',
+    'typical', 'udzial', 'verteilung', 'videjais', 'vidurkis', 'vidutinis', 'yhteensa', 'διαμεσος', 'μεση', 'μεσος',
+    'συνολο', 'брой', 'всього', 'кількість', 'медиана', 'медіана', 'общо', 'середня', 'середній', 'среден', 'средна',
+    'חציון', 'ממוצע', 'מספר', 'סה"כ', 'إجمالي', 'عدد', 'متوسط', 'نسبة', 'وسيط', 'औसत', 'कुल', 'माध्य', 'संख्या',
+    'จำนวน', 'มัธยฐาน', 'รวม', 'เฉลี่ย'
+]
+stats_cjk = [
+    '平均', '中央値', '合計', '割合', '中位数', '总计', '比例', '평균', '중앙값', '합계', '비율'
+]
+bare_name = [
+    'ad', 'adi', 'ime', 'imie', 'isim', 'jmeno', 'meno', 'naam', 'nafn', 'name', 'namn', 'navn', 'nev', 'nimi', 'nom',
+    'nombre', 'nome', 'nume', 'ονομα', "им'я", 'име', 'имя', "ім'я", 'שם', 'اسم', 'الاسم', 'नाम', 'ชื่อ', '名前', '名字',
+    '이름'
+]
+generic_labels = [
+    'subject', '=re', 'betreff', 'objet', 'asunto', 'assunto', 'oggetto', 'onderwerp', 'betreft', 'emne', 'amne',
+    'aihe', 'teema', 'temats', '=tema', 'temat', 'predmet', 'targy', 'subiect', 'относно', 'тема', 'θεμα', 'konu',
+    'الموضوع', 'נושא', 'विषय', 'เรื่อง', '件名', '제목', '主题', 'notes', '=note', 'remarks', 'comment', 'observations',
+    'observaciones', 'observacions', 'anmerkung', 'bemerkung', 'bemaerkning', 'merknad', 'anmarkning', 'huomautus',
+    'markus', 'piezimes', 'pastaba', 'uwagi', 'poznamka', 'opomba', 'napomena', 'megjegyzes', 'observatii', 'бележка',
+    'примітка', 'παρατηρησεις', '=not', 'ملاحظات', 'הערות', 'टिप्पणी', 'หมายเหตุ', '備考', '비고', '备注', 'to', 'cc',
+    'bcc', 'from', 'date', 'sent', 'profile', 'profil', 'профил', 'профіль', 'contact', 'kontakt', 'контакт', '연락처',
+    '連絡先', '联系方式', 'status', 'stato', 'estado', 'statut', 'stav', 'allapot'
+]
+header_labels = [
+    'subject', 'betreff', 'objet', 'asunto', 'assunto', 'oggetto', 'onderwerp', 'emne', 'amne', 'ämne', 'aihe',
+    'teema', 'temats', 'tema', 'temat', 'predmet', 'targy', 'tárgy', 'subiect', 'относно', 'тема', 'θεμα', 'konu',
+    'date', 'datum', 'sent', 'gesendet', 'envoye', 'envoyé', 'enviado', 'inviato', 'data', 'verzonden', 'sendt',
+    'skickat', 'lahetetty', 'lähetetty', '件名', '제목', '主题', '日付', '날짜', '日期', 'الموضوع', 'נושא', 'विषय', 'เรื่อง'
+]
+quote_verbs = [
+    'wrote', 'schrieb', 'a écrit', 'escribió', 'scrisse', 'schreef', 'skrev', 'kirjoitti', 'napisał', 'napisała',
+    'napsal', 'napsala', 'napísal', 'napísala', 'írta', 'написа', 'написав', 'написала', 'έγραψε', 'yazdı',
+    'kirjutas', 'rašė', 'rakstīja', 'je napisal', 'je napisala', 'je napisao', 'a scris', 'escreveu', 'va escriure',
+    'skrifaði'
+]
+name_keys = [
+    'name', 'nom', 'nimi', 'navn', 'naam', 'imie', 'jmeno'
+]
+name_qualifiers = [
+    'full', 'first', 'last', 'given', 'family', 'middle', 'maiden', 'legal', 'real', 'complete', 'official',
+    'display', 'preferred', 'birth', 'your', 'my', 'his', 'her', 'their', 'our', 'the', 'of', 'and', 'or', 'und',
+    'oder', 'et', 'ou', 'y', 'o', 'e', 'i', 'de', 'du', 'des', 'del', 'della', 'da', 'do', 'dos', 'das', 'di', 'der',
+    'den', 'van', 'la', 'le', 'el', 'al', 'complet', 'complète', 'completo', 'completa', 'komplett', 'vollständiger',
+    'vollstandiger', 'pełne', 'pelne', 'cele', 'celé', 'teljes'
+]
+person_columns = [
+    'e-mail', 'email', 'mail', 'phone', 'tel', 'mobile', 'dob', 'birth', 'geburt', 'naissance', 'nacimiento',
+    'nascita', 'nascimento', 'fodsel', 'syntym', 'urodzen', 'narozen', 'rojstv', 'rodjen', 'szuletes', 'nasterii',
+    'рожд', 'народж', 'γεννησ', 'dogum', 'ميلاد', 'לידה', 'जन्म', 'เกิด', '生年月日', '出生', '생년월일', 'surname', 'last',
+    'name', 'first', 'vorname', 'nachname', 'prenom', 'apellido', 'cognome', 'sobrenome', 'achternaam', 'efternavn',
+    'etternavn', 'efternamn', 'sukunimi', 'nazwisko', 'prijmeni', 'priezvisko', 'priimek', 'prezime', 'vezeteknev',
+    'prenume', 'фамилия', 'прізвище', 'επωνυμο', 'soyad'
+]
+personal_ids = [
+    'DATE_OF_BIRTH', 'PASSPORT', 'DRIVER_LICENSE', 'NATIONAL_ID', 'NATIONAL_ID_PARTIAL', 'ID_UNVERIFIED', 'HEALTH_ID',
+    'SOCIAL_SECURITY', 'RESIDENCE_PERMIT', 'ES_DNI', 'TH_PIN', 'IL_ID', 'CN_RIC', 'EE_LT_PERSONAL_CODE',
+    'IT_CODICE_FISCALE', 'CZ_RODNE_CISLO', 'HR_OIB', 'BG_EGN', 'NO_FODSELSNUMMER', 'RO_CNP', 'ES_NIE', 'GR_AMKA',
+    'SA_NATIONAL_ID', 'YU_JMBG', 'IS_KENNITALA', 'SE_PERSONNUMMER', 'KR_RRN', 'PL_PESEL', 'FI_HETU', 'TR_TCKN',
+    'FR_NIR', 'UK_NHS', 'LV_PERSONAS_KODS', 'NL_BSN', 'UA_RNOKPP', 'US_SSN', 'PT_CARTAO_CIDADAO', 'HU_TAJ',
+    'IN_AADHAAR', 'JP_MY_NUMBER', 'BR_CPF', 'DE_STEUER_ID', 'ES_NSS', 'AT_SOCIAL_SECURITY', 'SI_EMSO', 'CA_SIN',
+    'BE_NATIONAL_NUMBER', 'CO_CEDULA', 'PL_ID_CARD', 'CL_RUT'
+]
+
+[words.name_labels]
+name_field = [
+    'name', 'full name', 'first name*', 'given name*', 'forename*', 'surname', 'last name', 'family name',
+    'middle name', 'legal name', 'real name', 'vorname*', 'nachname', 'familienname', 'zuname', 'geburtsname', 'nom',
+    'prenom*', 'nom de famille', 'nom complet', 'nombre*', 'apellido*', 'nombre completo', 'nome', 'nomes',
+    'apelido*', 'sobrenome', 'nome completo', 'cognome', 'nominativo', 'cognom*', 'naam', 'voornaam', 'achternaam',
+    'voorletters', 'navn', 'fornavn*', 'efternavn', 'etternavn', 'mellemnavn', 'namn', 'fornamn', 'efternamn', 'nafn',
+    'fullt nafn', 'eiginnafn', 'kenninafn', 'nimi', 'etunimi', 'sukunimi', 'eesnimi', 'perenimi', 'perekonnanimi',
+    'vards', 'uzvards', 'vardas', 'pavarde', 'imie', 'nazwisko', 'imie i nazwisko', 'jmeno', 'prijmeni', 'meno',
+    'priezvisko', 'ime', 'priimek', 'prezime', 'nev', 'vezeteknev', 'keresztnev', 'utonev', 'csaladi nev', 'nume',
+    'prenume', 'имя', 'фамилия', 'име', 'презиме', "им'я", "ім'я", 'прізвище', 'піб', 'ονομα', 'επωνυμο',
+    'ονοματεπωνυμο', 'πατρωνυμο', '=ad', '=adi', 'soyad', 'soyadi', 'ad soyad', 'adi soyadi', 'isim', 'اسم', 'الاسم',
+    'الاسم الكامل', 'اسم العائلة', 'שם', 'שם מלא', 'שם פרטי', 'שם משפחה', 'नाम', 'पूरा नाम', 'ชื่อ', 'นามสกุล', '氏名',
+    '名前', '姓名', '名字', '真实姓名', '英文姓名', '성명', '이름', '성함', 'shimei', 'ふりがな', 'フリガナ', 'фио', 'ф.и.о', 'имя и фамилия',
+    'фамилия имя отчество', 'отчество'
+]
+signature = [
+    'signature', 'signed', 'signed by', 'unterschrift', 'unterschrieben', 'firmado', 'assinatura', 'firmato',
+    'handtekening', 'underskrift', 'namnteckning', 'undirskrift', 'allekirjoitus', 'allkiri', 'paraksts', 'parasas',
+    'podpis*', 'potpis*', 'alairas', 'semnatura', 'semnat', 'подпис', 'підпис', 'υπογραφη', 'imza', 'توقيع', 'חתימה',
+    'हस्ताक्षर', 'ลงชื่อ', '署名', '签名', '签字', '서명', 'signatura'
+]
+correspondence = [
+    '=from', '=to', '=cc', '=bcc', '=attn', 'attention', '=von', '=an', '=de', '=para', '=a', '=à',
+    'a la atencion de', "a l'attention de", 'z. hd.', 'zu handen', '=fra', '=til', '=fran', '=till', '=frá', '=od',
+    '=do', '=ot', '=от', '=до', '=від', '=кому', '=apo', '=προς', '=από', '=kimden', '=kime', 'مِن', '=من', '=إلى',
+    '=الى', '=מאת', '=אל', 'प्रेषक', '=प्रति', '=จาก', '=ถึง', '差出人', '宛先', '宛名', '发件人', '收件人', '보낸 사람', '받는 사람',
+    '수신', '발신'
+]
+sender_recipient = [
+    'sender', 'recipient', 'consignee', 'payee', 'addressee', 'empfanger*', 'absender', 'destinataire', 'expediteur',
+    'destinatario', 'remitente', 'destinatário', 'remetente', 'mittente', 'ontvanger', 'afzender', 'modtager',
+    'afsender', 'mottaker', 'avsender', 'mottagare', 'avsandare', 'vastaanottaja', 'lahettaja', 'saaja', 'saatja',
+    'sanemejs', 'sutitajs', 'gavejas', 'siuntejas', 'odbiorca', 'nadawca', 'prijemce', 'odesilatel', 'prijemca',
+    'odosielatel', 'prejemnik', 'posiljatelj', 'primatelj', 'cimzett', 'felado', 'destinatar', 'expeditor',
+    'получател', 'подател', 'одержувач', 'відправник', 'παραληπτης', 'αποστολεας', 'alici', 'gonderen', 'المستلم',
+    'المرسل', 'נמען', 'שולח', 'प्राप्तकर्ता', 'ผู้รับ', 'ผู้ส่ง', '受取人', '送り主', '수령인', '수취인', '收件人', '收货人', '寄件人',
+    'rebut per', 'received by', 'delivered by', 'предал', 'приел', 'bestilt af', 'ordered by'
+]
+contact_person = [
+    'contact person', 'emergency contact', 'ansprechpartner*', 'notfallkontakt', 'kontaktperson',
+    'persona de contacto', 'persona de referencia', 'referente', 'kontaktpersoon', 'osoba kontaktowa',
+    'kontaktni osoba', 'kontaktna osoba', 'kontakt osoba', 'yhteyshenkilo', 'kontaktisik', 'kontaktpersona',
+    'kontaktinis asmuo', 'kapcsolattarto', 'persoana de contact', 'лице за контакт', 'контактна особа',
+    'υπευθυνος επικοινωνιας', 'ilgili kisi', 'yetkili kisi', 'איש קשר', 'संपर्क व्यक्ति', 'ผู้ติดต่อ', '連絡先氏名', '担当者',
+    '담당자', '联系人', 'lahedane', 'lähedane', 'next of kin', 'nachste angehorige*', 'nachster angehoriger',
+    'personne a prevenir', 'persona a contattare', 'persona de contacto en caso de emergencia', 'контактное лицо'
+]
+workflow_actor = [
+    'assignee', 'assigned to', 'reviewer', 'created by', 'reported by', 'requested by', 'raised by', 'approved by',
+    'handled by', 'technician', 'prepared by', 'recorded by', 'issued by', 'entered by', 'ersteller', 'bearbeiter',
+    'sachbearbeiter*', 'zustandig', 'verantwortlich*', 'responsable', 'responsabile', 'verantwoordelijk*',
+    'ansvarlig*', 'ansvarig', 'vastuuhenkilo', 'kasittelija', 'kirjaaja', 'vastutav', 'atbildigais', 'atsakingas',
+    'odpowiedzialny', 'odpovedna oseba', 'uradna oseba', 'zodpovedny', 'odgovorna osoba', 'felelos', 'ugyintezo',
+    'служител', 'відповідальний', 'υπευθυνος', 'υπευθυνη', 'sorumlu', 'yetkili', 'المسؤول', 'אחראי', 'אחראית',
+    'प्रभारी', 'ผู้รับผิดชอบ', '作成者', '記入者', '担当', '작성자', '처리자', '담당', '经办人', '负责人', '处理人', '录入人', 'dezurny',
+    'дежурен*'
+]
+attendance = [
+    'attendees', 'participants', 'present', 'in attendance', 'members present', 'apologies', 'absent', 'attendance',
+    'anwesend', 'anwesende', 'teilnehmende', 'teilnehmer', 'teilnehmerinnen', 'abwesend', 'entschuldigt', 'presents',
+    'absents', 'excuses', 'asistentes', 'presentes', 'participantes', 'ausentes', 'presenti', 'partecipanti',
+    'assenti', 'aanwezig', 'aanwezigen', 'afwezig', 'deelnemers', 'til stede', 'deltagere', 'fravaerende',
+    'narvarande', 'deltagare', 'franvarande', 'lasna', 'osallistujat', 'poissa', 'kohal', 'osalejad', 'puudujad',
+    'piedalas', 'klatesosie', 'dalyvavo', 'dalyviai', 'obecni', 'uczestnicy', 'nieobecni', 'pritomni', 'ucastnici',
+    'nepritomni', 'prisotni', 'udelezenci', 'odsotni', 'prisutni', 'sudionici', 'odsutni', 'jelen vannak',
+    'jelenlevok', 'resztvevok', 'prezenti', 'participanti', 'absenti', 'присъстващи', 'участници', 'присутні',
+    'учасники', 'присутствующие', 'παροντες', 'συμμετεχοντες', 'αποντες', 'katilimcilar', 'katilanlar', 'الحضور',
+    'المشاركون', 'נוכחים', 'משתתפים', 'उपस्थित', 'प्रतिभागी', 'ผู้เข้าร่วม', '出席者', '参加者', '欠席者', '참석자', '참가자',
+    '出席人员', '参会人员', '与会者', '参会人', '与会人', '出席人'
+]
+
+[words.role_labels]
+role_patient = [
+    'patient*', 'paciente', 'pacient*', 'potilas', 'patsient', 'pacients', 'pacijent', 'bolnik', 'beteg', 'пациент*',
+    'пацієнт*', 'ασθενης', 'hasta', 'مريض', 'المريض', 'מטופל*', 'मरीज़', 'मरीज', 'रोगी', 'ผู้ป่วย', '患者', '환자', '病人',
+    'utente', 'proband*', 'sjuklingur', 'zakaznik', 'bénéficiaire des soins', 'beneficiaire des soins', 'consulente',
+    '相談者', '来访者', 'examinee', 'εξεταζομεν*'
+]
+role_customer_user = [
+    'customer', 'client*', 'kunde', 'kundin', 'cliente*', 'klient*', 'asiakas', 'ugyfel', 'клиент', 'клієнт',
+    'πελατ*', 'musteri', 'عميل', 'العميل', 'לקוח*', 'ग्राहक', 'ลูกค้า', '顧客', 'お客様', '고객', '客户', '用户', '=user',
+    'nutzer*', 'bruger', 'bruker', 'anvandare', 'kasutaja', 'lietotajs', 'naudotojas', 'uzytkownik', 'uzivatel',
+    'uporabnik', 'korisnik', 'felhasznalo', 'utilizator', 'потребител', 'користувач', 'χρηστης', 'kullanici',
+    '=member', 'mitglied', 'membre', 'membro', 'medlem', 'jasen', 'liige', 'biedrs', 'narys', 'czlonek', 'clen',
+    '=clan', '=tag', 'membru', 'член', 'μελος', 'uye', 'cardholder', 'account holder', 'kontoinhaber*', 'titular',
+    'subscriber', 'abonne', 'abonent', 'שם המנוי', 'persona usuaria', 'borger', 'beboer', 'adherent*', 'socio',
+    'socia'
+]
+role_applicant_reporter = [
+    'applicant', 'requester', 'complainant', 'claimant', 'declarant', 'informant', 'reporter', 'antragsteller*',
+    'meldende person', 'demandeu*', 'declarant*', 'solicitante', 'requerente', 'richiedente', 'sol·licitant',
+    'sollicitant', 'aanvrager', 'ansoger', 'soker', 'sokande', 'hakija', 'taotleja', 'pieteicejs', 'pareiskej*',
+    'wnioskodawca', 'zglaszajac*', 'zadatel', 'ziadatel', 'prosilec', 'vlagatelj', 'podnositelj*', 'kerelmezo',
+    'solicitant', 'заявител', 'заявни*', 'αιτων', 'αιτουσα', 'καταγγελλ*', 'basvuran', 'مقدم الطلب', 'מבקש*',
+    'שם הפונה', 'आवेदक', 'शिकायतकर्ता', 'सूचना देने वाल*', 'ผู้ยื่นคำร้อง', 'ผู้แจ้ง', '申請者', '申請人', '신청인', '신고인',
+    '申请人', '报告人', '通報者', 'ilmoittaja', 'ohlasovatel', 'nahlasuje', 'stezovatel', 'vaatimuksen tekija', 'denunciante',
+    'candidate', 'candidat*', 'kandidat*', 'υποψηφι*', 'aday', 'prostavak', 'प्रस्तावक'
+]
+role_contract_party = [
+    'tenant', 'landlord', 'lessee', 'lessor', 'renter', 'buyer', 'seller', 'employer', 'debtor', 'creditor',
+    'guarantor', 'heir*', 'mieter*', 'vermieter*', 'kaufer', 'verkaufer', 'arbeitgeber', 'locataire', 'bailleur',
+    'acheteu*', 'vendeu*', 'inquilino', 'arrendador', 'arrendatario', 'senhorio', 'comprador*', 'vendedor', 'venedor',
+    'compradora', 'conduttore', 'locatore', 'huurder', 'verhuurder', 'lejer', 'udlejer', 'leietaker', 'utleier',
+    'hyresgast', 'hyresvard', 'vuokralainen', 'vuokranantaja', 'uurnik', 'uurileandja', 'irnieks', 'izireta*',
+    'nuominink*', 'nuomotoj*', 'najemca', 'wynajmujacy', 'najemce', 'pronajimatel', 'najomca', 'prenajimatel',
+    'najemnik', 'najemodajalec', 'najmoprim*', 'najmodavac', 'berlo', 'berbeado', 'chirias', 'proprietar',
+    'наемател*', 'наемодател', 'орендар', 'орендодав*', 'μισθωτ*', 'εκμισθωτ*', 'kiraci', 'ev sahibi', 'المستأجر',
+    'المؤجر', 'שוכר', 'משכיר', 'किरायेदार', 'मकान मालिक', 'ผู้เช่า', 'ผู้ให้เช่า', '借主', '貸主', '임차인', '임대인', '承租人',
+    '出租人', 'isveren', 'işveren', 'empregador', 'empleador', 'povinny', 'ovrsenik', 'obligat tributari', 'jamac',
+    'dedici*', 'uhradzuje', 'υποχρεος', 'modpart', '=entre', '=et', '=between', '=and', '=and between',
+    'future epou*', 'futur epoux', 'zmocnenec*', 'pelnomocnik', 'representative', 'attorney', 'executor',
+    'soudni exekutor', 'kontrahent'
+]
+role_employment = [
+    'employee', 'worker', 'staff', 'volunteer', 'arbeitnehmer*', 'mitarbeiter*', 'salarie*', 'empleado*',
+    'trabajador*', 'treballador*', 'funcionari*', 'dipendente', 'lavorat*', 'werknemer', 'medewerker', 'medarbejder',
+    'ansatt', 'anstalld', 'tyontekija', 'tootaja', 'darbinieks', 'darbuotoj*', 'pracownik', 'zamestnan*', 'delavec',
+    'zaposlen*', 'radnik', 'munkavallalo', 'angajat', 'служител', 'працівник', 'εργαζομεν*', 'isci', 'calisan',
+    'personel', 'موظف', 'עובד*', 'कर्मचारी', 'พนักงาน', '従業員', '社員', '직원', '员工', '职员', 'voluntar*', 'доброволец',
+    'dobrovolnik', 'frivillig', 'vrijwilliger', 'wolontariusz', 'donor'
+]
+role_transport_guest = [
+    'driver', 'additional driver', 'passenger', 'lead passenger', 'guest', 'traveller', 'traveler', 'fahrer*',
+    'conducteur', 'conductor', 'condutor', 'motorista', 'autista', 'chauffeur', 'bestuurder', 'forer', 'forare',
+    'kuljettaja', 'juht', 'lisajuht', 'vaditajs', 'vairuotoj*', 'kierowca', 'ridic', 'vodic', 'voznik', 'vozac',
+    'sofor', 'sofer', 'водач', 'водій', 'οδηγ*', 'surucu', 'سائق', 'נהג*', 'चालक', 'คนขับ', '運転手', '운전자', '司机',
+    'passagier', 'passager', 'pasajero', 'passageiro', 'passeggero', 'passasjer', 'passagerare', 'matkustaja',
+    'reisija', 'pasazieris', 'keleiv*', 'pasazer', 'cestujici', 'cestujuci', 'potnik', 'putnik', 'utas', 'pasager',
+    'пътник', 'пасажир', 'επιβατ*', 'yolcu', 'راكب', 'נוסע', 'यात्री', 'ผู้โดยสาร', '乗客', '승객', '乘客', 'gast',
+    'huesped', 'hospede', 'ospite', 'vendeg', 'oaspete', 'гост', 'гість', 'επισκεπτ*', 'misafir', 'ضيف', 'אורח',
+    'अतिथि', 'ผู้เข้าพัก', '宿泊者', '투숙객', '客人', 'gestur', 'viesis', 'svecias', 'gosc', 'host'
+]
+role_family_education = [
+    'student', 'pupil', 'child', 'parent', 'guardian', 'mother', 'father', 'spouse', 'partner', 'husband', 'wife',
+    'schuler*', '=kind', 'eltern', 'erziehungsberechtigt*', 'mutter', 'vater', 'eleve', 'enfant', 'alumn*',
+    'estudiante', 'padre', 'madre', 'tutor', 'aluno', 'crianca', 'encarregado de educacao', 'alunno', 'genitore',
+    'leerling', 'ouder', '=elev', '=barn', 'foraelder', 'foralder', '=mor', '=far', 'medmor', 'nemandi', 'oppilas',
+    'huoltaja', 'opilane', 'lapsevanem', 'skolnieks', 'berns', 'vecaks', 'mokin*', 'vaikas', 'tevas', 'uczen',
+    'dziecko', 'rodzic', '=zak', 'dite', 'rodic', 'ziak', 'ucenec', 'otrok', 'stars', 'ucenik', 'dijete', 'roditelj*',
+    'skrbnik', 'tanulo', 'gyermek', 'szulo', 'copil', 'parinte', 'учени*', 'дете', 'родител', 'учень', 'дитина',
+    'батьки', 'μαθητ*', 'παιδι', 'γονε*', 'κηδεμον*', 'συζυγος', 'ogrenci', 'cocuk', 'veli', 'طالب', 'ولي الأمر',
+    'תלמיד*', 'הורה', 'बני הזוג', 'בני הזוג', 'विद्यार्थी', 'अभिभावक', 'पति', 'पत्नी', 'นักเรียน', 'ผู้ปกครอง', '児童',
+    '生徒', '保護者', '학생', '보호자', '学生', '家长', 'ehepartner', 'epoux', 'epouse', 'conyuge', 'conjuge', 'coniuge',
+    'echtgeno*', 'aegtefaelle', 'ektefelle', '=make', '=maka', 'puoliso', 'abikaasa', 'laulatais', 'sutuoktin*',
+    'malzon*', 'manzel*', 'zakonec', 'supruznik', 'hazastars', '=sot', '=sotie', 'съпруг*', 'чоловік', 'дружина',
+    '=es', '=eş', 'زوج', 'זוג', 'คู่สมรส', '配偶者', '배우자', '配偶', '=menor', '=mate'
+]
+role_insurance_owner = [
+    'insured', 'policyholder', 'beneficiary', 'owner', 'holder', 'versichert*', 'versicherungsnehmer*', 'assure*',
+    'asegurad*', 'segurad*', 'assicurat*', 'verzekerde', 'forsikrede', 'forsikringstager*', 'forsakrad', 'vakuutettu',
+    'kindlustatu', 'apdrosinat*', 'apdraust*', 'ubezpieczon*', 'pojisten*', 'poisten*', 'zavarovan*', 'osiguran*',
+    'biztositott', 'asigurat', 'осигурен*', 'застрахован*', 'ασφαλισμεν*', 'sigortali', 'المؤمن عليه', 'מבוטח*',
+    'बीमाधारक', 'ผู้เอาประกัน', '被保険者', '피보험자', '被保险人', 'begunstig*', 'beneficiaire', 'beneficiari*', 'ωφελουμεν*',
+    'लाभार्थी', 'المستفيد*', 'eigentumer', 'halter', 'proprietaire', 'titulaire', 'propietari*', 'proprietari*',
+    'titolare', 'eigenaar', 'ejer', 'eier', 'agare', 'omistaja', 'omanik', 'ipasnieks', 'savinink*', 'wlasciciel',
+    'majitel*', 'vlastnik', 'lastnik', 'vlasnik', 'tulajdonos', 'собственик', 'власник', 'ιδιοκτητ*', 'sahibi',
+    'malik', 'مالك', 'בעלים', 'मालिक', 'เจ้าของ', '所有者', '소유자', '所有人', '车主'
+]
+role_legal_police = [
+    'witness', 'victim', 'suspect', 'accused', 'defendant', 'plaintiff', 'missing person', 'zeug*', 'opfer',
+    'beschuldigt*', 'klager*', 'beklagt*', 'temoin', 'victime', 'defendeu*', 'testigo', 'victima', 'denunciad*',
+    'testemunha', 'vitima', 'arguid*', 'testimone', 'vittima', 'indagat*', 'getuige', 'slachtoffer', 'verdachte',
+    'vidne', '=offer', 'mistaenkt', 'vitne', 'vittne', 'malsagande', 'misstankt', 'todistaja', 'uhri', 'epailty',
+    'tunnistaja', 'kannatanu', 'kahtlustatav', 'suudlane', 'liecinieks', 'cietus*', 'liudytoj*', 'nukentej*',
+    'swiadek', 'poszkodowan*', 'podejrzan*', 'svedek', 'svedkyne', 'poskozen*', 'svedok', '=prica', 'oskodovan*',
+    'osumnjicen*', 'svjedok*', '=tanu', 'sertett', 'gyanusitott', 'martor', 'свидетел*', 'пострадал*', 'свідок',
+    'потерпіл*', 'μαρτυρ*', 'θυμα', 'υποπτ*', 'tanik', 'magdur', 'supheli', 'شاهد', 'ضحية', '=עד', 'נתבע*', 'תובע*',
+    'गवाह', 'पीड़ित', 'गुमशुदा व्यक्ति', 'พยาน', 'ผู้เสียหาย', '証人', '被害者', '증인', '피해자', '证人', '受害人',
+    'kahjustatud isik', 'stěžovatel', 'stezovatel', 'poskozena'
+]
+role_professional = [
+    'doctor', 'physician', 'teacher', 'headteacher', 'class teacher', 'social worker', 'officer', 'chair',
+    'chairperson', 'secretary', 'nurse', 'arzt', 'arztin', 'lehrer*', 'klassenlehrer*', 'medecin', 'docteur',
+    'infirmi*', 'medico', 'medica', 'metge', 'professor*', 'docente', 'maestr*', 'arts', 'huisarts', 'laege', 'lege',
+    'lakare', 'laakari', 'arst', 'arsts', 'gydytoj*', 'lekarz', 'lekar', 'zdravnik', 'lijecnik', 'orvos', 'medic',
+    'лекар', 'лікар', 'γιατρ*', 'ιατρ*', 'doktor', 'hekim', 'طبيب*', 'רופא*', 'डॉक्टर', 'चिकित्सक', 'แพทย์', '医師',
+    '의사', '医生', '医师', 'trabajadora social', 'trabajador social', 'socialradgiver', 'העובדת הסוציאלית', 'pirminink*',
+    'sekretor*', 'predsed*', 'elnok', 'presedinte', 'председател', 'голова', 'προεδρ*', 'baskan', 'رئيس', 'יו"ר',
+    'अध्यक्ष', 'ประธาน', '議長', '의장', '主席', 'kasos', 'kassierer', 'aşa', 'आशा कार्यकर्ता', 'कक्षा अध्यापिका',
+    'класен ръководител', 'maticarka', 'ispitivac*', 'nosileuτρια', 'νοσηλευτρια', 'tecnico', 'tecnic', 'техник',
+    'तकनीशियन', 'الفني المستلم', 'היועצת הגנטית'
+]

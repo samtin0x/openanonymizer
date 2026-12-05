@@ -1,0 +1,145 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/openanonymizer",
+    "crates/openanonymizer-core",
+    "crates/openanonymizer-stdnum",
+    "crates/openanonymizer-cli",
+    "crates/openanonymizer-model",
+    "bindings/python",
+    "bindings/wasm",
+    "bindings/node",
+    "bindings/c",
+    "tools/gen_phone_metadata",
+    "xtask",
+]
+# cargo-fuzz targets: built with a nightly toolchain by `cargo fuzz` (fuzz/Cargo.toml)
+exclude = ["fuzz"]
+# `cargo build` / `cargo test` at the root cover the Rust crates; the bindings are built by their own tools
+# (maturin, wasm-pack, napi, cbindgen) and are still checked by `cargo clippy --workspace`.
+default-members = [
+    "crates/openanonymizer",
+    "crates/openanonymizer-core",
+    "crates/openanonymizer-stdnum",
+    "crates/openanonymizer-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+authors = ["the OpenAnonymizer authors"]
+# Business Source License 1.1 (LICENSE). openanonymizer-stdnum and the binding crates, which link it, declare
+# "BUSL-1.1 AND LGPL-2.1-or-later" for its python-stdnum-derived parts (THIRD_PARTY_NOTICES).
+license = "BUSL-1.1"
+repository = "https://github.com/samtin0x/openanonymizer"
+homepage = "https://openanonymizer.com"
+readme = "README.md"
+keywords = ["pii", "redaction", "anonymization", "privacy", "dlp"]
+categories = ["text-processing", "parser-implementations"]
+
+[workspace.dependencies]
+openanonymizer-core = { path = "crates/openanonymizer-core", version = "0.1.0", default-features = false }
+openanonymizer-model = { path = "crates/openanonymizer-model", version = "0.1.0" }
+openanonymizer-stdnum = { path = "crates/openanonymizer-stdnum", version = "0.1.0" }
+
+aho-corasick = "1"
+crc32fast = "1"
+# without its "unicode" feature, which turns on every Unicode table of regex-syntax (see regex below)
+fancy-regex = { version = "0.17", default-features = false, features = ["perf", "std", "variable-lookbehinds"] }
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+# the operating system's random generator (the random key of surrogates made without a caller's key)
+getrandom = "0.3"
+# keyed placeholders (HMAC-SHA256)
+hmac = "0.13"
+js-sys = "0.3"
+napi = { version = "2", default-features = false, features = ["napi4"] }
+napi-build = "2"
+napi-derive = "2"
+# ONNX Runtime, loaded at run time from the official library (1.17 or newer): nothing is downloaded or linked at
+# build time. A release candidate, so pinned exactly.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic"] }
+pyo3 = { version = "0.29", features = ["abi3-py311"] }
+# property tests only; no fork / timeout (no tempfile, no subprocesses)
+proptest = { version = "1.11", default-features = false, features = ["std"] }
+rayon = "1.10"
+# The rules need only the Unicode classes \w, \d, \s and \b, case-insensitive matching and general categories
+# (\p{L}, \p{N}, \p{Nd}, \p{M}): the age, boolean property, script and segmentation tables are left out, 42 KB of
+# the WASM module with gzip (docs/design.md, WASM section). A rule that needs one fails to compile in the tests.
+regex = { version = "1.12", default-features = false, features = [
+    "std", "perf", "unicode-case", "unicode-gencat", "unicode-perl",
+] }
+regex-automata = { version = "0.4", default-features = false, features = [
+    "std", "syntax", "perf", "meta", "nfa", "dfa", "hybrid",
+    "unicode-case", "unicode-gencat", "unicode-perl", "unicode-word-boundary",
+] }
+regex-syntax = { version = "0.8", default-features = false, features = [
+    "std", "unicode-case", "unicode-gencat", "unicode-perl",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+sha2 = { version = "0.11", default-features = false }
+thread_local = "1.1"
+# the rule files; parse only (no writer, no preserve-order map)
+toml = { version = "0.9", default-features = false, features = ["parse", "serde", "std"] }
+# the judge's tokenizer (tokenizer.json); pure Rust: fancy-regex instead of oniguruma, no C++ suffix array
+tokenizers = { version = "0.22", default-features = false, features = ["fancy-regex"] }
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+# downloads the judge model (openanonymizer-model, never in WebAssembly): blocking HTTP/1.1 on rustls (ring, the
+# Mozilla roots of webpki-roots), no OpenSSL; no gzip, the model files are served as they are
+ureq = { version = "3.5", default-features = false, features = ["rustls"] }
+wasm-bindgen = "0.2"
+
+[workspace.lints.rust]
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unsafe_op_in_unsafe_fn = "warn"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Pedantic lints allowed for the whole workspace, each for a reason. Every other exception is a narrow
+# #[allow(lint, reason = "...")] at the item it concerns (.cargo/clippy.toml sets the function-length threshold).
+#
+# The conditions are written the way the rules are worded ("not a label and a value"); the De Morgan rewrites
+# clippy proposes read worse.
+nonminimal_bool = "allow"
+# A match on Some / None with a statement in each arm reads as clearly as `if let ... else`.
+single_match_else = "allow"
+# Span bounds come in pairs whose names differ by a letter (lo / hi, rs / re).
+similar_names = "allow"
+# `assert!(x.is_empty())` names what a test expects; the `assert_eq!(x, [] as [T; 0])` clippy proposes reads worse.
+assert_is_empty = "allow"
+# Restriction lints: no debugging leftovers.
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+
+# Crates that run only at start-up, to parse the rule files and compile the patterns: optimised for size, which
+# keeps the WASM module about 15 KB (gzip) smaller at no measurable cost to native speed (docs/design.md, WASM section).
+[profile.release.package.regex-syntax]
+opt-level = "s"
+[profile.release.package.toml]
+opt-level = "s"
+[profile.release.package.toml_parser]
+opt-level = "s"
+[profile.release.package.winnow]
+opt-level = "s"
+
+# Size-optimised build for the WASM package (`wasm-pack build --profile wasm`); about 2x slower than release.
+[profile.wasm]
+inherits = "release"
+opt-level = "z"
+panic = "abort"
+
+# Release build with debug info for profiling (`cargo build --profile profiling`).
+[profile.profiling]
+inherits = "release"
+debug = true
+strip = false

@@ -1,0 +1,57 @@
+[package]
+name = "openanonymizer-core"
+description = "The OpenAnonymizer rules engine: PII detection and placeholder redaction"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+default = ["parallel"]
+# Batch APIs on all cores (rayon). Off for wasm32.
+parallel = ["dep:rayon"]
+# Per-pattern regex timings (`openanonymizer profile`); off by default: it adds an env check to every regex call.
+rx-stats = []
+# A `tracing` span per pipeline stage (target "openanonymizer", span "stage", field `name`); without the feature
+# there is no span code at all.
+tracing = ["dep:tracing"]
+# Full mode with the judge model of a model directory (openanonymizer-model: Microsoft's ONNX
+# Runtime library, loaded at run time; Rust 1.92). Without it those modes need a custom `Scorer`.
+model = ["dep:openanonymizer-model"]
+
+[dependencies]
+openanonymizer-stdnum = { workspace = true }
+openanonymizer-model = { workspace = true, optional = true }
+aho-corasick = { workspace = true }
+crc32fast = { workspace = true }
+fancy-regex = { workspace = true }
+hmac = { workspace = true }
+rayon = { workspace = true, optional = true }
+regex = { workspace = true }
+regex-automata = { workspace = true }
+regex-syntax = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thread_local = { workspace = true }
+toml = { workspace = true }
+tracing = { workspace = true, optional = true }
+
+# the random key of surrogates made without a caller's key; wasm32-unknown-unknown gets it from the host
+# (random_from), WASI from its own random source
+[target.'cfg(not(all(target_arch = "wasm32", target_os = "unknown")))'.dependencies]
+getrandom = { workspace = true }
+
+[dev-dependencies]
+# reads tests/fixtures/phone_plan.jsonl.gz
+flate2 = { workspace = true }
+proptest = { workspace = true }
+
+[lints]
+workspace = true

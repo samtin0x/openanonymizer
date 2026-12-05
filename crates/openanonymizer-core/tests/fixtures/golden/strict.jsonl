@@ -1,0 +1,163 @@
+{"set":"texts","i":0,"spans":[[41,67,"EMAIL","dana.levi.test@example.net","pattern"]]}
+{"set":"texts","i":1,"spans":[[36,55,"CARD","4012888888881881","checksum"]]}
+{"set":"texts","i":2,"spans":[[29,44,"CARD_UNVERIFIED","378282246310006","context"]]}
+{"set":"texts","i":3,"spans":[[37,64,"IBAN","DE44500105175407324931","checksum"]]}
+{"set":"texts","i":4,"spans":[[41,81,"IBAN_UNVERIFIED","FR-415 8.06-217 3.90-55C 1.48-639 7.02-6","context"]]}
+{"set":"texts","i":5,"spans":[[22,62,"IBAN","FR41580621739055C1486397026","context"]]}
+{"set":"texts","i":6,"spans":[[70,114,"SECRET","HoE8orrWBZ8BJIPMk96x6ghRbC2lmGqhZfeaiId7YPs=","pattern"]]}
+{"set":"texts","i":7,"spans":[[37,54,"ES_DNI","53817046J","checksum"]]}
+{"set":"texts","i":8,"spans":[[0,9,"ES_NIE","Y4061927A","checksum"]]}
+{"set":"texts","i":9,"spans":[[26,45,"IT_CODICE_FISCALE","RSSMRA85T10A562S","checksum"]]}
+{"set":"texts","i":10,"spans":[[49,71,"FR_NIR","293077511605481","checksum"]]}
+{"set":"texts","i":11,"spans":[[47,61,"DE_STEUER_ID","98295367906","checksum"]]}
+{"set":"texts","i":12,"spans":[[33,44,"PL_PESEL","92051708426","checksum"]]}
+{"set":"texts","i":13,"spans":[[5,15,"NL_BSN","714227924","checksum"]]}
+{"set":"texts","i":14,"spans":[[22,43,"ORGANIZATION","Padaria Estrela, Lda.","context"],[51,60,"PT_NIF","258174366","checksum"]]}
+{"set":"texts","i":15,"spans":[[50,60,"SE_PERSONNUMMER","8304123956","checksum"]]}
+{"set":"texts","i":16,"spans":[[36,49,"FI_HETU","230778039W","shape"]]}
+{"set":"texts","i":17,"spans":[[16,29,"UK_NINO","JG103759A","checksum"]]}
+{"set":"texts","i":18,"spans":[[22,62,"SECRET_UNVERIFIED","gho_2wPpJ9sjQtvGYZ5aO0TtFbXrehwYZxNBwkfW","context"]]}
+{"set":"texts","i":19,"spans":[[26,36,"PHONE","0553217648","pattern"]]}
+{"set":"texts","i":20,"spans":[[20,35,"CARD_UNVERIFIED","378282246310006","context"]]}
+{"set":"texts","i":21,"spans":[[24,35,"EU_VAT","ATU98578583","checksum"]]}
+{"set":"texts","i":22,"spans":[[11,19,"PHONE","67914005","pattern"]]}
+{"set":"texts","i":23,"spans":[[23,31,"TW_UBN","41838158","checksum"]]}
+{"set":"texts","i":24,"spans":[[23,45,"PHONE","02079460958","pattern"],[55,70,"PHONE","+447700900842","pattern"]]}
+{"set":"texts","i":25,"spans":[[12,23,"PHONE","41234567","pattern"]]}
+{"set":"texts","i":26,"spans":[[31,50,"PHONE_UNVERIFIED","+99123456789012","shape"]]}
+{"set":"texts","i":27,"spans":[]}
+{"set":"texts","i":28,"spans":[[16,41,"ADDRESS","lindenweg 4, 10115 berlin","address"],[63,100,"ADDRESS","calle del olmo 12, 3º b, 28013 madrid","address"]]}
+{"set":"texts","i":29,"spans":[[27,45,"ADDRESS","rua das flores 200","structured"],[57,63,"ADDRESS","lisboa","structured"],[82,90,"ADDRESS","1100-053","structured"]]}
+{"set":"texts","i":30,"spans":[[4,20,"ADDRESS","東京都港区架空町1-2-3 4階","address"]]}
+{"set":"texts","i":31,"spans":[[15,19,"CARD_PARTIAL","4417","pattern"],[42,61,"CARD_PARTIAL","**** **** **** 4417","pattern"],[70,75,"CARD_EXPIRY","09/29","pattern"],[98,102,"ACCOUNT_PARTIAL","4417","pattern"]]}
+{"set":"texts","i":32,"spans":[[4,15,"US_SSN_PARTIAL","***-**-4417","pattern"],[23,36,"PHONE_PARTIAL","+44 **** 4417","pattern"],[49,53,"CARD_PARTIAL","4417","pattern"],[68,77,"PASSPORT","KR4417302","context"],[86,95,"NATIONAL_ID","VK3018842","context"]]}
+{"set":"texts","i":33,"spans":[[16,26,"NATIONAL_ID_PARTIAL","******4417","pattern"],[48,57,"PASSPORT","C7T4417X2","context"],[65,92,"ACCOUNT_PARTIAL","DE** **** **** **** 4417 21","pattern"]]}
+{"set":"texts","i":34,"spans":[[27,45,"IMEI","493861257042134","checksum"],[65,73,"PASSPORT","X4827135","context"]]}
+{"set":"texts","i":35,"spans":[[25,42,"MAC_ADDRESS","3CA6F6219B0E","pattern"],[67,84,"GEO_COORDINATES","47.21934, 8.70312","context"]]}
+{"set":"texts","i":36,"spans":[[18,27,"LICENSE_PLATE","MXY4821","context"]]}
+{"set":"texts","i":37,"spans":[[8,29,"PROFILE_URL","github.com/olli-pekka","pattern"],[42,49,"USERNAME","@ilse_v","context"],[62,71,"USERNAME","marta_k92","context"]]}
+{"set":"texts","i":38,"spans":[]}
+{"set":"texts","i":39,"spans":[[5,17,"PERSON","Ms Halvorsen","context"],[74,101,"IBAN","DE44500105175407324931","checksum"],[118,134,"PERSON","Tobias Lindqvist","context"]]}
+{"set":"texts","i":40,"spans":[[8,19,"PERSON","Marta Kowal","context"],[56,66,"PERSON","Jonas Feld","context"],[76,99,"EMAIL","marta.kowal@example.org","pattern"],[108,119,"PERSON","Marta Kowal","context"]]}
+{"set":"texts","i":41,"spans":[[9,23,"PERSON","Ingrid Solberg","context"],[39,49,"DATE_OF_BIRTH","03/11/1961","context"]]}
+{"set":"synthetic","i":0,"spans":[[57,66,"ES_DNI","03865848P","checksum"]]}
+{"set":"synthetic","i":1,"spans":[[10,21,"ES_NIE","Y6295651J","checksum"]]}
+{"set":"synthetic","i":2,"spans":[[20,40,"ORGANIZATION","Talleres Ribera S.L.","context"],[46,55,"ES_CIF","B49048671","checksum"]]}
+{"set":"synthetic","i":3,"spans":[[26,55,"IBAN","ES1888493865466668081991","checksum"]]}
+{"set":"synthetic","i":4,"spans":[[4,13,"ES_DNI","03865848P","checksum"]]}
+{"set":"synthetic","i":5,"spans":[[29,40,"US_SSN","525064782","context"]]}
+{"set":"synthetic","i":6,"spans":[[38,48,"COMPANY_ID","454241433","context"]]}
+{"set":"synthetic","i":7,"spans":[[4,15,"CA_SIN","441563525","checksum"]]}
+{"set":"synthetic","i":8,"spans":[[27,41,"PHONE","4155550173","pattern"],[60,74,"PHONE","18005550199","pattern"]]}
+{"set":"synthetic","i":9,"spans":[[18,72,"ADDRESS","1842 maple grove avenue, apt 3c, springfield, il 62704","address"]]}
+{"set":"synthetic","i":10,"spans":[[19,31,"UK_NHS","5889484702","checksum"]]}
+{"set":"synthetic","i":11,"spans":[[26,48,"IBAN","GB51NWBK67142888759584","checksum"]]}
+{"set":"synthetic","i":12,"spans":[[13,27,"COMPANY_ID","G8576421724","context"]]}
+{"set":"synthetic","i":13,"spans":[[0,40,"ADDRESS","flat 2, 17 orchard lane, bristol bs8 4qt","address"]]}
+{"set":"synthetic","i":14,"spans":[[20,30,"DATE_OF_BIRTH","14/02/1987","context"]]}
+{"set":"synthetic","i":15,"spans":[[11,25,"DE_STEUER_ID","42801226936","checksum"]]}
+{"set":"synthetic","i":16,"spans":[[10,21,"COMPANY_ID","DE754167329","context"]]}
+{"set":"synthetic","i":17,"spans":[[11,21,"DATE_OF_BIRTH","03.11.1979","context"],[25,62,"ADDRESS","graz, versicherungsnummer 6433 130596","address"]]}
+{"set":"synthetic","i":18,"spans":[[12,28,"CH_AHV","7562641448519","checksum"]]}
+{"set":"synthetic","i":19,"spans":[[18,31,"PHONE","015123456789","pattern"],[48,75,"EMAIL","jonas.weber.test@example.de","pattern"]]}
+{"set":"synthetic","i":20,"spans":[[24,55,"ADDRESS","kastanienallee 27, 10435 berlin","address"]]}
+{"set":"synthetic","i":21,"spans":[[13,24,"FR_SIREN","844468819","checksum"],[51,65,"FR_SIRET","81683337080415","checksum"]]}
+{"set":"synthetic","i":22,"spans":[[18,32,"PHONE","0612345678","pattern"],[43,60,"PHONE","+33144556677","pattern"]]}
+{"set":"synthetic","i":23,"spans":[[21,36,"BE_NATIONAL_NUMBER","84010920535","checksum"]]}
+{"set":"synthetic","i":24,"spans":[[12,21,"NL_BSN","910137432","checksum"],[39,57,"IBAN","NL23RBNU6753401855","checksum"]]}
+{"set":"synthetic","i":25,"spans":[[21,59,"ADDRESS","prinsengracht 412-h, 1016 jk amsterdam","address"]]}
+{"set":"synthetic","i":26,"spans":[[29,45,"IT_CODICE_FISCALE","KFBGXU98H17E727G","checksum"]]}
+{"set":"synthetic","i":27,"spans":[[6,17,"IT_PIVA","11568980301","checksum"]]}
+{"set":"synthetic","i":28,"spans":[[13,40,"IBAN","IT29D2610132487WLRWVORLDV1N","checksum"]]}
+{"set":"synthetic","i":29,"spans":[[12,23,"PT_NIF","279862709","checksum"]]}
+{"set":"synthetic","i":30,"spans":[[10,26,"PHONE","+351912345678","pattern"]]}
+{"set":"synthetic","i":31,"spans":[[13,24,"SE_PERSONNUMMER","0003263068","checksum"]]}
+{"set":"synthetic","i":32,"spans":[[15,26,"NO_FODSELSNUMMER","19075926696","checksum"]]}
+{"set":"synthetic","i":33,"spans":[[8,19,"NATIONAL_ID","2308730357","shape"]]}
+{"set":"synthetic","i":34,"spans":[[21,32,"FI_HETU","181074423D","checksum"]]}
+{"set":"synthetic","i":35,"spans":[[17,28,"IS_KENNITALA","2101526449","shape"]]}
+{"set":"synthetic","i":36,"spans":[[10,21,"EE_LT_PERSONAL_CODE","37102063934","checksum"]]}
+{"set":"synthetic","i":37,"spans":[[15,27,"LV_PERSONAS_KODS","16110013424","checksum"]]}
+{"set":"synthetic","i":38,"spans":[[7,18,"PL_PESEL","73030472770","checksum"],[26,60,"IBAN","PL48231315985989787302719128","checksum"]]}
+{"set":"synthetic","i":39,"spans":[[12,23,"CZ_RODNE_CISLO","9207252516","checksum"]]}
+{"set":"synthetic","i":40,"spans":[[12,23,"HR_OIB","25448818897","context"]]}
+{"set":"synthetic","i":41,"spans":[[4,14,"BG_EGN","8910022576","checksum"]]}
+{"set":"synthetic","i":42,"spans":[[16,29,"RO_CNP","1770909124737","checksum"]]}
+{"set":"synthetic","i":43,"spans":[[7,17,"UA_RNOKPP","3486320628","context"],[34,50,"PHONE","+380671234567","pattern"]]}
+{"set":"synthetic","i":44,"spans":[[16,26,"RU_INN","7740773485","checksum"]]}
+{"set":"synthetic","i":45,"spans":[[18,26,"TAX_ID","15844693","context"]]}
+{"set":"synthetic","i":46,"spans":[[16,27,"TR_TCKN","37655535144","checksum"]]}
+{"set":"synthetic","i":47,"spans":[[5,16,"GR_AMKA","08117925969","checksum"]]}
+{"set":"synthetic","i":48,"spans":[[17,26,"IL_ID","374606465","checksum"]]}
+{"set":"synthetic","i":49,"spans":[[8,26,"CN_RIC","110105200006298434","checksum"]]}
+{"set":"synthetic","i":50,"spans":[[7,21,"KR_RRN","8407011760231","checksum"],[42,54,"KR_BRN","4086456383","checksum"]]}
+{"set":"synthetic","i":51,"spans":[[7,21,"JP_MY_NUMBER","605975313335","checksum"]]}
+{"set":"synthetic","i":52,"spans":[[19,36,"TH_PIN","1362104285025","checksum"]]}
+{"set":"synthetic","i":53,"spans":[[9,23,"IN_AADHAAR","562215691440","checksum"],[29,39,"IN_PAN","BTXPB6337J","checksum"]]}
+{"set":"synthetic","i":54,"spans":[[11,26,"PHONE","+919876543210","pattern"]]}
+{"set":"synthetic","i":55,"spans":[[10,24,"BR_CPF","52499858079","checksum"]]}
+{"set":"synthetic","i":56,"spans":[[5,18,"AR_CUIT","20839064552","checksum"]]}
+{"set":"synthetic","i":57,"spans":[[4,16,"CL_RUT","193629245","checksum"]]}
+{"set":"synthetic","i":58,"spans":[[6,24,"MX_CURP","QRMF851014HDFFWU59","context"]]}
+{"set":"synthetic","i":59,"spans":[[13,26,"NATIONAL_ID","9311096794088","context"]]}
+{"set":"synthetic","i":60,"spans":[[4,15,"AU_TFN","857111787","checksum"]]}
+{"set":"synthetic","i":61,"spans":[[5,24,"CARD","4909976092462337","checksum"],[30,35,"CARD_EXPIRY","07/28","pattern"]]}
+{"set":"synthetic","i":62,"spans":[[17,33,"CARD","5125428221645775","checksum"]]}
+{"set":"synthetic","i":63,"spans":[[5,22,"CARD","377899398321877","checksum"]]}
+{"set":"synthetic","i":64,"spans":[[46,50,"CARD_PARTIAL","2337","pattern"],[60,68,"ACCOUNT_PARTIAL","****5521","pattern"]]}
+{"set":"synthetic","i":65,"spans":[]}
+{"set":"synthetic","i":66,"spans":[[5,20,"IMEI","356501417975908","checksum"]]}
+{"set":"synthetic","i":67,"spans":[]}
+{"set":"synthetic","i":68,"spans":[]}
+{"set":"synthetic","i":69,"spans":[[16,28,"IP_ADDRESS","145.97.33.21","context"],[50,89,"IP_ADDRESS","2a02:8108:1240:5c00:94f1:2d1e:a7b3:61c0","context"]]}
+{"set":"synthetic","i":70,"spans":[[11,24,"IP_ADDRESS","81.27.240.118","context"]]}
+{"set":"synthetic","i":71,"spans":[[12,29,"MAC_ADDRESS","001B44113AB7","pattern"]]}
+{"set":"synthetic","i":72,"spans":[[11,29,"GEO_COORDINATES","40.41678, -3.70379","context"]]}
+{"set":"synthetic","i":73,"spans":[[12,33,"GEO_COORDINATES","52°31'12\"N 13°24'18\"E","context"]]}
+{"set":"synthetic","i":74,"spans":[[9,37,"EMAIL","m.ortega+billing@example.com","pattern"],[41,71,"EMAIL","ortega.marina.test@example.org","pattern"]]}
+{"set":"synthetic","i":75,"spans":[[22,58,"PROFILE_URL","https://github.com/lina-sandberg-dev","pattern"],[76,98,"EMAIL","lina@fosstodon.example","pattern"]]}
+{"set":"synthetic","i":76,"spans":[[7,20,"USERNAME","k.nakamura_88","context"],[33,40,"USERNAME","kenji.n","context"]]}
+{"set":"synthetic","i":77,"spans":[[9,24,"USERNAME","@carla_ruiz_bcn","context"],[37,68,"PROFILE_URL","linkedin.com/in/carla-ruiz-test","pattern"]]}
+{"set":"synthetic","i":78,"spans":[[17,26,"PASSPORT","X29384710","context"]]}
+{"set":"synthetic","i":79,"spans":[[20,29,"PASSPORT","PA8482913","context"]]}
+{"set":"synthetic","i":80,"spans":[[17,34,"DRIVER_LICENSE","D12345678901234","context"]]}
+{"set":"synthetic","i":81,"spans":[[19,30,"DRIVER_LICENSE","8072RRE2155","context"]]}
+{"set":"synthetic","i":82,"spans":[[12,21,"LICENSE_PLATE","BKL2048","context"]]}
+{"set":"synthetic","i":83,"spans":[[10,18,"LICENSE_PLATE","4821KLM","context"]]}
+{"set":"synthetic","i":84,"spans":[]}
+{"set":"synthetic","i":85,"spans":[]}
+{"set":"synthetic","i":86,"spans":[[22,107,"SECRET","eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzeW50aGV0aWMtdXNlciJ9.T3VyU3ludGhldGljU2lnbmF0dXJlMDA","pattern"]]}
+{"set":"synthetic","i":87,"spans":[[14,35,"SECRET","Tr0ub4dor&3-synthetic","context"]]}
+{"set":"synthetic","i":88,"spans":[[9,41,"SECRET","9f2c4e7a1b3d5f60718293a4b5c6d7e8","context"]]}
+{"set":"synthetic","i":89,"spans":[[29,61,"SECRET","Zq8vLk3RtW0pXy7NcB2mHd5JsF9aGe4U","context"]]}
+{"set":"synthetic","i":90,"spans":[[8,18,"DATE_OF_BIRTH","1990-07-23","context"]]}
+{"set":"synthetic","i":91,"spans":[[21,39,"DATE_OF_BIRTH","5 de marzo de 1968","context"]]}
+{"set":"synthetic","i":92,"spans":[]}
+{"set":"synthetic","i":93,"spans":[]}
+{"set":"synthetic","i":94,"spans":[]}
+{"set":"synthetic","i":95,"spans":[]}
+{"set":"synthetic","i":96,"spans":[[0,9,"NL_BSN","910137432","checksum"]]}
+{"set":"synthetic","i":97,"spans":[]}
+{"set":"synthetic","i":98,"spans":[]}
+{"set":"synthetic","i":99,"spans":[[3,12,"IL_ID","374606465","checksum"]]}
+{"set":"synthetic","i":100,"spans":[]}
+{"set":"synthetic","i":101,"spans":[[6,16,"PERSON","Elif Demir","context"],[24,41,"PHONE","+905321234567","pattern"],[50,77,"EMAIL","elif.demir.test@example.com","pattern"],[84,118,"IBAN","PL48231315985989787302719128","checksum"]]}
+{"set":"synthetic","i":102,"spans":[[24,42,"EMAIL","p.novak@example.cz","pattern"],[52,63,"CZ_RODNE_CISLO","9207252516","checksum"],[76,92,"PHONE","+420601234567","pattern"]]}
+{"set":"synthetic","i":103,"spans":[[15,36,"ADDRESS","lucía gómez,03865848p","address"],[37,52,"PHONE","+34612345678","pattern"]]}
+{"set":"synthetic","i":104,"spans":[[10,20,"ES_DNI","03865848P","checksum"],[33,60,"EMAIL","lucia.gomez.test@example.es","pattern"]]}
+{"set":"synthetic","i":105,"spans":[[12,37,"PHONE","+442079460123","pattern"]]}
+{"set":"synthetic","i":106,"spans":[[33,54,"FR_NIR","184127510804236","shape"]]}
+{"set":"synthetic","i":107,"spans":[[43,54,"CA_SIN","713948529","checksum"]]}
+{"set":"synthetic","i":108,"spans":[[36,47,"AU_TFN","538194623","checksum"]]}
+{"set":"synthetic","i":109,"spans":[[44,55,"NZ_IRD","136287141","checksum"]]}
+{"set":"synthetic","i":110,"spans":[[28,41,"SI_EMSO","1507987500213","checksum"]]}
+{"set":"synthetic","i":111,"spans":[[23,36,"YU_JMBG","1507987710218","checksum"]]}
+{"set":"synthetic","i":112,"spans":[[33,46,"DO_CEDULA","40219753106","checksum"]]}
+{"set":"synthetic","i":113,"spans":[[37,51,"JP_MY_NUMBER","620519374828","checksum"]]}
+{"set":"synthetic","i":114,"spans":[[34,53,"IN_VID","4715296380142757","context"]]}
+{"set":"synthetic","i":115,"spans":[[29,42,"TAX_ID","0123456789211","context"]]}
+{"set":"synthetic","i":116,"spans":[[33,41,"NATIONAL_ID","45678912","context"]]}
+{"set":"synthetic","i":117,"spans":[[30,42,"TAX_ID","211234560019","context"]]}
+{"set":"synthetic","i":118,"spans":[[27,36,"NL_BSN","361098650","checksum"],[61,72,"AU_TFN","361098650","checksum"]]}
+{"set":"synthetic","i":119,"spans":[[21,34,"SI_EMSO","1507987500213","checksum"],[50,61,"DATE_OF_BIRTH","15. 7. 1987","context"],[70,84,"ADDRESS","ulica 3, kranj","address"]]}
+{"set":"synthetic","i":120,"spans":[[31,41,"PHONE","2306901389","pattern"]]}

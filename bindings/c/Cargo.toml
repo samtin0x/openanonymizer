@@ -1,0 +1,28 @@
+[package]
+name = "openanonymizer-c"
+description = "C ABI for OpenAnonymizer (header: openanonymizer.h); used by the Go binding"
+version.workspace = true
+edition.workspace = true
+# the judge model (openanonymizer-model: ort) requires Rust 1.92
+rust-version = "1.92"
+authors.workspace = true
+# links openanonymizer-stdnum, whose python-stdnum-derived parts are LGPL-2.1-or-later
+license = "BUSL-1.1 AND LGPL-2.1-or-later"
+repository.workspace = true
+homepage.workspace = true
+publish = false
+
+[lib]
+name = "openanonymizer"
+crate-type = ["cdylib", "staticlib"]
+# unit tests of the ABI functions (`cargo test -p openanonymizer-c`); the Go binding tests them end to end
+doctest = false
+# The facade crate documents the Rust API under the same library name.
+doc = false
+
+[dependencies]
+openanonymizer-core = { workspace = true, features = ["parallel", "model"] }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

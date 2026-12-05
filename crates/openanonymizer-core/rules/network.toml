@@ -1,0 +1,176 @@
+# IP addresses: IPv4 / IPv6 candidates and the personal or infrastructure context around them.
+
+[rule.access_log]
+regex = '[ \t]+[^\s\x1c-\x1f]+[ \t]+[^\s\x1c-\x1f]+[ \t]+\[[^\]\n]{10,40}\][ \t]+"[A-Z]{3,8}[ \t]'
+
+[rule.dns_record]
+regex = '\bIN[\s\x1c-\x1f]+A{1,4}[\s\x1c-\x1f]+'
+followed_by = '\n?\z'
+
+[[rule.hard_infra.any_of]]
+regex = '(?:pevn[\p{L}\p{N}_]{1,2} adres[\p{L}\p{N}_]{0,2}|listen(?: addresses)?|data cent(?:er|re)|posluzitelj[\p{L}\p{N}_]{0,2}|load ?balancer[\p{L}\p{N}_]*|enregistrement a|servic(?:e|io|o)|imprimant[\p{L}\p{N}_]{1,2}|διακομιστ[\p{L}\p{N}_]{1,3}|brandvagg[\p{L}\p{N}_]{0,2}|palomuuri[\p{L}\p{N}_]{0,3}|tulostin[\p{L}\p{N}_]{0,4}|toimisto[\p{L}\p{N}_]{0,4}|nyomtato[\p{L}\p{N}_]{0,3}|streznik[\p{L}\p{N}_]{0,2}|palvelin[\p{L}\p{N}_]{0,3}|host(?:name)?s?|skladisc[\p{L}\p{N}_]{1,2}|loadbalancer[\p{L}\p{N}_]*|firewall[\p{L}\p{N}_]{0,2}|noliktav[\p{L}\p{N}_]{1,2}|brannmur[\p{L}\p{N}_]{0,2}|servidor[\p{L}\p{N}_]{0,2}|kancelar[\p{L}\p{N}_]{0,2}|drukark[\p{L}\p{N}_]{1,2}|tiskarn[\p{L}\p{N}_]{1,2}|skrivar[\p{L}\p{N}_]{0,3}|szerver[\p{L}\p{N}_]{0,3}|magazyn[\p{L}\p{N}_]{0,2}|εκτυπωτ[\p{L}\p{N}_]{1,3}|varasto[\p{L}\p{N}_]{0,3}|drucker[\p{L}\p{N}_]{0,2}|raktar[\p{L}\p{N}_]{0,3}|γραφει[\p{L}\p{N}_]{1,3}|tuzfal[\p{L}\p{N}_]{0,3}|deploy[\p{L}\p{N}_]{0,4}|pisarn[\p{L}\p{N}_]{1,2}|αποθηκ[\p{L}\p{N}_]{1,3}|kontor[\p{L}\p{N}_]{0,6}|rechenzentrum|subnet[\p{L}\p{N}_]{0,2}|сервер[\p{L}\p{N}_]{0,2}|fixed address|sandel[\p{L}\p{N}_]{1,3}|sunucu[\p{L}\p{N}_]{0,4}|yazici[\p{L}\p{N}_]{0,2}|serwer[\p{L}\p{N}_]{0,2}|pobock[\p{L}\p{N}_]{1,2}|a ?-?eintrag|biuro[\p{L}\p{N}_]{0,2}|iroda[\p{L}\p{N}_]{0,3}|external-?ip|склад[\p{L}\p{N}_]{0,2}|stampant[ei]|headquarters|impressoras?|pisac[\p{L}\p{N}_]{0,2}|mail ?server|imprimantes?|web ?server|офис[\p{L}\p{N}_]{0,2}|name server|a ?-?record|postgres[\p{L}\p{N}_]*|extra hosts|buro[\p{L}\p{N}_]{0,2}|ured[\p{L}\p{N}_]{0,4}|impresoras?|unternehmen|офіс[\p{L}\p{N}_]{0,2}|ofis[\p{L}\p{N}_]{0,3}|a ?-?запис|escritorio|entreprise|nameserver|kubernetes|proxy pass|serveur[\p{L}\p{N}_]?|deployment|registro a|datacenter|vast adres|mask[ae]?|warehouse|magazzino|statische|printers?|container|clusterip|hauptsitz|iptables|zentrale|upstream|a-tietue|entrepot|a rekord|magazijn|database|internal|nftables|intranet|servers?|kubectl|replica|bueros?|ufficio|cluster|oficina|depozit|website|принтер|almacen|azienda|company|empresa|mongodb|interne|netmask|kantoor|filiale|armazem|static|branch|hosts?|bureau|docker|intern|birojs|office|biuras|mysql|podip|siege|birou|lager|maszk|nginx|proxy|redis|firma|dhcp|depo|imap|port|smtp|bind|ladu|site|sede|cidr|ldap|ssh|ufw|vpn|dns|vps|pod|rdp|ntp|k8s|mx|hq)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[[rule.hard_infra.any_of]]
+regex = 'เครื่องพิมพ์|เซิร์ฟเวอร์|משרד[\p{L}\p{N}_]{0,2}|คลังสินค้า|कार्यालय|สำนักงาน|ファイアウォール|प्रिंटर|サーバ[\p{L}\p{N}_]?|مستودع|บริษัท|सर्वर|गोदाम|プリンター|طابعة|מדפסת|สาขา|ऑफिस|خادم|オフィス|शाखा|מחסן|مكتب|סניף|防火墙|打印机|伺服器|分公司|사무실|방화벽|فرع|שרת|עסק|服务器|프린터|办公室|支店|지점|창고|倉庫|本社|서버|仓库'
+
+[rule.has_v4]
+regex = '\d[.\])]\d|\d\[\.'
+
+[rule.has_v6]
+regex = '[0-9A-Fa-f]:[0-9A-Fa-f]{0,4}:'
+
+[rule.hostname_before]
+regex = '''(?:[a-z0-9\-]+\.)+[a-z]{2,24}\.?[\s\x1c-\x1f:="']*(?:\d+[\s\x1c-\x1f]+)?(?:in[\s\x1c-\x1f]+)?(?:a{1,4}[\s\x1c-\x1f]+)?["']?'''
+followed_by = '\n?\z'
+
+[rule.indented]
+regex = '[ \t]+|[ \t]*- '
+
+[[rule.infra.any_of]]
+regex = '(?:pevn[\p{L}\p{N}_]{1,2} adres[\p{L}\p{N}_]{0,2}|listen(?: addresses)?|data cent(?:er|re)|posluzitelj[\p{L}\p{N}_]{0,2}|load ?balancer[\p{L}\p{N}_]*|enregistrement a|servic(?:e|io|o)|imprimant[\p{L}\p{N}_]{1,2}|διακομιστ[\p{L}\p{N}_]{1,3}|brandvagg[\p{L}\p{N}_]{0,2}|palomuuri[\p{L}\p{N}_]{0,3}|tulostin[\p{L}\p{N}_]{0,4}|toimisto[\p{L}\p{N}_]{0,4}|nyomtato[\p{L}\p{N}_]{0,3}|streznik[\p{L}\p{N}_]{0,2}|palvelin[\p{L}\p{N}_]{0,3}|host(?:name)?s?|skladisc[\p{L}\p{N}_]{1,2}|loadbalancer[\p{L}\p{N}_]*|firewall[\p{L}\p{N}_]{0,2}|noliktav[\p{L}\p{N}_]{1,2}|brannmur[\p{L}\p{N}_]{0,2}|servidor[\p{L}\p{N}_]{0,2}|kancelar[\p{L}\p{N}_]{0,2}|drukark[\p{L}\p{N}_]{1,2}|tiskarn[\p{L}\p{N}_]{1,2}|skrivar[\p{L}\p{N}_]{0,3}|szerver[\p{L}\p{N}_]{0,3}|magazyn[\p{L}\p{N}_]{0,2}|εκτυπωτ[\p{L}\p{N}_]{1,3}|varasto[\p{L}\p{N}_]{0,3}|drucker[\p{L}\p{N}_]{0,2}|raktar[\p{L}\p{N}_]{0,3}|γραφει[\p{L}\p{N}_]{1,3}|tuzfal[\p{L}\p{N}_]{0,3}|deploy[\p{L}\p{N}_]{0,4}|pisarn[\p{L}\p{N}_]{1,2}|αποθηκ[\p{L}\p{N}_]{1,3}|kontor[\p{L}\p{N}_]{0,6}|rechenzentrum|router[\p{L}\p{N}_]{0,2}|subnet[\p{L}\p{N}_]{0,2}|сервер[\p{L}\p{N}_]{0,2}|fixed address|sandel[\p{L}\p{N}_]{1,3}|sunucu[\p{L}\p{N}_]{0,4}|yazici[\p{L}\p{N}_]{0,2}|serwer[\p{L}\p{N}_]{0,2}|pobock[\p{L}\p{N}_]{1,2}|a ?-?eintrag|biuro[\p{L}\p{N}_]{0,2}|iroda[\p{L}\p{N}_]{0,3}|external-?ip|склад[\p{L}\p{N}_]{0,2}|stampant[ei]|headquarters|impressoras?|pisac[\p{L}\p{N}_]{0,2}|mail ?server|imprimantes?|web ?server|офис[\p{L}\p{N}_]{0,2}|name server|a ?-?record|postgres[\p{L}\p{N}_]*|extra hosts|buro[\p{L}\p{N}_]{0,2}|ured[\p{L}\p{N}_]{0,4}|impresoras?|unternehmen|офіс[\p{L}\p{N}_]{0,2}|ofis[\p{L}\p{N}_]{0,3}|a ?-?запис|escritorio|entreprise|nameserver|kubernetes|proxy pass|serveur[\p{L}\p{N}_]?|deployment|registro a|datacenter|vast adres|mask[ae]?|warehouse|magazzino|statische|printers?|container|clusterip|hauptsitz|iptables|zentrale|upstream|a-tietue|entrepot|a rekord|magazijn|database|internal|nftables|intranet|servers?|kubectl|replica|bueros?|ufficio|cluster|oficina|depozit|website|принтер|gateway|almacen|azienda|company|empresa|mongodb|interne|netmask|kantoor|filiale|armazem|static|branch|hosts?|bureau|docker|intern|birojs|office|biuras|mysql|podip|siege|birou|lager|maszk|nginx|proxy|redis|firma|dhcp|depo|imap|port|smtp|bind|ladu|site|sede|cidr|ldap|ssh|ufw|vpn|dns|vps|pod|rdp|ntp|k8s|mx|hq)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[[rule.infra.any_of]]
+regex = 'เครื่องพิมพ์|เซิร์ฟเวอร์|משרד[\p{L}\p{N}_]{0,2}|คลังสินค้า|कार्यालय|สำนักงาน|ファイアウォール|प्रिंटर|サーバ[\p{L}\p{N}_]?|مستودع|บริษัท|सर्वर|गोदाम|プリンター|طابعة|מדפסת|สาขา|ऑफिस|خادم|オフィス|शाखा|מחסן|مكتب|סניף|防火墙|打印机|伺服器|分公司|사무실|방화벽|فرع|שרת|עסק|服务器|프린터|办公室|支店|지점|창고|倉庫|本社|서버|仓库'
+
+[rule.infra_key]
+regex = 'hosts?|hostname|server|srv|l[iIİı]sten|b[iIİı]nd|upstream|gateway|gw|dns|nameserver|resolver|cluster|pod|node|external|[iIİı]nternal|backend|frontend|proxy|lb|v[iIİı]p|db|red[iIİı]s|postgres|mysql|mongo|smtp|[iIİı]map|ntp|ldap|endpo[iIİı]nt|router|subnet|mask|route|peer|master|repl[iIİı]ca|serv[iIİı]ce|svc|broker|mq|ass[iIİı]gned|stat[iIİı]c|[iIİı]nterface|[iIİı]face|eth\d*|wan|lan|vpn|tunnel|addresses|l[iIİı]sten_addresses|ns|mx|ntp'
+ignore_case = true
+
+[[rule.infra_near.any_of]]
+regex = '''(?:posluzitelj[\p{L}\p{N}_]{0,2}|διακομιστ[\p{L}\p{N}_]{1,3}|imprimant[\p{L}\p{N}_]{1,2}|tulostin[\p{L}\p{N}_]{0,4}|streznik[\p{L}\p{N}_]{0,2}|nyomtato[\p{L}\p{N}_]{0,3}|servidor[\p{L}\p{N}_]{0,2}|host(?:name)?s?|palvelin[\p{L}\p{N}_]{0,3}|szerver[\p{L}\p{N}_]{0,3}|skrivar[\p{L}\p{N}_]{0,3}|drucker[\p{L}\p{N}_]{0,2}|εκτυπωτ[\p{L}\p{N}_]{1,3}|drukark[\p{L}\p{N}_]{1,2}|tiskarn[\p{L}\p{N}_]{1,2}|serwer[\p{L}\p{N}_]{0,2}|sunucu[\p{L}\p{N}_]{0,4}|yazici[\p{L}\p{N}_]{0,2}|router[\p{L}\p{N}_]{0,2}|сервер[\p{L}\p{N}_]{0,2}|imprimantes?|stampant[ei]|impressoras?|pisac[\p{L}\p{N}_]{0,2}|impresoras?|name server|nameserver|serveur[\p{L}\p{N}_]?|printers?|servers?|принтер|gateway|hosts?|proxy|vpn|dns|mx)(?:[\s\x1c-\x1f:="'(\-–—]+(?:(?:is|ist|est|es|e|er|on|je|ja|на|είναι|:)[\s\x1c-\x1f]*)?|(?::[\s\x1c-\x1f]*)?)'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '\n?\z'
+scan_starts = '[\p{L}\p{N}_]'
+
+[[rule.infra_near.any_of]]
+regex = '''(?:เครื่องพิมพ์|เซิร์ฟเวอร์|प्रिंटर|サーバ[\p{L}\p{N}_]?|מדפסת|طابعة|सर्वर|プリンター|خادم|שרת|打印机|伺服器|服务器|프린터|서버)[\s\x1c-\x1f:="'(\-–—]*(?:(?:is|ist|est|es|e|er|on|je|ja|на|είναι|:)[\s\x1c-\x1f]*)?'''
+followed_by = '\n?\z'
+
+[[rule.ip_word.any_of]]
+regex = 'ip(?:v[46])?'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[a-z]' },
+]
+followed_by = '(?:[^a-z]|\z)'
+
+[[rule.ip_word.any_of]]
+regex = 'آي بي|आईपी|ไอพี'
+
+[rule.key_before]
+regex = '''([A-Za-z_][\p{L}\p{N}_\-.]*)["']?[\s\x1c-\x1f]*[:=][\s\x1c-\x1f]*["']?'''
+followed_by = '\n?\z'
+
+[[rule.key_tokens.any_of]]
+regex = '[A-Z]?[a-z]+'
+
+[[rule.key_tokens.any_of]]
+regex = '[A-Z]+'
+followed_by = '(?:[^a-z]|\z)'
+
+[[rule.key_tokens.any_of]]
+regex = '\d+'
+
+[rule.mac]
+backtrack = '(?<![0-9A-Fa-f:\-])[0-9A-Fa-f]{2}([:\-])(?:[0-9A-Fa-f]{2}\1){4}[0-9A-Fa-f]{2}(?![0-9A-Fa-f:\-])|物理地址|MAC'
+prefilter = '[0-9A-Fa-f]{2}([:\-])(?:[0-9A-Fa-f]{2}.*?){4}[0-9A-Fa-f]{2}|物理地址|MAC'
+
+[[rule.personal.any_of]]
+regex = '(?:(?:inicio|iniciar) (?:de )?sesion|antragsteller[\p{L}\p{N}_]{0,2}|fib(?:er|re)[\p{L}\p{N}_]{0,10}|utilisateur[\p{L}\p{N}_]{0,2}|bejelentkez[\p{L}\p{N}_]{0,6}|wnioskodawc[\p{L}\p{N}_]{1,2}|felhasznalo[\p{L}\p{N}_]{0,4}|autentific[\p{L}\p{N}_]{0,4}|utilizador[\p{L}\p{N}_]{0,2}|користувач[\p{L}\p{N}_]{0,3}|solicitant[\p{L}\p{N}_]{0,2}|utilizator[\p{L}\p{N}_]{0,4}|zablokowan[\p{L}\p{N}_]{0,3}|потребител[\p{L}\p{N}_]{0,3}|sign(?:ed)? ?-?in|uzytkownik[\p{L}\p{N}_]{0,3}|zablokovan[\p{L}\p{N}_]{0,3}|sisse logi[\p{L}\p{N}_]{0,4}|mieszkani[\p{L}\p{N}_]{1,2}|uporabnik[\p{L}\p{N}_]{0,3}|urzadzeni[\p{L}\p{N}_]{0,2}|log ?-?in[\p{L}\p{N}_]{0,3}|kullanici[\p{L}\p{N}_]{0,4}|prisijung[\p{L}\p{N}_]{0,6}|uzblokuot[\p{L}\p{N}_]{0,3}|kerelmezo[\p{L}\p{N}_]{0,2}|anvandare[\p{L}\p{N}_]{0,2}|demandeur[\p{L}\p{N}_]{0,2}|pieslegs?[\p{L}\p{N}_]{0,5}|λογαριασμ[\p{L}\p{N}_]{1,3}|gebruiker[\p{L}\p{N}_]{0,2}|sisselog[\p{L}\p{N}_]{0,6}|uzivatel[\p{L}\p{N}_]{0,3}|заявител[\p{L}\p{N}_]{0,2}|blokiran[\p{L}\p{N}_]{0,2}|asiakka?[\p{L}\p{N}_]{0,4}|lietotaj[\p{L}\p{N}_]{1,3}|innskran[\p{L}\p{N}_]{0,4}|συνδεθηκ[\p{L}\p{N}_]{0,3}|заблоков[\p{L}\p{N}_]{0,5}|blokeeri[\p{L}\p{N}_]{1,4}|kayttaja[\p{L}\p{N}_]{0,3}|vartotoj[\p{L}\p{N}_]{1,3}|zalogowa[\p{L}\p{N}_]{0,4}|residenc[\p{L}\p{N}_]{1,3}|αποκλεισ[\p{L}\p{N}_]{1,4}|logowani[\p{L}\p{N}_]{0,3}|блокиран[\p{L}\p{N}_]{0,2}|kasutaja[\p{L}\p{N}_]{0,3}|besucher[\p{L}\p{N}_]{0,2}|benutzer[\p{L}\p{N}_]{0,2}|підключа[\p{L}\p{N}_]{0,6}|kirjautu[\p{L}\p{N}_]{0,6}|korisnik[\p{L}\p{N}_]{0,3}|mitglied[\p{L}\p{N}_]{0,2}|connecte[\p{L}\p{N}_]{0,2}|domicili[\p{L}\p{N}_]{0,2}|pieteik[\p{L}\p{N}_]{0,6}|μπλοκαρ[\p{L}\p{N}_]{1,4}|zugriff[\p{L}\p{N}_]{0,2}|basvuru sahibi|innlogg[\p{L}\p{N}_]{0,5}|prihlas[\p{L}\p{N}_]{0,6}|einlogg[\p{L}\p{N}_]{0,3}|conecta[\p{L}\p{N}_]{0,3}|collega[\p{L}\p{N}_]{0,3}|αιτ(?:ων|ουσα)|bloccat[\p{L}\p{N}_]{0,2}|aanmeld[\p{L}\p{N}_]{0,3}|session[\p{L}\p{N}_]{0,2}|заявник[\p{L}\p{N}_]{0,2}|hotspot[\p{L}\p{N}_]{0,3}|musteri[\p{L}\p{N}_]{0,4}|zadatel[\p{L}\p{N}_]{0,2}|solicitante[\p{L}\p{N}_]?|inlogg[\p{L}\p{N}_]{0,5}|клієнт[\p{L}\p{N}_]{0,3}|otthon[\p{L}\p{N}_]{0,3}|ugyfel[\p{L}\p{N}_]{0,4}|spajam[\p{L}\p{N}_]{0,3}|prijav[\p{L}\p{N}_]{0,5}|paskyr[\p{L}\p{N}_]{1,3}|клиент[\p{L}\p{N}_]{0,3}|anmeld[\p{L}\p{N}_]{0,4}|eszkoz[\p{L}\p{N}_]{0,4}|hakija[\p{L}\p{N}_]{0,3}|акаунт[\p{L}\p{N}_]{0,2}|blocat[\p{L}\p{N}_]{0,2}|профил[\p{L}\p{N}_]{0,2}|wi-?fi[\p{L}\p{N}_]{0,4}|uredaj[\p{L}\p{N}_]{0,2}|bloque[\p{L}\p{N}_]{0,3}|bruker[\p{L}\p{N}_]{0,2}|profil[\p{L}\p{N}_]{0,2}|nutzer[\p{L}\p{N}_]{0,2}|klient[\p{L}\p{N}_]{0,3}|abonne[\p{L}\p{N}_]{0,2}|yasakl[\p{L}\p{N}_]{0,5}|gerat[\p{L}\p{N}_]{0,2}|seade[\p{L}\p{N}_]{0,2}|racun[\p{L}\p{N}_]{0,2}|engel[\p{L}\p{N}_]{0,6}|forum[\p{L}\p{N}_]{0,3}|giris[\p{L}\p{N}_]{0,4}|tengd[\p{L}\p{N}_]{0,4}|mot de passe|home banking|subscribers?|laite[\p{L}\p{N}_]{0,4}|acces[\p{L}\p{N}_]{0,2}|enhet[\p{L}\p{N}_]{0,2}|χρηστ[\p{L}\p{N}_]{1,3}|κωδικ[\p{L}\p{N}_]{1,3}|sifre[\p{L}\p{N}_]{0,3}|belep[\p{L}\p{N}_]{0,4}|увійш[\p{L}\p{N}_]{0,3}|lakas[\p{L}\p{N}_]{0,4}|πελατ[\p{L}\p{N}_]{1,4}|soker[\p{L}\p{N}_]{0,2}|klant[\p{L}\p{N}_]{0,2}|banni[\p{L}\p{N}_]{0,2}|bann?(?:ed)?|usuari[oa]s?|hesab[\p{L}\p{N}_]{1,4}|cihaz[\p{L}\p{N}_]{0,4}|evim[\p{L}\p{N}_]{0,3}|вход[\p{L}\p{N}_]{0,2}|dispositivo|homebanking|kund[\p{L}\p{N}_]{0,3}|applicants?|richiedente|fiok[\p{L}\p{N}_]{0,4}|adgangskode|tili[\p{L}\p{N}_]{0,4}|geblokkeerd|dispozitiv|logget inn|customers?|angemeldet|logget ind|устройство|wachtwoord|contrasena|bloqueamos|eingeloggt|aanvrager|conectare|clientes?|patients?|συνδεεσαι|blockerad|udelukket|bloqueado|letiltott|kitiltott|verbannen|utestengt|visitors?|connexion|accounts?|conectas?|anschluss|пристрій|gesperrt|salasana|password|domicile|apparaat|devices?|zu hause|appareil|ban list|losenord|zarizeni|ingelogd|chez moi|members?|conexion|avstangd|вписване|passwort|clients?|passord|blokets|sokande|συνδεση|accesso|at home|влизане|lozinka|wohnung|zuhause|log ?on|blocked|naprava|en casa|em casa|συσκευη|estetty|guests?|kunden?|a casa|daheim|jelszo|acceso|sesion|kotona|пароль|logged|users?|sessao|tengst|oturum|cuenta|hjemme|signin|accedi|парола|parola|utente|sperre|acesso|compte|σπιτι|hemma|thuis|konto|heslo|haslo|вкъщи|вдома|senha|kotoa|conta|geslo|konts|acasa|wlan|evde|doma|home|вхід|spam|box)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[[rule.personal.any_of]]
+regex = 'مستخدم[\p{L}\p{N}_]{0,2}|התחבר[\p{L}\p{N}_]{0,3}|تسجيل الدخول|משתמש[\p{L}\p{N}_]{0,2}|לקוח[\p{L}\p{N}_]{0,2}|كلمة المرور|เข้าสู่ระบบ|عميل[\p{L}\p{N}_]{0,2}|उपयोगकर्ता|مقدم الطلب|รหัสผ่าน|ผู้สมัคร|पासवर्ड|ผู้ยื่น|ล็อกอิน|อุปกรณ์|מבקש[\p{L}\p{N}_]?|लॉग इन|ลูกค้า|डिवाइस|ग्राहक|الدخول|المنزل|ผู้ใช้|מכשיר|البيت|लॉगिन|アカウント|סיסמה|パスワード|บัญชี|サインイン|テザリング|บล็อก|محظور|חשבון|आवेदक|כניסה|ब्लॉक|حساب|ブロック|ユーザー|جهاز|נחסם|บ้าน|בבית|ログイン|비밀번호|חסום|खाता|حظر|申請者|お客様|แบน|신청인|使用者|사용자|申请人|로그인|热点|封禁|帳戶|顧客|端末|登入|账户|घर|접속|登录|密码|계정|차단|自宅|客户|기기|用户|고객|封锁|家里|接続|设备|账号|집'
+
+[rule.prefix]
+regex = '[\s\x1c-\x1f]?/[\s\x1c-\x1f]?\d{1,3}'
+followed_by = '(?:[^\d]|\z)'
+
+[[rule.pronoun.any_of]]
+regex = '(?:adresi[mn][\p{L}\p{N}_]{0,3}|adresiniz[\p{L}\p{N}_]{0,3}|csatlakoz[\p{L}\p{N}_]{0,4}|kepernyo[\p{L}\p{N}_]{0,4}|publiczn[\p{L}\p{N}_]{1,2}|мо[йяеи][\p{L}\p{N}_]{0,2}|offentliche?[\p{L}\p{N}_]?|публичн[\p{L}\p{N}_]{1,2}|display[\p{L}\p{N}_]{0,2}|connect[\p{L}\p{N}_]{0,3}|παρακαλ[\p{L}\p{N}_]{1,3}|verbind[\p{L}\p{N}_]{0,3}|мі[йяй][\p{L}\p{N}_]{0,2}|publisk[\p{L}\p{N}_]{0,2}|affiche[\p{L}\p{N}_]{0,2}|публічн[\p{L}\p{N}_]{1,2}|naytto[\p{L}\p{N}_]{0,4}|avalik[\p{L}\p{N}_]{0,2}|verejn[\p{L}\p{N}_]{1,2}|dumneavoastra|ekran[\p{L}\p{N}_]{0,4}|sajat[\p{L}\p{N}_]{0,3}|cimed[\p{L}\p{N}_]{0,2}|cimem[\p{L}\p{N}_]{0,2}|екран[\p{L}\p{N}_]{0,2}|offentlig[\p{L}\p{N}_]?|ihre?[mnrs]?|benim[\p{L}\p{N}_]{0,3}|laczy[\p{L}\p{N}_]{0,3}|lacz[\p{L}\p{N}_]{1,4}|vase[\p{L}\p{N}_]{0,2}|alstublieft|mein[\p{L}\p{N}_]{0,2}|tvoj[\p{L}\p{N}_]{0,3}|twoj[\p{L}\p{N}_]{0,3}|svoj[\p{L}\p{N}_]{0,3}|javn[\p{L}\p{N}_]{1,2}|dein[\p{L}\p{N}_]{0,2}|moj[\p{L}\p{N}_]{0,3}|тво[\p{L}\p{N}_]{1,3}|vas[\p{L}\p{N}_]{0,3}|bildschirm|ваш[\p{L}\p{N}_]{0,3}|пожалуйста|osoitteesi|osoitteeni|publiek[\p{L}\p{N}_]?|per favore|будь ласка|por favor|verbunden|prosz[eę]|vennligst|nyilvanos|angezeigt|julkinen|publiska|julkisen|vanligen|publique|pubblico|pantalla|naytolla|публичен|veuillez|venligst|viesasis|minulla|prasome|publica|panstwo|schermo|showing|muestra|δημοσια|lutfen|kerjuk|va rog|viesas|scherm|prosim|please|public|screen|bitte|genel|minun|kerem|molim|senin|sinun|usted|yours|nekem|votre|minha|palun|οθονη|seite|ecran|ludzu|shown|benim|enyem|skarm|minua|моля|minu|mana|meus|mine|savs|tela|ditt|mnie|vous|mina|tavo|mitt|мене|mijn|mich|jusu|page|tava|sinu|your|savu|mano|pani|tavs|mans|manu|meni|minä|tavu|teie|sava|bana|ton|ben|mia|sin|mne|mij|σου|mim|sua|mig|suo|seu|mea|μου|εγω|sie|din|jag|tuo|meu|teu|min|jeg|ich|мне|tau|jaz|mon|σασ|mie|tua|mir|meg|mio|moi|son|pan|mi|ik|uw|on|my|me|vi|io|tu|yo|ja|mu|en|je|aš|аз|ta|su|es|vy|eu|sa|ma|я|i)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[[rule.pronoun.any_of]]
+regex = 'सार्वजनिक|الخاص بي|الخاص بك|स्क्रीन|สาธารณะ|من فضلك|ציבורית|ของฉัน|หน้าจอ|عنوانك|عنواني|ของคุณ|الرجاء|पब्लिक|दीजिए|グローバル|בבקשה|ของผม|العام|กรุณา|कृपया|שלכם|あなたの|मेरा|يرجى|आपकी|شاشة|मेरी|आपका|いただけ|ください|मुझे|당신의|मैं|מסך|שלך|אני|주세요|انا|お願い|ฉัน|שלי|画面|공인|麻烦|לי|我的|页面|私の|부탁|公网|ผม|你的|화면|显示|لي|您的|私|请|제|我|내|저|나'
+
+[[rule.record.any_of]]
+regex = '(?:telefon[\p{L}\p{N}_]{0,2}|customer ?id)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[[rule.record.any_of]]
+regex = '[\p{L}\p{N}_]{0,6}name'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[[rule.record.any_of]]
+regex = '''(?:user ?id|e-?mail|mobile|nombre|ονομα|jmeno|phone|ім'я|meno|nume|nome|nimi|namn|naam|isim|imie|navn|име|имя|uid|nom|ime|nev)'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[[rule.record.any_of]]
+regex = 'ชื่อ|नाम|اسم|姓名|名前|氏名|이름|שם'
+
+[rule.v4]
+regex = '((?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.|\[\.\]|\(\.\)|．)(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.|\[\.\]|\(\.\)|．)(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.|\[\.\]|\(\.\)|．)(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d))'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[0-9A-Za-z_.\-/]' },
+    { at = 0, width = 4, negate = true, regex = '\d\[\.\]' },
+]
+followed_by = '(?:\z|\.(?:\z|[^[\d]])|\[(?:\z|\.(?:\z|\](?:\z|[^[\d]])|[^[\]]])|[^[.]])|\((?:\z|\.(?:\z|\)(?:\z|[^[\d]])|[^[)]])|[^[.]])|．(?:\z|[^[\d]])|[^[0-9A-Za-z_\-][.][\[][(][．]])'
+
+[rule.v6]
+before = [
+    { at = 0, width = 1, negate = true, regex = '[0-9A-Za-z_.:]' },
+    { at = 0, width = 2, negate = true, regex = '[0-9A-Fa-f]:' },
+    { at = 0, width = 2, negate = true, regex = '::' },
+]
+backtrack = '(?<![0-9A-Za-z_.:])(?<![0-9A-Fa-f]:)(?<!::)((?:[0-9A-Fa-f]{1,4}|:)?:(?:[0-9A-Fa-f]{0,4}:){1,6}(?:[0-9A-Fa-f]{1,4}|:)?(?:(?<=:)(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3})?)(?:%[0-9A-Za-z]+)?(?![0-9A-Za-z_:.]*[0-9A-Za-z_:])'
+prefilter = '((?:[0-9A-Fa-f]{1,4}|:)?:(?:[0-9A-Fa-f]{0,4}:){1,6}(?:[0-9A-Fa-f]{1,4}|:)?(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3})?)(?:%[0-9A-Za-z]+)?'
+
+[rule.version]
+regex = '(?:version|ver|vers|v|build|release|firmware|chrome|firefox|safari|edge|opera|android|ios|windows|kernel|python|node|java|update|patch|versao|versione|version|wersja|verze|verzija|verzio|versiune|версия|версія|εκδοση|surum[\p{L}\p{N}_]{0,3}|גרסה|גרסת|اصدار|إصدار|バージョン|版本|버전|संस्करण|เวอร์ชัน)[\s\x1c-\x1f:=v]*'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '\n?\z'
+[words]
+# IANA IPv4 / IPv6 special-purpose registries (RFC 6890): never a person's address
+special_networks = [
+    '0.0.0.0/8', '10.0.0.0/8', '100.64.0.0/10', '127.0.0.0/8', '169.254.0.0/16', '172.16.0.0/12', '192.0.0.0/24',
+    '192.0.2.0/24', '192.31.196.0/24', '192.52.193.0/24', '192.88.99.0/24', '192.168.0.0/16', '192.175.48.0/24',
+    '198.18.0.0/15', '198.51.100.0/24', '203.0.113.0/24', '224.0.0.0/4', '240.0.0.0/4',
+    '::/128', '::1/128', '100::/64', '2001:db8::/32', '3fff::/20', 'fc00::/7', 'fe80::/10', 'fec0::/10', 'ff00::/8',
+    '2001:2::/48', '2001:10::/28', '2001:20::/28',
+]
+# a key token that makes an IP-named key personal (client_ip, remoteAddr, last_login_ip)
+personal_key_tokens = [
+    'client', 'user', 'remote', 'source', 'src', 'public', 'login', 'visitor', 'customer', 'reg', 'signup', 'form',
+    'last',
+]

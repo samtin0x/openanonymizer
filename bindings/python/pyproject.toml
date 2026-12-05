@@ -1,0 +1,37 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "openanonymizer"
+description = "Rules-first PII detection and redaction (Rust engine)"
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["pii", "redaction", "anonymization", "privacy", "dlp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Text Processing",
+    "Typing :: Typed",
+]
+dynamic = ["version"]
+license = "BUSL-1.1 AND LGPL-2.1-or-later"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES", "COPYING.LESSER"]
+
+[project.optional-dependencies]
+# Microsoft's official ONNX Runtime, for the judge model of mode="full" (openanonymizer._runtime
+# finds its shared library; mode="fast" never needs it). 1.31.1 is the lowest version checked against the judge
+# golden outputs: its library and 1.32.0's give bit-identical scores, matching the Python reference exactly, while
+# other builds of ONNX Runtime flip decisions (docs/modes.md).
+model = ["onnxruntime>=1.31.1"]
+
+[project.urls]
+Repository = "https://github.com/samtin0x/openanonymizer"
+Changelog = "https://github.com/samtin0x/openanonymizer/blob/main/CHANGELOG.md"
+
+[tool.maturin]
+python-source = "python"
+module-name = "openanonymizer._openanonymizer"
+features = ["pyo3/extension-module"]

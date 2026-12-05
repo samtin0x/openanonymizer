@@ -1,0 +1,20 @@
+[package]
+name = "gen-phone-metadata"
+description = "Generates the numbering-plan tables of openanonymizer-core from libphonenumber's PhoneNumberMetadata.xml"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "gen-phone-metadata"
+path = "src/main.rs"
+
+[dependencies]
+roxmltree = "0.20"
+
+[lints]
+workspace = true

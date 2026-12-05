@@ -1,0 +1,30 @@
+[package]
+name = "openanonymizer-node"
+description = "Node.js bindings for OpenAnonymizer (napi-rs)"
+version.workspace = true
+edition.workspace = true
+# the judge model (openanonymizer-model: ort) requires Rust 1.92 (napi-build 2.7: 1.88)
+rust-version = "1.92"
+authors.workspace = true
+# links openanonymizer-stdnum, whose python-stdnum-derived parts are LGPL-2.1-or-later
+license = "BUSL-1.1 AND LGPL-2.1-or-later"
+repository.workspace = true
+homepage.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+# Exercised through the Node smoke test (bindings/smoke); a Rust test harness cannot resolve the N-API symbols.
+test = false
+doctest = false
+
+[dependencies]
+openanonymizer-core = { workspace = true, features = ["parallel", "model"] }
+napi = { workspace = true }
+napi-derive = { workspace = true }
+
+[build-dependencies]
+napi-build = { workspace = true }
+
+[lints]
+workspace = true

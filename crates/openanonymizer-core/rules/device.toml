@@ -1,0 +1,251 @@
+# Device identifiers and a person's location: IMEI, MAC addresses, coordinates and map links.
+
+[rule.dms]
+regex = '''(?:[NSns][ \t]?)?\d{1,2}[ \t]?°[ \t]?\d{1,2}(?:[.,]\d+)?[ \t]?['′’](?:[ \t]?\d{1,2}(?:[.,]\d+)?[ \t]?(?:"|″|''|”))?[ \t]?[NSns]?[ \t,;]*(?:[EWOewo][ \t]?)?\d{1,3}[ \t]?°[ \t]?\d{1,2}(?:[.,]\d+)?[ \t]?['′’](?:[ \t]?\d{1,2}(?:[.,]\d+)?[ \t]?(?:"|″|''|”))?[ \t]?[EWOewo]?'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9_.]' },
+]
+
+[rule.imei_run]
+regex = '\d(?:[ \-./\x{a0}\x{2009}\x{202f}\x{200b}]?\d){13,15}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9_.\-/+]' },
+]
+followed_by = '(?:\z|[.\-/](?:\z|[^[\d]])|[^[A-Za-z0-9_][.\-/]])'
+
+[rule.infra_port]
+regex = '(?:gi|fa|te|ge|xe|eth)[\- ]?\d+/\d'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+
+[rule.infra_script]
+regex = 'פורט|พอร\x{0E4C}ต|交换机|端口|スイッチ|스위치|порт'
+
+[rule.infra_word]
+regex = '(?:vlan|uplink|switch[\p{L}\p{N}_]*|sw[ \-][\p{L}\p{N}_]+|ports?|portti|porta|puerto|poort|vrata|nagranni|sosed|neighbou?r|sensor[\p{L}\p{N}_]*|beacon[\p{L}\p{N}_]*|anturi[\p{L}\p{N}_]*|czujnik[\p{L}\p{N}_]*|capteur[\p{L}\p{N}_]*)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[rule.label_colon_end]
+regex = '[:：][ \t]*'
+followed_by = '\n?\z'
+
+[rule.mac]
+regex = '(?:[0-9A-Fa-f]{2}:(?:[0-9A-Fa-f]{2}:){4}[0-9A-Fa-f]{2}|[0-9A-Fa-f]{2}-(?:[0-9A-Fa-f]{2}-){4}[0-9A-Fa-f]{2}|[0-9A-Fa-f]{4}\.[0-9A-Fa-f]{4}\.[0-9A-Fa-f]{4})'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9_:\-.]' },
+]
+followed_by = '(?:\z|[:\-](?:\z|[^[0-9A-Fa-f]])|[^[A-Za-z0-9_][:\-]])'
+
+[rule.mac_compact]
+regex = '[0-9A-Fa-f]{12}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9_:\-.]' },
+]
+at_start = [
+    { rule = { regex = '[0-9A-Fa-f]*[A-Fa-f]' } },
+    { rule = { regex = '[0-9A-Fa-f]*\d' } },
+]
+followed_by = '(?:[^A-Za-z0-9_]|\z)'
+
+[rule.mac_hint]
+regex = '(?i)mac|bss[iIİı]d|w[iIİı] ?f[iIİı]|bluetooth|ether'
+
+[rule.pair]
+regex = '(?P<lat>[\-+−]?\d{1,2}\.\d{2,8})(?P<h1>[ \t]?°?[ \t]?[NSnsKkÉéDdIi]?\.?)(?P<sep>[ \t]*[,;/][ \t]*|[ \t]+)(?P<lng>[\-+−]?\d{1,3}\.\d{2,8})(?P<h2>[ \t]?°?[ \t]?[EWOewoDdKkNn]?)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9_.,\-+−/]' },
+]
+followed_by = '(?:\z|[.,](?:\z|[^[\d]])|[^[A-Za-z0-9_][.,]])'
+
+[rule.pronoun_i]
+regex = '''I(?:'m|'ve|'ll| am| was| have| had| will| need| can)?'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_.]' },
+]
+followed_by = ' [a-z]'
+
+[rule.share]
+regex = '(?:https?://)?(?:www\.)?(?:maps\.google\.[\p{L}\p{N}_]+(?:\.[\p{L}\p{N}_]+)?/(?:maps)?\??[^\s\x1c-\x1f]*?[?\&](?:q|ll|query|daddr|saddr)=|google\.[\p{L}\p{N}_]+/maps/(?:place/[^/\s\x1c-\x1f]*/)?@|maps\.apple\.com/\?[^\s\x1c-\x1f]*?(?:ll|q)=|openstreetmap\.org/[^\s\x1c-\x1f]*?(?:mlat=|#map=\d+/)|waze\.com/[^\s\x1c-\x1f]*?ll=|geo:|bing\.com/maps[^\s\x1c-\x1f]*?cp=|yandex\.[\p{L}\p{N}_]+/maps[^\s\x1c-\x1f]*?(?:ll|pt)=|map\.naver\.com[^\s\x1c-\x1f]*?|map\.kakao\.com[^\s\x1c-\x1f]*?)'
+
+[rule.url_pair]
+regex = '(?P<lat>[\-+]?\d{1,2}\.\d{2,8})(?:,|%2C|~|/)(?P<lng>[\-+]?\d{1,3}\.\d{2,8})'
+
+[alternation]
+infra = ['infra_port', 'infra_word', 'infra_script']
+
+[words]
+published_examples = ['352099001761481', '3520990017614823', '356938035643809', '490154203237518']
+
+[lexicon.device_ctx]
+bounded = [
+    'mobiltelefon[\p{L}\p{N}_]*', 'macbook[\p{L}\p{N}_]*', 'mobitel[\p{L}\p{N}_]*', 'mobilusis',
+    'mobiln[\p{L}\p{N}_]*', 'mobil[\p{L}\p{N}_]*', 'motorola', 'mobilni', 'mobilny', 'mobile', 'movil',
+    'nutitelefon[\p{L}\p{N}_]*', 'notebook', 'nokia', 'sulearvuti[\p{L}\p{N}_]*', 'smartphones?', 'sony xperia',
+    'surface', 'samsung', 'simi', 'kannettava[\p{L}\p{N}_]*', 'komorkow[\p{L}\p{N}_]*', 'komorka', 'cep telefonu',
+    'cell ?phone', 'cellulare', 'computer', 'celular', 'смартфон[\p{L}\p{N}_]*', 'τηλεφων[\p{L}\p{N}_]*',
+    'telefon[\p{L}\p{N}_]*', 'telefonino', 'talrun[\p{L}\p{N}_]*', 'telephone', 'telefonas', 'telemovel',
+    'thinkpad', 'telefonu', 'telefoon', 'tablet', 'tolva', 'puhelin[\p{L}\p{N}_]*', 'portable', 'phones?', 'pixel',
+    'pc', 'ноутбук[\p{L}\p{N}_]*', 'мобільн[\p{L}\p{N}_]*', 'мобилн[\p{L}\p{N}_]*', 'телефон[\p{L}\p{N}_]*',
+    'лаптоп[\p{L}\p{N}_]*', 'κινητο[\p{L}\p{N}_]*', 'farsim[\p{L}\p{N}_]*', 'fairphone', 'iphone[\p{L}\p{N}_]*',
+    'ipad[\p{L}\p{N}_]*', 'handy[\p{L}\p{N}_]*', 'handset', 'huawei', 'honor', 'latitude', 'laptop', 'oneplus',
+    'oppo', 'realme', 'redmi', 'galaxy', 'gsm', 'xiaomi', 'vivo',
+]
+unbounded = [
+    'โทรศ\x{0E31}พท\x{0E4C}', 'म\x{094B}ब\x{093E}इल', 'ม\x{0E37}อถ\x{0E37}อ', 'מכשיר', 'טלפון',
+    'फ\x{093C}\x{094B}न', 'फ\x{094B}न', 'נייד', 'جوال', 'جهاز', 'パソコン', 'هاتف', '笔记本', '단말기', '휴대폰', '노트북', 'スマホ',
+    '手表', '手机', '手機', '携帯', '端末', '电脑', '폰',
+]
+
+[lexicon.geo_landmark]
+bounded = [
+    'weather station', 'wetterstation', 'wieza', 'vilagitotorony', 'vaderstation', 'vuurtoren', 'vez[\p{L}\p{N}_]*',
+    'vrchol', 'vetta', 'viti', 'varf', 'var', 'vrh', 'piemineklis[\p{L}\p{N}_]*', 'policlinico',
+    'paminkl[\p{L}\p{N}_]*', 'portul', 'pilies', 'pomnik', 'pilis', 'phare', 'pico', 'pils', 'port', 'peak',
+    'розташован[\p{L}\p{N}_]*', 'znajduje sie', 'ziekenhuis', 'zirve[\p{L}\p{N}_]*', 'zamku', 'zamek',
+    'nachadza sa', 'null island', 'nachazi se', 'nalazi se', 'malestation', 'manastir[\p{L}\p{N}_]*', 'maj[aá]k',
+    'monument', 'majakka', 'majakas', 'museum', 'mount', 'musee', 'museo', 'glavni vhod', 'geocach[\p{L}\p{N}_]*',
+    'gipfel', 'grad', 'leuchtturm', 'lighthouse', 'latarni[\p{L}\p{N}_]*', 'landmark', 'lies at', 'ligt op',
+    'ligger', 'liegt', 'linna', 'loss', 'epicent[\p{L}\p{N}_]*', 'entrance', 'esta en', 'emlekmu', 'entrada',
+    'eglise', 'entree', 'es a', 'is located', 'ingresso', 'iglesia', 'indgang', 'igreja', 'ingang', 'svjetionik',
+    'svetilnik', 'sijaitsee', 'se trouve', 'saaasema', 'spomenik', 'si trova', 'svyturys', 'schloss', 'se afla',
+    'station', 'sommet', 'summit', 'statue', 'szczyt', 'slott', 'stolp', 'cathedrale', 'cathedral',
+    'cetate[\p{L}\p{N}_]*', 'catedral', 'castillo', 'castello', 'colosseo', 'chateau', 'castelo', 'castell',
+    'culmine', 'castel', 'cumbre', 'cerkev', 'church', 'chiesa', 'castle', 'csucs', 'cache', 'crkva', 'cami',
+    'βρισκεται', 'orszaghaz', 'ospedale', 'се намира', 'talalhato', 'templom', 'tornis', 'torony', 'toranj',
+    'torni', 'torre', 'tower', 'toren', 'tour', 'topp', 'turm', 'teto', 'tarn', 'torn', 'turn', 'harbou?r',
+    'hospital', 'hopital', 'huippu', 'hrad', 'biserica', 'baznycia', 'bokst[\p{L}\p{N}_]*', 'baraj[\p{L}\p{N}_]*',
+    'bulunur', 'bahnhof', 'baznica', 'burg', 'паметник', 'εκκλησια', 'airport', 'atrodas', 'asub', 'anit',
+    'kosciol', 'kasteel', 'kule[\p{L}\p{N}_]*', 'kostel', 'kirche', 'kirkja', 'kirkko', 'kirke', 'kirik', 'katko',
+    'kyrka', 'kerk', 'kale', 'вершина', 'връх', 'вежа', 'raekoda', 'μνημειο', 'fica em', 'fener', 'farul', 'farol',
+    'faro', 'fuar', 'far', 'fyr', 'denkmal', 'dvorac', 'duomo', 'dagi', 'dom', 'църква', 'церква', 'κορυφη',
+    'καστρο', 'πυργοσ', 'φαροσ', 'замок', 'замък', 'кула', 'фар', 'аес', 'yra',
+]
+unbounded = [
+    'พ\x{0E34}พ\x{0E34}ธภ\x{0E31}ณฑ\x{0E4C}', 'स\x{0902}ग\x{094D}रह\x{093E}लय', 'स\x{0947}\x{0902}ट\x{094D}रल',
+    'स\x{094D}ट\x{0947}शन', 'เสาส\x{0E31}ญญาณ', 'ประภาคาร', 'מוזיאון', 'מגדלור', 'מגדל', 'מצדה', 'מבצר', 'כנסייה',
+    'المسجد', 'ยอดเขา', 'สถาน\x{0E35}', 'منارة', 'متحف', 'مسجد', 'म\x{0902}द\x{093F}र', 'הכותל', 'قلعة', 'قمة',
+    'נמצא', 'ट\x{093E}वर', 'פסגה', 'क\x{093F}ल\x{093E}', 'ว\x{0E31}ด', 'タワー', '博物馆', '博物館', 'برج', '박물관', 'يقع',
+    '灯台', '灯塔', '城堡', '城', '등대', '神社', '寺庙', '寺', '山顶', '山頂', '车站', '타워', 'หอ', '정상', '성', '역', '塔', '駅',
+]
+
+[lexicon.geo_loc]
+bounded = [
+    'koordinater(?:na)?', 'koordinaat[\p{L}\p{N}_]*', 'koordinat[\p{L}\p{N}_]*', 'koordinaa[\p{L}\p{N}_]*',
+    'koordinaten', 'konum[\p{L}\p{N}_]*', 'kohta[\p{L}\p{N}_]*', 'koht[\p{L}\p{N}_]*',
+    'atrasanas viet[\p{L}\p{N}_]*', 'alguspunkt[\p{L}\p{N}_]*', 'asukoh[\p{L}\p{N}_]*', 'arret',
+    'plassering(?:en)?', 'placering(?:en)?', 'posisjon(?:en)?', 'plats(?:en)?', 'polozeni[\p{L}\p{N}_]*',
+    'polozaj[\p{L}\p{N}_]*', 'positions?', 'pozitie[\p{L}\p{N}_]*', 'paikan[\p{L}\p{N}_]*', 'peatus[\p{L}\p{N}_]*',
+    'posizione', 'paikka[\p{L}\p{N}_]*', 'pozycj[\p{L}\p{N}_]*', 'punkt[\p{L}\p{N}_]*', 'posicion',
+    'poloh[\p{L}\p{N}_]*', 'piste[\p{L}\p{N}_]*', 'punct[\p{L}\p{N}_]*', 'posicio', 'paragem', 'pozitia', 'posicao',
+    'pont[\p{L}\p{N}_]*', 'positie', 'plaats', 'parada', 'punto', 'place', 'point', 'ponto', 'punt', 'plek', 'pin',
+    'местоположени[\p{L}\p{N}_]*', 'місце[\p{L}\p{N}_]*', 'мяст[\p{L}\p{N}_]*', 'lokation(?:en)?', 'localizzazione',
+    'lokalizacj[\p{L}\p{N}_]*', 'localisation', 'localizacion', 'localitzacio', 'localizacao',
+    'lokacij[\p{L}\p{N}_]*', 'locations?', 'locati[\p{L}\p{N}_]*', 'longitude', 'lat ?lng', 'latitude', 'lat ?lon',
+    'locatie', 'latlng', 'luogo', 'local', 'lugar', 'lloc', 'lieu', 'loc', 'stadsetning[\p{L}\p{N}_]*',
+    'souradnic[\p{L}\p{N}_]*', 'sted(?:et)?', 'suradnic[\p{L}\p{N}_]*', 'standort[\p{L}\p{N}_]*',
+    'sijain[\p{L}\p{N}_]*', 'stalle', 'stelle', 'stadur', 'scene', 'sitio', 'stop', 'spot',
+    'συντεταγμεν[\p{L}\p{N}_]*', 'σημειο[\p{L}\p{N}_]*', 'wspolrzedn[\p{L}\p{N}_]*', 'coordonate[\p{L}\p{N}_]*',
+    'coordinates?', 'coordenadas', 'coordinaten', 'coordonnees', 'coordenades', 'coordinate', 'centrs',
+    'miest[eo][\p{L}\p{N}_]*', 'mjest[ao][\p{L}\p{N}_]*', 'mist[eo][\p{L}\p{N}_]*', 'mest[ao][\p{L}\p{N}_]*',
+    'messstelle', 'miejsc[\p{L}\p{N}_]*', 'координат[\p{L}\p{N}_]*', 'destination', 'destino', 'depart',
+    'viet[ae][\p{L}\p{N}_]*', 'vietos', 'vieta', 'τοποθεσι[\p{L}\p{N}_]*', 'fahrtbeginn', 'fahrtende', 'fermata',
+    'emplacement', 'endroit', 'helyzet[\p{L}\p{N}_]*', 'hely[\p{L}\p{N}_]*', 'hnit', 'bestemming',
+    'bod[\p{L}\p{N}_]*', 'локаці[\p{L}\p{N}_]*', 'локаци[\p{L}\p{N}_]*', 'позиці[\p{L}\p{N}_]*',
+    'позици[\p{L}\p{N}_]*', 'unfallort', 'ubicacion', 'ubicacio', 'nokta[\p{L}\p{N}_]*', 'tock[\p{L}\p{N}_]*',
+    'tatort', 'tas[\p{L}\p{N}_]*', 'точк[\p{L}\p{N}_]*', 'θεση[\p{L}\p{N}_]*', 'yer[\p{L}\p{N}_]*', 'ort',
+]
+unbounded = [
+    'קואורדינטות', 'न\x{093F}र\x{094D}द\x{0947}श\x{093E}\x{0902}क', 'احداثيات', 'الموقع', 'โลเคช\x{0E31}\x{0E48}น',
+    'สถานท\x{0E35}\x{0E48}', 'ตำแหน\x{0E48}ง', 'ल\x{094B}क\x{0947}शन', 'נקודה', 'נ"צ', 'स\x{094D}थ\x{093E}न',
+    'พ\x{0E34}ก\x{0E31}ด', 'מיקום', 'מקום', 'مكان', 'موقع', 'نقطة', 'जगह', 'จ\x{0E38}ด', '좌표', '場所', '위치', '位置',
+    '坐标', '地点', '座標', '지점', '장소',
+]
+
+[lexicon.geo_place]
+bounded = [
+    'aussichtspunkt', 'aukio', 'wasserfall', 'waterfall', 'meydan[\p{L}\p{N}_]*', 'miradouro', 'mirador', 'mokki',
+    'viewpoint', 'vodopad', 'trailhead', 'torget', 'torg', 'tori', 'trg', 'belvedere', 'beach', 'spiaggia',
+    'strand', 'square', 'sjon', 'namestie', 'namesti', 'rifugio', 'refugio', 'refuge', 'refugi', 'rynek', 'jezioro',
+    'jezero', 'jarvi', 'πλατεια', 'παραλια', 'cascada', 'cascata', 'cabane', 'chalet', 'chata', 'piazza', 'parken',
+    'puisto', 'parque', 'praia', 'plads', 'parco', 'platz', 'playa', 'plaza', 'praca', 'placa', 'piata', 'plage',
+    'plaz', 'parc', 'plac', 'park', 'площад', 'площа', 'пляж', 'парк', 'озеро', 'λιμνη', 'hutte', 'hut', 'koca',
+    'lago', 'lake', 'lac',
+]
+unbounded = [
+    'สวนสาธารณะ', 'ทะเลสาบ', 'จ\x{0E31}ต\x{0E38}ร\x{0E31}ส', 'ميدان', 'حديقة', 'बग\x{0940}च\x{093E}', 'פארק',
+    'כיכר', 'च\x{094C}क', '공원', '広場', '公园', '公園', '광장', '湖泊', '湖', '广场',
+]
+
+[lexicon.geo_track]
+bounded = [
+    'shared? (?:my |his |her |their )?(?:live )?location', 'skubus iskviet[\p{L}\p{N}_]*', 'standort teilen',
+    'siste lagrede', 'son konum[\p{L}\p{N}_]*', 'segelyhiv[\p{L}\p{N}_]*', 'smartwatch', 'senast[\p{L}\p{N}_]*',
+    'sdilel[\p{L}\p{N}_]*', 'sdilen[\p{L}\p{N}_]*', 'seneste', 'sos',
+    'posizione (?:attuale|in tempo reale|condivisa)', 'position (?:actuelle|en direct|partagee)',
+    'punto de recogida', 'ponto de recolha', 'platsdelning', 'pasidalin[\p{L}\p{N}_]*', 'podijeli[\p{L}\p{N}_]*',
+    'paskutin[\p{L}\p{N}_]*', 'posledn[\p{L}\p{N}_]*', 'partilh[\p{L}\p{N}_]*', 'partage[\p{L}\p{N}_]*',
+    'partaj[\p{L}\p{N}_]*', 'paylas[\p{L}\p{N}_]*', 'pedeja[\p{L}\p{N}_]*', 'poziciom', 'pick ?up',
+    'ubicacion (?:actual|en tiempo real|compartida)', 'ultima locatie', 'ultima pozitie', 'udostepni[\p{L}\p{N}_]*',
+    'unde esti', 'utolso', 'last (?:known )?(?:location|position)', 'localisation (?:en direct|partagee)',
+    'localizacao (?:atual|em tempo real)', 'llamada de emergencia', 'location shar[\p{L}\p{N}_]*', 'live ?standort',
+    'live ?locatie', 'live location', 'last seen', '(?<![\p{Nd}.,])(?:112|911)(?![\p{Nd}.,])',
+    '''trucada d ?' ?emergencia''', 'tisnov[\p{L}\p{N}_]* volan[\p{L}\p{N}_]*', 'track(?:ed|s)?', 'tempo reale',
+    'tempo real', 'tracker[\p{L}\p{N}_]*', 'tracking', 'chiamata di emergenza', 'chamada de emergencia',
+    'current location', 'compartit[\p{L}\p{N}_]*', 'compartid[\p{L}\p{N}_]*', 'canli konum',
+    'comparti[\p{L}\p{N}_]*', 'condivis[\p{L}\p{N}_]*', '''appel d ?' ?urgence''', 'arkartas izsauk[\p{L}\p{N}_]*',
+    'apel de urgenta', 'aufenthaltsort', 'applicazione', 'aplikac[\p{L}\p{N}_]*', 'acil cagri', 'aplicacion',
+    'app[\p{L}\p{N}_]{0,2}', 'aplicacao', 'abholort', 'apps?', 'aml', 'zgloszenie alarmowe', 'zoekfunctie',
+    'zdielan[\p{L}\p{N}_]*', 'zdielal[\p{L}\p{N}_]*', 'zadnj[\p{L}\p{N}_]*',
+    'екстрен[\p{L}\p{N}_]* викл[\p{L}\p{N}_]*', 'спешно повикване', 'сподели[\p{L}\p{N}_]*',
+    'hitn[\p{L}\p{N}_]* poziv[\p{L}\p{N}_]*', 'hatapuhelu[\p{L}\p{N}_]*', 'hadaabi[\p{L}\p{N}_]*', 'hvor er du',
+    'helyzetem', 'hvar ertu', 'hol vagy', 'helyem', 'κληση εκτακτ[\p{L}\p{N}_]*', 'κοινοποιη[\p{L}\p{N}_]*',
+    'κληση στο', 'καλουντοσ', 'neydarsimtal[\p{L}\p{N}_]*', 'narukvic[\p{L}\p{N}_]*', 'noodoproep', 'nodsamtal',
+    'neredesin', 'notruf[\p{L}\p{N}_]*', 'nodanrop', 'nodkald', 'na zywo', 'realiuoju laiku', 'realllaika',
+    'reallaika', 'elo helyzet[\p{L}\p{N}_]*', 'emergency call', 'en tiempo real', 'en temps real', 'where are you',
+    'waar ben je', 'whereabouts', 'wo bist du', 'viimeisimm[\p{L}\p{N}_]*', 'vyzdvihnut[\p{L}\p{N}_]*', 'var ar du',
+    'viimeisin', 'viimane', 'τελευταια[\p{L}\p{N}_]*', 'gdzie jestes', 'geteilt[\p{L}\p{N}_]*',
+    'gedeeld[\p{L}\p{N}_]*', 'geofenc[\p{L}\p{N}_]*', 'gdje si', 'gps', 'геопозиці[\p{L}\p{N}_]*',
+    'геолокац[\p{L}\p{N}_]*', 'in timp real', '''i'?m at''', 'εντοπισμ[\p{L}\p{N}_]*', 'klic v sili', 'kus sa oled',
+    'kur tu esi', 'kopigo[\p{L}\p{N}_]*', 'kde jsi', 'kur tu', 'kje si', 'kde si', 'donde estas', 'drop ?off',
+    'dalij[\p{L}\p{N}_]*', 'delil[\p{L}\p{N}_]*', 'delad[\p{L}\p{N}_]*', 'dove sei', 'delt[\p{L}\p{N}_]*',
+    'последн[\p{L}\p{N}_]*', 'поділи[\p{L}\p{N}_]*', 'megoszt[\p{L}\p{N}_]*', 'missa olet', 'ostatni[\p{L}\p{N}_]*',
+    'onde estas', 'ou es ?tu', 'ophaal[\p{L}\p{N}_]*', 'ortung[\p{L}\p{N}_]*', 'on ets', 'μοιραστ[\p{L}\p{N}_]*',
+    'останн[\p{L}\p{N}_]*', 'остання', 'jaettu[\p{L}\p{N}_]*', 'jagatud', 'jakoi', 'jagas', 'που εισαι', 'find my',
+    'ζωντανα', 'на живо', 'къде си', 'де ти',
+]
+unbounded = [
+    'แจ\x{0E49}งเหต\x{0E38}ฉ\x{0E38}กเฉ\x{0E34}น', 'แชร\x{0E4C}', 'แอป', 'ارسل لي الموقع', 'اخر موقع', 'اين انت',
+    'आप\x{093E}तक\x{093E}ल\x{0940}न क\x{0949}ल', 'आख\x{093C}\x{093F}र\x{0940}', 'आख\x{093F}र\x{0940}',
+    'مكالمة طوارئ', 'مشاركة', 'موقعي', 'अ\x{0902}त\x{093F}म स\x{094D}थ\x{093E}न', 'מיקום אחרון',
+    'ल\x{093E}इव ल\x{094B}क\x{0947}शन', 'שיחת חירום', 'שיתפה', 'שיתף', 'בזמן אמת', 'آخر موقع', 'איפה אתה',
+    'איפה את', 'कह\x{093E}\x{0901} ह\x{094B}', '最后显示的位置', '最後の位置', '最后位置', '긴급 ?신고', '마지막 위치',
+    'จ\x{0E38}ดร\x{0E31}บ', 'จ\x{0E38}ดส\x{0E48}ง', '현재 위치', '어디에 있', '어디야', '배회감지기', 'どこにいる', 'อย\x{0E39}\x{0E48}',
+    '位置情報', 'وينك', 'شارك', '緊急通報', 'หม\x{0E38}ด', '紧急呼叫', '見守り', '現在地', 'アプリ', '你在哪', '共享', '共有', '공유', 'ऐप', '实时',
+    '应用', '定位', '앱',
+]
+
+[lexicon.imei_label]
+bounded = [
+    '(?:device|handset|equipment) (?:id|identifier|identity)', '(?:n|nr|no|num)\.? imei', '\*#06#',
+    '''identifiant (?:de l ?' ?)?(?:appareil|terminal)''', 'identificativo del (?:dispositivo|terminale)',
+    'identificador del (?:dispositivo|terminal)', 'identyfikator[\p{L}\p{N}_]{0,2} urzadzeni[\p{L}\p{N}_]{0,3}',
+    'imei[\p{L}\p{N}_]{0,4}', 'imeisv', 'geratekennung',
+]
+unbounded = ['מספר ?imei', 'رقم ?imei', '단말기 ?고유번호', '기기 ?고유번호', '端末識別番号', '製造番号', '单机号', '串号']
+
+[lexicon.imsi_etc]
+bounded = ['msisdn', 'meid', 'iccid', 'imsi', 'esn']
+
+[lexicon.mac_label]
+bounded = [
+    'mac ?(?:address|adresse?|adres|adresa|cim|cime|osoite|aadress|adreses|adresas|adresi)[\p{L}\p{N}_]{0,3}',
+    'mac', 'bluetooth ?(?:address|adresse|adresa|osoite|adres|adresi)[\p{L}\p{N}_]{0,2}', 'bssid',
+    'wi ?fi ?(?:address|adresse|adresa|osoite|adres)[\p{L}\p{N}_]{0,2}', 'hardware ?(?:address|adresse)',
+    'hw ?addr', 'adresse physique', 'physical address', 'tarjeta de red', 'karta sieciowa', 'netzwerkkarte',
+    'network card', 'carte reseau', 'ether',
+]
+unbounded = ['بطاقة الشبكة', 'כתובת mac', 'عنوان mac', 'macアドレス', 'mac地址', '맥 ?주소', '物理地址', 'म\x{0948}क']

@@ -1,0 +1,47 @@
+# E-mail addresses, written or spoken.
+
+[rule.rx_email]
+regex = '[\p{L}\p{N}_%+\-*ऀ-ॿ฀-๿]+(?:\.[\p{L}\p{N}_%+\-*ऀ-ॿ฀-๿]+)*@[\p{L}\p{N}_%+\-*ऀ-ॿ฀-๿]+(?:\.[\p{L}\p{N}_%+\-*ऀ-ॿ฀-๿]+)*'
+
+[rule.rx_email_bracket]
+regex = '[A-Za-z0-9._%+\-iI\u{130}\u{131}]+[\s\x1c-\x1f]*[\[({][\s\x1c-\x1f]*(?:at|arroba)[\s\x1c-\x1f]*[\])}][\s\x1c-\x1f]*[A-Za-z0-9\-iI\u{130}\u{131}]+(?:\.[A-Za-z0-9\-iI\u{130}\u{131}]+)+'
+ignore_case = true
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_.]' },
+]
+
+[rule.rx_email_spoken]
+regex = '[A-Za-z0-9._%+\-iI\u{130}\u{131}]+(?:(?:[\s\x1c-\x1f]+(?:dot|punto)[\s\x1c-\x1f]+|[\s\x1c-\x1f]*[\[({][\s\x1c-\x1f]*(?:dot|punto)[\s\x1c-\x1f]*[\])}][\s\x1c-\x1f]*)[A-Za-z0-9_%+\-iI\u{130}\u{131}]+)*(?:[\s\x1c-\x1f]+(?:at|arroba)[\s\x1c-\x1f]+|[\s\x1c-\x1f]*[\[({][\s\x1c-\x1f]*(?:at|arroba)[\s\x1c-\x1f]*[\])}][\s\x1c-\x1f]*)[A-Za-z0-9\-iI\u{130}\u{131}]+(?:(?:[\s\x1c-\x1f]+(?:dot|punto)[\s\x1c-\x1f]+|[\s\x1c-\x1f]*[\[({][\s\x1c-\x1f]*(?:dot|punto)[\s\x1c-\x1f]*[\])}][\s\x1c-\x1f]*)[A-Za-z0-9\-iI\u{130}\u{131}]+)*?(?:[\s\x1c-\x1f]+(?:dot|punto)[\s\x1c-\x1f]+|[\s\x1c-\x1f]*[\[({][\s\x1c-\x1f]*(?:dot|punto)[\s\x1c-\x1f]*[\])}][\s\x1c-\x1f]*)(?:com|org|net|edu|gov|[iIİı]nfo|[iIİı]o|eu|es|mx|ar|co|cl|uk|us|de|fr|[iIİı]t|pt|nl|be|ch|at|se|no|dk|f[iIİı]|cz|hu|pl|ru|tr|[iIİı]l|[iIİı]n|jp|kr|cn|tw|th|br|ca|sa|ae|eg|au)'
+ignore_case = true
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_.]' },
+]
+followed_by = '(?:[^A-Za-z0-9iI\u{130}\u{131}]|\z)'
+
+[rule.ascii_email_ch]
+regex = '[A-Za-z0-9._%+\-*]'
+
+[rule.email_word]
+regex = 'e-?mail|correo|courriel|adress|address|endereco|endereço|indirizzo|e-?post|sahkoposti|sähköposti|メール|이메일|邮箱|郵箱|电邮|電郵|อีเมล|אימייל|דוא"ל|البريد|ईमेल|почт|escribi|write to|upi'
+
+[rule.no_dot_domain]
+regex = '[^[^\p{L}\p{N}_]\p{Nd}_]{3,}(?:-[^[^\p{L}\p{N}_]\p{Nd}_]+)*'
+
+[rule.tld_head]
+regex = '[^[^\p{L}\p{N}_]\p{Nd}_]+'
+
+[words]
+file_ext = [
+    '7z', 'avi', 'avif', 'bat', 'bin', 'bmp', 'bz2', 'cfg', 'cjs', 'conf', 'css', 'csv', 'dll', 'doc', 'docx',
+    'eot', 'exe', 'gif', 'gz', 'heic', 'htm', 'html', 'ico', 'ini', 'java', 'jpeg', 'jpg', 'js', 'json', 'jsx',
+    'kt', 'less', 'lock', 'log', 'm4a', 'map', 'mjs', 'mkv', 'mp3', 'mp4', 'ods', 'odt', 'ogg', 'otf', 'pdf', 'png',
+    'ppt', 'pptx', 'ps1', 'rar', 'rb', 'sass', 'scss', 'sql', 'svg', 'swift', 'tar', 'tgz', 'tif', 'tiff', 'toml',
+    'ts', 'tsv', 'tsx', 'ttf', 'txt', 'vue', 'wasm', 'wav', 'webm', 'webp', 'woff', 'woff2', 'xls', 'xlsx', 'xml',
+    'xz', 'yaml', 'yml',
+]
+spoken_not_local = [
+    'are', 'available', 'based', 'be', 'been', 'docs', 'documentation', 'down', 'find', 'found', 'go', 'her',
+    'here', 'him', 'hosted', 'is', 'it', 'live', 'lives', 'living', 'located', 'look', 'me', 'online', 'out',
+    'page', 'posted', 'published', 'read', 'see', 'site', 'situated', 'stay', 'stays', 'them', 'there', 'up', 'us',
+    'visit', 'was', 'website', 'were', 'work', 'works',
+]

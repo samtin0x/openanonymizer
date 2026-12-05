@@ -1,0 +1,9 @@
+# Default owner for everything; GitHub requests a review from them on every PR.
+* @samtin0x
+
+# Release and CI configuration: changes here can publish artefacts, so they always need the owner's review.
+/.github/ @samtin0x
+/.github/release-please-config.json @samtin0x
+/.github/.release-please-manifest.json @samtin0x
+/.cargo/deny.toml @samtin0x
+/rust-toolchain.toml @samtin0x

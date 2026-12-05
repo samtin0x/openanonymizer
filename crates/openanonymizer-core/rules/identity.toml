@@ -1,0 +1,291 @@
+# Personal identifiers: typed values, cue binding, acronyms, runs and quantities.
+
+[rule.rx_cif]
+regex = '[A-HJNP-SUVW][ \t.\-–]{0,2}[0-9OoIlSZB](?:[ \t.\-–]{0,2}[0-9OoIlSZB]){6}[ \t.\-–]{0,2}[0-9A-J]'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9]' },
+    { at = 0, width = 2, negate = true, regex = '[A-Za-z0-9][.\-_]' },
+    { at = 0, width = 4, negate = true, regex = '\d{3}[ ]' },
+]
+followed_by = '(?:\z|-(?:\z|[[\d]&&[^[A-Za-z0-9]]](?:\z|[\d](?:\z|[^[\d]])|[^[\d]])|[^[\d][A-Za-z0-9]])|[[ .\-]&&[^[\-_]]](?:\z|[\d](?:\z|[\d](?:\z|[^[\d]])|[^[\d]])|[^[\d]])|_(?:\z|[^[A-Za-z0-9]])|[^[A-Za-z0-9][ .\-][\-_]])'
+
+[rule.rx_curp]
+regex = '[A-Z][ \t.\-–]{0,2}[AEIOUX][ \t.\-–]{0,2}[A-Z][ \t.\-–]{0,2}[A-Z][ \t.\-–]{0,2}[0-9OoIlSZB][ \t.\-–]{0,2}[0-9OoIlSZB][ \t.\-–]{0,2}[0-9OoIlSZB][ \t.\-–]{0,2}[0-9OoIlSZB][ \t.\-–]{0,2}[0-9OoIlSZB][ \t.\-–]{0,2}[0-9OoIlSZB][ \t.\-–]{0,2}[HMX][ \t.\-–]{0,2}[A-Z][ \t.\-–]{0,2}[A-Z][ \t.\-–]{0,2}[B-DF-HJ-NP-TV-Z][ \t.\-–]{0,2}[B-DF-HJ-NP-TV-Z][ \t.\-–]{0,2}[B-DF-HJ-NP-TV-Z][ \t.\-–]{0,2}[A-Z0-9][ \t.\-–]{0,2}[0-9OoIlSZB]'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9]' },
+    { at = 0, width = 2, negate = true, regex = '[A-Za-z0-9][.\-_]' },
+    { at = 0, width = 4, negate = true, regex = '\d{3}[ ]' },
+]
+followed_by = '(?:\z|-(?:\z|[[\d]&&[^[A-Za-z0-9]]](?:\z|[\d](?:\z|[^[\d]])|[^[\d]])|[^[\d][A-Za-z0-9]])|[[ .\-]&&[^[\-_]]](?:\z|[\d](?:\z|[\d](?:\z|[^[\d]])|[^[\d]])|[^[\d]])|_(?:\z|[^[A-Za-z0-9]])|[^[A-Za-z0-9][ .\-][\-_]])'
+
+[rule.rx_dni]
+regex = '[0-9OoIlSZB](?:[ \t.\-–]{0,2}[0-9OoIlSZB]){7}(?:[ \t.\-–]{0,2}[A-Z]|[a-z])'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9]' },
+    { at = 0, width = 2, negate = true, regex = '[A-Za-z0-9][.\-_]' },
+    { at = 0, width = 4, negate = true, regex = '\d{3}[ ]' },
+]
+followed_by = '(?:\z|-(?:\z|[[\d]&&[^[A-Za-z0-9]]](?:\z|[\d](?:\z|[^[\d]])|[^[\d]])|[^[\d][A-Za-z0-9]])|[[ .\-]&&[^[\-_]]](?:\z|[\d](?:\z|[\d](?:\z|[^[\d]])|[^[\d]])|[^[\d]])|_(?:\z|[^[A-Za-z0-9]])|[^[A-Za-z0-9][ .\-][\-_]])'
+
+[rule.rx_iban]
+regex = '[A-Z]{2}[ \t.\-–]{0,2}[0-9OoIlSZB][ \t.\-–]{0,2}[0-9OoIlSZB](?:[ \t.\-–]{0,2}[A-Z0-9lo]){11,30}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9]' },
+    { at = 0, width = 2, negate = true, regex = '[A-Za-z0-9][.\-_]' },
+    { at = 0, width = 4, negate = true, regex = '\d{3}[ ]' },
+]
+followed_by = '(?:[^A-Za-z0-9]|\z)'
+
+[rule.rx_nie]
+regex = '[XYZKLMxyzklm][ \t.\-–]{0,2}[0-9OoIlSZB](?:[ \t.\-–]{0,2}[0-9OoIlSZB]){6}[ \t.\-–]{0,2}[A-Za-z]'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9]' },
+    { at = 0, width = 2, negate = true, regex = '[A-Za-z0-9][.\-_]' },
+    { at = 0, width = 4, negate = true, regex = '\d{3}[ ]' },
+]
+followed_by = '(?:\z|-(?:\z|[[\d]&&[^[A-Za-z0-9]]](?:\z|[\d](?:\z|[^[\d]])|[^[\d]])|[^[\d][A-Za-z0-9]])|[[ .\-]&&[^[\-_]]](?:\z|[\d](?:\z|[\d](?:\z|[^[\d]])|[^[\d]])|[^[\d]])|_(?:\z|[^[A-Za-z0-9]])|[^[A-Za-z0-9][ .\-][\-_]])'
+
+[rule.rx_num]
+regex = '[0-9OoIlSZB](?:[ \t.\-–]{0,2}[0-9OoIlSZB]){9,18}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9]' },
+    { at = 0, width = 2, negate = true, regex = '[A-Za-z0-9][.\-_]' },
+    { at = 0, width = 4, negate = true, regex = '\d{3}[ ]' },
+]
+followed_by = '(?:\z|-(?:\z|[[\d]&&[^[A-Za-z0-9]]](?:\z|[\d](?:\z|[^[\d]])|[^[\d]])|[^[\d][A-Za-z0-9]])|[[ .\-]&&[^[\-_]]](?:\z|[\d](?:\z|[\d](?:\z|[^[\d]])|[^[\d]])|[^[\d]])|_(?:\z|[^[A-Za-z0-9]])|[^[A-Za-z0-9][ .\-][\-_]])'
+
+[rule.rx_rfc]
+regex = '[A-ZÑ\&]{3,4}[ \t.\-–]{0,2}[0-9OoIlSZB](?:[ \t.\-–]{0,2}[0-9OoIlSZB]){5}[ \t.\-–]{0,2}[A-Z0-9][ \t.\-–]{0,2}[A-Z0-9][ \t.\-–]{0,2}[0-9AOlISZB]'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9]' },
+    { at = 0, width = 2, negate = true, regex = '[A-Za-z0-9][.\-_]' },
+    { at = 0, width = 4, negate = true, regex = '\d{3}[ ]' },
+]
+followed_by = '(?:\z|-(?:\z|[[\d]&&[^[A-Za-z0-9]]](?:\z|[\d](?:\z|[^[\d]])|[^[\d]])|[^[\d][A-Za-z0-9]])|[[ .\-]&&[^[\-_]]](?:\z|[\d](?:\z|[\d](?:\z|[^[\d]])|[^[\d]])|[^[\d]])|_(?:\z|[^[A-Za-z0-9]])|[^[A-Za-z0-9][ .\-][\-_]])'
+
+[rule.rx_rut]
+regex = '\d{1,2}\.?\d{3}\.?\d{3}-[0-9Kk]'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9]' },
+    { at = 0, width = 2, negate = true, regex = '[A-Za-z0-9][.\-_]' },
+    { at = 0, width = 4, negate = true, regex = '\d{3}[ ]' },
+]
+followed_by = '(?:\z|-(?:\z|[[\d]&&[^[A-Za-z0-9]]](?:\z|[\d](?:\z|[^[\d]])|[^[\d]])|[^[\d][A-Za-z0-9]])|[[ .\-]&&[^[\-_]]](?:\z|[\d](?:\z|[\d](?:\z|[^[\d]])|[^[\d]])|[^[\d]])|_(?:\z|[^[A-Za-z0-9]])|[^[A-Za-z0-9][ .\-][\-_]])'
+
+[rule.acro_gap]
+regex = '''[\s\x1c-\x1f:=#№.,()\[\]"'\-–/]*(?:(?:n[°º.]?|nr|no|nro|num|number|numero|nummer|numer|szam|cislo|numarasi|номер|is|es|est|ist|e|er|on|je|van|ar|sao|son|del|de|do|da|du)[\s\x1c-\x1f:=#№.,()\[\]"'\-–/]*)?'''
+
+[rule.acro_label_end]
+backtrack = '''(?:[:=：(—–]|(?<= )-|(?<![^[^\p{L}\p{N}_]\p{Nd}_])(?:is|are|was|were|es|son|era|est|sont|etait|e|eh|sao|ist|sind|war|zijn|ar|er|var|on|oli|ja|je|jest|to|byl|bylo|byla|sa|este|yra|buvo|ir|bija|ira|ειναι|ηταν|е|је|это|был|была|是|為|为|は|n[°º]\.?|nr\.?|no\.?|number|numero|nummer|numer|номер|αριθμοσ|broj|stevilka|cislo|szam)(?:[ \t]+(?:the|le|la|l ?'|o|a|el|der|die|das|het|den|det))?)[\s\x1c-\x1f"'«»“”]*'''
+prefilter = '''(?:[:=：(—–]|-|(?:is|are|was|were|es|son|era|est|sont|etait|e|eh|sao|ist|sind|war|zijn|ar|er|var|on|oli|ja|je|jest|to|byl|bylo|byla|sa|este|yra|buvo|ir|bija|ira|ειναι|ηταν|е|је|это|был|была|是|為|为|は|n[°º]\.?|nr\.?|no\.?|number|numero|nummer|numer|номер|αριθμοσ|broj|stevilka|cislo|szam)(?:[ \t]+(?:the|le|la|l ?'|o|a|el|der|die|das|het|den|det))?)[\s\x1c-\x1f"'«»“”]*'''
+
+[rule.clause]
+regex = '[,;:][\s\x1c-\x1f]|[\s\x1c-\x1f][\-–—][\s\x1c-\x1f]|[.!?][\s\x1c-\x1f]'
+
+[rule.clause_open]
+regex = '''(?:\A|[\n.!?;,:(\[\-–—|•·])[ \t"'«“]*'''
+followed_by = '\n?\z'
+
+[rule.copula_gap]
+regex = '''[ \t]*(?:is|are|was|were|es|son|era|est|sont|etait|e|eh|sao|ist|sind|war|zijn|ar|er|var|on|oli|ja|je|jest|to|byl|bylo|byla|sa|este|yra|buvo|ir|bija|ira|ειναι|ηταν|е|је|это|был|была|是|為|为|は)[ \t]*["'«“]?'''
+
+[rule.count_after]
+backtrack = '[ \t]?(?:-[ \t]?)?(?:[$€£¥₩₹₺₽₪%]|(?:%|percent|per ?cent|procent[\p{L}\p{N}_]*|prozent|por ?ciento|pour ?cent|per ?cento|prosent|prosentti[\p{L}\p{N}_]*|szazalek[\p{L}\p{N}_]*|yuzde|eur|euros?|usd|dollars?|dolares|dollari|gbp|pounds?|chf|sek|nok|dkk|kr|kroner?|kronor|kronur|zl|zloty[\p{L}\p{N}_]*|zlotych|ft|forint[\p{L}\p{N}_]*|huf|czk|kc|korun[\p{L}\p{N}_]*|pln|tl|lira|rub|rubles?|jpy|yen|cny|rmb|yuan|krw|shekels?|inr|rupees?|thb|baht|brl|reais|aud|cad|pesos?|sterling|thousand|millions?|millones|millon|mill|mln|mn|milliard[\p{L}\p{N}_]*|billions?|bn|mrd|miljoen[\p{L}\p{N}_]*|miljon[\p{L}\p{N}_]*|miljard[\p{L}\p{N}_]*|million(?:en|er|i|e|s)?|milioni|miliardi|milhoes|milhao|bilhoes|tys|tysiecy|millio|milliot|miljoonaa|mld|km|cm|mm|kg|mg|ml|kb|mb|gb|tb|kib|mib|gib|tib|bytes?|bits?|px|pixels?|pixel|pixeles|kw|kwh|mwh|gwh|mw|hz|khz|mhz|ghz|rpm|dpi|fps|ms|secs?|seconds?|segundos|secondes|secondi|sekunden|seconden|sekunder|sekuntia|sekund[\p{L}\p{N}_]*|saniye|minutes?|minutos|minuti|minuten|minuter|minutter|minuuttia|minut[\p{L}\p{N}_]*|perc[\p{L}\p{N}_]*|dakika[\p{L}\p{N}_]*|hours?|horas|heures?|ore|stunden|uur|timmar|timer|tuntia|hodin[\p{L}\p{N}_]*|saat|days?|dias|jours?|giorni|tage?n?|dagen|dagar|dage|dager|paivaa|weeks?|semanas|semaines|settimane|wochen|weken|veckor|uger|uker|viikkoa|tydn[\p{L}\p{N}_]*|hafta|months?|meses|mois|mesi|monate?n?|maanden|manader|maneder|maaneder|kuukautta|mesic[\p{L}\p{N}_]*|honap[\p{L}\p{N}_]*|years?|anos|anni|jahre?n?|jaar|vuotta|roku|yil|tonnes?|tons?|toneladas|tonnellate|tonnen|ton|tonn|tonni|tunna[\p{L}\p{N}_]*|hectares?|hektar[\p{L}\p{N}_]*|acres?|liters?|litres?|litros|litri|liter|litr[\p{L}\p{N}_]*|units?|unidades|unidad|unites|unita|einheiten|eenheden|enheter|yksikko[\p{L}\p{N}_]*|pcs|pieces?|pezzi|stuck|stk|stuks|kpl|kus[\p{L}\p{N}_]{0,2}|szt[\p{L}\p{N}_]{0,2}|darab|db|adet|items?|articulos|articles|artikel|artiklar|people|persons?|personas|personnes|pessoas|persone|personen|mensen|personer|henkiloa|osob|lidi|ember[\p{L}\p{N}_]*|users?|usuarios|utilisateurs|utenti|utilizadores|nutzer|benutzer|gebruikers|anvandare|brukere|brugere|kayttajaa|uzivatel[\p{L}\p{N}_]*|felhasznalo[\p{L}\p{N}_]*|kullanici[\p{L}\p{N}_]*|views?|reproducciones|visualizaciones|vues|visualizzazioni|visualizacoes|aufrufe|weergaven|visningar|visninger|katselukertaa|zhlednuti|megtekintes[\p{L}\p{N}_]*|goruntulenme|points?|pts|puntos|pontos|punti|punkte|punten|poang|poeng|pistetta|bod[\p{L}\p{N}_]{0,2}|pont[\p{L}\p{N}_]*|puan|times|veces|fois|volte|keer|ganger|gange|kertaa|krat|alkalommal|kez|requests?|solicitudes|requetes|richieste|anfragen|verzoeken|forfragningar|zapyta[\p{L}\p{N}_]*|queries|consultas|downloads?|descargas|telechargements|plays|streams|likes|followers|seguidores|abonnes|follower|tiles?|copies|copias|exemplaires|copie|exemplare|visitors?|visitantes|visiteurs|visitatori|besucher|bezoekers|besokare|besokende|kavijaa|navstevnik[\p{L}\p{N}_]*|latogato[\p{L}\p{N}_]*|ziyaretci[\p{L}\p{N}_]*|calls|llamadas|appels|chiamate|anrufe|gesprekken|samtal|opkald|puhelua|hovor[\p{L}\p{N}_]*|hivas[\p{L}\p{N}_]*|arama|orders|pedidos|commandes|ordini|bestellungen|bestellingen|ordrar|ordrer|tilausta|objednav[\p{L}\p{N}_]*|rendeles[\p{L}\p{N}_]*|siparis|cases|casos|falle|gevallen|fall|tilfaelde|tilfeller|tapausta|pripad[\p{L}\p{N}_]*|eset[\p{L}\p{N}_]*|vaka|eur[aouy]|eurot|eurocent[\p{L}\p{N}_]*|evr[aoi][\p{L}\p{N}_]{0,2}|eiro|cent(?:s|i|u|ov|ow|ai|imes)?|senti|lei|leu|leva|bgn|kun[ae]|kn|dinar[\p{L}\p{N}_]{0,2}|rsd|grosz[\p{L}\p{N}_]{0,3}|haler[\p{L}\p{N}_]{0,3}|mil|tis|tisic[\p{L}\p{N}_]*|tisuc[\p{L}\p{N}_]*|tisoc[\p{L}\p{N}_]*|tysiac[\p{L}\p{N}_]*|hiljad[\p{L}\p{N}_]*|tukst[\p{L}\p{N}_]*|tuhat[\p{L}\p{N}_]*|milion[\p{L}\p{N}_]*|miliard[\p{L}\p{N}_]*|milijon[\p{L}\p{N}_]*|milijard[\p{L}\p{N}_]*|mio|milliers?|mille|euroa|senttia|de (?:lei|euro|dolari|ori|persoane|oameni)|razy|puta|korda|reizes|reizi|kartus|kartu|ori|vezes|mal|ludi|ludzi|osob[\p{L}\p{N}_]{0,2}|lidi|ljudi|osoba|oseb|asmenys|asmenu|cilvek[\p{L}\p{N}_]{0,2}|inimest|inimes[\p{L}\p{N}_]{0,3}|persoane|pessoas|gyventoj[\p{L}\p{N}_]{0,4}|iedzivotaj[\p{L}\p{N}_]{0,4}|obyvatel[\p{L}\p{N}_]{0,3}|mieszkanc[\p{L}\p{N}_]{0,3}|stanovnik[\p{L}\p{N}_]{0,3}|prebival[\p{L}\p{N}_]{0,4}|elanik[\p{L}\p{N}_]{0,3}|lakos[\p{L}\p{N}_]{0,4}|locuitori|habitantes|habitants|abitanti|einwohner[\p{L}\p{N}_]{0,2}|inwoners|invanare|indbyggere|innbyggere|asukas[\p{L}\p{N}_]{0,4}|residents?|inhabitants|citizens|obcan[\p{L}\p{N}_]{0,3}|obywatel[\p{L}\p{N}_]{0,3}|gradan[\p{L}\p{N}_]{0,3}|drzavljan[\p{L}\p{N}_]{0,3}|cetateni|cidadaos|citoyens|cittadini|burger[\p{L}\p{N}_]{0,2}|deti|dzieci|djece|otrok|vaik[\p{L}\p{N}_]{0,3}|bern[\p{L}\p{N}_]{0,3}|barn|copii|criancas|enfants|bambini|kinder[\p{L}\p{N}_]?|contribuables|contribuintes|contribuenti|steuerpflichtige[\p{L}\p{N}_]?|podatnik[\p{L}\p{N}_]{0,3}|poplatnik[\p{L}\p{N}_]{0,3}|zapis[\p{L}\p{N}_]{0,3}|wpis[\p{L}\p{N}_]{0,3}|rekord[\p{L}\p{N}_]{0,3}|records?|entries|registros|enregistrements|datensatze|peldany[\p{L}\p{N}_]{0,4}|vyhotoven[\p{L}\p{N}_]{0,3}|egzemplarz[\p{L}\p{N}_]{0,3}|members|miembros|membres|membri|membros|mitglieder|leden|medlemmar|medlemmer|jasenta|clenu|czlonkow|clanova|tagja|registrants|applicants|holders|solicitantes|demandeurs|titulaires|titulares|titolari|richiedenti|antragsteller|aanvragers|sokande|ansogere|sokere|hakijaa|wnioskodawcow|zadatelu|podnositelja|dossiers|expedientes|pratiche|fascicoli|processos|vorgange|arenden|inscrits|inscrites|inscritos|inscritas|iscritti|iscritte|registrados|registradas|enregistres|enregistrees|registrati|registrate|registrierte|registrerade|registrerede|registrerte|zarejestrowanych|registrovanych|registriranih|delivres|delivrees|emis|emises|distribues|distribuees|expedidos|expedidas|emitidos|emitidas|entregados|entregadas|repartidos|rilasciati|rilasciate|emessi|emesse|distribuiti|consegnati|entregues|utdelade|utfardade|utgivna|udstedte|utstedte|udleverede|utdelte|wydanych|wystawionych|vydanych|izdanih|izdatih|руб[\p{L}\p{N}_]*|долл[\p{L}\p{N}_]*|евро|тыс[\p{L}\p{N}_]*|млн|млрд|миллион[\p{L}\p{N}_]*|миллиард[\p{L}\p{N}_]*|кб|мб|гб|тб|байт[\p{L}\p{N}_]*|бит[\p{L}\p{N}_]*|пиксел[\p{L}\p{N}_]*|шт[\p{L}\p{N}_]*|штук[\p{L}\p{N}_]*|человек[\p{L}\p{N}_]*|пользовател[\p{L}\p{N}_]*|просмотр[\p{L}\p{N}_]*|очк[\p{L}\p{N}_]*|раз|минут[\p{L}\p{N}_]*|час[\p{L}\p{N}_]*|дн[\p{L}\p{N}_]*|дней|недел[\p{L}\p{N}_]*|месяц[\p{L}\p{N}_]*|лет|год[\p{L}\p{N}_]*|тонн[\p{L}\p{N}_]*|гектар[\p{L}\p{N}_]*|литр[\p{L}\p{N}_]*|запрос[\p{L}\p{N}_]*|заказ[\p{L}\p{N}_]{0,2}|единиц[\p{L}\p{N}_]*|процент[\p{L}\p{N}_]*|копи[\p{L}\p{N}_]*|лв|лева|лев|стотинки|динар[\p{L}\p{N}_]{0,2}|ден|хил|хиляд[\p{L}\p{N}_]*|хиљад[\p{L}\p{N}_]*|милион[\p{L}\p{N}_]*|милијард[\p{L}\p{N}_]*|милиард[\p{L}\p{N}_]*|евра|ευρω|λεπτα|χιλ[\p{L}\p{N}_]*|εκατ[\p{L}\p{N}_]*|δισ[\p{L}\p{N}_]*|пъти|пута|души|хора|граждан[\p{L}\p{N}_]{0,3}|жител[\p{L}\p{N}_]{0,3}|деца|записа|запис[\p{L}\p{N}_]{0,2}|φορεσ|ατομα|πολιτεσ|κατοικοι|παιδια)(?![^[^\p{L}\p{N}_]\p{Nd}_])|(?:円|元|원|บาท|₪|ש"ח|שקל|שקלים|ريال|درهم|جنيه|دينار|रुपये|रुपए|万|萬|億|亿|만|억|ล้าน|מיליון|מיליארד|مليون|مليار|करोड़|लाख|千卡|大卡|卡路里|個|个|件(?!名)|개(?!인)|本(?!人)|枚|人(?!民)|名(?!前)|명(?!의)|장(?!소)|회(?!원|사)|건(?!강|물)|次|回(?![答复覆])|번(?!호)|ชิ้น|คน(?!ไข้)|ครั้ง|フォロワー|ピクセル|픽셀|像素|พิกเซล|פיקסל[\p{L}\p{N}_]*|بكسل|पिक्सेल|バイト|바이트|字节|ไบต์|בייט|بايت|बाइट|ユーザー|사용자|用户|用戶|ผู้ใช้|משתמשים|مستخدم[\p{L}\p{N}_]*|उपयोगकर्ता|再生|조회|播放|การดู|צפיות|مشاهدة|مشاهدات|व्यूज|ポイント|포인트|积分|積分|点|점|คะแนน|נקודות|نقاط|अंक|リクエスト|요청|请求|คำขอ|בקשות|अनुरोध|分(?![機机])|분|นาที|דקות|دقيقة|دقائق|मिनट|時間|시간|小时|小時|ชั่วโมง|שעות|ساعة|ساعات|घंटे|日(?![本期])|天|วัน(?!เกิด|ที่)|ימים|يوم|أيام|दिन|ヶ月|か月|개월|个月|個月|เดือน|חודשים|شهر|أشهر|महीने|年|년|ปี|שנים|سنة|سنوات|साल|トン|톤|吨|噸|ตัน|טון|طن|टन|ヘクタール|헥타르|公顷|公頃|เฮกตาร์|דונם|هكتار|हेक्टेयर|ユニット|유닛|单位|單位|หน่วย|יחידות|وحدة|وحدات|यूनिट|타일|ไทล์|लोग|लोगों|प्रतिशत|パーセント|퍼센트|百分|เปอร์เซ็นต์|אחוז|بالمئة|في المئة))(?![ \t]*[=:({\[])'
+prefilter = '[ \t]?(?:-[ \t]?)?(?:[$€£¥₩₹₺₽₪%]|(?:%|percent|per ?cent|procent[\p{L}\p{N}_]*|prozent|por ?ciento|pour ?cent|per ?cento|prosent|prosentti[\p{L}\p{N}_]*|szazalek[\p{L}\p{N}_]*|yuzde|eur|euros?|usd|dollars?|dolares|dollari|gbp|pounds?|chf|sek|nok|dkk|kr|kroner?|kronor|kronur|zl|zloty[\p{L}\p{N}_]*|zlotych|ft|forint[\p{L}\p{N}_]*|huf|czk|kc|korun[\p{L}\p{N}_]*|pln|tl|lira|rub|rubles?|jpy|yen|cny|rmb|yuan|krw|shekels?|inr|rupees?|thb|baht|brl|reais|aud|cad|pesos?|sterling|thousand|millions?|millones|millon|mill|mln|mn|milliard[\p{L}\p{N}_]*|billions?|bn|mrd|miljoen[\p{L}\p{N}_]*|miljon[\p{L}\p{N}_]*|miljard[\p{L}\p{N}_]*|million(?:en|er|i|e|s)?|milioni|miliardi|milhoes|milhao|bilhoes|tys|tysiecy|millio|milliot|miljoonaa|mld|km|cm|mm|kg|mg|ml|kb|mb|gb|tb|kib|mib|gib|tib|bytes?|bits?|px|pixels?|pixel|pixeles|kw|kwh|mwh|gwh|mw|hz|khz|mhz|ghz|rpm|dpi|fps|ms|secs?|seconds?|segundos|secondes|secondi|sekunden|seconden|sekunder|sekuntia|sekund[\p{L}\p{N}_]*|saniye|minutes?|minutos|minuti|minuten|minuter|minutter|minuuttia|minut[\p{L}\p{N}_]*|perc[\p{L}\p{N}_]*|dakika[\p{L}\p{N}_]*|hours?|horas|heures?|ore|stunden|uur|timmar|timer|tuntia|hodin[\p{L}\p{N}_]*|saat|days?|dias|jours?|giorni|tage?n?|dagen|dagar|dage|dager|paivaa|weeks?|semanas|semaines|settimane|wochen|weken|veckor|uger|uker|viikkoa|tydn[\p{L}\p{N}_]*|hafta|months?|meses|mois|mesi|monate?n?|maanden|manader|maneder|maaneder|kuukautta|mesic[\p{L}\p{N}_]*|honap[\p{L}\p{N}_]*|years?|anos|anni|jahre?n?|jaar|vuotta|roku|yil|tonnes?|tons?|toneladas|tonnellate|tonnen|ton|tonn|tonni|tunna[\p{L}\p{N}_]*|hectares?|hektar[\p{L}\p{N}_]*|acres?|liters?|litres?|litros|litri|liter|litr[\p{L}\p{N}_]*|units?|unidades|unidad|unites|unita|einheiten|eenheden|enheter|yksikko[\p{L}\p{N}_]*|pcs|pieces?|pezzi|stuck|stk|stuks|kpl|kus[\p{L}\p{N}_]{0,2}|szt[\p{L}\p{N}_]{0,2}|darab|db|adet|items?|articulos|articles|artikel|artiklar|people|persons?|personas|personnes|pessoas|persone|personen|mensen|personer|henkiloa|osob|lidi|ember[\p{L}\p{N}_]*|users?|usuarios|utilisateurs|utenti|utilizadores|nutzer|benutzer|gebruikers|anvandare|brukere|brugere|kayttajaa|uzivatel[\p{L}\p{N}_]*|felhasznalo[\p{L}\p{N}_]*|kullanici[\p{L}\p{N}_]*|views?|reproducciones|visualizaciones|vues|visualizzazioni|visualizacoes|aufrufe|weergaven|visningar|visninger|katselukertaa|zhlednuti|megtekintes[\p{L}\p{N}_]*|goruntulenme|points?|pts|puntos|pontos|punti|punkte|punten|poang|poeng|pistetta|bod[\p{L}\p{N}_]{0,2}|pont[\p{L}\p{N}_]*|puan|times|veces|fois|volte|keer|ganger|gange|kertaa|krat|alkalommal|kez|requests?|solicitudes|requetes|richieste|anfragen|verzoeken|forfragningar|zapyta[\p{L}\p{N}_]*|queries|consultas|downloads?|descargas|telechargements|plays|streams|likes|followers|seguidores|abonnes|follower|tiles?|copies|copias|exemplaires|copie|exemplare|visitors?|visitantes|visiteurs|visitatori|besucher|bezoekers|besokare|besokende|kavijaa|navstevnik[\p{L}\p{N}_]*|latogato[\p{L}\p{N}_]*|ziyaretci[\p{L}\p{N}_]*|calls|llamadas|appels|chiamate|anrufe|gesprekken|samtal|opkald|puhelua|hovor[\p{L}\p{N}_]*|hivas[\p{L}\p{N}_]*|arama|orders|pedidos|commandes|ordini|bestellungen|bestellingen|ordrar|ordrer|tilausta|objednav[\p{L}\p{N}_]*|rendeles[\p{L}\p{N}_]*|siparis|cases|casos|falle|gevallen|fall|tilfaelde|tilfeller|tapausta|pripad[\p{L}\p{N}_]*|eset[\p{L}\p{N}_]*|vaka|eur[aouy]|eurot|eurocent[\p{L}\p{N}_]*|evr[aoi][\p{L}\p{N}_]{0,2}|eiro|cent(?:s|i|u|ov|ow|ai|imes)?|senti|lei|leu|leva|bgn|kun[ae]|kn|dinar[\p{L}\p{N}_]{0,2}|rsd|grosz[\p{L}\p{N}_]{0,3}|haler[\p{L}\p{N}_]{0,3}|mil|tis|tisic[\p{L}\p{N}_]*|tisuc[\p{L}\p{N}_]*|tisoc[\p{L}\p{N}_]*|tysiac[\p{L}\p{N}_]*|hiljad[\p{L}\p{N}_]*|tukst[\p{L}\p{N}_]*|tuhat[\p{L}\p{N}_]*|milion[\p{L}\p{N}_]*|miliard[\p{L}\p{N}_]*|milijon[\p{L}\p{N}_]*|milijard[\p{L}\p{N}_]*|mio|milliers?|mille|euroa|senttia|de (?:lei|euro|dolari|ori|persoane|oameni)|razy|puta|korda|reizes|reizi|kartus|kartu|ori|vezes|mal|ludi|ludzi|osob[\p{L}\p{N}_]{0,2}|lidi|ljudi|osoba|oseb|asmenys|asmenu|cilvek[\p{L}\p{N}_]{0,2}|inimest|inimes[\p{L}\p{N}_]{0,3}|persoane|pessoas|gyventoj[\p{L}\p{N}_]{0,4}|iedzivotaj[\p{L}\p{N}_]{0,4}|obyvatel[\p{L}\p{N}_]{0,3}|mieszkanc[\p{L}\p{N}_]{0,3}|stanovnik[\p{L}\p{N}_]{0,3}|prebival[\p{L}\p{N}_]{0,4}|elanik[\p{L}\p{N}_]{0,3}|lakos[\p{L}\p{N}_]{0,4}|locuitori|habitantes|habitants|abitanti|einwohner[\p{L}\p{N}_]{0,2}|inwoners|invanare|indbyggere|innbyggere|asukas[\p{L}\p{N}_]{0,4}|residents?|inhabitants|citizens|obcan[\p{L}\p{N}_]{0,3}|obywatel[\p{L}\p{N}_]{0,3}|gradan[\p{L}\p{N}_]{0,3}|drzavljan[\p{L}\p{N}_]{0,3}|cetateni|cidadaos|citoyens|cittadini|burger[\p{L}\p{N}_]{0,2}|deti|dzieci|djece|otrok|vaik[\p{L}\p{N}_]{0,3}|bern[\p{L}\p{N}_]{0,3}|barn|copii|criancas|enfants|bambini|kinder[\p{L}\p{N}_]?|contribuables|contribuintes|contribuenti|steuerpflichtige[\p{L}\p{N}_]?|podatnik[\p{L}\p{N}_]{0,3}|poplatnik[\p{L}\p{N}_]{0,3}|zapis[\p{L}\p{N}_]{0,3}|wpis[\p{L}\p{N}_]{0,3}|rekord[\p{L}\p{N}_]{0,3}|records?|entries|registros|enregistrements|datensatze|peldany[\p{L}\p{N}_]{0,4}|vyhotoven[\p{L}\p{N}_]{0,3}|egzemplarz[\p{L}\p{N}_]{0,3}|members|miembros|membres|membri|membros|mitglieder|leden|medlemmar|medlemmer|jasenta|clenu|czlonkow|clanova|tagja|registrants|applicants|holders|solicitantes|demandeurs|titulaires|titulares|titolari|richiedenti|antragsteller|aanvragers|sokande|ansogere|sokere|hakijaa|wnioskodawcow|zadatelu|podnositelja|dossiers|expedientes|pratiche|fascicoli|processos|vorgange|arenden|inscrits|inscrites|inscritos|inscritas|iscritti|iscritte|registrados|registradas|enregistres|enregistrees|registrati|registrate|registrierte|registrerade|registrerede|registrerte|zarejestrowanych|registrovanych|registriranih|delivres|delivrees|emis|emises|distribues|distribuees|expedidos|expedidas|emitidos|emitidas|entregados|entregadas|repartidos|rilasciati|rilasciate|emessi|emesse|distribuiti|consegnati|entregues|utdelade|utfardade|utgivna|udstedte|utstedte|udleverede|utdelte|wydanych|wystawionych|vydanych|izdanih|izdatih|руб[\p{L}\p{N}_]*|долл[\p{L}\p{N}_]*|евро|тыс[\p{L}\p{N}_]*|млн|млрд|миллион[\p{L}\p{N}_]*|миллиард[\p{L}\p{N}_]*|кб|мб|гб|тб|байт[\p{L}\p{N}_]*|бит[\p{L}\p{N}_]*|пиксел[\p{L}\p{N}_]*|шт[\p{L}\p{N}_]*|штук[\p{L}\p{N}_]*|человек[\p{L}\p{N}_]*|пользовател[\p{L}\p{N}_]*|просмотр[\p{L}\p{N}_]*|очк[\p{L}\p{N}_]*|раз|минут[\p{L}\p{N}_]*|час[\p{L}\p{N}_]*|дн[\p{L}\p{N}_]*|дней|недел[\p{L}\p{N}_]*|месяц[\p{L}\p{N}_]*|лет|год[\p{L}\p{N}_]*|тонн[\p{L}\p{N}_]*|гектар[\p{L}\p{N}_]*|литр[\p{L}\p{N}_]*|запрос[\p{L}\p{N}_]*|заказ[\p{L}\p{N}_]{0,2}|единиц[\p{L}\p{N}_]*|процент[\p{L}\p{N}_]*|копи[\p{L}\p{N}_]*|лв|лева|лев|стотинки|динар[\p{L}\p{N}_]{0,2}|ден|хил|хиляд[\p{L}\p{N}_]*|хиљад[\p{L}\p{N}_]*|милион[\p{L}\p{N}_]*|милијард[\p{L}\p{N}_]*|милиард[\p{L}\p{N}_]*|евра|ευρω|λεπτα|χιλ[\p{L}\p{N}_]*|εκατ[\p{L}\p{N}_]*|δισ[\p{L}\p{N}_]*|пъти|пута|души|хора|граждан[\p{L}\p{N}_]{0,3}|жител[\p{L}\p{N}_]{0,3}|деца|записа|запис[\p{L}\p{N}_]{0,2}|φορεσ|ατομα|πολιτεσ|κατοικοι|παιδια)|(?:円|元|원|บาท|₪|ש"ח|שקל|שקלים|ريال|درهم|جنيه|دينار|रुपये|रुपए|万|萬|億|亿|만|억|ล้าน|מיליון|מיליארד|مليون|مليار|करोड़|लाख|千卡|大卡|卡路里|個|个|件|개|本|枚|人|名|명|장|회|건|次|回|번|ชิ้น|คน|ครั้ง|フォロワー|ピクセル|픽셀|像素|พิกเซล|פיקסל[\p{L}\p{N}_]*|بكسل|पिक्सेल|バイト|바이트|字节|ไบต์|בייט|بايت|बाइट|ユーザー|사용자|用户|用戶|ผู้ใช้|משתמשים|مستخدم[\p{L}\p{N}_]*|उपयोगकर्ता|再生|조회|播放|การดู|צפיות|مشاهدة|مشاهدات|व्यूज|ポイント|포인트|积分|積分|点|점|คะแนน|נקודות|نقاط|अंक|リクエスト|요청|请求|คำขอ|בקשות|अनुरोध|分|분|นาที|דקות|دقيقة|دقائق|मिनट|時間|시간|小时|小時|ชั่วโมง|שעות|ساعة|ساعات|घंटे|日|天|วัน|ימים|يوم|أيام|दिन|ヶ月|か月|개월|个月|個月|เดือน|חודשים|شهر|أشهر|महीने|年|년|ปี|שנים|سنة|سنوات|साल|トン|톤|吨|噸|ตัน|טון|طن|टन|ヘクタール|헥타르|公顷|公頃|เฮกตาร์|דונם|هكتار|हेक्टेयर|ユニット|유닛|单位|單位|หน่วย|יחידות|وحدة|وحدات|यूनिट|타일|ไทล์|लोग|लोगों|प्रतिशत|パーセント|퍼센트|百分|เปอร์เซ็นต์|אחוז|بالمئة|في المئة))'
+
+[rule.date]
+regex = '\d{4}[\-./]\d{1,2}[\-./]\d{1,2}|\d{1,2}[\-./]\d{1,2}[\-./]\d{2,4}'
+
+[rule.dni_printed]
+regex = '\d[ \-][A-Z]'
+at_start = [
+    { at = 3, negate = false, rule = { regex = '\n?\z' } },
+]
+
+[rule.doc_token]
+regex = '[A-Z0-9]{8,12}'
+at_start = [
+    { at = 0, negate = false, rule = { regex = '[A-Z0-9]*[A-Z]' } },
+    { at = 0, negate = false, rule = { regex = '[A-Z0-9]*\d' } },
+]
+
+[rule.field_end]
+regex = '''\n|\||["'”」』][\s\x1c-\x1f]*,'''
+
+[rule.generic_label]
+regex = '(?i)n[uú]m[ée]ro|numer|number|nummer|num|nr|no|n[°º]|numaras[ıiiI\u{130}\u{131}]|sz[áa]m|[čc][íiiI\u{130}\u{131}]slo|номер|value|valor|valeur|wert|[iIİı]d'
+ignore_case = true
+
+[rule.ins_generic]
+regex = 'versicherungs|verzekerings|forsakrings|forsikrings|insurance|assurance|seguro|assicurazion'
+
+[rule.ins_personal]
+regex = 'sozial|social|national|renten|kranken|health|sante|salud|saude|sanitari|zdrav|ahv'
+
+[rule.judged]
+regex = '[a-zÀ-ɏͰ-ϿЀ-ӿ]+'
+
+[rule.label_after]
+regex = '''[ \t]*=|["'][ \t]*[:=]'''
+
+[rule.label_only]
+regex = 'patient id[\p{L}\p{N}_]{0,2}|patient (?:number|no)|id ?nummer[\p{L}\p{N}_]{0,3}'
+
+[rule.label_words]
+regex = '[^\p{Nd}\n.!?;]{0,48}?'
+
+[rule.log_ts]
+regex = '\d{2,4}[\-./:]\d'
+
+[rule.neg_gap]
+regex = '[ \t]*(?:[\-–—:(]|[iIİı]s|on|es|est|[iIİı]st|ar|er|je|jest)?[ \t]*(?:(?:the|an?|el|la|le|un|una|une)[ \t]+)?'
+ignore_case = true
+
+[rule.nhs_334]
+regex = '\d{3}[ \-]\d{3}[ \-]\d{4}'
+
+[rule.num_stem]
+backtrack = '(?:numb|nummer|numr|numer|numero|numar|numur|numeris|numara|broj|број|stevilk|cisl|szam(?![li])|номер|αριθμ)[^[^\p{L}\p{N}_]\p{Nd}_]*'
+prefilter = '(?:numb|nummer|numr|numer|numero|numar|numur|numeris|numara|broj|број|stevilk|cisl|szam|номер|αριθμ)[^[^\p{L}\p{N}_]\p{Nd}_]*'
+
+[rule.place]
+regex = 'offices?|bureaux?|oficinas?|uffic(?:io|i)|balc(?:ao|oes)|amt|loket|kontor|toimisto|birojs|urzad|urzedu|urad[u]?|ured[a]?|hivatal[\p{L}\p{N}_]{0,3}|birou[\p{L}\p{N}_]{0,2}|γραφειο|офис[а]?'
+
+[rule.policy]
+regex = '[\p{L}\p{N}_]*polic(?:e|y|ies|en)|[\p{L}\p{N}_]*polizz[ae]n?|polizas?|apolices?|polis(?:sen)?|poliisi[\p{L}\p{N}_]{0,3}|[\p{L}\p{N}_]*vertrag(?:s|es)?|contracts?|contrats?|contratos?|contratt[oi]|umow[ay]|smlouv[ay]|ugovor[a]?|kotveny[\p{L}\p{N}_]{0,3}|kfz|fahrzeug[\p{L}\p{N}_]{0,3}|vehicles?|hausrat[\p{L}\p{N}_]*'
+
+[rule.prep_end]
+regex = '(?:de|del|des|du|d|di|della|dello|dei|degli|per|para|por|pour|do|da|dos|das|za|o|na|po|ob|von|vom|auf|fur|zum|zur|om|til|till|for|af|av|van|voor|vir|pentru|al|dla|pro|για|του|της|των|на|за|о|об|по|na|w|we|v|ve|u|pri|en|in|im|bei|met|med|with|at|on)(?:[ \t]+(?:la|el|le|les|il|lo|l|un|una|une|uno|den|die|der|das|dem|ein|eine|einen|eines|einer|het|een|de|a|o|os|as|το|τη|την|τον))?[ \t]+'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '\n?\z'
+
+[rule.proc_before]
+regex = '''(?P<head>demandes?|renouvellements?|remplacements?|rendez vous|rdv|reservations?|confirmations?|requetes?|frais|formulaires?|bureaux?|photos?|examens?|epreuves?|recus?|quittances?|paiements?|dossiers?|commandes?|timbres?|solicitud(?:es)?|renovacion(?:es)?|reposicion(?:es)?|citas?|turnos?|reservas?|confirmacion(?:es)?|peticion(?:es)?|tasas?|formularios?|oficinas?|fotos?|examen(?:es)?|pruebas?|recibos?|pagos?|expedientes?|tramites?|pedidos?|richiest[ae]|domand[ae]|rinnov[oi]|sostituzion[ei]|appuntament[oi]|prenotazion[ei]|conferm[ae]|istanz[ae]|tass[ae]|modul[oi]|uffic(?:io|i)|foto|fotografi[ae]|esam[ei]|ricevut[ae]|pagament[oi]|pratic(?:a|he)|ordin[ei]|pedidos?|requerimentos?|renovac(?:ao|oes)|substituic(?:ao|oes)|agendamentos?|marcac(?:ao|oes)|reservas?|confirmac(?:ao|oes)|taxas?|formularios?|balc(?:ao|oes)|fotos?|exames?|recibos?|pagamentos?|processos?|antrag|antrage|antrags|antragen|verlangerung|erneuerung|ersatz|termin|termine|buchung|reservierung|bestatigung|anfrage|gebuhr|gebuhren|formular|amt|foto|fotos|prufung|quittung|zahlung|vorgang|bestellung|aanvraag|aanvragen|verlenging|vernieuwing|vervanging|afspraak|afspraken|boeking|reservering|bevestiging|verzoek|leges|formulier|loket|foto|examen|toets|ontvangstbewijs|betaling|bestelling|dossier|ansokan|ansokningen|ansogning|ansogningen|soknad|soknaden|fornyelse|fornyelsen|fornying|forlangning|tidsbokning|bokning|bokningen|tidsbestilling|timebestilling|bestilling|bestallning|bekraftelse|bekreftelse|begaran|anmodning|foresporsel|avgift|avgiften|gebyr|gebyret|blankett|blanket|skjema|kontor|foto|uppkorning|oppkjoring|kvitto|kvittering|betalning|betaling|arende|arendet|sag|sagen|sak|saken|pieteikums|pieteikuma|iesniegums|iesnieguma|atjaunosana|atjaunosanas|pieraksts|rezervacija|apstiprinajums|pieprasijums|nodeva|veidlapa|birojs|foto|eksamens|kvits|maksajums|pasutijums|prasymas|prasymo|prasyma|atnaujinimas|atnaujinimo|rezervacija|patvirtinimas|uzklausa|mokestis|nuotrauka|egzaminas|kvitas|mokejimas|uzsakymas|wniosek|wniosku|wnioskiem|wnioski|przedluzeni[ae]|odnowieni[ae]|wymian[aey]|wizyt[aey]|rezerwacj[ai]|potwierdzeni[ae]|zgloszeni[ae]|prosb[aey]|oplat[aey]|formularz[ae]?|urzad|urzedu|zdjeci[ae]|egzamin[u]?|pokwitowani[ae]|platnos[cy]i?|zamowieni[ae]|spraw[aey]|zadost(?:i)?|ziadost(?:i)?|prodlouzeni|predlzenie|obnoveni|obnovenie|vymen[ay]|termin[u]?|rezervac[ei]|potvrzeni|potvrdenie|poplat(?:ek|ku|ok)|formular[e]?|urad[u]?|fotografi[ea]|zkousk[ay]|skusk[ay]|stvrzenk[ay]|platb[ay]|objednavk[ay]|zahtjev[a]?|zahtev[a]?|prijav[aeu]|racun[a]?|molb[aeu]|obnov[ae]|produzenj[ae]|zamjen[ae]|zamen[ae]|termin[a]?|rezervacij[ae]|potvrd[ae]|pristojb[ae]|taks[ae]|obrazac|obrasc[a]|ured[a]?|fotografij[ae]|ispit[a]?|uplat[ae]|narudzb[ae]|predmet[a]?|vlog[ae]|prosnj[ae]|podaljsanj[ae]|izpit[a]?|obrazec|placil[ao]|narocil[ao]|cerer(?:e|ea|ii)|reinnoir(?:e|ea|ii)|programar(?:e|ea|ii)|rezervar(?:e|ea|ii)|confirmar(?:e|ea|ii)|solicitar(?:e|ea|ii)|tax(?:a|ei)|formular[\p{L}\p{N}_]{0,3}|birou[\p{L}\p{N}_]{0,2}|fotografi[ea]|examen[\p{L}\p{N}_]{0,2}|chitant(?:a|ei)|plat(?:a|ii)|comand(?:a|ii)|dosar[\p{L}\p{N}_]{0,2}|αιτηση|αιτησησ|αιτησεισ|ανανεωση|ανανεωσησ|ραντεβου|κρατηση|κρατησησ|επιβεβαιωση|επιβεβαιωσησ|παραβολο|παραβολου|εντυπο|γραφειο|φωτογραφια|εξετασεισ|εξεταση|αποδειξη|πληρωμη|παραγγελια|υποθεση|заявлени[еяю]|заявк[аиу]|заява|заяви|продлени[ея]|замен[аыу]|бронировани[ея]|подтверждени[ея]|запрос[а]?|пошлин[аы]|анкет[аы]|бланк[а]?|офис[а]?|фото|экзамен[а]?|квитанци[яи]|оплат[аы]|платеж[а]?|заказ[а]?|молба|молбата|искане|искането|подновяване|такс[аи]|захтев[а]?)(?:[ \t']+(?:(?:de|del|des|du|d|di|della|dello|dei|degli|per|para|por|pour|do|da|dos|das|za|o|na|po|ob|von|vom|auf|fur|zum|zur|om|til|till|for|af|av|van|voor|vir|pentru|al|dla|pro|για|του|της|των|на|за|о|об|по)(?:[ \t']+(?:la|el|le|les|il|lo|l|un|una|une|uno|den|die|der|das|dem|ein|eine|einen|eines|einer|het|een|de|a|o|os|as|το|τη|την|τον))?|novo|nova|nuevo|nueva|nouveau|nouvel|nouvelle|nuovo|nuova|nowy|nowego|nowej|novy|noveho|novi|novog|neuen|neue|neuer|neues|nieuw|nieuwe|ny|nytt|nya|uusi|uuden|noul|nou|νεο|νεου|νεασ|новый|нового|нова|нов|wydani[ae]|expedicion|emision|rilascio|emissao|delivrance|ausstellung|utfardande|udstedelse|utstedelse|izdavanj[ae]|izdaj[ae]|vydani|vydanie|eliberare[a]?|εκδοση|εκδοσησ|выдач[аеу]|издаван[ея]|renovacion|rinnovo|renouvellement|verlangerung|przedluzeni[ae]|obnoveni|applications?|renewals?|replacements?|appointments?|bookings?|reservations?|confirmations?|requests?|fees?|forms?|offices?|photos?|tests?|exams?|receipts?|payments?|tickets?|claims?|orders?|demandes?|renouvellements?|remplacements?|rendez vous|rdv|reservations?|confirmations?|requetes?|frais|formulaires?|bureaux?|photos?|examens?|epreuves?|recus?|quittances?|paiements?|dossiers?|commandes?|timbres?|solicitud(?:es)?|renovacion(?:es)?|reposicion(?:es)?|citas?|turnos?|reservas?|confirmacion(?:es)?|peticion(?:es)?|tasas?|formularios?|oficinas?|fotos?|examen(?:es)?|pruebas?|recibos?|pagos?|expedientes?|tramites?|pedidos?|richiest[ae]|domand[ae]|rinnov[oi]|sostituzion[ei]|appuntament[oi]|prenotazion[ei]|conferm[ae]|istanz[ae]|tass[ae]|modul[oi]|uffic(?:io|i)|foto|fotografi[ae]|esam[ei]|ricevut[ae]|pagament[oi]|pratic(?:a|he)|ordin[ei]|pedidos?|requerimentos?|renovac(?:ao|oes)|substituic(?:ao|oes)|agendamentos?|marcac(?:ao|oes)|reservas?|confirmac(?:ao|oes)|taxas?|formularios?|balc(?:ao|oes)|fotos?|exames?|recibos?|pagamentos?|processos?|antrag|antrage|antrags|antragen|verlangerung|erneuerung|ersatz|termin|termine|buchung|reservierung|bestatigung|anfrage|gebuhr|gebuhren|formular|amt|foto|fotos|prufung|quittung|zahlung|vorgang|bestellung|aanvraag|aanvragen|verlenging|vernieuwing|vervanging|afspraak|afspraken|boeking|reservering|bevestiging|verzoek|leges|formulier|loket|foto|examen|toets|ontvangstbewijs|betaling|bestelling|dossier|ansokan|ansokningen|ansogning|ansogningen|soknad|soknaden|fornyelse|fornyelsen|fornying|forlangning|tidsbokning|bokning|bokningen|tidsbestilling|timebestilling|bestilling|bestallning|bekraftelse|bekreftelse|begaran|anmodning|foresporsel|avgift|avgiften|gebyr|gebyret|blankett|blanket|skjema|kontor|foto|uppkorning|oppkjoring|kvitto|kvittering|betalning|betaling|arende|arendet|sag|sagen|sak|saken|hakemus|hakemuksen|hakemusta|uusiminen|uusimisen|ajanvaraus|ajanvarauksen|varaus|varauksen|vahvistus|pyynto|maksu|lomake|toimisto|kuva|koe|kokeen|kuitti|tilaus|taotlus|taotluse|taotlust|pikendamine|pikendamise|broneering|broneeringu|vastuvott|kinnitus|paring|riigiloiv|loiv|blankett|foto|eksam|eksami|kviitung|makse|tellimus|pieteikums|pieteikuma|iesniegums|iesnieguma|atjaunosana|atjaunosanas|pieraksts|rezervacija|apstiprinajums|pieprasijums|nodeva|veidlapa|birojs|foto|eksamens|kvits|maksajums|pasutijums|prasymas|prasymo|prasyma|atnaujinimas|atnaujinimo|rezervacija|patvirtinimas|uzklausa|mokestis|nuotrauka|egzaminas|kvitas|mokejimas|uzsakymas|wniosek|wniosku|wnioskiem|wnioski|przedluzeni[ae]|odnowieni[ae]|wymian[aey]|wizyt[aey]|rezerwacj[ai]|potwierdzeni[ae]|zgloszeni[ae]|prosb[aey]|oplat[aey]|formularz[ae]?|urzad|urzedu|zdjeci[ae]|egzamin[u]?|pokwitowani[ae]|platnos[cy]i?|zamowieni[ae]|spraw[aey]|zadost(?:i)?|ziadost(?:i)?|prodlouzeni|predlzenie|obnoveni|obnovenie|vymen[ay]|termin[u]?|rezervac[ei]|potvrzeni|potvrdenie|poplat(?:ek|ku|ok)|formular[e]?|urad[u]?|fotografi[ea]|zkousk[ay]|skusk[ay]|stvrzenk[ay]|platb[ay]|objednavk[ay]|zahtjev[a]?|zahtev[a]?|prijav[aeu]|racun[a]?|molb[aeu]|obnov[ae]|produzenj[ae]|zamjen[ae]|zamen[ae]|termin[a]?|rezervacij[ae]|potvrd[ae]|pristojb[ae]|taks[ae]|obrazac|obrasc[a]|ured[a]?|fotografij[ae]|ispit[a]?|uplat[ae]|narudzb[ae]|predmet[a]?|vlog[ae]|prosnj[ae]|podaljsanj[ae]|izpit[a]?|obrazec|placil[ao]|narocil[ao]|igenyles[\p{L}\p{N}_]{0,3}|kerelem|kerelm[\p{L}\p{N}_]{1,3}|kerveny[\p{L}\p{N}_]{0,3}|megujitas[\p{L}\p{N}_]{0,3}|csere[\p{L}\p{N}_]{0,2}|idopont[\p{L}\p{N}_]{0,3}|foglalas[\p{L}\p{N}_]{0,3}|visszaigazolas[\p{L}\p{N}_]{0,3}|dij[\p{L}\p{N}_]{0,3}|illetek[\p{L}\p{N}_]{0,3}|nyomtatvany[\p{L}\p{N}_]{0,3}|hivatal[\p{L}\p{N}_]{0,3}|fenykep[\p{L}\p{N}_]{0,3}|vizsga[\p{L}\p{N}_]{0,3}|nyugta[\p{L}\p{N}_]{0,3}|befizetes[\p{L}\p{N}_]{0,3}|szamla[\p{L}\p{N}_]{0,3}|rendeles[\p{L}\p{N}_]{0,3}|cerer(?:e|ea|ii)|reinnoir(?:e|ea|ii)|programar(?:e|ea|ii)|rezervar(?:e|ea|ii)|confirmar(?:e|ea|ii)|solicitar(?:e|ea|ii)|tax(?:a|ei)|formular[\p{L}\p{N}_]{0,3}|birou[\p{L}\p{N}_]{0,2}|fotografi[ea]|examen[\p{L}\p{N}_]{0,2}|chitant(?:a|ei)|plat(?:a|ii)|comand(?:a|ii)|dosar[\p{L}\p{N}_]{0,2}|αιτηση|αιτησησ|αιτησεισ|ανανεωση|ανανεωσησ|ραντεβου|κρατηση|κρατησησ|επιβεβαιωση|επιβεβαιωσησ|παραβολο|παραβολου|εντυπο|γραφειο|φωτογραφια|εξετασεισ|εξεταση|αποδειξη|πληρωμη|παραγγελια|υποθεση|заявлени[еяю]|заявк[аиу]|заява|заяви|продлени[ея]|замен[аыу]|бронировани[ея]|подтверждени[ея]|запрос[а]?|пошлин[аы]|анкет[аы]|бланк[а]?|офис[а]?|фото|экзамен[а]?|квитанци[яи]|оплат[аы]|платеж[а]?|заказ[а]?|молба|молбата|искане|искането|подновяване|такс[аи]|захтев[а]?))*[ \t']+'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+at_start = [
+    { at = 0, negate = true, rule = { regex = '(?:photos?|fotos?|fotografi[\p{L}\p{N}_]{0,2}|kuva|fenykep[\p{L}\p{N}_]{0,3}|nuotrauka|zdjeci[ae]|φωτογραφια|фото)', followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)' } },
+]
+followed_by = '\n?\z'
+
+[rule.proc_compound]
+regex = 'antrag|antrage|antrags|antragen|verlangerung|erneuerung|ersatz|termin|termine|buchung|reservierung|bestatigung|anfrage|gebuhr|gebuhren|formular|amt|foto|fotos|prufung|quittung|zahlung|vorgang|bestellung|aanvraag|aanvragen|verlenging|vernieuwing|vervanging|afspraak|afspraken|boeking|reservering|bevestiging|verzoek|leges|formulier|loket|foto|examen|toets|ontvangstbewijs|betaling|bestelling|dossier|ansokan|ansokningen|ansogning|ansogningen|soknad|soknaden|fornyelse|fornyelsen|fornying|forlangning|tidsbokning|bokning|bokningen|tidsbestilling|timebestilling|bestilling|bestallning|bekraftelse|bekreftelse|begaran|anmodning|foresporsel|avgift|avgiften|gebyr|gebyret|blankett|blanket|skjema|kontor|foto|uppkorning|oppkjoring|kvitto|kvittering|betalning|betaling|arende|arendet|sag|sagen|sak|saken|hakemus|hakemuksen|hakemusta|uusiminen|uusimisen|ajanvaraus|ajanvarauksen|varaus|varauksen|vahvistus|pyynto|maksu|lomake|toimisto|kuva|koe|kokeen|kuitti|tilaus|taotlus|taotluse|taotlust|pikendamine|pikendamise|broneering|broneeringu|vastuvott|kinnitus|paring|riigiloiv|loiv|blankett|foto|eksam|eksami|kviitung|makse|tellimus'
+
+[rule.proc_word]
+regex = 'applications?|renewals?|replacements?|appointments?|bookings?|reservations?|confirmations?|requests?|fees?|forms?|offices?|photos?|tests?|exams?|receipts?|payments?|tickets?|claims?|orders?|demandes?|renouvellements?|remplacements?|rendez vous|rdv|reservations?|confirmations?|requetes?|frais|formulaires?|bureaux?|photos?|examens?|epreuves?|recus?|quittances?|paiements?|dossiers?|commandes?|timbres?|solicitud(?:es)?|renovacion(?:es)?|reposicion(?:es)?|citas?|turnos?|reservas?|confirmacion(?:es)?|peticion(?:es)?|tasas?|formularios?|oficinas?|fotos?|examen(?:es)?|pruebas?|recibos?|pagos?|expedientes?|tramites?|pedidos?|richiest[ae]|domand[ae]|rinnov[oi]|sostituzion[ei]|appuntament[oi]|prenotazion[ei]|conferm[ae]|istanz[ae]|tass[ae]|modul[oi]|uffic(?:io|i)|foto|fotografi[ae]|esam[ei]|ricevut[ae]|pagament[oi]|pratic(?:a|he)|ordin[ei]|pedidos?|requerimentos?|renovac(?:ao|oes)|substituic(?:ao|oes)|agendamentos?|marcac(?:ao|oes)|reservas?|confirmac(?:ao|oes)|taxas?|formularios?|balc(?:ao|oes)|fotos?|exames?|recibos?|pagamentos?|processos?|antrag|antrage|antrags|antragen|verlangerung|erneuerung|ersatz|termin|termine|buchung|reservierung|bestatigung|anfrage|gebuhr|gebuhren|formular|amt|foto|fotos|prufung|quittung|zahlung|vorgang|bestellung|aanvraag|aanvragen|verlenging|vernieuwing|vervanging|afspraak|afspraken|boeking|reservering|bevestiging|verzoek|leges|formulier|loket|foto|examen|toets|ontvangstbewijs|betaling|bestelling|dossier|ansokan|ansokningen|ansogning|ansogningen|soknad|soknaden|fornyelse|fornyelsen|fornying|forlangning|tidsbokning|bokning|bokningen|tidsbestilling|timebestilling|bestilling|bestallning|bekraftelse|bekreftelse|begaran|anmodning|foresporsel|avgift|avgiften|gebyr|gebyret|blankett|blanket|skjema|kontor|foto|uppkorning|oppkjoring|kvitto|kvittering|betalning|betaling|arende|arendet|sag|sagen|sak|saken|hakemus|hakemuksen|hakemusta|uusiminen|uusimisen|ajanvaraus|ajanvarauksen|varaus|varauksen|vahvistus|pyynto|maksu|lomake|toimisto|kuva|koe|kokeen|kuitti|tilaus|taotlus|taotluse|taotlust|pikendamine|pikendamise|broneering|broneeringu|vastuvott|kinnitus|paring|riigiloiv|loiv|blankett|foto|eksam|eksami|kviitung|makse|tellimus|pieteikums|pieteikuma|iesniegums|iesnieguma|atjaunosana|atjaunosanas|pieraksts|rezervacija|apstiprinajums|pieprasijums|nodeva|veidlapa|birojs|foto|eksamens|kvits|maksajums|pasutijums|prasymas|prasymo|prasyma|atnaujinimas|atnaujinimo|rezervacija|patvirtinimas|uzklausa|mokestis|nuotrauka|egzaminas|kvitas|mokejimas|uzsakymas|wniosek|wniosku|wnioskiem|wnioski|przedluzeni[ae]|odnowieni[ae]|wymian[aey]|wizyt[aey]|rezerwacj[ai]|potwierdzeni[ae]|zgloszeni[ae]|prosb[aey]|oplat[aey]|formularz[ae]?|urzad|urzedu|zdjeci[ae]|egzamin[u]?|pokwitowani[ae]|platnos[cy]i?|zamowieni[ae]|spraw[aey]|zadost(?:i)?|ziadost(?:i)?|prodlouzeni|predlzenie|obnoveni|obnovenie|vymen[ay]|termin[u]?|rezervac[ei]|potvrzeni|potvrdenie|poplat(?:ek|ku|ok)|formular[e]?|urad[u]?|fotografi[ea]|zkousk[ay]|skusk[ay]|stvrzenk[ay]|platb[ay]|objednavk[ay]|zahtjev[a]?|zahtev[a]?|prijav[aeu]|racun[a]?|molb[aeu]|obnov[ae]|produzenj[ae]|zamjen[ae]|zamen[ae]|termin[a]?|rezervacij[ae]|potvrd[ae]|pristojb[ae]|taks[ae]|obrazac|obrasc[a]|ured[a]?|fotografij[ae]|ispit[a]?|uplat[ae]|narudzb[ae]|predmet[a]?|vlog[ae]|prosnj[ae]|podaljsanj[ae]|izpit[a]?|obrazec|placil[ao]|narocil[ao]|igenyles[\p{L}\p{N}_]{0,3}|kerelem|kerelm[\p{L}\p{N}_]{1,3}|kerveny[\p{L}\p{N}_]{0,3}|megujitas[\p{L}\p{N}_]{0,3}|csere[\p{L}\p{N}_]{0,2}|idopont[\p{L}\p{N}_]{0,3}|foglalas[\p{L}\p{N}_]{0,3}|visszaigazolas[\p{L}\p{N}_]{0,3}|dij[\p{L}\p{N}_]{0,3}|illetek[\p{L}\p{N}_]{0,3}|nyomtatvany[\p{L}\p{N}_]{0,3}|hivatal[\p{L}\p{N}_]{0,3}|fenykep[\p{L}\p{N}_]{0,3}|vizsga[\p{L}\p{N}_]{0,3}|nyugta[\p{L}\p{N}_]{0,3}|befizetes[\p{L}\p{N}_]{0,3}|szamla[\p{L}\p{N}_]{0,3}|rendeles[\p{L}\p{N}_]{0,3}|cerer(?:e|ea|ii)|reinnoir(?:e|ea|ii)|programar(?:e|ea|ii)|rezervar(?:e|ea|ii)|confirmar(?:e|ea|ii)|solicitar(?:e|ea|ii)|tax(?:a|ei)|formular[\p{L}\p{N}_]{0,3}|birou[\p{L}\p{N}_]{0,2}|fotografi[ea]|examen[\p{L}\p{N}_]{0,2}|chitant(?:a|ei)|plat(?:a|ii)|comand(?:a|ii)|dosar[\p{L}\p{N}_]{0,2}|αιτηση|αιτησησ|αιτησεισ|ανανεωση|ανανεωσησ|ραντεβου|κρατηση|κρατησησ|επιβεβαιωση|επιβεβαιωσησ|παραβολο|παραβολου|εντυπο|γραφειο|φωτογραφια|εξετασεισ|εξεταση|αποδειξη|πληρωμη|παραγγελια|υποθεση|заявлени[еяю]|заявк[аиу]|заява|заяви|продлени[ея]|замен[аыу]|бронировани[ея]|подтверждени[ея]|запрос[а]?|пошлин[аы]|анкет[аы]|бланк[а]?|офис[а]?|фото|экзамен[а]?|квитанци[яи]|оплат[аы]|платеж[а]?|заказ[а]?|молба|молбата|искане|искането|подновяване|такс[аи]|захтев[а]?'
+
+[rule.round3]
+regex = '[1-9]\d{0,3}000+'
+
+[rule.sentence_end]
+regex = '[.!?;][\s\x1c-\x1f]|\n'
+
+[rule.sep]
+regex = '[ \t.\-–]+'
+
+[rule.short_abbr]
+regex = '[^[^\p{L}\p{N}_]\p{Nd}_]{1,3}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '\n?\z'
+
+[rule.thousands_groups]
+regex = '''\d{1,3}(?:([ .,'\x{a0}\x{202f}])\d{3})+'''
+
+[rule.tight]
+backtrack = '''[\s\x1c-\x1f:=#№.,()\[\]"'\-–—/*：]*(?:(?:n[°º]?|nr|no|nro|num|numbe?r[\p{L}\p{N}_]{0,2}|numero|nummer[\p{L}\p{N}_]{0,2}|numer[\p{L}\p{N}_]{0,3}|broj[\p{L}\p{N}_]{0,2}|број[\p{L}\p{N}_]{0,2}|stevilk[\p{L}\p{N}_]{0,2}|cisl[\p{L}\p{N}_]{0,2}|szam(?![li])[\p{L}\p{N}_]{0,4}|numaras[\p{L}\p{N}_]|номер[\p{L}\p{N}_]{0,2}|αριθμ[\p{L}\p{N}_]{0,3}|numeris|numur[\p{L}\p{N}_]{0,2}|numar[\p{L}\p{N}_]{0,2}|id|is|je|to|est|c ?' ?est|ist|es|e|er|ar|on|van|jest|este|yra|ir|ja|sa|your|my|votre|ihr[\p{L}\p{N}_]{0,2}|vas[\p{L}\p{N}_]{0,2}|vase[\p{L}\p{N}_]{0,2}|μου|σου|του|της|μας|σας|τους|cu|s|z|with|mit|avec|con|com|med|met|su|με|под|pod|\([^()\p{Nd}\n]{0,25}\))[\s\x1c-\x1f:=#№.,()\[\]"'\-–—/*：]*){0,2}'''
+prefilter = '''[\s\x1c-\x1f:=#№.,()\[\]"'\-–—/*：]*(?:(?:n[°º]?|nr|no|nro|num|numbe?r[\p{L}\p{N}_]{0,2}|numero|nummer[\p{L}\p{N}_]{0,2}|numer[\p{L}\p{N}_]{0,3}|broj[\p{L}\p{N}_]{0,2}|број[\p{L}\p{N}_]{0,2}|stevilk[\p{L}\p{N}_]{0,2}|cisl[\p{L}\p{N}_]{0,2}|szam[\p{L}\p{N}_]{0,4}|numaras[\p{L}\p{N}_]|номер[\p{L}\p{N}_]{0,2}|αριθμ[\p{L}\p{N}_]{0,3}|numeris|numur[\p{L}\p{N}_]{0,2}|numar[\p{L}\p{N}_]{0,2}|id|is|je|to|est|c ?' ?est|ist|es|e|er|ar|on|van|jest|este|yra|ir|ja|sa|your|my|votre|ihr[\p{L}\p{N}_]{0,2}|vas[\p{L}\p{N}_]{0,2}|vase[\p{L}\p{N}_]{0,2}|μου|σου|του|της|μας|σας|τους|cu|s|z|with|mit|avec|con|com|med|met|su|με|под|pod|\([^()\p{Nd}\n]{0,25}\))[\s\x1c-\x1f:=#№.,()\[\]"'\-–—/*：]*){0,2}'''
+
+[rule.token]
+regex = '[A-Za-z0-9Ά-ώЀ-ӿ]+'
+
+[rule.ts]
+regex = '(?:\d{4}[\-./]\d{1,2}[\-./]\d{1,2}|\d{1,2}[\-./]\d{1,2}[\-./]\d{4})(?:[T ]\d{1,2})?'
+followed_by = '(?:[^\d]|\z)'
+
+[rule.uuid]
+regex = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
+
+[rule.word]
+regex = '[^[^\p{L}\p{N}_]\p{Nd}_]+'
+
+[words]
+weak = ['CL_RUT', 'ES_CIF', 'ES_DNI', 'ES_NIE', 'UK_NHS']
+alnum_docs = ['DRIVER_LICENSE', 'NATIONAL_ID', 'PASSPORT', 'RESIDENCE_PERMIT']
+and = ['and', 'e', 'es', 'et', 'i', 'ir', 'ja', 'och', 'og', 'oraz', 'si', 'un', 'und', 'y', 'και', 'и']
+doc_kinds = [
+    'AR_DNI', 'CO_CEDULA', 'DRIVER_LICENSE', 'ES_DNI', 'ES_NIE', 'HEALTH_ID', 'MX_CURP', 'MX_RFC', 'NATIONAL_ID',
+    'PASSPORT', 'RESIDENCE_PERMIT', 'SOCIAL_SECURITY', 'TAX_ID', 'UK_NINO', 'US_SSN',
+]
+filler = [
+    'alte', 'alten', 'alter', 'altes', 'ancien', 'ancienne', 'antiga', 'antigo', 'antigua', 'antiguo', 'aqui',
+    'are', 'avait', 'avec', 'aveva', 'beispiel', 'brzmi', 'bsp', 'cis', 'com', 'come', 'comme', 'como', 'con',
+    'cum', 'das', 'dei', 'dein', 'deine', 'del', 'della', 'dello', 'dem', 'den', 'der', 'deras', 'des', 'det',
+    'die', 'din', 'dina', 'dit', 'ditt', 'dos', 'ecco', 'een', 'egy', 'ein', 'eine', 'einem', 'einen', 'einer',
+    'ejemplo', 'eks', 'eksempel', 'era', 'esempio', 'esim', 'est', 'este', 'etait', 'ett', 'example', 'exempel',
+    'exemple', 'exemplo', 'gamla', 'gamle', 'geen', 'glasi', 'gli', 'haar', 'haben', 'had', 'hade', 'hanen',
+    'hanno', 'hans', 'har', 'has', 'hat', 'hatte', 'have', 'hebben', 'heeft', 'hennes', 'her', 'here', 'het',
+    'hier', 'his', 'ici', 'ihr', 'ihre', 'ihren', 'ihrer', 'ikke', 'ikkje', 'ima', 'imao', 'inte', 'ist', 'its',
+    'itt', 'jak', 'jego', 'jeho', 'jej', 'jest', 'jouw', 'kao', 'kein', 'keine', 'kuin', 'las', 'lauten', 'lautet',
+    'les', 'like', 'los', 'luidt', 'lyder', 'mana', 'mano', 'mans', 'mea', 'med', 'mein', 'meine', 'meinem',
+    'meinen', 'meiner', 'mes', 'met', 'meu', 'mia', 'mijn', 'min', 'mina', 'mine', 'minha', 'mint', 'minu', 'minun',
+    'mio', 'mis', 'mit', 'mitt', 'moj', 'moja', 'moje', 'mojego', 'mojej', 'mon', 'nao', 'nasz', 'nasza', 'nbr',
+    'nem', 'neue', 'neuen', 'neuer', 'neues', 'new', 'nicht', 'nie', 'niet', 'nieuwe', 'njegov', 'njegova', 'non',
+    'nos', 'not', 'notre', 'nouveau', 'nouvel', 'nouvelle', 'nova', 'novi', 'novo', 'novy', 'nowa', 'nowe', 'nowy',
+    'np', 'npr', 'nro', 'nuestra', 'nuestro', 'nueva', 'nuevo', 'num', 'nuova', 'nuovo', 'nya', 'nye', 'nyt', 'old',
+    'oli', 'one', 'ones', 'ons', 'ont', 'onze', 'oude', 'our', 'ovdje', 'pas', 'pl', 'przyklad', 'qui', 'regi',
+    'sein', 'seine', 'seinen', 'seiner', 'ses', 'seu', 'sin', 'sinu', 'sinun', 'sit', 'sitt', 'som', 'son', 'stara',
+    'stari', 'stary', 'sua', 'such', 'suo', 'sus', 'tassa', 'tava', 'tavo', 'tavs', 'tem', 'tema', 'tenia', 'tes',
+    'teu', 'the', 'their', 'tiene', 'tienen', 'tinha', 'ton', 'tua', 'tuo', 'tus', 'tutaj', 'twoj', 'twoja',
+    'twoje', 'uj', 'uma', 'una', 'une', 'uno', 'unser', 'unsere', 'uusi', 'van', 'vanha', 'var', 'vecchia',
+    'vecchio', 'velha', 'velho', 'vieja', 'viejo', 'voici', 'voorbeeld', 'vos', 'votre', 'war', 'was', 'wie',
+    'with', 'your', 'yra', 'zijn', 'zni', 'zoals', 'ειναι', 'μου', 'οπως', 'οχι', 'σας', 'σου', 'της', 'του', 'как',
+    'като', 'мое', 'моето', 'мой', 'моя', 'моят', 'не', 'това', 'это',
+]
+gap = [' ', '-', '.', '/', "\u00A0"]
+genitive = [
+    'af', 'av', 'da', 'de', 'del', 'della', 'dello', 'der', 'des', 'do', 'du', 'einer', 'eines', 'het', 'la', 'le',
+    'of', 'the', 'van',
+]
+not_id_cue = ['CARD', 'IBAN', 'NEG', 'PHONE', 'UK_POSTCODE']
+system_acronyms = ['CC', 'CI', 'INPS', 'INSS', 'PESEL', 'RC', 'RFC', 'TC']
+
+[words.lang_countries]
+pl = ['PL']
+hr = ['BA', 'HR', 'ME', 'RS', 'YU']
+sr = ['BA', 'HR', 'ME', 'RS', 'YU']
+sl = ['SI', 'YU']
+sk = ['CZ', 'SK']
+cs = ['CZ', 'SK']
+bg = ['BG']
+el = ['CY', 'GR']
+lt = ['LT']
+lv = ['LV']
+et = ['EE']
+ro = ['MD', 'RO']
+hu = ['HU']
+nl = ['BE', 'NL']
+da = ['DK']
+no = ['NO']
+sv = ['FI', 'SE']
+nordic = ['DK', 'NO', 'SE']
+fi = ['FI']
+de = ['AT', 'CH', 'DE']
+fr = ['BE', 'CA', 'CH', 'FR', 'LU']
+it = ['CH', 'IT']
+pt = ['BR', 'PT']
+tr = ['TR']
+ja = ['JP']
+ko = ['KR']
+he = ['IL']
+th = ['TH']
+
+[words.type_countries]
+EE_LT = ['EE', 'LT']
+YU = ['BA', 'HR', 'ME', 'MK', 'RS', 'SI', 'YU']
+CZ_SK = ['CZ', 'SK']
+UK = ['GB']

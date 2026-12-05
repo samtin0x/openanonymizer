@@ -1,0 +1,6 @@
+# Stable rustfmt options only (the toolchain is stable). Lines of up to 120 columns keep the long regex literals,
+# word tables and match arms on one line each.
+edition = "2021"
+max_width = 120
+use_small_heuristics = "Max"
+newline_style = "Unix"

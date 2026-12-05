@@ -1,0 +1,26 @@
+[package]
+name = "openanonymizer-model"
+description = "The judge model of OpenAnonymizer's Full mode: a binary text classifier on ONNX Runtime (CPU)"
+version.workspace = true
+edition.workspace = true
+# ort 2.0.0-rc.15 requires Rust 1.92
+rust-version = "1.92"
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords = ["pii", "onnx", "classifier", "redaction"]
+categories.workspace = true
+
+[dependencies]
+ort = { workspace = true }
+tokenizers = { workspace = true }
+# the published model: SHA-256 of each downloaded file, and the HTTP client that downloads it
+sha2 = { workspace = true }
+# the `openanonymizer` block of config.json
+serde_json = { workspace = true }
+ureq = { workspace = true }
+
+[lints]
+workspace = true

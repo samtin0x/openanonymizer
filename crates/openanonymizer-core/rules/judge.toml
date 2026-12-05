@@ -1,0 +1,66 @@
+# The shapes the judge of Full mode scores: digit runs, letter-and-digit tokens (written in
+# code: judge::candidates) and street names. The character classes are those of every rule file: a word character
+# is [\p{L}\p{N}_], white space adds \x1c-\x1f, and a case-insensitive `i` also matches `İ` and `ı`.
+
+[alternation]
+street = ['street_prefix', 'street_suffix', 'street_suffix_odd', 'street_compound', 'street_compound_odd']
+
+# A run of at least one digit with single separators, an optional leading `+` or `(`; not after a Latin, Greek or
+# Cyrillic letter, a digit, `_` or `+` (the token rule takes "abc123456").
+[rule.digit_run]
+regex = '(?:\+|\(\+?)?\d+(?:(?:[ \-./]|\) ?| ?\()\d+)*\)?'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[0-9A-Za-z_+\x{c0}-\x{24f}\x{370}-\x{3ff}\x{400}-\x{4ff}]' },
+]
+
+# A digit run that is a date or a time (matched in full).
+[rule.run_date]
+regex = '\d{4}[\-./]\d{1,2}[\-./]\d{1,2}|\d{1,2}[\-./]\d{1,2}[\-./]\d{2,4}|\d{1,2}:\d{2}(?::\d{2})?'
+
+# A candidate value that is an IPv4 address (matched in full).
+[rule.value_ipv4]
+regex = '\d{1,3}(?:\.\d{1,3}){3}'
+
+# A candidate value that is a date, with an optional hour (matched in full).
+[rule.value_date]
+regex = '\d{4}[\-./]\d{1,2}[\-./]\d{1,2}(?:[ T]\d{1,2})?|\d{1,2}[\-./]\d{1,2}[\-./]\d{2,4}(?:[ T]\d{1,2})?'
+
+# A street-type word, then up to four capitalised name words ("Calle Mayor", "ul. Długa").
+[rule.street_prefix]
+regex = '''(?i:(?:rue|avenue|av\.|boulevard|bd\.?|chem[iIİı]n|place|[iIİı]mpasse|allée|allee|qua[iIİı]|route|cours|calle|c/|aven[iIİı]da|avda\.?|plaza|paseo|cam[iIİı]no|carrer|carretera|ronda|travesía|v[iIİı]a|v[iIİı]ale|p[iIİı]azza|corso|v[iIİı]colo|p[iIİı]azzale|largo|lungomare|rua|travessa|praça|praca|alameda|estrada|strada|bulevardul|calea|aleea|spla[iIİı]ul|ul[iIİı]ca|ul\.|ul[iIİı]ce|třída|náměstí|nábřeží|ul[iIİı]tsa|улица|ул\.|бул\.|булевард|проспект|пр\.|οδός|οδ\.|λεωφόρος|λεωφ\.|rruga|bulevar|trg|cesta|ul[iIİı]ca|aleja|al\.|plac|pl\.|os[iIİı]edle|os\.))[\s\x1c-\x1f]+(?:(?:de|del|de la|de los|de las|di|della|del|dei|degli|da|do|dos|das|des|du|de l'|d'|van|von|der|den|la|le|les|el|al|lo|sur|on|of)[\s\x1c-\x1f]+)?[A-Z\x{c0}-\x{de}\x{100}-\x{17f}\x{391}-\x{3a9}\x{410}-\x{42f}][\p{L}\p{N}_'’.\-]*(?:[\s\x1c-\x1f]+(?:(?:de|del|de la|de los|de las|di|della|del|dei|degli|da|do|dos|das|des|du|de l'|d'|van|von|der|den|la|le|les|el|al|lo|sur|on|of)[\s\x1c-\x1f]+)?[A-Z\x{c0}-\x{de}\x{100}-\x{17f}\x{391}-\x{3a9}\x{410}-\x{42f}][\p{L}\p{N}_'’.\-]*){0,3}'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_]' },
+]
+
+# Up to four capitalised name words, then a street-type word ("Whitmore Road", "Petőfi utca").
+[rule.street_suffix]
+regex = '''[A-Z\x{c0}-\x{d6}\x{d8}-\x{de}\x{100}-\x{17f}\x{391}-\x{3a1}\x{3a3}-\x{3a9}\x{410}-\x{42f}][\p{L}\p{N}_'’.\-]*(?:[\s\x1c-\x1f]+[A-Z\x{c0}-\x{de}\x{100}-\x{17f}\x{391}-\x{3a9}\x{410}-\x{42f}][\p{L}\p{N}_'’.\-]*){0,3}[\s\x1c-\x1f]+(?i:(?:street|st\.?|road|rd\.?|avenue|ave\.?|lane|ln\.?|dr[iIİı]ve|dr\.?|boulevard|blvd\.?|way|court|ct\.?|terrace|close|crescent|square|parkway|h[iIİı]ghway|hwy\.?|row|mews|grove|gardens|walk|h[iIİı]ll|straße|strasse|str\.|weg|gasse|allee|platz|straat|laan|vej|gade|gata|gatan|vägen|katu|t[iIİı]e|utca|u\.|út|tér|körút|krt\.|sétány|rakpart|[iIİı]ela|gatvė|g\.|prospektas|pr\.|tänav|tn\.|tee|maantee|mnt\.?|pu[iIİı]estee|pst\.?|cesta|ul[iIİı]ca|nabrežje|obala|šetal[iIİı]šte|bulevar|sokak|sokağ[iIİı]|caddes[iIİı]|cad\.|yolu))'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_]' },
+]
+followed_by = '(?:[^\p{L}\p{N}_]|\z)'
+
+# As street_suffix, for a first character that is not a word character (`×`, U+03A2): the word boundary before
+# it needs a word character.
+[rule.street_suffix_odd]
+regex = '''[\x{d7}\x{3a2}][\p{L}\p{N}_'’.\-]*(?:[\s\x1c-\x1f]+[A-Z\x{c0}-\x{de}\x{100}-\x{17f}\x{391}-\x{3a9}\x{410}-\x{42f}][\p{L}\p{N}_'’.\-]*){0,3}[\s\x1c-\x1f]+(?i:(?:street|st\.?|road|rd\.?|avenue|ave\.?|lane|ln\.?|dr[iIİı]ve|dr\.?|boulevard|blvd\.?|way|court|ct\.?|terrace|close|crescent|square|parkway|h[iIİı]ghway|hwy\.?|row|mews|grove|gardens|walk|h[iIİı]ll|straße|strasse|str\.|weg|gasse|allee|platz|straat|laan|vej|gade|gata|gatan|vägen|katu|t[iIİı]e|utca|u\.|út|tér|körút|krt\.|sétány|rakpart|[iIİı]ela|gatvė|g\.|prospektas|pr\.|tänav|tn\.|tee|maantee|mnt\.?|pu[iIİı]estee|pst\.?|cesta|ul[iIİı]ca|nabrežje|obala|šetal[iIİı]šte|bulevar|sokak|sokağ[iIİı]|caddes[iIİı]|cad\.|yolu))'''
+before = [
+    { at = 0, width = 1, negate = false, regex = '[\p{L}\p{N}_]' },
+]
+followed_by = '(?:[^\p{L}\p{N}_]|\z)'
+
+# A capitalised name with a street-type word glued to it ("Hauptstraße", "Keizersgracht").
+[rule.street_compound]
+regex = '''[A-Z\x{c0}-\x{d6}\x{d8}-\x{de}\x{100}-\x{17f}\x{391}-\x{3a1}\x{3a3}-\x{3a9}\x{410}-\x{42f}][\p{L}\p{N}_'’.\-]*(?i:(?:straße|strasse|str\.|weg|gasse|allee|platz|r[iIİı]ng|damm|ufer|chaussee|straat|laan|gracht|ple[iIİı]n|steeg|kade|s[iIİı]ngel|dreef|vej|gade|gata|gatan|vägen|väg|gränd|stræde|alle|katu|t[iIİı]e|kuja|polku|kaar[iIİı]|utca|út|körút|[iIİı]ela|gatvė|prospektas|tänav|tee|maantee|pu[iIİı]estee))'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_]' },
+]
+followed_by = '(?:[^\p{L}\p{N}_]|\z)'
+
+# As street_compound, for a first character that is not a word character.
+[rule.street_compound_odd]
+regex = '''[\x{d7}\x{3a2}][\p{L}\p{N}_'’.\-]*(?i:(?:straße|strasse|str\.|weg|gasse|allee|platz|r[iIİı]ng|damm|ufer|chaussee|straat|laan|gracht|ple[iIİı]n|steeg|kade|s[iIİı]ngel|dreef|vej|gade|gata|gatan|vägen|väg|gränd|stræde|alle|katu|t[iIİı]e|kuja|polku|kaar[iIİı]|utca|út|körút|[iIİı]ela|gatvė|prospektas|tänav|tee|maantee|pu[iIİı]estee))'''
+before = [
+    { at = 0, width = 1, negate = false, regex = '[\p{L}\p{N}_]' },
+]
+followed_by = '(?:[^\p{L}\p{N}_]|\z)'

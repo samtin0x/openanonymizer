@@ -1,0 +1,8 @@
+# Clippy configuration for the workspace; the lint levels are in [workspace.lints] of Cargo.toml.
+
+# Functions longer than this (code lines, without blank lines and comments) are split into named steps; the few
+# that stay longer say why in an #[allow(clippy::too_many_lines, reason = "...")].
+too-many-lines-threshold = 60
+
+# Proper names that are not code, so the docs need no backticks around them ("..": keep clippy's own list).
+doc-valid-idents = ["..", "OpenAnonymizer", "WebAssembly", "CPython", "PikeVM", "YouTube", "LinkedIn", "TikTok", "MyKad"]

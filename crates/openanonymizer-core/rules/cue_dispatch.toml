@@ -1,0 +1,1946 @@
+# Cue dispatch: per key character, one pattern of every cue that starts with it.
+
+[new.latin]
+word_start = true
+
+[new.latin.rule.a]
+backtrack = '''(?:(?P<SOCIAL_SECURITY__fr>(?:numero (?:d ?')?)?assurance sociale|avs)|(?P<SOCIAL_SECURITY__de>ahv ?(?:nummer|nr\.?)?)|(?P<SOCIAL_SECURITY__el>amka)|(?P<SOCIAL_SECURITY__lv>apdrosinasanas (?:numur[\p{L}\p{N}_]{0,3}|kod[\p{L}\p{N}_]{0,3}))|(?P<SOCIAL_SECURITY__ro>asigurar[\p{L}\p{N}_]{0,3} social[\p{L}\p{N}_]{0,3})|(?P<HEALTH_ID__fr>assurance maladie)|(?P<HEALTH_ID__ro>asigurar[\p{L}\p{N}_]{0,3} de sanatate)|(?P<TAX_ID__at>abgabenkontonummer)|(?P<TAX_ID__en_r2>adoption taxpayer identification number|atin)|(?P<TAX_ID__hu>adoazonosito(?: ?jel| ?szam)?[\p{L}\p{N}_]{0,6}|adoigazolvany[\p{L}\p{N}_]{0,4}|adoszam[\p{L}\p{N}_]{0,6}|adoaz\.? ?jel|adoazon\.?)|(?P<COMPANY_ID__fi>alv ?tunniste[\p{L}\p{N}_]{0,4})|(?P<COMPANY_ID__en>abn)|(?P<RESIDENCE_PERMIT__de>aufenthalts ?(?:titel|erlaubnis|genehmigung))|(?P<RESIDENCE_PERMIT__pt>autorizacao de residencia)|(?P<DRIVER_LICENSE__fi>ajokortti[\p{L}\p{N}_]{0,12}|ajokortti[\p{L}\p{N}_]{0,4}|ajokortin[\p{L}\p{N}_]{0,4})|(?P<DRIVER_LICENSE__lv>(?:auto)?vaditaja apliecib[\p{L}\p{N}_]{0,3}|autovaditaja aplieciba[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__de>ausweis(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?|ausweis[\p{L}\p{N}_]{0,10}|ausweisnr\.?)|(?P<NATIONAL_ID__hu>azonosito ?szam[\p{L}\p{N}_]{0,4})|(?P<NATIONAL_ID__lt>asmens tapatyb[\p{L}\p{N}_]{0,3} (?:kortel[\p{L}\p{N}_]{0,3}|numer[\p{L}\p{N}_]{0,3}|dokument[\p{L}\p{N}_]{0,3})|asmens tapatyb[\p{L}\p{N}_]{0,3} kod[\p{L}\p{N}_]{0,3}|asmens dokument[\p{L}\p{N}_]{0,3}|a\. ?k\.(?! ?a\.)|asmens kod[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__en>aadh?aa?r(?: card| number| no)?|adhaar)|(?P<NATIONAL_ID__ro>act[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3} de identitate)|(?P<NEG__en>(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?)|authori[sz]ation (?:codes?|numbers?|no)|approval codes?|auth code)|(?P<NEG__de>auftrag(?:s ?(?:nummer|nr\.?))?|artikel ?(?:nummer|nr\.?)|autorisierungs ?code|aktenzeichen)|(?P<NEG__nordic>(?:ordre|order|faktura|kunde|kund|bestillings|sags|saks|arende|sporings|sendings|referanse|reference) ?(?:nummer(?:et|en)?|numret|numren|nr\.?)|arende(?:nummer)?)|(?P<NEG__fi>asiakasnumero[\p{L}\p{N}_]{0,3})|(?P<NEG__cs>autorizac[\p{L}\p{N}_]{0,4})|(?P<NEG__hr>autorizacij[\p{L}\p{N}_]{0,3})|(?P<NEG__lt>autorizacij[\p{L}\p{N}_]{0,3})|(?P<NEG__lv>autorizacij[\p{L}\p{N}_]{0,3})|(?P<NEG__et>autoris[\p{L}\p{N}_]{0,8}|arve[\p{L}\p{N}_]{0,3})|(?P<NEG__hu>(?:husegkartya|torzsvasarloi kartya|ajandekkartya|konyvtari kartya|tagsagi kartya|klubkartya)[\p{L}\p{N}_]{0,4}))(?![^[^\p{L}\p{N}_]_])'''
+prefilter = '''(?:(?P<SOCIAL_SECURITY__fr>(?:numero (?:d ?')?)?assurance sociale|avs)|(?P<SOCIAL_SECURITY__de>ahv ?(?:nummer|nr\.?)?)|(?P<SOCIAL_SECURITY__el>amka)|(?P<SOCIAL_SECURITY__lv>apdrosinasanas (?:numur[\p{L}\p{N}_]{0,3}|kod[\p{L}\p{N}_]{0,3}))|(?P<SOCIAL_SECURITY__ro>asigurar[\p{L}\p{N}_]{0,3} social[\p{L}\p{N}_]{0,3})|(?P<HEALTH_ID__fr>assurance maladie)|(?P<HEALTH_ID__ro>asigurar[\p{L}\p{N}_]{0,3} de sanatate)|(?P<TAX_ID__at>abgabenkontonummer)|(?P<TAX_ID__en_r2>adoption taxpayer identification number|atin)|(?P<TAX_ID__hu>adoazonosito(?: ?jel| ?szam)?[\p{L}\p{N}_]{0,6}|adoigazolvany[\p{L}\p{N}_]{0,4}|adoszam[\p{L}\p{N}_]{0,6}|adoaz\.? ?jel|adoazon\.?)|(?P<COMPANY_ID__fi>alv ?tunniste[\p{L}\p{N}_]{0,4})|(?P<COMPANY_ID__en>abn)|(?P<RESIDENCE_PERMIT__de>aufenthalts ?(?:titel|erlaubnis|genehmigung))|(?P<RESIDENCE_PERMIT__pt>autorizacao de residencia)|(?P<DRIVER_LICENSE__fi>ajokortti[\p{L}\p{N}_]{0,12}|ajokortti[\p{L}\p{N}_]{0,4}|ajokortin[\p{L}\p{N}_]{0,4})|(?P<DRIVER_LICENSE__lv>(?:auto)?vaditaja apliecib[\p{L}\p{N}_]{0,3}|autovaditaja aplieciba[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__de>ausweis(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?|ausweis[\p{L}\p{N}_]{0,10}|ausweisnr\.?)|(?P<NATIONAL_ID__hu>azonosito ?szam[\p{L}\p{N}_]{0,4})|(?P<NATIONAL_ID__lt>asmens tapatyb[\p{L}\p{N}_]{0,3} (?:kortel[\p{L}\p{N}_]{0,3}|numer[\p{L}\p{N}_]{0,3}|dokument[\p{L}\p{N}_]{0,3})|asmens tapatyb[\p{L}\p{N}_]{0,3} kod[\p{L}\p{N}_]{0,3}|asmens dokument[\p{L}\p{N}_]{0,3}|a\. ?k\.|asmens kod[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__en>aadh?aa?r(?: card| number| no)?|adhaar)|(?P<NATIONAL_ID__ro>act[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3} de identitate)|(?P<NEG__en>(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?)|authori[sz]ation (?:codes?|numbers?|no)|approval codes?|auth code)|(?P<NEG__de>auftrag(?:s ?(?:nummer|nr\.?))?|artikel ?(?:nummer|nr\.?)|autorisierungs ?code|aktenzeichen)|(?P<NEG__nordic>(?:ordre|order|faktura|kunde|kund|bestillings|sags|saks|arende|sporings|sendings|referanse|reference) ?(?:nummer(?:et|en)?|numret|numren|nr\.?)|arende(?:nummer)?)|(?P<NEG__fi>asiakasnumero[\p{L}\p{N}_]{0,3})|(?P<NEG__cs>autorizac[\p{L}\p{N}_]{0,4})|(?P<NEG__hr>autorizacij[\p{L}\p{N}_]{0,3})|(?P<NEG__lt>autorizacij[\p{L}\p{N}_]{0,3})|(?P<NEG__lv>autorizacij[\p{L}\p{N}_]{0,3})|(?P<NEG__et>autoris[\p{L}\p{N}_]{0,8}|arve[\p{L}\p{N}_]{0,3})|(?P<NEG__hu>(?:husegkartya|torzsvasarloi kartya|ajandekkartya|konyvtari kartya|tagsagi kartya|klubkartya)[\p{L}\p{N}_]{0,4}))'''
+
+[new.latin.rule.b]
+backtrack = '(?:(?P<TAX_ID__nl>belasting ?(?:nummer|id[\p{L}\p{N}_]{0,3}|identificatie[\p{L}\p{N}_]{0,8})|belastingsnummer)|(?P<COMPANY_ID__nl>btw(?: ?(?:identificatienummer|nummer|id|nr\.?))?)|(?P<COMPANY_ID__en>(?:business|biz) reg(?:istration)?(?: (?:number|no|num))?|business id)|(?P<NATIONAL_ID__pt>bilhete de identidade|bilhete de identidade|b\.?i\.?)|(?P<NATIONAL_ID__nl>big ?(?:nummer|registratie)|burger ?service ?nummer|bsn)|(?P<NATIONAL_ID__be>bis ?nummer|bis)|(?P<NATIONAL_ID__ro>buletin(?:ul|ului)?(?= seri[ae] )|buletin[\p{L}\p{N}_]{0,3} de identitate)|(?P<CARD__de>bank ?karte)|(?P<CARD__it>bancomat)|(?P<CARD__nl>betaalkaart[\p{L}\p{N}_]{0,4}|betaalpas[\p{L}\p{N}_]{0,4}|bankpas)|(?P<CARD__sv>betalkort(?:et)?|bankkort(?:et)?)|(?P<CARD__hu>bankkartya[\p{L}\p{N}_]{0,4})|(?P<CARD__tr>banka karti[\p{L}\p{N}_]{0,4})|(?P<CARD__hr>(?:kreditn|debitn|platn|bankovn)[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3}|broj[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3})|(?P<CARD__sk>(?:kreditn|platobn|platebn|debetn|bankov)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<CARD__lt>(?:kredito|mokejimo|debeto|bankin[\p{L}\p{N}_]{0,3}) kortel[\p{L}\p{N}_]{0,3})|(?P<CARD__lv>bankas kart[\p{L}\p{N}_]{0,3})|(?P<CARD__nordic>betalingskort[\p{L}\p{N}_]{0,4})|(?P<NEG__en>(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?)|(?:loyalty|library|gift|fuel|membership|member|rewards?|club|store|customer|bonus|discount|points) cards?|boarding (?:pass|card)s?|bar ?codes?)|(?P<NEG__fr>bons? de commande)|(?P<NEG__de>(?:kunden|treue|bibliotheks|geschenk|tank|mitglieds|bonus|payback|club|punkte)karte[\p{L}\p{N}_]{0,2}|(?:bibliotheks|mitglieds)ausweis[\p{L}\p{N}_]{0,2}|bestell ?(?:nummer|nr\.?)|beleg ?(?:nummer|nr\.?)?|bordkarte[\p{L}\p{N}_]{0,2}|bestellung)|(?P<NEG__nl>(?:klanten|bibliotheek|cadeau|bonus|lid|leden|spaar|tank|club)(?:kaart|pas)[\p{L}\p{N}_]{0,2}|bestelnummer|bestelling)|(?P<NEG__nordic>(?:ordre|order|faktura|kunde|kund|bestillings|sags|saks|arende|sporings|sendings|referanse|reference) ?(?:nummer(?:et|en)?|numret|numren|nr\.?)|(?:bibliotek|biblioteks|gave|presents?|medlems|bonus|kunde|kund|tank|stam|klubb?)kort[\p{L}\p{N}_]{0,6}|boarding ?(?:kort|pass)[\p{L}\p{N}_]{0,3}|bestilling(?:snummer)?|bordkort[\p{L}\p{N}_]{0,3})|(?P<NEG__fi>(?:kirjasto|lahja|kanta-asiakas|kanta asiakas|jasen|bonus|polttoaine)kort[\p{L}\p{N}_]{0,6})|(?P<NEG__cs>(?:vernostn|zakaznick|darkov|clensk|knihovn|klubov|bonusov)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<NEG__hr>broj[\p{L}\p{N}_]{0,2} (?:ugovor[\p{L}\p{N}_]{0,2}|predmet[\p{L}\p{N}_]{0,2}|kupca|klijenta))|(?P<NEG__lt>(?:lojalumo|dovan[\p{L}\p{N}_]{0,3}|nario|bibliotekos|klient[\p{L}\p{N}_]{0,3}) kortel[\p{L}\p{N}_]{0,3})|(?P<NEG__lv>(?:lojalitates|davan[\p{L}\p{N}_]{0,3}|biedra|bibliotekas|klienta) kart[\p{L}\p{N}_]{0,3})|(?P<NEG__et>(?:kliendi|boonus|kinke|liikme|raamatukogu|puhkus)kaar[\p{L}\p{N}_]{0,5})|(?P<NEG__ro>bon[\p{L}\p{N}_]{0,3} fiscal[\p{L}\p{N}_]{0,3})|(?P<NEG__hu>beszallokartya[\p{L}\p{N}_]{0,4}|bizonylat[\p{L}\p{N}_]{0,6})|(?P<NEG__tr>binis karti[\p{L}\p{N}_]{0,4}|barkod[\p{L}\p{N}_]{0,4}))(?![^[^\p{L}\p{N}_]_])'
+prefilter = '(?:(?P<TAX_ID__nl>belasting ?(?:nummer|id[\p{L}\p{N}_]{0,3}|identificatie[\p{L}\p{N}_]{0,8})|belastingsnummer)|(?P<COMPANY_ID__nl>btw(?: ?(?:identificatienummer|nummer|id|nr\.?))?)|(?P<COMPANY_ID__en>(?:business|biz) reg(?:istration)?(?: (?:number|no|num))?|business id)|(?P<NATIONAL_ID__pt>bilhete de identidade|bilhete de identidade|b\.?i\.?)|(?P<NATIONAL_ID__nl>big ?(?:nummer|registratie)|burger ?service ?nummer|bsn)|(?P<NATIONAL_ID__be>bis ?nummer|bis)|(?P<NATIONAL_ID__ro>buletin(?:ul|ului)?|buletin[\p{L}\p{N}_]{0,3} de identitate)|(?P<CARD__de>bank ?karte)|(?P<CARD__it>bancomat)|(?P<CARD__nl>betaalkaart[\p{L}\p{N}_]{0,4}|betaalpas[\p{L}\p{N}_]{0,4}|bankpas)|(?P<CARD__sv>betalkort(?:et)?|bankkort(?:et)?)|(?P<CARD__hu>bankkartya[\p{L}\p{N}_]{0,4})|(?P<CARD__tr>banka karti[\p{L}\p{N}_]{0,4})|(?P<CARD__hr>(?:kreditn|debitn|platn|bankovn)[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3}|broj[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3})|(?P<CARD__sk>(?:kreditn|platobn|platebn|debetn|bankov)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<CARD__lt>(?:kredito|mokejimo|debeto|bankin[\p{L}\p{N}_]{0,3}) kortel[\p{L}\p{N}_]{0,3})|(?P<CARD__lv>bankas kart[\p{L}\p{N}_]{0,3})|(?P<CARD__nordic>betalingskort[\p{L}\p{N}_]{0,4})|(?P<NEG__en>(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?)|(?:loyalty|library|gift|fuel|membership|member|rewards?|club|store|customer|bonus|discount|points) cards?|boarding (?:pass|card)s?|bar ?codes?)|(?P<NEG__fr>bons? de commande)|(?P<NEG__de>(?:kunden|treue|bibliotheks|geschenk|tank|mitglieds|bonus|payback|club|punkte)karte[\p{L}\p{N}_]{0,2}|(?:bibliotheks|mitglieds)ausweis[\p{L}\p{N}_]{0,2}|bestell ?(?:nummer|nr\.?)|beleg ?(?:nummer|nr\.?)?|bordkarte[\p{L}\p{N}_]{0,2}|bestellung)|(?P<NEG__nl>(?:klanten|bibliotheek|cadeau|bonus|lid|leden|spaar|tank|club)(?:kaart|pas)[\p{L}\p{N}_]{0,2}|bestelnummer|bestelling)|(?P<NEG__nordic>(?:ordre|order|faktura|kunde|kund|bestillings|sags|saks|arende|sporings|sendings|referanse|reference) ?(?:nummer(?:et|en)?|numret|numren|nr\.?)|(?:bibliotek|biblioteks|gave|presents?|medlems|bonus|kunde|kund|tank|stam|klubb?)kort[\p{L}\p{N}_]{0,6}|boarding ?(?:kort|pass)[\p{L}\p{N}_]{0,3}|bestilling(?:snummer)?|bordkort[\p{L}\p{N}_]{0,3})|(?P<NEG__fi>(?:kirjasto|lahja|kanta-asiakas|kanta asiakas|jasen|bonus|polttoaine)kort[\p{L}\p{N}_]{0,6})|(?P<NEG__cs>(?:vernostn|zakaznick|darkov|clensk|knihovn|klubov|bonusov)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<NEG__hr>broj[\p{L}\p{N}_]{0,2} (?:ugovor[\p{L}\p{N}_]{0,2}|predmet[\p{L}\p{N}_]{0,2}|kupca|klijenta))|(?P<NEG__lt>(?:lojalumo|dovan[\p{L}\p{N}_]{0,3}|nario|bibliotekos|klient[\p{L}\p{N}_]{0,3}) kortel[\p{L}\p{N}_]{0,3})|(?P<NEG__lv>(?:lojalitates|davan[\p{L}\p{N}_]{0,3}|biedra|bibliotekas|klienta) kart[\p{L}\p{N}_]{0,3})|(?P<NEG__et>(?:kliendi|boonus|kinke|liikme|raamatukogu|puhkus)kaar[\p{L}\p{N}_]{0,5})|(?P<NEG__ro>bon[\p{L}\p{N}_]{0,3} fiscal[\p{L}\p{N}_]{0,3})|(?P<NEG__hu>beszallokartya[\p{L}\p{N}_]{0,4}|bizonylat[\p{L}\p{N}_]{0,6})|(?P<NEG__tr>binis karti[\p{L}\p{N}_]{0,4}|barkod[\p{L}\p{N}_]{0,4}))'
+
+[new.latin.rule.c]
+regex = '''(?:(?P<SOCIAL_SECURITY__fr>carte vitale)|(?P<SOCIAL_SECURITY__it>codice (?:di )?previdenza)|(?P<SOCIAL_SECURITY__sk>cisl[\p{L}\p{N}_]{0,3} (?:socialneho )?poistenc[\p{L}\p{N}_]{0,3})|(?P<HEALTH_ID__fr>carte soleil)|(?P<HEALTH_ID__it>codice sanitario)|(?P<HEALTH_ID__pt>cartao (?:do )?sus|cns)|(?P<HEALTH_ID__cs>cislo pojisten[\p{L}\p{N}_]{0,3}|cislo pojistence)|(?P<HEALTH_ID__ro>card[\p{L}\p{N}_]{0,3} european de sanatate|card[\p{L}\p{N}_]{0,3} de sanatate)|(?P<TAX_ID__it>codic[\p{L}\p{N}_]{0,3} fiscal[\p{L}\p{N}_]{0,3}|codice fiscale|cod\. ?fisc\.?|c\.?f\.?)|(?P<TAX_ID__pt>contribuinte)|(?P<TAX_ID__ro>cod[\p{L}\p{N}_]{0,3} de identificare fiscala|cod[\p{L}\p{N}_]{0,3} de inregistrare fiscala|cod[\p{L}\p{N}_]{0,3} numeric personal|cod[\p{L}\p{N}_]{0,3} fiscal[\p{L}\p{N}_]{0,3}|cnp(?: ?/ ?id)?|cui)|(?P<COMPANY_ID__it>codice ditta)|(?P<COMPANY_ID__pt>cnpj)|(?P<COMPANY_ID__da>cvr(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?)|(?P<COMPANY_ID__hu>cegjegyzekszam[\p{L}\p{N}_]{0,6})|(?P<COMPANY_ID__en>company (?:registration )?(?:number|no))|(?P<COMPANY_ID__ro>cod[\p{L}\p{N}_]{0,3} unic de inregistrare)|(?P<RESIDENCE_PERMIT__fr>carte de resident(?: permanent)?|carte de sejour)|(?P<RESIDENCE_PERMIT__es_r2>cedula de residencia)|(?P<PASSPORT__cs>cislo (?:cestovniho )?pasu|cestovni pas[\p{L}\p{N}_]{0,3})|(?P<PASSPORT__sk>cestovn[\p{L}\p{N}_]{0,3} pas[\p{L}\p{N}_]{0,3}|cisl[\p{L}\p{N}_]{0,3}\.? pasu)|(?P<DRIVER_LICENSE__pt>carteira (?:nacional )?de (?:habilitacao|motorista)|carteira de motorista|carta de conducao|cnh)|(?P<NATIONAL_ID__fr>carte (?:nationale )?(?:d ?' ?|d )?identite(?: nationale)?|carte d ?' ?identite[\p{L}\p{N}_]{0,2}|code permanent|c\.?n\.?i\.?)|(?P<NATIONAL_ID__it>carta d ?' ?identita[\p{L}\p{N}_]{0,2}|carta d ?' ?identita|carta di identita|c\.?i\.?)|(?P<NATIONAL_ID__pt>cartao de identifica[\p{L}\p{N}_]{0,4}|cartao (?:de |do )?cidadao|carteira de identidade|cartao de identidade|c\.?p\.?f\.?|cc)|(?P<NATIONAL_ID__da>cpr(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?)|(?P<NATIONAL_ID__cs>cislo op|c\. ?op)|(?P<NATIONAL_ID__pk>computeri[sz]ed national identity card(?: number| no)?|cnic)|(?P<NATIONAL_ID__vi>chung minh nhan dan|can cuoc cong dan|cccd|cmnd)|(?P<NATIONAL_ID__en>citizen(?:ship)? card(?: number| no)?|clave de elector|citizen id[\p{L}\p{N}_]*)|(?P<NATIONAL_ID__sk>cisl[\p{L}\p{N}_]{0,3}\.? (?:obcianskeho|obcanskeho) (?:preukazu|prukazu))|(?P<NATIONAL_ID__ro>carte[\p{L}\p{N}_]{0,3} de identitate|cartii de identitate)|(?P<IBAN__fr>compte bancaire)|(?P<CARD__fr>carte (?:bancaire|(?:de )?credit|de paiement|bleue)|cb)|(?P<CARD__it>carta (?:di )?(?:credito|debito|pagamento)|carta di credito|carta prepagata|carta aziendale)|(?P<CARD__pt>cartoes(?: de)? (?:credito|debito)|cartao(?: de (?:credito|debito))?)|(?P<CARD__nl>creditcard(?:nummer)?|creditcard[\p{L}\p{N}_]{0,8})|(?P<CARD__cs>cisl[\p{L}\p{N}_]{0,3} (?:kreditni |platebni )?kart[\p{L}\p{N}_]{0,3}|cislo (?:platebni )?karty)|(?P<CARD__sk>cisl[\p{L}\p{N}_]{0,3} (?:kreditnej |platobnej |platebni )?kart[\p{L}\p{N}_]{0,3})|(?P<CARD__ro>card[\p{L}\p{N}_]{0,3} (?:de credit|de debit|bancar[\p{L}\p{N}_]{0,3})|card[\p{L}\p{N}_]{0,3} cu (?:numar[\p{L}\p{N}_]{0,3}|nr\.?))|(?P<PHONE__fr>cellulaire)|(?P<PHONE__it>cellulare)|(?P<PHONE__tr>cep telefon[\p{L}\p{N}_]{0,6})|(?P<NEG__en>(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?)|(?:loyalty|library|gift|fuel|membership|member|rewards?|club|store|customer|bonus|discount|points) cards?|(?:card )?(?:printers?|readers?|scanners?)|cost cent(?:er|re)s?|countdown)|(?P<NEG__es>cuenta (?:atras|regresiva)|codigo de autorizacion|centros? de costes?|codigos? de barras)|(?P<NEG__fr>cartes? (?:de fidelite|de bibliotheque|cadeau|carburant|de membre|d ?' ?adherent|de magasin|client)|cartes? d ?' ?embarquement|codes? (?:a )?barres?|centres? de couts?|compte a rebours|commandes?|contrat|colis)|(?P<NEG__de>(?:kunden|treue|bibliotheks|geschenk|tank|mitglieds|bonus|payback|club|punkte)karte[\p{L}\p{N}_]{0,2})|(?P<NEG__it>carta (?:fedelta|della biblioteca|regalo|carburante|socio|punti)|carta d ?' ?imbarco|conto alla rovescia|centro di costo|codice a barre|codice cliente)|(?P<NEG__pt>cartao (?:de fidelidade|da biblioteca|presente|de socio|de cliente|combustivel|de pontos)|contagem regressiva|cartao de embarque|centro de custos?|codigo de barras|chamado)|(?P<NEG__nl>(?:klanten|bibliotheek|cadeau|bonus|lid|leden|spaar|tank|club)(?:kaart|pas)[\p{L}\p{N}_]{0,2})|(?P<NEG__cs>(?:vernostn|zakaznick|darkov|clensk|knihovn|klubov|bonusov)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3}|carov[\p{L}\p{N}_]{0,2} kod[\p{L}\p{N}_]{0,2}|cislo zasilky)|(?P<NEG__hr>(?:kartic[\p{L}\p{N}_]{0,3} (?:vjernosti|lojalnosti)|poklon kartic[\p{L}\p{N}_]{0,3}|clansk[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3}|knjiznicn[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3}))|(?P<NEG__sk>cisl[\p{L}\p{N}_]{0,2} zmluv[\p{L}\p{N}_]{0,2})|(?P<NEG__lt>ceki[\p{L}\p{N}_]{0,3}|cekis)|(?P<NEG__lv>ceks|ceka)|(?P<NEG__ro>card[\p{L}\p{N}_]{0,3} (?:de fidelitate|cadou|de membru|de biblioteca|de client)|cod[\p{L}\p{N}_]{0,3} (?:de )?autorizare|cod[\p{L}\p{N}_]{0,3} client[\p{L}\p{N}_]{0,3}|comenzi[\p{L}\p{N}_]{0,3}|chitant[\p{L}\p{N}_]{0,3}|comand[\p{L}\p{N}_]{0,4}|colet[\p{L}\p{N}_]{0,3}))'''
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.d]
+regex = '''(?:(?P<TAX_ID__sk>danov[\p{L}\p{N}_]{0,3} identifikacn[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|danov[\p{L}\p{N}_]{0,3} identifikator[\p{L}\p{N}_]{0,3}|danov[\p{L}\p{N}_]{0,3} registrac[\p{L}\p{N}_]{0,3}|danov[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__cs>danov[\p{L}\p{N}_]{0,3} identifikacn[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|danov[\p{L}\p{N}_]{0,3} identifikator[\p{L}\p{N}_]{0,3}|danov[\p{L}\p{N}_]{0,3} registrac[\p{L}\p{N}_]{0,3}|danov[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|d\.?i\.?c\.?)|(?P<TAX_ID__sl>davcn[\p{L}\p{N}_]{0,3} identifikac[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}|davcn[\p{L}\p{N}_]{0,3} identifikator[\p{L}\p{N}_]{0,3}|davcn[\p{L}\p{N}_]{0,3} stevil[\p{L}\p{N}_]{0,3}|davcn[\p{L}\p{N}_]{0,3} id)|(?P<COMPANY_ID__sk>dic)|(?P<RESIDENCE_PERMIT__es_r2>dimex)|(?P<RESIDENCE_PERMIT__hr>dozvol[\p{L}\p{N}_]{0,3} (?:boravka|za boravak))|(?P<RESIDENCE_PERMIT__sl>dovoljenj[\p{L}\p{N}_]{0,3} za prebivanje)|(?P<DRIVER_LICENSE__en>driv(?:er|ing) ?licen[sc]e(?: (?:number|no|id))?)|(?P<NATIONAL_ID__it>documento d ?' ?identita|documento di identita)|(?P<NATIONAL_ID__pt>documento de identificacao|documento de identidade)|(?P<NATIONAL_ID__nl>documentnummer)|(?P<NATIONAL_ID__no>d ?nummer)|(?P<NATIONAL_ID__en>doc(?:ument)? ?(?:num|number|no)|docnum)|(?P<NATIONAL_ID__pl>dowod[\p{L}\p{N}_]{0,3} osobist[\p{L}\p{N}_]{0,3}|dowod[\p{L}\p{N}_]{0,3} tozsamosci)|(?P<NATIONAL_ID__sk>doklad[\p{L}\p{N}_]{0,3} totoznosti)|(?P<NATIONAL_ID__ro>document[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3} de identi(?:tate|ficare))|(?P<CARD__de>debitkarte)|(?P<CARD__sv>dankort)|(?P<CARD__cs>(?:kreditn|platebn|debetn)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<CARD__hr>(?:kreditn|debitn|platn|bankovn)[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3})|(?P<CARD__sk>(?:kreditn|platobn|platebn|debetn|bankov)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<CARD__lt>(?:kredito|mokejimo|debeto|bankin[\p{L}\p{N}_]{0,3}) kortel[\p{L}\p{N}_]{0,3})|(?P<CARD__lv>debetkart[\p{L}\p{N}_]{0,3})|(?P<CARD__et>deebetkaar[\p{L}\p{N}_]{0,5})|(?P<PHONE__de>durchwahl)|(?P<PHONE__en>direct (?:line|dial))|(?P<NEG__en>(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?)|(?:loyalty|library|gift|fuel|membership|member|rewards?|club|store|customer|bonus|discount|points) cards?)|(?P<NEG__fr>dossier)|(?P<NEG__nl>dossiernummer)|(?P<NEG__cs>(?:vernostn|zakaznick|darkov|clensk|knihovn|klubov|bonusov)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<NEG__lt>(?:lojalumo|dovan[\p{L}\p{N}_]{0,3}|nario|bibliotekos|klient[\p{L}\p{N}_]{0,3}) kortel[\p{L}\p{N}_]{0,3})|(?P<NEG__lv>(?:lojalitates|davan[\p{L}\p{N}_]{0,3}|biedra|bibliotekas|klienta) kart[\p{L}\p{N}_]{0,3})|(?P<NEG__ro>dosar[\p{L}\p{N}_]{0,3})|(?P<NEG__tr>dosya (?:no|numarasi)))'''
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.e]
+regex = '(?:(?P<COMPANY_ID__en>ein)|(?P<RESIDENCE_PERMIT__et>elamisluba[\p{L}\p{N}_]{0,3}|elamisloa[\p{L}\p{N}_]{0,3})|(?P<DRIVER_LICENSE__tr>ehliyet[\p{L}\p{N}_]{0,6})|(?P<NATIONAL_ID__lv>e?id kart[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__en>emirates id)|(?P<NATIONAL_ID__sl>enotn[\p{L}\p{N}_]{0,3} maticn[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3}|emso)|(?P<CARD__de>ec ?karte)|(?P<PHONE__en>extension)|(?P<NEG__en>(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?)|error (?:codes?|ids?|numbers?)|ean(?: ?13)?)|(?P<NEG__pt>encomenda)|(?P<NEG__hu>engedelyezes[\p{L}\p{N}_]{0,3} kod[\p{L}\p{N}_]{0,3}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.f]
+regex = '(?:(?P<TAX_ID__nl>fiscale identificatie[\p{L}\p{N}_]{0,8}|fiscaal identificatienummer|fiscaal nummer)|(?P<DRIVER_LICENSE__de>f(?:u|ue)hrerschein(?:s)?(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?|f(?:u|ue)hrerausweis[\p{L}\p{N}_]{0,8}|fahrerlaubnis[\p{L}\p{N}_]{0,8}|fahrerlizenz[\p{L}\p{N}_]{0,8})|(?P<DRIVER_LICENSE__no>forerkort(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?)|(?P<NATIONAL_ID__no>f(?:o|oe)dsels ?(?:nummer|nr\.?)(?:et)?|f\. ?nummer|f\. ?nr\.?|fnr)|(?P<CARD__hu>fizetesi kartya[\p{L}\p{N}_]{0,4})|(?P<PHONE__de>festnetz(?:nummer)?)|(?P<PHONE__is>farsimi)|(?P<NEG__en>(?:loyalty|library|gift|fuel|membership|member|rewards?|club|store|customer|bonus|discount|points) cards?|firmware(?: version)?)|(?P<NEG__fr>factures?)|(?P<NEG__de>fahrzeug ?identifikations ?(?:nummer|nr\.?))|(?P<NEG__it>fattura)|(?P<NEG__pt>fatura)|(?P<NEG__nl>factuur(?:nummer)?)|(?P<NEG__nordic>(?:ordre|order|faktura|kunde|kund|bestillings|sags|saks|arende|sporings|sendings|referanse|reference) ?(?:nummer(?:et|en)?|numret|numren|nr\.?)|faktura(?:nummer)?|fakturaen|fakturan)|(?P<NEG__cs>faktur[\p{L}\p{N}_]{0,3})|(?P<NEG__pl>faktur[\p{L}\p{N}_]{0,3})|(?P<NEG__hr>fiskaln[\p{L}\p{N}_]{0,3} racun[\p{L}\p{N}_]{0,3}|faktur[\p{L}\p{N}_]{0,3})|(?P<NEG__ro>factur[\p{L}\p{N}_]{0,4})|(?P<NEG__tr>fatura[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.g]
+regex = '(?:(?P<TAX_ID__en>gstin)|(?P<CARD__de>girocard)|(?P<PHONE__nl>gsm)|(?P<PHONE__tr>gsm)|(?P<NEG__en>(?:loyalty|library|gift|fuel|membership|member|rewards?|club|store|customer|bonus|discount|points) cards?|general ledger|gl accounts?|gtin)|(?P<NEG__de>(?:kunden|treue|bibliotheks|geschenk|tank|mitglieds|bonus|payback|club|punkte)karte[\p{L}\p{N}_]{0,2})|(?P<NEG__nordic>(?:bibliotek|biblioteks|gave|presents?|medlems|bonus|kunde|kund|tank|stam|klubb?)kort[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.h]
+regex = '(?:(?P<HEALTH_ID__en>health (?:card|insurance)(?: number| no| id)?)|(?P<COMPANY_ID__de>handelsregister ?(?:nummer|nr\.?)?|hrb)|(?P<DRIVER_LICENSE__pt>habilitacao)|(?P<NATIONAL_ID__fi>henkilo ?numero[\p{L}\p{N}_]{0,3}|henkilotodistus[\p{L}\p{N}_]{0,8}|henkilo ?tunnu[\p{L}\p{N}_]{0,6}|henkilokortti[\p{L}\p{N}_]{0,3}|henkilokortti[\p{L}\p{N}_]{0,8}|hlo ?tunnus[\p{L}\p{N}_]{0,3}|hetu[\p{L}\p{N}_]{0,3})|(?P<CARD__hu>hitelkartya[\p{L}\p{N}_]{0,4})|(?P<PHONE__de>handy(?:nummer|nr\.?)?)|(?P<PHONE__en>help ?line|hot ?line)|(?P<NEG__hu>(?:husegkartya|torzsvasarloi kartya|ajandekkartya|konyvtari kartya|tagsagi kartya|klubkartya)[\p{L}\p{N}_]{0,4}|hivatkozas[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.i]
+regex = '(?:(?P<SOCIAL_SECURITY__pt>inss)|(?P<SOCIAL_SECURITY__it>inps)|(?P<SOCIAL_SECURITY__nl>insz(?: ?nummer)?)|(?P<HEALTH_ID__en>insurance (?:number|id))|(?P<TAX_ID__fr>identifiant fiscal)|(?P<TAX_ID__sk>ic ?dph)|(?P<TAX_ID__en_r2>ird(?: (?:number|no\.?))?)|(?P<TAX_ID__it>identificazione fiscale)|(?P<TAX_ID__pt>identificacao fiscal)|(?P<TAX_ID__pl>identyfikac[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3} podatkow[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__sl>identifikacijsk[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3} za ddv|id za ddv)|(?P<COMPANY_ID__pt>inscricao estadual)|(?P<COMPANY_ID__cs>i\.?c\.?o\.?)|(?P<COMPANY_ID__sk>i\.?c\.?o\.?)|(?P<RESIDENCE_PERMIT__tr>ikamet (?:izni|karti))|(?P<RESIDENCE_PERMIT__en>iqama)|(?P<NATIONAL_ID__fr>identifiant national|identifiant officiel)|(?P<NATIONAL_ID__de>identitatskarte|id ?nummer)|(?P<NATIONAL_ID__nl>identiteitskaart[\p{L}\p{N}_]{0,6}|identiteitsbewijs|id ?kaart ?nummer|identiteitskaart|id ?kaart)|(?P<NATIONAL_ID__sv>identitetskort|id ?kort)|(?P<NATIONAL_ID__lt>id kortel[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__lv>identifikacijas (?:kart[\p{L}\p{N}_]{0,3}|dokument[\p{L}\p{N}_]{0,3})|e?id kart[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__en>id doc(?:ument)?s?(?: (?:num(?:ber)?|no|nr|ref))?|id card(?: number| no)?|id document|ine|inn)|(?P<NATIONAL_ID__hr>identifikacijsk[\p{L}\p{N}_]{0,3} (?:isprav[\p{L}\p{N}_]{0,3}|dokument[\p{L}\p{N}_]{0,3}))|(?P<NATIONAL_ID__sr>id broj[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__sk>id kart[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__et>isikut toendav[\p{L}\p{N}_]{0,3} dokument[\p{L}\p{N}_]{0,3}|isikutuvastus[\p{L}\p{N}_]{0,3} numb[\p{L}\p{N}_]{0,4}|isikutunnistus[\p{L}\p{N}_]{0,3}|id ?kaar[td][\p{L}\p{N}_]{0,6}|isikukaart[\p{L}\p{N}_]{0,3}|isikukood[\p{L}\p{N}_]{0,3}|isikukoodi?)|(?P<NATIONAL_ID__nordic>id ?nummer[\p{L}\p{N}_]{0,3})|(?P<PHONE__cs>(?:informacni |zakaznick[\p{L}\p{N}_]{0,3} )?link[ay])|(?P<NEG__en>identification (?:numbers?|nos?\.?|codes?) (?:of|for) (?:the |a |an |this |that |your |our |its )?(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?)|(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?)|iccid|imei|imsi)|(?P<NEG__nl>instapkaart[\p{L}\p{N}_]{0,2})|(?P<NEG__hr>identifikac[\p{L}\p{N}_]{0,6} broj[\p{L}\p{N}_]{0,2} (?:vozil|posiljk|paket|tvrtk|poduzec|drustv|firm|proizvod|uredaj|natjecaj|ugovor|organizacij)[\p{L}\p{N}_]{0,3})|(?P<NEG__sl>identifikacijsk[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,2} (?:vozil|posiljk|paket|podjetj|druzb|izdelk|naprav|razpis)[\p{L}\p{N}_]{0,3})|(?P<NEG__lt>(?:transporto priemones|siuntos|imones|organizacijos|produkto|prietaiso) identifikac[\p{L}\p{N}_]{0,6} (?:numer|kod)[\p{L}\p{N}_]{0,3})|(?P<NEG__lv>(?:transportlidzekl|sutijum|pakas|uznemum|organizacij|produkt|ierices|iepirkum)[\p{L}\p{N}_]{0,3} identifikacijas (?:numur|kod)[\p{L}\p{N}_]{0,3}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.j]
+regex = '(?:(?P<DRIVER_LICENSE__hu>jogositvany[\p{L}\p{N}_]{0,6})|(?P<DRIVER_LICENSE__et>juhil(?:uba|oa|oas)[\p{L}\p{N}_]{0,3}|juhtimisoigus[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__hr>jedinstven[\p{L}\p{N}_]{0,3} maticn[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3}|jmbg)|(?P<NEG__en>jan code)|(?P<NEG__fi>(?:kirjasto|lahja|kanta-asiakas|kanta asiakas|jasen|bonus|polttoaine)kort[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.k]
+regex = '(?:(?P<HEALTH_ID__de>(?:kranken)?versichertennummer|krankenversicherungsnummer|krankenkassennummer)|(?P<HEALTH_ID__fi>kela ?kortti[\p{L}\p{N}_]{0,4})|(?P<TAX_ID__hu>kozossegi adoszam[\p{L}\p{N}_]{0,4})|(?P<TAX_ID__et>kmkr (?:number|nr\.?)[\p{L}\p{N}_]{0,3})|(?P<COMPANY_ID__nl>kamer van koophandel|kvk(?: ?nummer)?)|(?P<COMPANY_ID__pl>krs)|(?P<RESIDENCE_PERMIT__pl>kart[\p{L}\p{N}_]{0,3} pobytu)|(?P<PASSPORT__sk>kopi[\p{L}\p{N}_]{0,3} (?:vaseho |sveho |meho |mojho |jeho |jej )?pasu)|(?P<DRIVER_LICENSE__sv>korkorts? ?(?:nummer|nr\.?)(?:et)?|korkorts[\p{L}\p{N}_]{0,12}|korkort(?:et)?)|(?P<DRIVER_LICENSE__da>korekort(?:s?nummer|s? nr\.?)?(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?|korekort[\p{L}\p{N}_]{0,14})|(?P<DRIVER_LICENSE__pl>kart[\p{L}\p{N}_]{0,3} kierowc[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__tr>kimlik ?(?:no|numarasi|numara)[\p{L}\p{N}_]{0,4})|(?P<NATIONAL_ID__is>kennitala[\p{L}\p{N}_]{0,2}|kt\.)|(?P<NATIONAL_ID__id>ktp)|(?P<NATIONAL_ID__ms>(?:nombor )?kad pengenalan)|(?P<CARD__de>kreditkarten?(?:nummer)?|kreditkarten[\p{L}\p{N}_]{0,8}|kartennummer)|(?P<CARD__nl>kaartnummer)|(?P<CARD__sv>kort ?(?:nummer|nr\.?|numre)(?:et|ne)?|kreditkort(?:et|snummer)?)|(?P<CARD__fi>kortti[\p{L}\p{N}_]{0,4} numero[\p{L}\p{N}_]{0,3}|kortti ?numero[\p{L}\p{N}_]{0,3}|kortin numero[\p{L}\p{N}_]{0,3})|(?P<CARD__cs>(?:kreditn|platebn|debetn)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3}|kreditni karta)|(?P<CARD__hu>kartyaszam[\p{L}\p{N}_]{0,4})|(?P<CARD__tr>kart ?(?:no|numarasi|numara)[\p{L}\p{N}_]{0,4}|kredi karti[\p{L}\p{N}_]{0,4})|(?P<CARD__pl>kart[\p{L}\p{N}_]{0,3} (?:kredytow|platnicz|debetow|bankow)[\p{L}\p{N}_]{0,3}|kredytow[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<CARD__hr>(?:kreditn|debitn|platn|bankovn)[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3})|(?P<CARD__sk>(?:kreditn|platobn|platebn|debetn|bankov)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<CARD__lt>(?:kredito|mokejimo|debeto|bankin[\p{L}\p{N}_]{0,3}) kortel[\p{L}\p{N}_]{0,3}|kortel[\p{L}\p{N}_]{0,3} numer[\p{L}\p{N}_]{0,3})|(?P<CARD__lv>kredit[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3}|kartes numur[\p{L}\p{N}_]{0,3}|kreditkart[\p{L}\p{N}_]{0,3})|(?P<CARD__et>kaardi (?:number|numb[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,3}|krediitkaar[\p{L}\p{N}_]{0,5})|(?P<CARD__nordic>kreditkort[\p{L}\p{N}_]{0,6}|kortnummer[\p{L}\p{N}_]{0,3})|(?P<PHONE__pl>komork[\p{L}\p{N}_]{0,3})|(?P<NEG__de>(?:kunden|treue|bibliotheks|geschenk|tank|mitglieds|bonus|payback|club|punkte)karte[\p{L}\p{N}_]{0,2}|kunden ?(?:nummer|nr\.?)|kostenstelle[\p{L}\p{N}_]{0,2}|kassenbon)|(?P<NEG__nl>(?:klanten|bibliotheek|cadeau|bonus|lid|leden|spaar|tank|club)(?:kaart|pas)[\p{L}\p{N}_]{0,2}|kostenplaats[\p{L}\p{N}_]{0,2}|klantnummer|kenmerk)|(?P<NEG__nordic>(?:ordre|order|faktura|kunde|kund|bestillings|sags|saks|arende|sporings|sendings|referanse|reference) ?(?:nummer(?:et|en)?|numret|numren|nr\.?)|(?:bibliotek|biblioteks|gave|presents?|medlems|bonus|kunde|kund|tank|stam|klubb?)kort[\p{L}\p{N}_]{0,6}|kunde ?(?:nummer|nr\.?)|kund ?(?:nummer|nr\.?)|kostnadsstalle[\p{L}\p{N}_]{0,3})|(?P<NEG__fi>(?:kirjasto|lahja|kanta-asiakas|kanta asiakas|jasen|bonus|polttoaine)kort[\p{L}\p{N}_]{0,6}|kuitti[\p{L}\p{N}_]{0,4})|(?P<NEG__cs>(?:vernostn|zakaznick|darkov|clensk|knihovn|klubov|bonusov)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<NEG__pl>kart[\p{L}\p{N}_]{0,3} (?:lojalnosciow|biblioteczn|podarunkow|prezentow|paliwow|czlonkowsk|klubow|stalego klienta|rabatow|bonusow|klienta)[\p{L}\p{N}_]{0,3}|kod[\p{L}\p{N}_]{0,2} autoryzac[\p{L}\p{N}_]{0,4}|kod kreskow[\p{L}\p{N}_]{0,3})|(?P<NEG__hr>(?:kartic[\p{L}\p{N}_]{0,3} (?:vjernosti|lojalnosti)|poklon kartic[\p{L}\p{N}_]{0,3}|clansk[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3}|knjiznicn[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3}))|(?P<NEG__lt>(?:lojalumo|dovan[\p{L}\p{N}_]{0,3}|nario|bibliotekos|klient[\p{L}\p{N}_]{0,3}) kortel[\p{L}\p{N}_]{0,3}|(?:sutarties|kliento) (?:numer[\p{L}\p{N}_]{0,3}|nr\.?|kod[\p{L}\p{N}_]{0,3})|kvit[\p{L}\p{N}_]{0,4})|(?P<NEG__lv>(?:lojalitates|davan[\p{L}\p{N}_]{0,3}|biedra|bibliotekas|klienta) kart[\p{L}\p{N}_]{0,3}|(?:liguma|klienta) (?:numur[\p{L}\p{N}_]{0,3}|nr\.?|kod[\p{L}\p{N}_]{0,3})|kvit[\p{L}\p{N}_]{0,4})|(?P<NEG__et>(?:kliendi|boonus|kinke|liikme|raamatukogu|puhkus)kaar[\p{L}\p{N}_]{0,5}|(?:lepingu|kliendi) ?(?:number|nr\.?|kood)[\p{L}\p{N}_]{0,3}|kviitung[\p{L}\p{N}_]{0,3})|(?P<NEG__hu>(?:husegkartya|torzsvasarloi kartya|ajandekkartya|konyvtari kartya|tagsagi kartya|klubkartya)[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.l]
+regex = '(?:(?P<COMPANY_ID__fi>ly ?tunnus[\p{L}\p{N}_]{0,4})|(?P<RESIDENCE_PERMIT__lt>leidim[\p{L}\p{N}_]{0,3} gyventi)|(?P<DRIVER_LICENSE__fr>licence de conduite)|(?P<DRIVER_LICENSE__pt>licenca de (?:conducao|condutor|motorista))|(?P<DRIVER_LICENSE__pl>licencj[\p{L}\p{N}_]{0,3} kierowc[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__hr>licn[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3}|licn[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__sr>lk)|(?P<CARD__fi>luottokorti?n?[\p{L}\p{N}_]{0,4})|(?P<PHONE__fr>ligne (?:directe|principale))|(?P<PHONE__pt>linha (?:de apoio|verde|direta))|(?P<PHONE__cs>(?:informacni |zakaznick[\p{L}\p{N}_]{0,3} )?link[ay])|(?P<NEG__en>(?:loyalty|library|gift|fuel|membership|member|rewards?|club|store|customer|bonus|discount|points) cards?)|(?P<NEG__nl>(?:klanten|bibliotheek|cadeau|bonus|lid|leden|spaar|tank|club)(?:kaart|pas)[\p{L}\p{N}_]{0,2})|(?P<NEG__fi>(?:kirjasto|lahja|kanta-asiakas|kanta asiakas|jasen|bonus|polttoaine)kort[\p{L}\p{N}_]{0,6}|lasku[\p{L}\p{N}_]{0,6})|(?P<NEG__lt>(?:lojalumo|dovan[\p{L}\p{N}_]{0,3}|nario|bibliotekos|klient[\p{L}\p{N}_]{0,3}) kortel[\p{L}\p{N}_]{0,3})|(?P<NEG__lv>(?:lojalitates|davan[\p{L}\p{N}_]{0,3}|biedra|bibliotekas|klienta) kart[\p{L}\p{N}_]{0,3}|(?:liguma|klienta) (?:numur[\p{L}\p{N}_]{0,3}|nr\.?|kod[\p{L}\p{N}_]{0,3}))|(?P<NEG__et>(?:kliendi|boonus|kinke|liikme|raamatukogu|puhkus)kaar[\p{L}\p{N}_]{0,5}|(?:lepingu|kliendi) ?(?:number|nr\.?|kood)[\p{L}\p{N}_]{0,3}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.m]
+regex = '(?:(?P<SOCIAL_SECURITY__hr>maticn[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3} osigurani[\p{L}\p{N}_]{0,3})|(?P<HEALTH_ID__en>medicare(?: number| no)?)|(?P<HEALTH_ID__hr>mbo)|(?P<TAX_ID__vi>ma so thue|mst)|(?P<TAX_ID__lt>mokesc[\p{L}\p{N}_]{0,3} (?:moketojo )?(?:kod[\p{L}\p{N}_]{0,3}|numer[\p{L}\p{N}_]{0,3}|identifikac[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3})|mokesc[\p{L}\p{N}_]{0,3} identifika[\p{L}\p{N}_]{0,6})|(?P<TAX_ID__et>maksukohustuslase (?:number|registreerimisnumber|kood)[\p{L}\p{N}_]{0,3}|maksukood[\p{L}\p{N}_]{0,3}|maksunumb[\p{L}\p{N}_]{0,3})|(?P<COMPANY_ID__sv>momsregistreringsnummer|momsnummer)|(?P<COMPANY_ID__no>mva ?nummer)|(?P<COMPANY_ID__hr>mbs)|(?P<NATIONAL_ID__ms>mykad)|(?P<NATIONAL_ID__hr>maticn[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__sl>maticn[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3})|(?P<CARD__fi>maksukortti[\p{L}\p{N}_]{0,4})|(?P<CARD__lt>(?:kredito|mokejimo|debeto|bankin[\p{L}\p{N}_]{0,3}) kortel[\p{L}\p{N}_]{0,3})|(?P<CARD__lv>maksajum[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<CARD__et>maksekaar[\p{L}\p{N}_]{0,5})|(?P<PHONE__de>mobil(?:nummer|nr\.?|telefon)?)|(?P<PHONE__nl>mobiel(?:e)?(?: nummer)?)|(?P<PHONE__nordic>mobil(?:nummer|nr|telefon)?[\p{L}\p{N}_]{0,4}|mobilnr\.?)|(?P<PHONE__fi>matkapuhelin[\p{L}\p{N}_]{0,6})|(?P<PHONE__cs>mobil[\p{L}\p{N}_]{0,3})|(?P<PHONE__hu>mobil[\p{L}\p{N}_]{0,6})|(?P<PHONE__hr>mobitel[\p{L}\p{N}_]{0,3})|(?P<PHONE__et>mobiil[\p{L}\p{N}_]{0,4})|(?P<PHONE__mt>mowbajl)|(?P<PHONE__en>mob\.?)|(?P<NEG__en>(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?)|(?:loyalty|library|gift|fuel|membership|member|rewards?|club|store|customer|bonus|discount|points) cards?|meid)|(?P<NEG__de>(?:kunden|treue|bibliotheks|geschenk|tank|mitglieds|bonus|payback|club|punkte)karte[\p{L}\p{N}_]{0,2}|(?:bibliotheks|mitglieds)ausweis[\p{L}\p{N}_]{0,2})|(?P<NEG__nordic>(?:bibliotek|biblioteks|gave|presents?|medlems|bonus|kunde|kund|tank|stam|klubb?)kort[\p{L}\p{N}_]{0,6})|(?P<NEG__tr>musteri (?:no|numarasi)))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.n]
+backtrack = '''(?:(?P<SOCIAL_SECURITY__fr>(?:numero (?:de |d ?')?)?(?:securite|secu) sociale|(?:numero (?:d ?')?)?assurance sociale|n\.?i\.?r\.?|n[°º] ?ss|no avs|nas)|(?P<SOCIAL_SECURITY__pt>(?:numero (?:de |da )?)?seguranca social|niss|nis)|(?P<SOCIAL_SECURITY__it>(?:numero (?:di )?)?previdenza sociale)|(?P<SOCIAL_SECURITY__pl>(?:numer[\p{L}\p{N}_]{0,3}|nr\.?) ubezpieczeni[\p{L}\p{N}_]{0,3}|numer[\p{L}\p{N}_]{0,3} zus)|(?P<SOCIAL_SECURITY__ro>numar[\p{L}\p{N}_]{0,3} de asigurat)|(?P<HEALTH_ID__fr>numero d ?'? ?assurance maladie|nam)|(?P<HEALTH_ID__pt>(?:numero de )?utente (?:do |de )?sns|numero de utente)|(?P<TAX_ID__fr>numero d ?'? ?identification fiscale|numero fiscal(?: de reference)?)|(?P<TAX_ID__mz>numero unico de identificacao tributaria|nuit)|(?P<TAX_ID__it>numer[\p{L}\p{N}_]{0,3} fiscal[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__pt>numero de identificacao fiscal|numero de identificacao fiscal|numero de contribuinte|nif)|(?P<TAX_ID__pl>numer[\p{L}\p{N}_]{0,3} (?:identyfikacji )?podatkow[\p{L}\p{N}_]{0,3}|numer[\p{L}\p{N}_]{0,3} identyfikacyjn[\p{L}\p{N}_]{0,3} podatnika|nip)|(?P<TAX_ID__lv>nodoklu (?:maksataja )?(?:numur[\p{L}\p{N}_]{0,3}|kod[\p{L}\p{N}_]{0,3}|identifikac[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}|nr\.))|(?P<TAX_ID__ro>numar[\p{L}\p{N}_]{0,3} de identificare fiscala|numar[\p{L}\p{N}_]{0,3} fiscal[\p{L}\p{N}_]{0,3})|(?P<COMPANY_ID__fr>numero (?:de )?tva(?: intracommunautaire)?|neq)|(?P<COMPANY_ID__pt>nipc)|(?P<PASSPORT__fr>numero de passeport)|(?P<DRIVER_LICENSE__fr>numero de permis de conduire|numero d[ue] permis)|(?P<DRIVER_LICENSE__it>numero (?:della |di )?patente)|(?P<DRIVER_LICENSE__pl>numer[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3} kierowc[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__fr>numero de (?:la )?carte (?:nationale )?d ?' ?identite(?: nationale)?|numero (?:d ?' ?)?identi(?:te|fication)(?: nationale)?|(?:numero de )?registre national|numero d ?' ?identifiant[\p{L}\p{N}_]{0,2})|(?P<NATIONAL_ID__it>numero (?:di |della )?carta d ?' ?identita)|(?P<NATIONAL_ID__pt>numero de identificacao (?:pessoal|civil)|numero do cartao (?:de |do )?cidadao|(?:numero|n\.? ?[oº°]\.?) do bi|numero de identificacao civil|numero de identidade)|(?P<NATIONAL_ID__no>nasjonalt? ?id[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__cs>narodn[\p{L}\p{N}_]{0,3} identifikacn[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__hu>nemzeti azonosito[\p{L}\p{N}_]{0,4})|(?P<NATIONAL_ID__tr>nufus cuzdani[\p{L}\p{N}_]{0,4})|(?P<NATIONAL_ID__be>numero bis)|(?P<NATIONAL_ID__id>nomor induk kependudukan|no\.? ?ktp|nomor ktp|nik)|(?P<NATIONAL_ID__ms>(?:nombor )?kad pengenalan)|(?P<NATIONAL_ID__en>national id(?:entification)? (?:number|no|card)|nationalid|nric|nid|nin|npi)|(?P<NATIONAL_ID__pl>(?:numer[\p{L}\p{N}_]{0,3}|nr\.?) dowodu(?! wplaty| zakupu| rejestracyjn| nadania| dostawy)|numer[\p{L}\p{N}_]{0,3} ewidencyjn[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__nordic>nationellt? id[\p{L}\p{N}_]{0,3}|nationalt id[\p{L}\p{N}_]{0,3})|(?P<IBAN__fr>numero de compte)|(?P<CARD__fr>numero de (?:la )?carte)|(?P<CARD__it>numero (?:della |di )?carta)|(?P<CARD__pt>numero do cartao)|(?P<CARD__pl>numer[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<CARD__ro>numar[\p{L}\p{N}_]{0,3} (?:de )?card[\p{L}\p{N}_]{0,4})|(?P<PHONE__it>numero verde)|(?P<PHONE__mt>numru tat-telefon)|(?P<PHONE__id>no\.? ?hp|nomor hp)|(?P<PHONE__tl>numero ng telepono)|(?P<NEG__fr>numero de suivi|numero client)|(?P<NEG__it>numero di identificazione (?:del |della |dell ?' ?)?(?:veicol|spedizion|aziend|societa|prodott|dispositiv|gara)[\p{L}\p{N}_]{0,2})|(?P<NEG__pt>numero de identificacao (?:do |da )?(?:veicul|encomend|empresa|produt|dispositiv|concurs)[\p{L}\p{N}_]{0,2}|nota fiscal)|(?P<NEG__pl>numer[\p{L}\p{N}_]{0,3} identyfikac[\p{L}\p{N}_]{0,6} (?:pojazd|przesylk|paczk|firm|spolk|przedsiebiorstw|produkt|urzadzeni|przetarg|zamowieni|umow|podmiot)[\p{L}\p{N}_]{0,4}|(?:numer[\p{L}\p{N}_]{0,3}|nr\.?) (?:klient[\p{L}\p{N}_]{0,3}|umow[\p{L}\p{N}_]{0,2}|sprawy|referencyjn[\p{L}\p{N}_]{0,3}))|(?P<NEG__hr>narudzb[\p{L}\p{N}_]{0,3})|(?P<NEG__sl>narocil[\p{L}\p{N}_]{0,3})|(?P<NEG__lt>(?:lojalumo|dovan[\p{L}\p{N}_]{0,3}|nario|bibliotekos|klient[\p{L}\p{N}_]{0,3}) kortel[\p{L}\p{N}_]{0,3})|(?P<NEG__ro>numar[\p{L}\p{N}_]{0,3} (?:de )?identificare (?:al |a |ale |pentru )?(?:vehicul|colet|firm|societat|compani|produs|licitati|contract|comenz|dispozitiv|echipament|aparat)[\p{L}\p{N}_]{0,5}|(?:numar[\p{L}\p{N}_]{0,3}|nr\.?) (?:de )?contract[\p{L}\p{N}_]{0,3})|(?P<NEG__hu>nyugta[\p{L}\p{N}_]{0,4}))(?![^[^\p{L}\p{N}_]_])'''
+prefilter = '''(?:(?P<SOCIAL_SECURITY__fr>(?:numero (?:de |d ?')?)?(?:securite|secu) sociale|(?:numero (?:d ?')?)?assurance sociale|n\.?i\.?r\.?|n[°º] ?ss|no avs|nas)|(?P<SOCIAL_SECURITY__pt>(?:numero (?:de |da )?)?seguranca social|niss|nis)|(?P<SOCIAL_SECURITY__it>(?:numero (?:di )?)?previdenza sociale)|(?P<SOCIAL_SECURITY__pl>(?:numer[\p{L}\p{N}_]{0,3}|nr\.?) ubezpieczeni[\p{L}\p{N}_]{0,3}|numer[\p{L}\p{N}_]{0,3} zus)|(?P<SOCIAL_SECURITY__ro>numar[\p{L}\p{N}_]{0,3} de asigurat)|(?P<HEALTH_ID__fr>numero d ?'? ?assurance maladie|nam)|(?P<HEALTH_ID__pt>(?:numero de )?utente (?:do |de )?sns|numero de utente)|(?P<TAX_ID__fr>numero d ?'? ?identification fiscale|numero fiscal(?: de reference)?)|(?P<TAX_ID__mz>numero unico de identificacao tributaria|nuit)|(?P<TAX_ID__it>numer[\p{L}\p{N}_]{0,3} fiscal[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__pt>numero de identificacao fiscal|numero de identificacao fiscal|numero de contribuinte|nif)|(?P<TAX_ID__pl>numer[\p{L}\p{N}_]{0,3} (?:identyfikacji )?podatkow[\p{L}\p{N}_]{0,3}|numer[\p{L}\p{N}_]{0,3} identyfikacyjn[\p{L}\p{N}_]{0,3} podatnika|nip)|(?P<TAX_ID__lv>nodoklu (?:maksataja )?(?:numur[\p{L}\p{N}_]{0,3}|kod[\p{L}\p{N}_]{0,3}|identifikac[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}|nr\.))|(?P<TAX_ID__ro>numar[\p{L}\p{N}_]{0,3} de identificare fiscala|numar[\p{L}\p{N}_]{0,3} fiscal[\p{L}\p{N}_]{0,3})|(?P<COMPANY_ID__fr>numero (?:de )?tva(?: intracommunautaire)?|neq)|(?P<COMPANY_ID__pt>nipc)|(?P<PASSPORT__fr>numero de passeport)|(?P<DRIVER_LICENSE__fr>numero de permis de conduire|numero d[ue] permis)|(?P<DRIVER_LICENSE__it>numero (?:della |di )?patente)|(?P<DRIVER_LICENSE__pl>numer[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3} kierowc[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__fr>numero de (?:la )?carte (?:nationale )?d ?' ?identite(?: nationale)?|numero (?:d ?' ?)?identi(?:te|fication)(?: nationale)?|(?:numero de )?registre national|numero d ?' ?identifiant[\p{L}\p{N}_]{0,2})|(?P<NATIONAL_ID__it>numero (?:di |della )?carta d ?' ?identita)|(?P<NATIONAL_ID__pt>numero de identificacao (?:pessoal|civil)|numero do cartao (?:de |do )?cidadao|(?:numero|n\.? ?[oº°]\.?) do bi|numero de identificacao civil|numero de identidade)|(?P<NATIONAL_ID__no>nasjonalt? ?id[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__cs>narodn[\p{L}\p{N}_]{0,3} identifikacn[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__hu>nemzeti azonosito[\p{L}\p{N}_]{0,4})|(?P<NATIONAL_ID__tr>nufus cuzdani[\p{L}\p{N}_]{0,4})|(?P<NATIONAL_ID__be>numero bis)|(?P<NATIONAL_ID__id>nomor induk kependudukan|no\.? ?ktp|nomor ktp|nik)|(?P<NATIONAL_ID__ms>(?:nombor )?kad pengenalan)|(?P<NATIONAL_ID__en>national id(?:entification)? (?:number|no|card)|nationalid|nric|nid|nin|npi)|(?P<NATIONAL_ID__pl>(?:numer[\p{L}\p{N}_]{0,3}|nr\.?) dowodu|numer[\p{L}\p{N}_]{0,3} ewidencyjn[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__nordic>nationellt? id[\p{L}\p{N}_]{0,3}|nationalt id[\p{L}\p{N}_]{0,3})|(?P<IBAN__fr>numero de compte)|(?P<CARD__fr>numero de (?:la )?carte)|(?P<CARD__it>numero (?:della |di )?carta)|(?P<CARD__pt>numero do cartao)|(?P<CARD__pl>numer[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<CARD__ro>numar[\p{L}\p{N}_]{0,3} (?:de )?card[\p{L}\p{N}_]{0,4})|(?P<PHONE__it>numero verde)|(?P<PHONE__mt>numru tat-telefon)|(?P<PHONE__id>no\.? ?hp|nomor hp)|(?P<PHONE__tl>numero ng telepono)|(?P<NEG__fr>numero de suivi|numero client)|(?P<NEG__it>numero di identificazione (?:del |della |dell ?' ?)?(?:veicol|spedizion|aziend|societa|prodott|dispositiv|gara)[\p{L}\p{N}_]{0,2})|(?P<NEG__pt>numero de identificacao (?:do |da )?(?:veicul|encomend|empresa|produt|dispositiv|concurs)[\p{L}\p{N}_]{0,2}|nota fiscal)|(?P<NEG__pl>numer[\p{L}\p{N}_]{0,3} identyfikac[\p{L}\p{N}_]{0,6} (?:pojazd|przesylk|paczk|firm|spolk|przedsiebiorstw|produkt|urzadzeni|przetarg|zamowieni|umow|podmiot)[\p{L}\p{N}_]{0,4}|(?:numer[\p{L}\p{N}_]{0,3}|nr\.?) (?:klient[\p{L}\p{N}_]{0,3}|umow[\p{L}\p{N}_]{0,2}|sprawy|referencyjn[\p{L}\p{N}_]{0,3}))|(?P<NEG__hr>narudzb[\p{L}\p{N}_]{0,3})|(?P<NEG__sl>narocil[\p{L}\p{N}_]{0,3})|(?P<NEG__lt>(?:lojalumo|dovan[\p{L}\p{N}_]{0,3}|nario|bibliotekos|klient[\p{L}\p{N}_]{0,3}) kortel[\p{L}\p{N}_]{0,3})|(?P<NEG__ro>numar[\p{L}\p{N}_]{0,3} (?:de )?identificare (?:al |a |ale |pentru )?(?:vehicul|colet|firm|societat|compani|produs|licitati|contract|comenz|dispozitiv|echipament|aparat)[\p{L}\p{N}_]{0,5}|(?:numar[\p{L}\p{N}_]{0,3}|nr\.?) (?:de )?contract[\p{L}\p{N}_]{0,3})|(?P<NEG__hu>nyugta[\p{L}\p{N}_]{0,4}))'''
+
+[new.latin.rule.o]
+regex = '(?:(?P<SOCIAL_SECURITY__hr>osigurani[\p{L}\p{N}_]{0,3}c[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__hr>osobn[\p{L}\p{N}_]{0,3} identifikacijsk[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3}|oib)|(?P<COMPANY_ID__sv>organisations ?(?:nummer|nr\.?)|org\.? ?nr\.?|orgnr)|(?P<COMPANY_ID__no>organisasjons ?(?:nummer|nr\.?))|(?P<RESIDENCE_PERMIT__no>oppholdstillatelse)|(?P<RESIDENCE_PERMIT__da>opholdstilladelse)|(?P<RESIDENCE_PERMIT__fi>oleskeluluvan[\p{L}\p{N}_]{0,4}|oleskelulupa[\p{L}\p{N}_]{0,4})|(?P<NATIONAL_ID__nl>onderwijsnummer)|(?P<NATIONAL_ID__cs>obcansk[\p{L}\p{N}_]{0,3} prukaz[\p{L}\p{N}_]{0,3}|obcansk[\p{L}\p{N}_]{0,3} prukaz[\p{L}\p{N}_]{0,3}|op cislo|op c\.)|(?P<NATIONAL_ID__hr>osobn[\p{L}\p{N}_]{0,3} (?:ispravu|isprav[\p{L}\p{N}_]{0,3})|osobn[\p{L}\p{N}_]{0,3} identifikator[\p{L}\p{N}_]{0,3}|osobn[\p{L}\p{N}_]{0,3} iskaznic[\p{L}\p{N}_]{0,3}|oi)|(?P<NATIONAL_ID__sl>osebn[\p{L}\p{N}_]{0,3} izkaznic[\p{L}\p{N}_]{0,3}|osebn[\p{L}\p{N}_]{0,3} dokument[\p{L}\p{N}_]{0,3}|osebn[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__sk>obciansk[\p{L}\p{N}_]{0,3} preukaz[\p{L}\p{N}_]{0,3}|obcansk[\p{L}\p{N}_]{0,3} prukaz[\p{L}\p{N}_]{0,3}|osobn[\p{L}\p{N}_]{0,3} doklad[\p{L}\p{N}_]{0,3})|(?P<NEG__en>(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?))|(?P<NEG__es>orden(?:es)? de compra)|(?P<NEG__it>ordine)|(?P<NEG__nordic>(?:ordre|order|faktura|kunde|kund|bestillings|sags|saks|arende|sporings|sendings|referanse|reference) ?(?:nummer(?:et|en)?|numret|numren|nr\.?)|ombordstigningskort[\p{L}\p{N}_]{0,3}|ordre ?(?:nummer|nr\.?)|ordernummer|ordren|ordern)|(?P<NEG__cs>objednavk[\p{L}\p{N}_]{0,3})|(?P<NEG__lt>(?:transporto priemones|siuntos|imones|organizacijos|produkto|prietaiso) identifikac[\p{L}\p{N}_]{0,6} (?:numer|kod)[\p{L}\p{N}_]{0,3})|(?P<NEG__lv>(?:transportlidzekl|sutijum|pakas|uznemum|organizacij|produkt|ierices|iepirkum)[\p{L}\p{N}_]{0,3} identifikacijas (?:numur|kod)[\p{L}\p{N}_]{0,3}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.p]
+backtrack = '''(?:(?P<SOCIAL_SECURITY__pt>pis(?: ?/ ?pasep)?|pasep)|(?P<SOCIAL_SECURITY__it>(?:numero (?:di )?)?previdenza sociale)|(?P<HEALTH_ID__cs>pojistenec)|(?P<HEALTH_ID__en>patient (?:number|no)(?! of )|personal health number|patient id[\p{L}\p{N}_]{0,2}|phn)|(?P<HEALTH_ID__sk>preukaz[\p{L}\p{N}_]{0,3} poistenc[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__li>peid)|(?P<TAX_ID__hi>pan(?: card| number| no)?)|(?P<TAX_ID__en>ptin)|(?P<TAX_ID__hr>porezn[\p{L}\p{N}_]{0,3} (?:identifikacijsk[\p{L}\p{N}_]{0,3} )?broj[\p{L}\p{N}_]{0,3}|porezn[\p{L}\p{N}_]{0,3} (?:identifikator[\p{L}\p{N}_]{0,3}|broj[\p{L}\p{N}_]{0,3})|pdv (?:identifikacijsk[\p{L}\p{N}_]{0,3} )?broj[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__sr>poresk[\p{L}\p{N}_]{0,3} (?:identifikacion[\p{L}\p{N}_]{0,3} )?broj[\p{L}\p{N}_]{0,3}|poresk[\p{L}\p{N}_]{0,3} identifikator[\p{L}\p{N}_]{0,3}|pib)|(?P<TAX_ID__lt>pvm (?:moketojo )?kod[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__lv>pvn (?:maksataja )?(?:numur[\p{L}\p{N}_]{0,3}|kod[\p{L}\p{N}_]{0,3})|pvn (?:registracijas )?numur[\p{L}\p{N}_]{0,3})|(?P<COMPANY_ID__it>partita iva|p\. ?iva)|(?P<RESIDENCE_PERMIT__it>permesso di soggiorno)|(?P<RESIDENCE_PERMIT__cs>povoleni k pobytu)|(?P<RESIDENCE_PERMIT__sk>povoleni[\p{L}\p{N}_]{0,3} na pobyt)|(?P<RESIDENCE_PERMIT__ro>permis[\p{L}\p{N}_]{0,3} de sedere)|(?P<PASSPORT__fr>passeports?)|(?P<PASSPORT__de>pass ?(?:nummer|nr\.?))|(?P<PASSPORT__it>passaport[oi])|(?P<PASSPORT__pt>passaportes?)|(?P<PASSPORT__nl>paspoort(?:nummer)?|paspoortnr\.?)|(?P<PASSPORT__sv>pass(?:et)? ?(?:nummer|nr\.?)(?:et)?|passnummer(?:et)?|pass)|(?P<PASSPORT__da>pas[\p{L}\p{N}_]{0,3} ?(?:nummer|nr\.?)|pas ?(?:nummer|nr\.?)|pas(?:set)?)|(?P<PASSPORT__fi>passi(?:n|ni|si|nsa|mme|nne)?(?: ?numero[\p{L}\p{N}_]{0,3})?|passinumero[\p{L}\p{N}_]{0,3})|(?P<PASSPORT__cs>pas)|(?P<PASSPORT__tr>pasaport[\p{L}\p{N}_]{0,6})|(?P<PASSPORT__pl>paszport[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3})|(?P<PASSPORT__hr>putn[\p{L}\p{N}_]{0,3} isprav[\p{L}\p{N}_]{0,3}|pasos[aeu][\p{L}\p{N}_]{0,3}|putovnic[\p{L}\p{N}_]{0,3}|pasos)|(?P<PASSPORT__sl>potn[\p{L}\p{N}_]{0,3} list[\p{L}\p{N}_]{0,3})|(?P<PASSPORT__sk>pasov[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|pasport[\p{L}\p{N}_]{0,3})|(?P<PASSPORT__lt>paso (?:numer[\p{L}\p{N}_]{0,3}|nr\.?|kopij[\p{L}\p{N}_]{0,3})|pasas|pasa|paso)|(?P<PASSPORT__lv>pases (?:numur[\p{L}\p{N}_]{0,3}|nr\.?|kopij[\p{L}\p{N}_]{0,3})|pase|pasi)|(?P<PASSPORT__et>passi (?:number|numb[\p{L}\p{N}_]{0,3}|nr\.?)[\p{L}\p{N}_]{0,3}|passi[\p{L}\p{N}_]{0,3} numbri[\p{L}\p{N}_]{0,3}|passinumb[\p{L}\p{N}_]{0,3})|(?P<PASSPORT__ro>pasaport[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3})|(?P<DRIVER_LICENSE__fr>permis (?:de )?conduire|permis)|(?P<DRIVER_LICENSE__it>patente(?: di guida)?)|(?P<DRIVER_LICENSE__pl>praw[\p{L}\p{N}_]{0,2} jazdy)|(?P<DRIVER_LICENSE__ro>permis[\p{L}\p{N}_]{0,4} de conducere|permis[\p{L}\p{N}_]{0,4} auto)|(?P<NATIONAL_ID__fr>piece d ?' ?identite)|(?P<NATIONAL_ID__de>personalausweis(?:es)?(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?|perso ?(?:nr\.?|nummer)|personalausweis[\p{L}\p{N}_]{0,8})|(?P<NATIONAL_ID__sv>person ?(?:nummer|nr\.?)(?:et|s)?|pers\. ?nr\.?)|(?P<NATIONAL_ID__no>personnr\.?)|(?P<NATIONAL_ID__da>personnumre)|(?P<NATIONAL_ID__lv>personu apliecinos[\p{L}\p{N}_]{0,3} dokument[\p{L}\p{N}_]{0,3}|personas aplieciba[\p{L}\p{N}_]{0,3}|pers(?:onas)?\.? kods|personas kod[\p{L}\p{N}_]{0,3}|personas kod[\p{L}\p{N}_]{0,2}|p\. ?k\.)|(?P<NATIONAL_ID__en>personal public service(?: number| no)?|pesel|ppsn?)|(?P<NATIONAL_ID__pl>pesel)|(?P<CARD__nl>pinpas)|(?P<CARD__fi>pankkikorti?n?[\p{L}\p{N}_]{0,4})|(?P<CARD__cs>(?:kreditn|platebn|debetn)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3}|platebni karta)|(?P<CARD__hr>(?:kreditn|debitn|platn|bankovn)[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3})|(?P<CARD__sk>(?:kreditn|platobn|platebn|debetn|bankov)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<CARD__et>pangakaar[\p{L}\p{N}_]{0,5})|(?P<PHONE__fr>portable)|(?P<PHONE__fi>puhelin[\p{L}\p{N}_]{0,8}|puh\.?)|(?P<PHONE__id>ponsel)|(?P<NEG__en>(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?)|(?:loyalty|library|gift|fuel|membership|member|rewards?|club|store|customer|bonus|discount|points) cards?|passport (?:office|photos?|agency|control|queue|desk|services?|fees?|renewals?)|(?:card )?(?:printers?|readers?|scanners?)|purchase orders?)|(?P<NEG__es>pases? de abordar)|(?P<NEG__de>(?:kunden|treue|bibliotheks|geschenk|tank|mitglieds|bonus|payback|club|punkte)karte[\p{L}\p{N}_]{0,2})|(?P<NEG__it>protocollo|pratica)|(?P<NEG__pt>protocolo|processo)|(?P<NEG__nordic>(?:bibliotek|biblioteks|gave|presents?|medlems|bonus|kunde|kund|tank|stam|klubb?)kort[\p{L}\p{N}_]{0,6})|(?P<NEG__fi>(?:kirjasto|lahja|kanta-asiakas|kanta asiakas|jasen|bonus|polttoaine)kort[\p{L}\p{N}_]{0,6})|(?P<NEG__cs>pokladn[\p{L}\p{N}_]{0,3} (?:doklad|blok)[\p{L}\p{N}_]{0,3})|(?P<NEG__pl>potwierdzeni[\p{L}\p{N}_]{0,3} (?:platnosci|zaplaty)|przesylk[\p{L}\p{N}_]{0,3}|paragon[\p{L}\p{N}_]{0,3}|paczk[\p{L}\p{N}_]{0,3})|(?P<NEG__hr>(?:kartic[\p{L}\p{N}_]{0,3} (?:vjernosti|lojalnosti)|poklon kartic[\p{L}\p{N}_]{0,3}|clansk[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3}|knjiznicn[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3})|potvrd[\p{L}\p{N}_]{0,3} (?:o |za )?(?:placanj|uplat)[\p{L}\p{N}_]{0,3}|poziv[\p{L}\p{N}_]{0,2} na broj|posiljk[\p{L}\p{N}_]{0,3}|potrdil[\p{L}\p{N}_]{0,3})|(?P<NEG__lt>(?:transporto priemones|siuntos|imones|organizacijos|produkto|prietaiso) identifikac[\p{L}\p{N}_]{0,6} (?:numer|kod)[\p{L}\p{N}_]{0,3})|(?P<NEG__lv>(?:transportlidzekl|sutijum|pakas|uznemum|organizacij|produkt|ierices|iepirkum)[\p{L}\p{N}_]{0,3} identifikacijas (?:numur|kod)[\p{L}\p{N}_]{0,3}|pasutijum[\p{L}\p{N}_]{0,3})|(?P<NEG__et>(?:kliendi|boonus|kinke|liikme|raamatukogu|puhkus)kaar[\p{L}\p{N}_]{0,5}))(?![^[^\p{L}\p{N}_]_])'''
+prefilter = '''(?:(?P<SOCIAL_SECURITY__pt>pis(?: ?/ ?pasep)?|pasep)|(?P<SOCIAL_SECURITY__it>(?:numero (?:di )?)?previdenza sociale)|(?P<HEALTH_ID__cs>pojistenec)|(?P<HEALTH_ID__en>patient (?:number|no)|personal health number|patient id[\p{L}\p{N}_]{0,2}|phn)|(?P<HEALTH_ID__sk>preukaz[\p{L}\p{N}_]{0,3} poistenc[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__li>peid)|(?P<TAX_ID__hi>pan(?: card| number| no)?)|(?P<TAX_ID__en>ptin)|(?P<TAX_ID__hr>porezn[\p{L}\p{N}_]{0,3} (?:identifikacijsk[\p{L}\p{N}_]{0,3} )?broj[\p{L}\p{N}_]{0,3}|porezn[\p{L}\p{N}_]{0,3} (?:identifikator[\p{L}\p{N}_]{0,3}|broj[\p{L}\p{N}_]{0,3})|pdv (?:identifikacijsk[\p{L}\p{N}_]{0,3} )?broj[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__sr>poresk[\p{L}\p{N}_]{0,3} (?:identifikacion[\p{L}\p{N}_]{0,3} )?broj[\p{L}\p{N}_]{0,3}|poresk[\p{L}\p{N}_]{0,3} identifikator[\p{L}\p{N}_]{0,3}|pib)|(?P<TAX_ID__lt>pvm (?:moketojo )?kod[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__lv>pvn (?:maksataja )?(?:numur[\p{L}\p{N}_]{0,3}|kod[\p{L}\p{N}_]{0,3})|pvn (?:registracijas )?numur[\p{L}\p{N}_]{0,3})|(?P<COMPANY_ID__it>partita iva|p\. ?iva)|(?P<RESIDENCE_PERMIT__it>permesso di soggiorno)|(?P<RESIDENCE_PERMIT__cs>povoleni k pobytu)|(?P<RESIDENCE_PERMIT__sk>povoleni[\p{L}\p{N}_]{0,3} na pobyt)|(?P<RESIDENCE_PERMIT__ro>permis[\p{L}\p{N}_]{0,3} de sedere)|(?P<PASSPORT__fr>passeports?)|(?P<PASSPORT__de>pass ?(?:nummer|nr\.?))|(?P<PASSPORT__it>passaport[oi])|(?P<PASSPORT__pt>passaportes?)|(?P<PASSPORT__nl>paspoort(?:nummer)?|paspoortnr\.?)|(?P<PASSPORT__sv>pass(?:et)? ?(?:nummer|nr\.?)(?:et)?|passnummer(?:et)?|pass)|(?P<PASSPORT__da>pas[\p{L}\p{N}_]{0,3} ?(?:nummer|nr\.?)|pas ?(?:nummer|nr\.?)|pas(?:set)?)|(?P<PASSPORT__fi>passi(?:n|ni|si|nsa|mme|nne)?(?: ?numero[\p{L}\p{N}_]{0,3})?|passinumero[\p{L}\p{N}_]{0,3})|(?P<PASSPORT__cs>pas)|(?P<PASSPORT__tr>pasaport[\p{L}\p{N}_]{0,6})|(?P<PASSPORT__pl>paszport[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3})|(?P<PASSPORT__hr>putn[\p{L}\p{N}_]{0,3} isprav[\p{L}\p{N}_]{0,3}|pasos[aeu][\p{L}\p{N}_]{0,3}|putovnic[\p{L}\p{N}_]{0,3}|pasos)|(?P<PASSPORT__sl>potn[\p{L}\p{N}_]{0,3} list[\p{L}\p{N}_]{0,3})|(?P<PASSPORT__sk>pasov[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|pasport[\p{L}\p{N}_]{0,3})|(?P<PASSPORT__lt>paso (?:numer[\p{L}\p{N}_]{0,3}|nr\.?|kopij[\p{L}\p{N}_]{0,3})|pasas|pasa|paso)|(?P<PASSPORT__lv>pases (?:numur[\p{L}\p{N}_]{0,3}|nr\.?|kopij[\p{L}\p{N}_]{0,3})|pase|pasi)|(?P<PASSPORT__et>passi (?:number|numb[\p{L}\p{N}_]{0,3}|nr\.?)[\p{L}\p{N}_]{0,3}|passi[\p{L}\p{N}_]{0,3} numbri[\p{L}\p{N}_]{0,3}|passinumb[\p{L}\p{N}_]{0,3})|(?P<PASSPORT__ro>pasaport[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3})|(?P<DRIVER_LICENSE__fr>permis (?:de )?conduire|permis)|(?P<DRIVER_LICENSE__it>patente(?: di guida)?)|(?P<DRIVER_LICENSE__pl>praw[\p{L}\p{N}_]{0,2} jazdy)|(?P<DRIVER_LICENSE__ro>permis[\p{L}\p{N}_]{0,4} de conducere|permis[\p{L}\p{N}_]{0,4} auto)|(?P<NATIONAL_ID__fr>piece d ?' ?identite)|(?P<NATIONAL_ID__de>personalausweis(?:es)?(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?|perso ?(?:nr\.?|nummer)|personalausweis[\p{L}\p{N}_]{0,8})|(?P<NATIONAL_ID__sv>person ?(?:nummer|nr\.?)(?:et|s)?|pers\. ?nr\.?)|(?P<NATIONAL_ID__no>personnr\.?)|(?P<NATIONAL_ID__da>personnumre)|(?P<NATIONAL_ID__lv>personu apliecinos[\p{L}\p{N}_]{0,3} dokument[\p{L}\p{N}_]{0,3}|personas aplieciba[\p{L}\p{N}_]{0,3}|pers(?:onas)?\.? kods|personas kod[\p{L}\p{N}_]{0,3}|personas kod[\p{L}\p{N}_]{0,2}|p\. ?k\.)|(?P<NATIONAL_ID__en>personal public service(?: number| no)?|pesel|ppsn?)|(?P<NATIONAL_ID__pl>pesel)|(?P<CARD__nl>pinpas)|(?P<CARD__fi>pankkikorti?n?[\p{L}\p{N}_]{0,4})|(?P<CARD__cs>(?:kreditn|platebn|debetn)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3}|platebni karta)|(?P<CARD__hr>(?:kreditn|debitn|platn|bankovn)[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3})|(?P<CARD__sk>(?:kreditn|platobn|platebn|debetn|bankov)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<CARD__et>pangakaar[\p{L}\p{N}_]{0,5})|(?P<PHONE__fr>portable)|(?P<PHONE__fi>puhelin[\p{L}\p{N}_]{0,8}|puh\.?)|(?P<PHONE__id>ponsel)|(?P<NEG__en>(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?)|(?:loyalty|library|gift|fuel|membership|member|rewards?|club|store|customer|bonus|discount|points) cards?|passport (?:office|photos?|agency|control|queue|desk|services?|fees?|renewals?)|(?:card )?(?:printers?|readers?|scanners?)|purchase orders?)|(?P<NEG__es>pases? de abordar)|(?P<NEG__de>(?:kunden|treue|bibliotheks|geschenk|tank|mitglieds|bonus|payback|club|punkte)karte[\p{L}\p{N}_]{0,2})|(?P<NEG__it>protocollo|pratica)|(?P<NEG__pt>protocolo|processo)|(?P<NEG__nordic>(?:bibliotek|biblioteks|gave|presents?|medlems|bonus|kunde|kund|tank|stam|klubb?)kort[\p{L}\p{N}_]{0,6})|(?P<NEG__fi>(?:kirjasto|lahja|kanta-asiakas|kanta asiakas|jasen|bonus|polttoaine)kort[\p{L}\p{N}_]{0,6})|(?P<NEG__cs>pokladn[\p{L}\p{N}_]{0,3} (?:doklad|blok)[\p{L}\p{N}_]{0,3})|(?P<NEG__pl>potwierdzeni[\p{L}\p{N}_]{0,3} (?:platnosci|zaplaty)|przesylk[\p{L}\p{N}_]{0,3}|paragon[\p{L}\p{N}_]{0,3}|paczk[\p{L}\p{N}_]{0,3})|(?P<NEG__hr>(?:kartic[\p{L}\p{N}_]{0,3} (?:vjernosti|lojalnosti)|poklon kartic[\p{L}\p{N}_]{0,3}|clansk[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3}|knjiznicn[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3})|potvrd[\p{L}\p{N}_]{0,3} (?:o |za )?(?:placanj|uplat)[\p{L}\p{N}_]{0,3}|poziv[\p{L}\p{N}_]{0,2} na broj|posiljk[\p{L}\p{N}_]{0,3}|potrdil[\p{L}\p{N}_]{0,3})|(?P<NEG__lt>(?:transporto priemones|siuntos|imones|organizacijos|produkto|prietaiso) identifikac[\p{L}\p{N}_]{0,6} (?:numer|kod)[\p{L}\p{N}_]{0,3})|(?P<NEG__lv>(?:transportlidzekl|sutijum|pakas|uznemum|organizacij|produkt|ierices|iepirkum)[\p{L}\p{N}_]{0,3} identifikacijas (?:numur|kod)[\p{L}\p{N}_]{0,3}|pasutijum[\p{L}\p{N}_]{0,3})|(?P<NEG__et>(?:kliendi|boonus|kinke|liikme|raamatukogu|puhkus)kaar[\p{L}\p{N}_]{0,5}))'''
+
+[new.latin.rule.q]
+regex = '(?P<NEG__de>quittung[\p{L}\p{N}_]{0,3})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.r]
+regex = '(?:(?P<SOCIAL_SECURITY__de>rentenversicherungs ?(?:nummer|nr\.?))|(?P<HEALTH_ID__fr>ramq)|(?P<HEALTH_ID__et>ravikindlustus[\p{L}\p{N}_]{0,6})|(?P<TAX_ID__latam>registro unico (?:de|del) contribuyentes?|registro nacional del contribuyente|registro de informacion fiscal|r\.u\.c\.|r\.i\.f\.|ruc|rif|rnc)|(?P<TAX_ID__nl>rsin)|(?P<COMPANY_ID__fr>rcs)|(?P<COMPANY_ID__pl>regon)|(?P<RESIDENCE_PERMIT__fr>rp)|(?P<RESIDENCE_PERMIT__pt>rne|rnm)|(?P<RESIDENCE_PERMIT__en>residen(?:t|ce) (?:permit|card)(?: number| no)?)|(?P<PASSPORT__de>reisepass(?:es)?(?: ?(?:nummer|nr\.?|no\.?|n[°º]\.?))?)|(?P<DRIVER_LICENSE__nl>rijbewijs(?:nummer)?|rijbewijs[\p{L}\p{N}_]{0,8})|(?P<DRIVER_LICENSE__cs>ridicsk[\p{L}\p{N}_]{0,3} prukaz[\p{L}\p{N}_]{0,3}|ridicak)|(?P<DRIVER_LICENSE__sk>ridicsk[\p{L}\p{N}_]{0,3} opravneni[\p{L}\p{N}_]{0,3}|ridicsk[\p{L}\p{N}_]{0,3} prukaz[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__fr>(?:numero de )?registre national)|(?P<NATIONAL_ID__pt>r\.?g\.?)|(?P<NATIONAL_ID__nl>rijksregister ?nummer)|(?P<NATIONAL_ID__cs>rodn[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|rodne(?:ho)? cisl[oa]|rodne c\.|r\.?c\.?|r\. ?c\.)|(?P<NATIONAL_ID__en>resident registration(?: number| no)?|rrn)|(?P<NATIONAL_ID__sk>rodn[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}|rodne c\.|r\. ?c\.)|(?P<PHONE__de>rufnummer)|(?P<PHONE__it>recapito telefonico)|(?P<PHONE__pt>ramal)|(?P<NEG__en>(?:loyalty|library|gift|fuel|membership|member|rewards?|club|store|customer|bonus|discount|points) cards?|(?:card )?(?:printers?|readers?|scanners?))|(?P<NEG__fr>references?)|(?P<NEG__de>rechnung(?:s ?(?:nummer|nr\.?))?|referenz)|(?P<NEG__it>riferimento)|(?P<NEG__pt>rastreamento|referencia|rastreio)|(?P<NEG__nl>referentie)|(?P<NEG__nordic>(?:ordre|order|faktura|kunde|kund|bestillings|sags|saks|arende|sporings|sendings|referanse|reference) ?(?:nummer(?:et|en)?|numret|numren|nr\.?)|referen[cs]e?|referanse)|(?P<NEG__pl>reklamacj[\p{L}\p{N}_]{0,3})|(?P<NEG__hr>referentn[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,2}|referenc[\p{L}\p{N}_]{0,3})|(?P<NEG__lv>rekin[\p{L}\p{N}_]{0,3})|(?P<NEG__et>(?:kliendi|boonus|kinke|liikme|raamatukogu|puhkus)kaar[\p{L}\p{N}_]{0,5})|(?P<NEG__ro>referint[\p{L}\p{N}_]{0,3})|(?P<NEG__hu>rendeles[\p{L}\p{N}_]{0,6})|(?P<NEG__tr>referans[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.s]
+regex = '''(?:(?P<SOCIAL_SECURITY__fr>(?:numero (?:de |d ?')?)?(?:securite|secu) sociale|secu)|(?P<SOCIAL_SECURITY__de>sozialversicherungs ?(?:nummer|nr\.?)|sozialversicherungs ?ausweis[\p{L}\p{N}_]{0,2}|(?:sozial)?versicherungsnummer|sv ?(?:nummer|nr\.?)|sv ?-?nr\.?)|(?P<SOCIAL_SECURITY__pt>(?:numero (?:de |da )?)?seguranca social)|(?P<SOCIAL_SECURITY__nl>sociaa?le? ?zekerheid[\p{L}\p{N}_]{0,3}(?: ?nummer)?|sociaal ?zekerheidsnummer|socialezekerheidsnummer|sofi ?nummer)|(?P<SOCIAL_SECURITY__sv>social ?forsakrings ?nummer|socialforsakringsnummer|samordningsnummer)|(?P<SOCIAL_SECURITY__tr>sosyal guvenlik(?: no| numarasi)?|sgk(?: ?(?:no|sicil))?|ssk)|(?P<SOCIAL_SECURITY__en>social insurance(?: number| no)?|sin(?: number| no)?)|(?P<SOCIAL_SECURITY__hr>socijaln[\p{L}\p{N}_]{0,3} osiguranj[\p{L}\p{N}_]{0,3}|socijaln[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3})|(?P<SOCIAL_SECURITY__sl>socialn[\p{L}\p{N}_]{0,3} (?:stevilk[\p{L}\p{N}_]{0,3}|zavarovanj[\p{L}\p{N}_]{0,3})|stevilk[\p{L}\p{N}_]{0,3} socialnega zavarovanj[\p{L}\p{N}_]{0,3})|(?P<SOCIAL_SECURITY__sk>socialn[\p{L}\p{N}_]{0,3} pojisten[\p{L}\p{N}_]{0,3}|socialn[\p{L}\p{N}_]{0,3} poisten[\p{L}\p{N}_]{0,3})|(?P<SOCIAL_SECURITY__lt>sodros (?:numer[\p{L}\p{N}_]{0,3}|kod[\p{L}\p{N}_]{0,3})|socialin[\p{L}\p{N}_]{0,3} draudim[\p{L}\p{N}_]{0,3})|(?P<SOCIAL_SECURITY__lv>socialas apdrosinasan[\p{L}\p{N}_]{0,3})|(?P<SOCIAL_SECURITY__et>sotsiaal ?kindlustuse (?:number|kood)[\p{L}\p{N}_]{0,3}|sotsiaalkindlustus[\p{L}\p{N}_]{0,8})|(?P<SOCIAL_SECURITY__ro>securitat[\p{L}\p{N}_]{0,3} social[\p{L}\p{N}_]{0,3})|(?P<SOCIAL_SECURITY__da>sociale? ?sikrings ?nummer|socialsikringsnummer)|(?P<SOCIAL_SECURITY__fi>sosiaaliturva[\p{L}\p{N}_]{0,8})|(?P<HEALTH_ID__pt>sns)|(?P<HEALTH_ID__da>sygesikrings(?:bevis|kort|nummer)|sundhedskort)|(?P<HEALTH_ID__sl>stevilk[\p{L}\p{N}_]{0,3} (?:zavarovane osebe )?(?:pri )?zzzs)|(?P<HEALTH_ID__lt>sveikatos draudim[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__fr>spi)|(?P<TAX_ID__de>steuerliche identifikationsnummer|steuer ?identifikationsnummer|steuer ?identifikationsnr\.?|steuer ?(?:nummer|nr\.?)|steuer ?id(?: ?nr\.?)?|steuer ?nr\.?|st\. ?nr\.?)|(?P<TAX_ID__sv>skatte ?(?:nummer|registreringsnummer))|(?P<TAX_ID__da>skatteidentifikationsnummer|skatte ?(?:nummer|id))|(?P<COMPANY_ID__fr>siret|siren)|(?P<COMPANY_ID__da>se ?nummer)|(?P<PASSPORT__ro>seri[ae] si (?:numar[\p{L}\p{N}_]{0,3}|nr\.?) pasaport[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3})|(?P<DRIVER_LICENSE__tr>surucu belgesi[\p{L}\p{N}_]{0,6})|(?P<NATIONAL_ID__da>sygesikringsnummer)|(?P<NATIONAL_ID__fi>sotu[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__hu>szemelyi[\p{L}\p{N}_]{0,2} (?:ig(?:azolvany)?[\p{L}\p{N}_]{0,2} )?szam[\p{L}\p{N}_]{0,2}|szemely(?:i ?szam|i ?igazolvany|igazolvany)[\p{L}\p{N}_]{0,6}|szemelyazonosito(?: ?jel| ?szam)?[\p{L}\p{N}_]{0,4}|szemelyazonosito igazolvany[\p{L}\p{N}_]{0,4}|szem\. ?ig\. ?sz(?:am[\p{L}\p{N}_]{0,2}|\.)|szemelyi azonosito[\p{L}\p{N}_]{0,4}|szig(?: ?sz[\p{L}\p{N}_]{0,4})?)|(?P<NATIONAL_ID__en>snils)|(?P<NATIONAL_ID__ro>seri[ae] si (?:numar[\p{L}\p{N}_]{0,3}|nr\.?) (?:buletin[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}|cartii de identitate|actului de identitate|ci))|(?P<CARD__hr>stevilk[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3})|(?P<PHONE__fr>sans frais)|(?P<PHONE__is>simanumer|simi)|(?P<PHONE__vi>s\.d\.t|sdt)|(?P<PHONE__en>switchboard)|(?P<NEG__en>(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?)|(?:loyalty|library|gift|fuel|membership|member|rewards?|club|store|customer|bonus|discount|points) cards?|(?:card )?(?:printers?|readers?|scanners?)|sim (?:card )?(?:number|no)|serial (?:number|no)|s/n)|(?P<NEG__fr>sinistre|suivi)|(?P<NEG__de>sendungs ?(?:nummer|nr\.?)|strichcode[\p{L}\p{N}_]{0,2})|(?P<NEG__it>spedizione)|(?P<NEG__nl>(?:klanten|bibliotheek|cadeau|bonus|lid|leden|spaar|tank|club)(?:kaart|pas)[\p{L}\p{N}_]{0,2})|(?P<NEG__nordic>(?:ordre|order|faktura|kunde|kund|bestillings|sags|saks|arende|sporings|sendings|referanse|reference) ?(?:nummer(?:et|en)?|numret|numren|nr\.?)|(?:bibliotek|biblioteks|gave|presents?|medlems|bonus|kunde|kund|tank|stam|klubb?)kort[\p{L}\p{N}_]{0,6}|sporings ?(?:nummer|nr\.?)|sendings ?(?:nummer|nr\.?)|saks ?(?:nummer|nr\.?)|sags ?(?:nummer|nr\.?))|(?P<NEG__fi>seuranta[\p{L}\p{N}_]{0,6})|(?P<NEG__cs>spisov[\p{L}\p{N}_]{0,3} znack[\p{L}\p{N}_]{0,2})|(?P<NEG__pl>sygnatur[\p{L}\p{N}_]{0,3})|(?P<NEG__sl>stevilk[\p{L}\p{N}_]{0,2} (?:pogodb[\p{L}\p{N}_]{0,2}|zadev[\p{L}\p{N}_]{0,2}|stranke)|sklic[\p{L}\p{N}_]{0,3})|(?P<NEG__lt>(?:transporto priemones|siuntos|imones|organizacijos|produkto|prietaiso) identifikac[\p{L}\p{N}_]{0,6} (?:numer|kod)[\p{L}\p{N}_]{0,3}|(?:sutarties|kliento) (?:numer[\p{L}\p{N}_]{0,3}|nr\.?|kod[\p{L}\p{N}_]{0,3})|siunt[\p{L}\p{N}_]{0,4})|(?P<NEG__lv>(?:transportlidzekl|sutijum|pakas|uznemum|organizacij|produkt|ierices|iepirkum)[\p{L}\p{N}_]{0,3} identifikacijas (?:numur|kod)[\p{L}\p{N}_]{0,3}|sutijum[\p{L}\p{N}_]{0,3})|(?P<NEG__et>saadetis[\p{L}\p{N}_]{0,3})|(?P<NEG__tr>siparis[\p{L}\p{N}_]{0,6}))'''
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.t]
+regex = '''(?:(?P<SOCIAL_SECURITY__hu>tarsadalombiztosit[\p{L}\p{N}_]{0,8}|tb ?azonosito[\p{L}\p{N}_]{0,4})|(?P<HEALTH_ID__it>tessera assicurativ[\p{L}\p{N}_]{0,3}|tessera sanitaria)|(?P<HEALTH_ID__hu>taj(?: ?szam[\p{L}\p{N}_]{0,4})?|tb ?szam[\p{L}\p{N}_]{0,4})|(?P<TAX_ID__de>tin)|(?P<TAX_ID__en>tax (?:reference|ref|file|identification|registration)(?: number| no)?|tax (?:payer )?(?:id|identifier|code)|taxpayer identification number|tfn|tan)|(?P<COMPANY_ID__fr>tva intracommunautaire|tps(?: ?/ ?tvh)?|tvq|tvh)|(?P<RESIDENCE_PERMIT__fr>titre de sejour)|(?P<RESIDENCE_PERMIT__pt>titulo de residencia)|(?P<RESIDENCE_PERMIT__hu>tartozkodasi engedely)|(?P<PASSPORT__en>travel doc(?:ument)?(?: number| no)?)|(?P<NATIONAL_ID__fr>titre d ?' ?identite)|(?P<NATIONAL_ID__tr>t\.? ?c\.? ?kimlik[\p{L}\p{N}_]{0,4}(?: ?(?:no|numarasi|numara|numarasi))?|t\.? ?c\.? (?:no|numarasi)[\p{L}\p{N}_]{0,4}|t\.c\.?|tckn|tc)|(?P<NATIONAL_ID__lt>tapatyb[\p{L}\p{N}_]{0,3} kortel[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__en>tc kimlik[\p{L}\p{N}_]*|teudat zehut)|(?P<NATIONAL_ID__et>toendava dokumendi numb[\p{L}\p{N}_]{0,4})|(?P<PHONE__fr>telecopieur|telephone)|(?P<PHONE__de>telefon(?:nummer|nr\.?)?)|(?P<PHONE__pt>telemovel|telefone|tlm)|(?P<PHONE__nl>telefoon(?:nummer)?)|(?P<PHONE__nordic>telefon(?:nummer|nr)?[\p{L}\p{N}_]{0,4}|tfn)|(?P<PHONE__cs>telefon[\p{L}\p{N}_]{0,3})|(?P<PHONE__hu>telefon[\p{L}\p{N}_]{0,6})|(?P<PHONE__tr>telefon[\p{L}\p{N}_]{0,6})|(?P<PHONE__lv>talrun[\p{L}\p{N}_]{0,4}|talr\.)|(?P<PHONE__pl>tel\. kom\.?)|(?P<PHONE__et>telefoninumb[\p{L}\p{N}_]{0,4})|(?P<PHONE__id>telepon)|(?P<PHONE__tl>telepono)|(?P<PHONE__en>toll ?free)|(?P<NEG__en>(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?))|(?P<NEG__es>tarjetas? (?:de fidelidad|de (?:la )?biblioteca|regalo|de socio|de puntos|de combustible|de cliente)|tarjetas? de embarque)|(?P<NEG__de>(?:kunden|treue|bibliotheks|geschenk|tank|mitglieds|bonus|payback|club|punkte)karte[\p{L}\p{N}_]{0,2}|transaktion[\p{L}\p{N}_]{0,4})|(?P<NEG__it>tessera (?:fedelta|della biblioteca|socio|punti))|(?P<NEG__nl>(?:klanten|bibliotheek|cadeau|bonus|lid|leden|spaar|tank|club)(?:kaart|pas)[\p{L}\p{N}_]{0,2})|(?P<NEG__nordic>(?:bibliotek|biblioteks|gave|presents?|medlems|bonus|kunde|kund|tank|stam|klubb?)kort[\p{L}\p{N}_]{0,6}|track ?nr\.?)|(?P<NEG__fi>tuotenumero[\p{L}\p{N}_]{0,4}|tuotekoodi[\p{L}\p{N}_]{0,4}|tapahtuma[\p{L}\p{N}_]{0,6}|tilaus[\p{L}\p{N}_]{0,6})|(?P<NEG__cs>transakc[\p{L}\p{N}_]{0,4})|(?P<NEG__pl>transakcj[\p{L}\p{N}_]{0,3})|(?P<NEG__hr>transakcij[\p{L}\p{N}_]{0,3})|(?P<NEG__lt>(?:transporto priemones|siuntos|imones|organizacijos|produkto|prietaiso) identifikac[\p{L}\p{N}_]{0,6} (?:numer|kod)[\p{L}\p{N}_]{0,3}|transakcij[\p{L}\p{N}_]{0,3})|(?P<NEG__lv>(?:transportlidzekl|sutijum|pakas|uznemum|organizacij|produkt|ierices|iepirkum)[\p{L}\p{N}_]{0,3} identifikacijas (?:numur|kod)[\p{L}\p{N}_]{0,3}|transakcij[\p{L}\p{N}_]{0,3})|(?P<NEG__et>tellimus[\p{L}\p{N}_]{0,4}|tehing[\p{L}\p{N}_]{0,4}|tsekk[\p{L}\p{N}_]{0,3})|(?P<NEG__ro>tranzacti[\p{L}\p{N}_]{0,3})|(?P<NEG__hu>(?:husegkartya|torzsvasarloi kartya|ajandekkartya|konyvtari kartya|tagsagi kartya|klubkartya)[\p{L}\p{N}_]{0,4}|tranzakcio[\p{L}\p{N}_]{0,6})|(?P<NEG__tr>takip[\p{L}\p{N}_]{0,6}))'''
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.u]
+regex = '(?:(?P<SOCIAL_SECURITY__pl>ubezpieczeni[\p{L}\p{N}_]{0,3} spoleczn[\p{L}\p{N}_]{0,3})|(?P<HEALTH_ID__pt>(?:numero de )?utente (?:do |de )?sns)|(?P<HEALTH_ID__pl>ubezpieczeni[\p{L}\p{N}_]{0,3} zdrowotn[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__en>utr)|(?P<COMPANY_ID__de>umsatzsteuer ?(?:identifikationsnummer|id)|uid ?(?:nummer|nr\.?)|ust ?id ?nr\.?|ust ?id)|(?P<RESIDENCE_PERMIT__sv>uppehallstillstand)|(?P<RESIDENCE_PERMIT__lv>uzturesanas atlauj[\p{L}\p{N}_]{0,3})|(?P<PASSPORT__hu>utlevel(?: ?szam)?[\p{L}\p{N}_]{0,6})|(?P<NATIONAL_ID__en_r2>unique pupil number)|(?P<NEG__en>upc)|(?P<NEG__cs>uctenk[\p{L}\p{N}_]{0,3})|(?P<NEG__lt>uzsakym[\p{L}\p{N}_]{0,3})|(?P<NEG__lv>(?:transportlidzekl|sutijum|pakas|uznemum|organizacij|produkt|ierices|iepirkum)[\p{L}\p{N}_]{0,3} identifikacijas (?:numur|kod)[\p{L}\p{N}_]{0,3})|(?P<NEG__hu>ugyfel ?(?:szam|azonosito)[\p{L}\p{N}_]{0,4}|ugyszam[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.v]
+regex = '(?:(?P<SOCIAL_SECURITY__de>(?:sozial)?versicherungsnummer|vsnr)|(?P<HEALTH_ID__de>(?:kranken)?versichertennummer|versicherten ?(?:nr\.?|nummer))|(?P<HEALTH_ID__lv>veselibas (?:apdrosinasan[\p{L}\p{N}_]{0,3}|kart[\p{L}\p{N}_]{0,3}))|(?P<TAX_ID__fi>verotunniste[\p{L}\p{N}_]{0,4}|veronumero[\p{L}\p{N}_]{0,4})|(?P<TAX_ID__tr>vergi ?(?:kimlik )?(?:no|numarasi|numara)|vkn)|(?P<COMPANY_ID__en>vat (?:id|reg[\p{L}\p{N}_]*)(?: number| no)?)|(?P<RESIDENCE_PERMIT__nl>verblijfs ?(?:vergunning|document))|(?P<DRIVER_LICENSE__hu>vezetoi engedely[\p{L}\p{N}_]{0,6})|(?P<DRIVER_LICENSE__hr>vozack[\p{L}\p{N}_]{0,3} dozvol[\p{L}\p{N}_]{0,3})|(?P<DRIVER_LICENSE__sl>voznisk[\p{L}\p{N}_]{0,3} dovoljenj[\p{L}\p{N}_]{0,3})|(?P<DRIVER_LICENSE__sk>vodicsk[\p{L}\p{N}_]{0,3} opravneni[\p{L}\p{N}_]{0,3}|vodicsk[\p{L}\p{N}_]{0,3} preukaz[\p{L}\p{N}_]{0,3})|(?P<DRIVER_LICENSE__lt>vairuotojo (?:pazymejim[\p{L}\p{N}_]{0,3}|liudijim[\p{L}\p{N}_]{0,3}|teis[\p{L}\p{N}_]{0,3}))|(?P<DRIVER_LICENSE__lv>(?:auto)?vaditaja apliecib[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__en_r2>virtual id(?: number| no)?|vid)|(?P<NATIONAL_ID__en>voter id)|(?P<CARD__sv>visakort)|(?P<NEG__en>(?:vehicles?|cars?|aircraft|vessels?|parcels?|packages?|shipments?|compan(?:y|ies)|organi[sz]ations?|business(?:es)?|entit(?:y|ies)|employers?|products?|items?|devices?|equipment|tenders?|contracts?|projects?|banks?|merchants?|terminals?) identification (?:numbers?|nos?\.?|codes?))|(?P<NEG__de>vorgangs ?(?:nummer|nr\.?)|vertrags ?(?:nummer|nr\.?))|(?P<NEG__nl>voertuig ?identificatie ?nummer)|(?P<NEG__fi>viivakoodi[\p{L}\p{N}_]{0,4}|viite[\p{L}\p{N}_]{0,6})|(?P<NEG__cs>(?:vernostn|zakaznick|darkov|clensk|knihovn|klubov|bonusov)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3})|(?P<NEG__sk>variabiln[\p{L}\p{N}_]{0,3} symbol[\p{L}\p{N}_]{0,2})|(?P<NEG__et>viitenumb[\p{L}\p{N}_]{0,3})|(?P<NEG__hu>vonalkod[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.y]
+regex = '(?P<COMPANY_ID__fi>y ?tunnus[\p{L}\p{N}_]{0,4})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.z]
+regex = '(?:(?P<SOCIAL_SECURITY__sl>zavarovaln[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3})|(?P<HEALTH_ID__hr>zdravstven[\p{L}\p{N}_]{0,3} osiguranj[\p{L}\p{N}_]{0,3}|zdravstven[\p{L}\p{N}_]{0,3} iskaznic[\p{L}\p{N}_]{0,3})|(?P<HEALTH_ID__sl>zdravstven[\p{L}\p{N}_]{0,3} zavarovanj[\p{L}\p{N}_]{0,3}|zdravstven[\p{L}\p{N}_]{0,3} kartic[\p{L}\p{N}_]{0,3}|zzzs stevilk[\p{L}\p{N}_]{0,3})|(?P<HEALTH_ID__sk>zdravotn[\p{L}\p{N}_]{0,3} poisten[\p{L}\p{N}_]{0,3})|(?P<HEALTH_ID__nl>zorg ?verzekerings ?nummer)|(?P<RESIDENCE_PERMIT__pl>zezwoleni[\p{L}\p{N}_]{0,3} na pobyt)|(?P<PHONE__cs>(?:informacni |zakaznick[\p{L}\p{N}_]{0,3} )?link[ay])|(?P<NEG__nl>zaaknummer)|(?P<NEG__cs>(?:vernostn|zakaznick|darkov|clensk|knihovn|klubov|bonusov)[\p{L}\p{N}_]{0,3} kart[\p{L}\p{N}_]{0,3}|zakaznick[\p{L}\p{N}_]{0,3} cislo|zasilk[\p{L}\p{N}_]{0,3})|(?P<NEG__pl>zamowieni[\p{L}\p{N}_]{0,3}|zgloszeni[\p{L}\p{N}_]{0,3})|(?P<NEG__sk>zakaznik[\p{L}\p{N}_]{0,3}|zasielk[\p{L}\p{N}_]{0,3}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.'α']
+backtrack = '(?:(?P<SOCIAL_SECURITY__el>αριθμ[\p{L}\p{N}_]{0,3} μητρωου ασφαλισ[\p{L}\p{N}_]{0,3}|ασφαλιστικ[\p{L}\p{N}_]{0,3} αριθμ[\p{L}\p{N}_]{0,3}|α\.?μ\.?κ\.?α\.?|α\.?μ\.?κ\.?α\.?|αμκα)|(?P<HEALTH_ID__el>ασφαλιστικ[\p{L}\p{N}_]{0,3} καρτ[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__el>αριθμ[\p{L}\p{N}_]{0,3} φορολογ[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}|α\.φ\.μ\.?|αφμ)|(?P<RESIDENCE_PERMIT__el>αδει[\p{L}\p{N}_]{0,3} διαμονησ)|(?P<DRIVER_LICENSE__el>αδει[\p{L}\p{N}_]{0,3} οδηγησ[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__el>(?:αριθμ[\p{L}\p{N}_]{0,3} )?(?:δελτι[\p{L}\p{N}_]{0,3} )?ταυτοτητ[\p{L}\p{N}_]{0,3}(?! φυλου)|αστυνομικ[\p{L}\p{N}_]{0,3} ταυτοτητ[\p{L}\p{N}_]{0,3}|αριθμ[\p{L}\p{N}_]{0,3} ταυτοποιησ[\p{L}\p{N}_]{0,3}|α\.δ\.τ\.?|αδτ)|(?P<CARD__el>αριθμ[\p{L}\p{N}_]{0,3} (?:της )?(?:πιστωτικησ )?καρτ[\p{L}\p{N}_]{0,3})|(?P<NEG__el>αριθμ[\p{L}\p{N}_]{0,3} (?:συμβολαι|πελατ|αποστολ)[\p{L}\p{N}_]{0,3}|αποδειξ[\p{L}\p{N}_]{0,3}))(?![^[^\p{L}\p{N}_]_])'
+prefilter = '(?:(?P<SOCIAL_SECURITY__el>αριθμ[\p{L}\p{N}_]{0,3} μητρωου ασφαλισ[\p{L}\p{N}_]{0,3}|ασφαλιστικ[\p{L}\p{N}_]{0,3} αριθμ[\p{L}\p{N}_]{0,3}|α\.?μ\.?κ\.?α\.?|α\.?μ\.?κ\.?α\.?|αμκα)|(?P<HEALTH_ID__el>ασφαλιστικ[\p{L}\p{N}_]{0,3} καρτ[\p{L}\p{N}_]{0,3})|(?P<TAX_ID__el>αριθμ[\p{L}\p{N}_]{0,3} φορολογ[\p{L}\p{N}_]{0,3}[\p{L}\p{N}_]{0,3}|α\.φ\.μ\.?|αφμ)|(?P<RESIDENCE_PERMIT__el>αδει[\p{L}\p{N}_]{0,3} διαμονησ)|(?P<DRIVER_LICENSE__el>αδει[\p{L}\p{N}_]{0,3} οδηγησ[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__el>(?:αριθμ[\p{L}\p{N}_]{0,3} )?(?:δελτι[\p{L}\p{N}_]{0,3} )?ταυτοτητ[\p{L}\p{N}_]{0,3}|αστυνομικ[\p{L}\p{N}_]{0,3} ταυτοτητ[\p{L}\p{N}_]{0,3}|αριθμ[\p{L}\p{N}_]{0,3} ταυτοποιησ[\p{L}\p{N}_]{0,3}|α\.δ\.τ\.?|αδτ)|(?P<CARD__el>αριθμ[\p{L}\p{N}_]{0,3} (?:της )?(?:πιστωτικησ )?καρτ[\p{L}\p{N}_]{0,3})|(?P<NEG__el>αριθμ[\p{L}\p{N}_]{0,3} (?:συμβολαι|πελατ|αποστολ)[\p{L}\p{N}_]{0,3}|αποδειξ[\p{L}\p{N}_]{0,3}))'
+
+[new.latin.rule.'β']
+regex = '(?P<HEALTH_ID__el>βιβλιαρι[\p{L}\p{N}_]{0,3} υγει[\p{L}\p{N}_]{0,3})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.'γ']
+regex = '(?P<COMPANY_ID__el>γεμη)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.'δ']
+backtrack = '(?:(?P<PASSPORT__el>διαβατηρι[\p{L}\p{N}_]{0,3})|(?P<DRIVER_LICENSE__el>διπλωμ[\p{L}\p{N}_]{0,4} οδηγησ[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__el>(?:αριθμ[\p{L}\p{N}_]{0,3} )?(?:δελτι[\p{L}\p{N}_]{0,3} )?ταυτοτητ[\p{L}\p{N}_]{0,3}(?! φυλου)))(?![^[^\p{L}\p{N}_]_])'
+prefilter = '(?:(?P<PASSPORT__el>διαβατηρι[\p{L}\p{N}_]{0,3})|(?P<DRIVER_LICENSE__el>διπλωμ[\p{L}\p{N}_]{0,4} οδηγησ[\p{L}\p{N}_]{0,3})|(?P<NATIONAL_ID__el>(?:αριθμ[\p{L}\p{N}_]{0,3} )?(?:δελτι[\p{L}\p{N}_]{0,3} )?ταυτοτητ[\p{L}\p{N}_]{0,3}))'
+
+[new.latin.rule.'ε']
+regex = '(?:(?P<HEALTH_ID__el>ευρωπαικ[\p{L}\p{N}_]{0,3} καρτ[\p{L}\p{N}_]{0,3} ασφαλισ[\p{L}\p{N}_]{0,3})|(?P<NEG__el>εγκρισ[\p{L}\p{N}_]{0,3}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.'κ']
+regex = '(?:(?P<SOCIAL_SECURITY__el>κοινωνικ[\p{L}\p{N}_]{0,3} ασφαλισ[\p{L}\p{N}_]{0,3})|(?P<PHONE__el>κινητ(?:ο|ου)(?: τηλεφων[\p{L}\p{N}_]{0,3})?|κιν\.?)|(?P<NEG__el>καρτ[\p{L}\p{N}_]{0,3} (?:μελους|πιστοτητας|δωρου|βιβλιοθηκης)|κωδικ[\p{L}\p{N}_]{0,3} εγκρισ[\p{L}\p{N}_]{0,3}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.'π']
+regex = '(?:(?P<CARD__el>(?:πιστωτικ|χρεωστικ|τραπεζικ|προπληρωμεν)[\p{L}\p{N}_]{0,3} καρτ[\p{L}\p{N}_]{0,3})|(?P<NEG__el>παραγγελι[\p{L}\p{N}_]{0,3}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.'σ']
+regex = '(?P<NEG__el>συναλλαγ[\p{L}\p{N}_]{0,4})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.'τ']
+backtrack = '(?:(?P<NATIONAL_ID__el>(?:αριθμ[\p{L}\p{N}_]{0,3} )?(?:δελτι[\p{L}\p{N}_]{0,3} )?ταυτοτητ[\p{L}\p{N}_]{0,3}(?! φυλου))|(?P<CARD__el>(?:πιστωτικ|χρεωστικ|τραπεζικ|προπληρωμεν)[\p{L}\p{N}_]{0,3} καρτ[\p{L}\p{N}_]{0,3})|(?P<PHONE__el>τηλ\.?(?: επικοινωνιασ)?|τηλεφων[\p{L}\p{N}_]{0,4})|(?P<NEG__el>τιμολογι[\p{L}\p{N}_]{0,3}))(?![^[^\p{L}\p{N}_]_])'
+prefilter = '(?:(?P<NATIONAL_ID__el>(?:αριθμ[\p{L}\p{N}_]{0,3} )?(?:δελτι[\p{L}\p{N}_]{0,3} )?ταυτοτητ[\p{L}\p{N}_]{0,3})|(?P<CARD__el>(?:πιστωτικ|χρεωστικ|τραπεζικ|προπληρωμεν)[\p{L}\p{N}_]{0,3} καρτ[\p{L}\p{N}_]{0,3})|(?P<PHONE__el>τηλ\.?(?: επικοινωνιασ)?|τηλεφων[\p{L}\p{N}_]{0,4})|(?P<NEG__el>τιμολογι[\p{L}\p{N}_]{0,3}))'
+
+[new.latin.rule.'φ']
+regex = '(?P<TAX_ID__el>φορολογικ[\p{L}\p{N}_]{0,3} αναγνωριστικ[\p{L}\p{N}_]{0,3}|φορολογικ[\p{L}\p{N}_]{0,3} μητρω[\p{L}\p{N}_]{0,3}|φορολογικ[\p{L}\p{N}_]{0,3} αριθμ[\p{L}\p{N}_]{0,3})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.latin.rule.'χ']
+regex = '(?P<CARD__el>(?:πιστωτικ|χρεωστικ|τραπεζικ|προπληρωμεν)[\p{L}\p{N}_]{0,3} καρτ[\p{L}\p{N}_]{0,3})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr]
+word_start = true
+
+[new.cyr.rule.i]
+regex = '(?P<NATIONAL_ID__uk>id ?картк[\p{L}\p{N}_]{0,2})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'а']
+regex = '(?:(?P<NEG__hr>ауторизациј[\p{L}\p{N}_]{0,3})|(?P<NEG__bg>авторизаци[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'б']
+regex = '(?:(?P<TAX_ID__bg>булстат)|(?P<CARD__ru>банковск[\p{L}\p{N}_]{0,3} карт[\p{L}\p{N}_]{0,2})|(?P<CARD__sr>(?:кредитн|дебитн|платн|банковн)[\p{L}\p{N}_]{0,3} картиц|број картиц)|(?P<CARD__bg>(?:кредитн|дебитн|банков|платежн)[\p{L}\p{N}_]{0,3} карт)|(?P<NEG__hr>број (?:уговор|предмет)[\p{L}\p{N}_]{0,3})|(?P<NEG__bg>(?:клиентск|лоялн|подаръчн|членск|библиотечн)[\p{L}\p{N}_]{0,3} карт))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'в']
+regex = '(?:(?P<RESIDENCE_PERMIT__ru>вид на жительство|внж)|(?P<DRIVER_LICENSE__ru>водительск[\p{L}\p{N}_]{0,4} удостоверени[\p{L}\p{N}_]{0,3})|(?P<DRIVER_LICENSE__sr>возачк[\p{L}\p{N}_]{0,3} дозвол))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'д']
+regex = '(?:(?P<TAX_ID__bg>данъчен идентификационен номер|данъчн[\p{L}\p{N}_]{0,3} идентификат|данъчен номер)|(?P<NATIONAL_ID__bg>документ за самоличност)|(?P<CARD__sr>(?:кредитн|дебитн|платн|банковн)[\p{L}\p{N}_]{0,3} картиц)|(?P<CARD__bg>(?:кредитн|дебитн|банков|платежн)[\p{L}\p{N}_]{0,3} карт)|(?P<PHONE__ru>доб\.)|(?P<NEG__ru>договор[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'е']
+regex = '(?:(?P<TAX_ID__bg>еик)|(?P<NATIONAL_ID__bg>единен граждански номер|егн))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'з']
+regex = '(?:(?P<HEALTH_ID__sr>здравствен[\p{L}\p{N}_]{0,3} осигурањ|здравствен[\p{L}\p{N}_]{0,3} књижиц)|(?P<HEALTH_ID__bg>здравн[\p{L}\p{N}_]{0,3} осигур|здравноосигурителн|здравна книжка)|(?P<PASSPORT__ru>загран ?паспорт[\p{L}\p{N}_]{0,3})|(?P<PASSPORT__bg>задграничен паспорт)|(?P<NEG__ru>заказ[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'и']
+regex = '(?:(?P<TAX_ID__ru>инн)|(?P<NEG__hr>идентификацион[\p{L}\p{N}_]{0,3} број[\p{L}\p{N}_]{0,2} (?:возил|пошиљк|пакет|фирм|предузећ|производ|уређај)[\p{L}\p{N}_]{0,3})|(?P<NEG__bg>идентификационен номер на (?:превозн|пратк|фирм|дружеств|продукт|устройств|търг)[\p{L}\p{N}_]{0,8}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'к']
+regex = '(?:(?P<COMPANY_ID__ru>кпп)|(?P<CARD__ru>карт[аыу])|(?P<CARD__sr>(?:кредитн|дебитн|платн|банковн)[\p{L}\p{N}_]{0,3} картиц)|(?P<CARD__bg>(?:кредитн|дебитн|банков|платежн)[\p{L}\p{N}_]{0,3} карт)|(?P<NEG__bg>(?:клиентск|лоялн|подаръчн|членск|библиотечн)[\p{L}\p{N}_]{0,3} карт|касов[\p{L}\p{N}_]{0,3} бон[\p{L}\p{N}_]{0,3})|(?P<NEG__ru>клиент[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'л']
+regex = '(?:(?P<SOCIAL_SECURITY__sr>лбо)|(?P<NATIONAL_ID__sr>личн[\p{L}\p{N}_]{0,3} карт|личн[\p{L}\p{N}_]{0,3} број)|(?P<NATIONAL_ID__bg>личн[\p{L}\p{N}_]{0,3} (?:си )?карт|личен номер|л\. ?к\.|лнч|лк)|(?P<NEG__bg>(?:клиентск|лоялн|подаръчн|членск|библиотечн)[\p{L}\p{N}_]{0,3} карт))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'м']
+regex = '(?:(?P<NATIONAL_ID__sr>матичн[\p{L}\p{N}_]{0,3} број)|(?P<PHONE__ru>мобильн[\p{L}\p{N}_]{0,3})|(?P<PHONE__uk>мобільн[\p{L}\p{N}_]{0,3}|моб\.))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'н']
+regex = '(?:(?P<NATIONAL_ID__bg>национален идентификационен номер|номер на лична карта)|(?P<CARD__ru>номер карты)|(?P<CARD__bg>номер на карт)|(?P<NEG__bg>номер на договор[\p{L}\p{N}_]{0,3})|(?P<NEG__ru>накладн[\p{L}\p{N}_]{0,3}|номер дела))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'о']
+regex = '(?:(?P<SOCIAL_SECURITY__bg>осигурителен номер)|(?P<HEALTH_ID__ru>омс)|(?P<COMPANY_ID__ru>огрн(?:ип)?|окпо))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'п']
+regex = '(?:(?P<HEALTH_ID__ru>полис(?: омс)?)|(?P<TAX_ID__sr>порески[\p{L}\p{N}_]{0,2} (?:идентификациони )?број|пиб)|(?P<PASSPORT__ru>паспорт[\p{L}\p{N}_]{0,3})|(?P<PASSPORT__sr>пасош)|(?P<CARD__sr>(?:кредитн|дебитн|платн|банковн)[\p{L}\p{N}_]{0,3} картиц)|(?P<CARD__bg>(?:кредитн|дебитн|банков|платежн)[\p{L}\p{N}_]{0,3} карт)|(?P<NEG__hr>поруџбин[\p{L}\p{N}_]{0,3}|пошиљк[\p{L}\p{N}_]{0,3}|позив на број)|(?P<NEG__bg>(?:клиентск|лоялн|подаръчн|членск|библиотечн)[\p{L}\p{N}_]{0,3} карт|поръчк[\p{L}\p{N}_]{0,3}|пратк[\p{L}\p{N}_]{0,3})|(?P<NEG__ru>посадочн[\p{L}\p{N}_]{0,3} талон[\p{L}\p{N}_]{0,2}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'р']
+regex = '(?:(?P<TAX_ID__uk>рнокпп)|(?P<RESIDENCE_PERMIT__ru>рвп)|(?P<RESIDENCE_PERMIT__bg>разрешени[\p{L}\p{N}_]{0,3} за пребиваване)|(?P<NEG__hr>референц[\p{L}\p{N}_]{0,3})|(?P<NEG__bg>разписк[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'с']
+regex = '(?:(?P<SOCIAL_SECURITY__ru>страхов[\p{L}\p{N}_]* номер|снилс)|(?P<SOCIAL_SECURITY__sr>социјалн[\p{L}\p{N}_]{0,3} осигурањ|социјалн[\p{L}\p{N}_]{0,3} број)|(?P<SOCIAL_SECURITY__bg>социалн[\p{L}\p{N}_]{0,3} осигур[\p{L}\p{N}_]{0,6})|(?P<ID_SERIES__ru>серия|серии|серию)|(?P<DRIVER_LICENSE__bg>свидетелств[\p{L}\p{N}_]{0,3} за управлени)|(?P<NATIONAL_ID__ru>серия и номер)|(?P<PHONE__ru>сотов[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'т']
+regex = '(?:(?P<PHONE__ru>телефон|тел\.?)|(?P<NEG__hr>трансакциј[\p{L}\p{N}_]{0,3})|(?P<NEG__bg>товарителниц[\p{L}\p{N}_]{0,3}|транзакци[\p{L}\p{N}_]{0,3})|(?P<NEG__ru>трек[\p{L}\p{N}_]{0,6}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'у']
+regex = '(?:(?P<NATIONAL_ID__ru>удостоверени[\p{L}\p{N}_]{0,3} личности)|(?P<NATIONAL_ID__uk>унзр))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'ф']
+regex = '(?:(?P<PHONE__ru>факс)|(?P<NEG__hr>фактур[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'ч']
+regex = '(?P<NEG__bg>(?:клиентск|лоялн|подаръчн|членск|библиотечн)[\p{L}\p{N}_]{0,3} карт)[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'ш']
+regex = '(?:(?P<DRIVER_LICENSE__bg>шофьорск[\p{L}\p{N}_]{0,3} книжк|шофьорск[\p{L}\p{N}_]{0,3} номер|шофьорск[\p{L}\p{N}_]{0,3} карт)|(?P<NEG__ru>штрих ?код[\p{L}\p{N}_]{0,2}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.cyr.rule.'і']
+backtrack = '(?P<TAX_ID__uk>ідентифікаційн[\p{L}\p{N}_]{0,2} (?:код|номер)(?! юридичн)|іпн)[\p{L}\p{N}_]{0,4}(?![^[^\p{L}\p{N}_]_])'
+prefilter = '(?P<TAX_ID__uk>ідентифікаційн[\p{L}\p{N}_]{0,2} (?:код|номер)|іпн)[\p{L}\p{N}_]{0,4}'
+
+[new.cyr.rule.'ј']
+regex = '(?P<NATIONAL_ID__sr>јединствен[\p{L}\p{N}_]{0,3} матичн[\p{L}\p{N}_]{0,3} број|јмбг)[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[new.other]
+word_start = false
+
+[new.other.rule.c]
+regex = '(?P<NATIONAL_ID__vi>chứng minh nhan dan|can cước cong dan)'
+
+[new.other.rule.d]
+regex = '(?P<PHONE__vi>di[eệ]n tho[aạ]i)'
+
+[new.other.rule.j]
+regex = '(?P<NEG__ja>janコード)'
+
+[new.other.rule.m]
+regex = '(?P<TAX_ID__vi>ma số thuế)'
+
+[new.other.rule.'о']
+regex = '(?P<SOCIAL_SECURITY__bg>осигурителн[\p{L}\p{N}_]{0,3} (?:номер|№))'
+
+[new.other.rule.'с']
+regex = '(?P<SOCIAL_SECURITY__bg>социалн[\p{L}\p{N}_]{0,3} осигурителн[\p{L}\p{N}_]{0,3} (?:номер|№))'
+
+[new.other.rule.'א']
+regex = '(?P<NEG__he>אסמכתא)'
+
+[new.other.rule.'ד']
+regex = '(?P<PASSPORT__he>דרכון)'
+
+[new.other.rule.'ח']
+regex = '(?P<COMPANY_ID__he>ח\.?"?פ\.?)|(?P<NEG__he>חשבונית)'
+
+[new.other.rule.'ט']
+regex = '''(?P<PHONE__he>טל['׳:]|טלפון)'''
+
+[new.other.rule.'כ']
+regex = '(?P<CARD__he>כרטיס אשראי)'
+
+[new.other.rule.'מ']
+regex = '''(?P<TAX_ID__he>מספר נישום|מס הכנסה)|(?P<COMPANY_ID__he>מע"מ)|(?P<NATIONAL_ID__he>מספר ה?זיהוי|מספר זהות|מספר_זהות|מס' זהות)|(?P<CARD__he>מספר כרטיס)|(?P<NEG__he>מספר סידורי|מספר הזמנה|מספר לקוח)'''
+
+[new.other.rule.'נ']
+regex = '(?P<PHONE__he>נייד)'
+
+[new.other.rule.'ע']
+regex = '(?P<COMPANY_ID__he>עוסק מורשה)'
+
+[new.other.rule.'פ']
+regex = '(?P<PHONE__he>פלאפון|פקס)'
+
+[new.other.rule.'ר']
+regex = '(?P<DRIVER_LICENSE__he>רי?שיון נהיגה)'
+
+[new.other.rule.'ש']
+regex = '(?P<PHONE__he>שלוחה)'
+
+[new.other.rule.'ת']
+regex = '(?P<TAX_ID__he>תיק ?ה?מס)|(?P<NATIONAL_ID__he>תעודת ה?זהות|ת[".]ז\.?)'
+
+[new.other.rule.'إ']
+regex = '(?P<RESIDENCE_PERMIT__ar>إقامة رقم)'
+
+[new.other.rule.'ا']
+regex = '(?P<TAX_ID__ar>الرقم الضريبي الموحد|الرقم الضريبي)|(?P<COMPANY_ID__ar>السجل التجاري)|(?P<RESIDENCE_PERMIT__ar>اقامة رقم)|(?P<NATIONAL_ID__ar>الهوية الوطنية|الرقم الوطني|الرقم القومي|الرقم المدني|الرقم_الوطني|السجل المدني)|(?P<CARD__ar>البطاقة الائتمانية)|(?P<PHONE__ar>الهاتف|الجوال)|(?P<NEG__ar>الرقم المرجعي)'
+
+[new.other.rule.'ب']
+regex = '(?P<RESIDENCE_PERMIT__ar>بطاقة الإقامة|بطاقة الاقامة)|(?P<NATIONAL_ID__ar>بطاقة الهوية)|(?P<CARD__ar>بطاقة (?:ال)?ائتمان)'
+
+[new.other.rule.'ت']
+regex = '(?P<PHONE__ar>تحويلة)'
+
+[new.other.rule.'ج']
+regex = '(?P<PASSPORT__ar>جواز(?: ال)?(?:سفر)?)|(?P<PHONE__ar>جوال)'
+
+[new.other.rule.'ر']
+regex = '(?P<TAX_ID__ar>رقم التعريف الضريبي|رقم ضريبي)|(?P<COMPANY_ID__ar>رقم السجل التجاري)|(?P<RESIDENCE_PERMIT__ar>رقم الإقامة|رقم الاقامة)|(?P<PASSPORT__ar>رقم الجواز)|(?P<DRIVER_LICENSE__ar>رخصة (?:ال)?(?:قيادة|سياقة))|(?P<NATIONAL_ID__ar>رقم الهوية|رقم_الهوية|رقم السجل|رقم قومي|رقم وطني)|(?P<CARD__ar>رقم البطاقة)|(?P<NEG__ar>رقم الفاتورة|رقم التتبع|رقم العميل|رقم الشحنة|رقم القضية|رقم الطلب|رقم مرجعي)'
+
+[new.other.rule.'ف']
+regex = '(?P<PHONE__ar>فاكس)|(?P<PHONE__ur>فون)'
+
+[new.other.rule.'م']
+regex = '(?P<PHONE__ar>موبايل|محمول)|(?P<PHONE__ur>موبائل)'
+
+[new.other.rule.'ه']
+regex = '(?P<RESIDENCE_PERMIT__ar>هوية مقيم)|(?P<NATIONAL_ID__ar>هوي[ةت])|(?P<PHONE__ar>هاتف)'
+
+[new.other.rule.'आ']
+regex = '(?P<NATIONAL_ID__hi>आधार(?: संख्या| नंबर| कार्ड)?)'
+
+[new.other.rule.'इ']
+regex = '(?P<NEG__hi>इनवॉइस)'
+
+[new.other.rule.'ऑ']
+regex = '(?P<NEG__hi>ऑर्डर)'
+
+[new.other.rule.'क']
+regex = '(?P<CARD__hi>क्रेडिट कार्ड)'
+
+[new.other.rule.'ट']
+regex = '(?P<TAX_ID__hi>टैक्स (?:रेफरेंस )?(?:नंबर|संख्या))'
+
+[new.other.rule.'ड']
+regex = '(?P<DRIVER_LICENSE__hi>ड्राइविंग लाइसें?न्?स)|(?P<CARD__hi>डेबिट कार्ड)'
+
+[new.other.rule.'द']
+regex = '(?P<PHONE__hi>दूरभाष)'
+
+[new.other.rule.'प']
+regex = '(?P<TAX_ID__hi>पैन(?: कार्ड| नंबर| संख्या)?)|(?P<PASSPORT__hi>पासपोर्ट)'
+
+[new.other.rule.'फ']
+regex = '(?P<PHONE__hi>फ़ोन|फोन)'
+
+[new.other.rule.'म']
+regex = '(?P<NATIONAL_ID__hi>मतदाता पहचान पत्र)|(?P<PHONE__hi>मोबाइल)'
+
+[new.other.rule.'ल']
+regex = '(?P<DRIVER_LICENSE__hi>लाइसें?न्?स (?:नंबर|संख्या))'
+
+[new.other.rule.'ফ']
+regex = '(?P<PHONE__bn>ফোন)'
+
+[new.other.rule.'ম']
+regex = '(?P<PHONE__bn>মোবাইল)'
+
+[new.other.rule.'บ']
+regex = '(?P<NATIONAL_ID__th>บัตรประจำตัวประชาชน|บัตรประชาชน)|(?P<CARD__th>บัตรเครดิต|บัตรเดบิต)'
+
+[new.other.rule.'พ']
+regex = '(?P<PASSPORT__th>พาสปอร์ต)'
+
+[new.other.rule.'ม']
+regex = '(?P<PHONE__th>มือถือ)'
+
+[new.other.rule.'ห']
+regex = '(?P<PASSPORT__th>หนังสือเดินทาง)|(?P<NEG__th>หมายเลขติดตาม)'
+
+[new.other.rule.'เ']
+regex = '(?P<TAX_ID__th>เลขประจำตัวผู้เสียภาษี)|(?P<NATIONAL_ID__th>เลขประจำตัวประชาชน|เลขบัตร)|(?P<PHONE__th>เบอร์(?:โทร(?:ศัพท์)?)?)|(?P<NEG__th>เลขที่คำสั่งซื้อ|เลขพัสดุ)'
+
+[new.other.rule.'แ']
+regex = '(?P<PHONE__th>แฟกซ์)'
+
+[new.other.rule.'โ']
+regex = '(?P<PHONE__th>โทรศัพท์(?:มือถือ)?|โทร)'
+
+[new.other.rule.'ใ']
+regex = '(?P<DRIVER_LICENSE__th>ใบอนุญาตขับ(?:รถ|ขี่)|ใบขับขี่)|(?P<NEG__th>ใบแจ้งหนี้)'
+
+[new.other.rule.'お']
+regex = '(?P<NEG__ja>お問い合わせ番号)'
+
+[new.other.rule.'カ']
+regex = '(?P<CARD__ja>カード番号)'
+
+[new.other.rule.'ク']
+regex = '(?P<CARD__ja>クレジットカード)'
+
+[new.other.rule.'バ']
+regex = '(?P<NEG__ja>バーコード)'
+
+[new.other.rule.'パ']
+regex = '(?P<PASSPORT__ja>パスポート)'
+
+[new.other.rule.'マ']
+regex = '(?P<NATIONAL_ID__ja>マイナンバー)'
+
+[new.other.rule.'专']
+regex = '(?P<PHONE__zh>专线)'
+
+[new.other.rule.'事']
+regex = '(?P<NEG__ja>事件番号)'
+
+[new.other.rule.'代']
+regex = '(?P<PHONE__ja>代表番号)'
+
+[new.other.rule.'会']
+regex = '(?P<NEG__ja>会員番号)'
+
+[new.other.rule.'伝']
+regex = '(?P<NEG__ja>伝票番号)'
+
+[new.other.rule.'传']
+regex = '(?P<PHONE__zh>传真)'
+
+[new.other.rule.'住']
+regex = '(?P<NATIONAL_ID__ja>住民票コード)'
+
+[new.other.rule.'保']
+regex = '(?P<HEALTH_ID__ja>保険証番号)|(?P<NEG__zh>保单号|保單號)'
+
+[new.other.rule.'信']
+regex = '(?P<CARD__zh>信用卡)'
+
+[new.other.rule.'個']
+regex = '(?P<NATIONAL_ID__ja>個人番号)'
+
+[new.other.rule.'借']
+regex = '(?P<CARD__zh>借记卡|借記卡)'
+
+[new.other.rule.'健']
+regex = '(?P<HEALTH_ID__zh>健保卡號)'
+
+[new.other.rule.'储']
+regex = '(?P<CARD__zh>储蓄卡)'
+
+[new.other.rule.'傳']
+regex = '(?P<PHONE__zh>傳真)'
+
+[new.other.rule.'免']
+regex = '(?P<DRIVER_LICENSE__ja>免許証)'
+
+[new.other.rule.'公']
+regex = '(?P<NATIONAL_ID__zh>公民身份号码)'
+
+[new.other.rule.'内']
+regex = '(?P<PHONE__ja>内線)'
+
+[new.other.rule.'分']
+regex = '(?P<PHONE__zh>分机|分機)'
+
+[new.other.rule.'医']
+regex = '(?P<HEALTH_ID__zh>医保卡号)'
+
+[new.other.rule.'卡']
+regex = '(?P<CARD__zh>卡号|卡號)'
+
+[new.other.rule.'发']
+regex = '(?P<NEG__zh>发票)'
+
+[new.other.rule.'受']
+regex = '(?P<NEG__ja>受付番号)'
+
+[new.other.rule.'口']
+regex = '(?P<IBAN__ja>口座番号)'
+
+[new.other.rule.'合']
+regex = '(?P<NEG__zh>合同编号)'
+
+[new.other.rule.'商']
+regex = '(?P<NEG__ja>商標登録番号|商標番号)|(?P<NEG__zh>商标注册号|商標註冊號)'
+
+[new.other.rule.'在']
+regex = '(?P<RESIDENCE_PERMIT__ja>在留カード(?:番号)?)'
+
+[new.other.rule.'基']
+regex = '(?P<SOCIAL_SECURITY__ja>基礎年金番号)'
+
+[new.other.rule.'客']
+regex = '(?P<NEG__zh>客户编号|客戶編號)'
+
+[new.other.rule.'專']
+regex = '(?P<PHONE__zh>專線)'
+
+[new.other.rule.'居']
+regex = '(?P<RESIDENCE_PERMIT__zh>居留证(?:号码?)?|居留證(?:號碼?)?|居住证)|(?P<NATIONAL_ID__zh>居留證號)'
+
+[new.other.rule.'工']
+regex = '(?P<NEG__zh>工单号?)'
+
+[new.other.rule.'帐']
+regex = '(?P<IBAN__zh>帐号)'
+
+[new.other.rule.'帳']
+regex = '(?P<IBAN__zh>帳號|帳戶)'
+
+[new.other.rule.'年']
+regex = '(?P<SOCIAL_SECURITY__ja>年金番号)'
+
+[new.other.rule.'座']
+regex = '(?P<PHONE__zh>座机|座機)'
+
+[new.other.rule.'快']
+regex = '(?P<NEG__zh>快递单号)'
+
+[new.other.rule.'总']
+regex = '(?P<PHONE__zh>总机)'
+
+[new.other.rule.'意']
+regex = '(?P<NEG__ja>意匠登録番号)'
+
+[new.other.rule.'手']
+regex = '(?P<PHONE__zh>手机(?:号码?)?|手機(?:號碼)?)'
+
+[new.other.rule.'护']
+regex = '(?P<PASSPORT__zh>护照)'
+
+[new.other.rule.'搭']
+regex = '(?P<NEG__ja>搭乗券)'
+
+[new.other.rule.'携']
+regex = '(?P<PHONE__ja>携帯(?:電話)?(?:番号)?)'
+
+[new.other.rule.'旅']
+regex = '(?P<PASSPORT__ja>旅券)'
+
+[new.other.rule.'条']
+regex = '(?P<NEG__zh>条形码)'
+
+[new.other.rule.'案']
+regex = '(?P<NEG__ja>案件番号)|(?P<NEG__zh>案件编号|案件編號)'
+
+[new.other.rule.'條']
+regex = '(?P<NEG__zh>條碼)'
+
+[new.other.rule.'法']
+regex = '(?P<COMPANY_ID__ja>法人番号)'
+
+[new.other.rule.'注']
+regex = '(?P<NEG__ja>注文番号)'
+
+[new.other.rule.'热']
+regex = '(?P<PHONE__zh>热线)'
+
+[new.other.rule.'熱']
+regex = '(?P<PHONE__zh>熱線)'
+
+[new.other.rule.'特']
+regex = '(?P<NEG__ja>特許番号)'
+
+[new.other.rule.'电']
+regex = '(?P<PHONE__zh>电话(?:号码)?)'
+
+[new.other.rule.'登']
+regex = '(?P<COMPANY_ID__ja>登録番号)|(?P<NEG__zh>登机牌|登機證)'
+
+[new.other.rule.'發']
+regex = '(?P<NEG__zh>發票)'
+
+[new.other.rule.'直']
+regex = '(?P<PHONE__ja>直通)|(?P<PHONE__zh>直线|直線|直拨|直撥)'
+
+[new.other.rule.'社']
+regex = '(?P<SOCIAL_SECURITY__zh>社会保障号码?|社會保險號碼?|社保卡号)'
+
+[new.other.rule.'稅']
+regex = '(?P<TAX_ID__zh>稅號)'
+
+[new.other.rule.'税']
+regex = '(?P<TAX_ID__zh>税号)'
+
+[new.other.rule.'管']
+regex = '(?P<NEG__ja>管理番号)'
+
+[new.other.rule.'納']
+regex = '(?P<TAX_ID__zh>納稅人識別號)'
+
+[new.other.rule.'統']
+regex = '(?P<COMPANY_ID__zh>統一社會信用代碼|統一編號|統編)|(?P<NATIONAL_ID__zh>統一證號)'
+
+[new.other.rule.'總']
+regex = '(?P<PHONE__zh>總機)'
+
+[new.other.rule.'纳']
+regex = '(?P<TAX_ID__zh>纳税人识别号)'
+
+[new.other.rule.'统']
+regex = '(?P<COMPANY_ID__zh>统一社会信用代码|统一编号)'
+
+[new.other.rule.'行']
+regex = '(?P<PHONE__zh>行动电话|行動電話)'
+
+[new.other.rule.'被']
+regex = '(?P<HEALTH_ID__ja>被保険者番号)'
+
+[new.other.rule.'訂']
+regex = '(?P<NEG__zh>訂單編?號?)'
+
+[new.other.rule.'請']
+regex = '(?P<NEG__ja>請求書番号)'
+
+[new.other.rule.'證']
+regex = '(?P<NATIONAL_ID__zh>證件號碼?)'
+
+[new.other.rule.'護']
+regex = '(?P<PASSPORT__zh>護照)'
+
+[new.other.rule.'订']
+regex = '(?P<NEG__zh>订单号?)'
+
+[new.other.rule.'证']
+regex = '(?P<NATIONAL_ID__zh>证件号码?)'
+
+[new.other.rule.'账']
+regex = '(?P<IBAN__zh>账号|账户)'
+
+[new.other.rule.'身']
+regex = '(?P<NATIONAL_ID__zh>身份证|身分證|身份證)'
+
+[new.other.rule.'追']
+regex = '(?P<NEG__ja>追跡番号)'
+
+[new.other.rule.'通']
+regex = '(?P<PASSPORT__zh>通行证|通行證)'
+
+[new.other.rule.'運']
+regex = '(?P<DRIVER_LICENSE__ja>運転免許(?:証)?)'
+
+[new.other.rule.'醫']
+regex = '(?P<HEALTH_ID__zh>醫保卡號)'
+
+[new.other.rule.'金']
+regex = '(?P<CARD__zh>金融卡)'
+
+[new.other.rule.'銀']
+regex = '(?P<IBAN__zh>銀行帳戶)|(?P<CARD__zh>銀行卡)'
+
+[new.other.rule.'银']
+regex = '(?P<IBAN__zh>银行账户)|(?P<CARD__zh>银行卡)'
+
+[new.other.rule.'電']
+regex = '(?P<PHONE__ja>電話(?:番号)?)|(?P<PHONE__zh>電話(?:號碼)?)'
+
+[new.other.rule.'顧']
+regex = '(?P<NEG__ja>顧客番号)'
+
+[new.other.rule.'駕']
+regex = '(?P<DRIVER_LICENSE__zh>駕駛執照|駕照)'
+
+[new.other.rule.'驾']
+regex = '(?P<DRIVER_LICENSE__zh>驾驶执照|驾驶证|驾照)'
+
+[new.other.rule.'건']
+regex = '(?P<HEALTH_ID__ko>건강보험(?:증)? ?번호)'
+
+[new.other.rule.'계']
+regex = '(?P<IBAN__ko>계좌 ?번호)'
+
+[new.other.rule.'고']
+regex = '(?P<PHONE__ko>고객 ?센터)|(?P<NEG__ko>고객 ?번호)'
+
+[new.other.rule.'내']
+regex = '(?P<PHONE__ko>내선)'
+
+[new.other.rule.'대']
+regex = '(?P<PHONE__ko>대표 ?번호)'
+
+[new.other.rule.'면']
+regex = '(?P<DRIVER_LICENSE__ko>면허 ?번호)'
+
+[new.other.rule.'바']
+regex = '(?P<NEG__ko>바코드)'
+
+[new.other.rule.'법']
+regex = '(?P<COMPANY_ID__ko>법인 ?등록 ?번호)'
+
+[new.other.rule.'보']
+regex = '(?P<HEALTH_ID__ko>보험번호)'
+
+[new.other.rule.'사']
+regex = '(?P<COMPANY_ID__ko>사업자 ?(?:등록)? ?번호)|(?P<NEG__ko>사건 ?번호)'
+
+[new.other.rule.'상']
+regex = '(?P<NEG__ko>상표 ?등록 ?번호)'
+
+[new.other.rule.'송']
+regex = '(?P<NEG__ko>송장 ?번호)'
+
+[new.other.rule.'수']
+regex = '(?P<PHONE__ko>수신 ?번호)'
+
+[new.other.rule.'신']
+regex = '(?P<NATIONAL_ID__ko>신분증(?: ?번호)?)|(?P<CARD__ko>신용카드)'
+
+[new.other.rule.'여']
+regex = '(?P<PASSPORT__ko>여권)'
+
+[new.other.rule.'연']
+regex = '(?P<PHONE__ko>연락처)'
+
+[new.other.rule.'외']
+regex = '(?P<RESIDENCE_PERMIT__ko>외국인 ?등록 ?번호|외국인등록증)'
+
+[new.other.rule.'운']
+regex = '(?P<DRIVER_LICENSE__ko>운전 ?면허)|(?P<NEG__ko>운송장)'
+
+[new.other.rule.'전']
+regex = '(?P<PHONE__ko>전화(?: ?번호)?)'
+
+[new.other.rule.'접']
+regex = '(?P<NEG__ko>접수 ?번호)'
+
+[new.other.rule.'주']
+regex = '(?P<NATIONAL_ID__ko>주민 ?등록 ?번호|주민 번호|주민번호)|(?P<NEG__ko>주문 ?번호)'
+
+[new.other.rule.'직']
+regex = '(?P<PHONE__ko>직통)'
+
+[new.other.rule.'카']
+regex = '(?P<CARD__ko>카드 ?번호)'
+
+[new.other.rule.'콜']
+regex = '(?P<PHONE__ko>콜센터)'
+
+[new.other.rule.'탑']
+regex = '(?P<NEG__ko>탑승권)'
+
+[new.other.rule.'팩']
+regex = '(?P<PHONE__ko>팩스)'
+
+[new.other.rule.'핸']
+regex = '(?P<PHONE__ko>핸드폰)'
+
+[new.other.rule.'회']
+regex = '(?P<NEG__ko>회원 ?번호)'
+
+[new.other.rule.'휴']
+regex = '(?P<PHONE__ko>휴대 ?전화|휴대폰)'
+
+[call.latin]
+word_start = true
+
+[call.latin.rule.a]
+regex = '(?:(?P<HINT__fr>appel[\p{L}\p{N}_]{0,5})|(?P<HINT__de>anruf[\p{L}\p{N}_]{0,3}|anrufen))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.b]
+backtrack = '(?P<HINT__nl>bel(?:len|t|)(?= ))(?![^[^\p{L}\p{N}_]_])'
+prefilter = '(?P<HINT__nl>bel(?:len|t|))'
+
+[call.latin.rule.c]
+regex = '(?:(?P<HINT__en>contact(?:ed)? (?:me|us|him|her|them) (?:at|on)|call(?:ed|ing|s)?)|(?P<HINT__fr>composer)|(?P<HINT__it>chiam[\p{L}\p{N}_]{0,5}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.d]
+regex = '(?:(?P<HINT__en>dial(?:led|ed)?)|(?P<HINT__pl>dzwon[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.f]
+regex = '(?:(?P<HINT__nordic>fange? (?:mig|meg|os|oss) pa)|(?P<HINT__hu>felhiv[\p{L}\p{N}_]{0,5}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.h]
+regex = '(?:(?P<HINT__hu>hivj[\p{L}\p{N}_]{0,4}|hivjon)|(?P<HINT__et>helista[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.j]
+regex = '(?P<HINT__fr>joindre)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.l]
+regex = '(?:(?P<HINT__es>llam[\p{L}\p{N}_]{0,5})|(?P<HINT__pt>lig(?:ue|ar|a|ue-me|ar-me|uem)))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.m]
+regex = '(?P<HINT__es>marcar)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.n]
+regex = '(?P<HINT__hr>nazov[\p{L}\p{N}_]{0,4}|nazvati)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.p]
+regex = '(?:(?P<HINT__hr>poklic[\p{L}\p{N}_]{0,4})|(?P<HINT__lt>paskambin[\p{L}\p{N}_]{0,5})|(?P<HINT__lv>piezvan[\p{L}\p{N}_]{0,5}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.r]
+backtrack = '(?:(?P<HINT__en>reach(?:ed)? (?:me|us|him|her|them) (?:at|on)|ring(?: me| us))|(?P<HINT__fr>rappel[\p{L}\p{N}_]{0,5})|(?P<HINT__de>rufen sie)|(?P<HINT__nordic>ring(?:e|er|a|)(?= )))(?![^[^\p{L}\p{N}_]_])'
+prefilter = '(?:(?P<HINT__en>reach(?:ed)? (?:me|us|him|her|them) (?:at|on)|ring(?: me| us))|(?P<HINT__fr>rappel[\p{L}\p{N}_]{0,5})|(?P<HINT__de>rufen sie)|(?P<HINT__nordic>ring(?:e|er|a|)))'
+
+[call.latin.rule.s]
+regex = '(?:(?P<HINT__en>sms)|(?P<HINT__fi>soit[\p{L}\p{N}_]{0,6})|(?P<HINT__lt>skambin[\p{L}\p{N}_]{0,5})|(?P<HINT__ro>suna(?:-| )ma|sunati-ne|sunati))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.t]
+regex = '(?:(?P<HINT__en>text me)|(?P<HINT__pt>telefon(?:ar|e-me))|(?P<HINT__nl>terugbellen))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.v]
+regex = '(?P<HINT__cs>volej[\p{L}\p{N}_]{0,4}|volaj[\p{L}\p{N}_]{0,4})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.w]
+regex = '(?P<HINT__en>whatsapp)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.z]
+regex = '(?:(?P<HINT__cs>zavolej[\p{L}\p{N}_]{0,4}|zavolaj[\p{L}\p{N}_]{0,4})|(?P<HINT__pl>zadzwon[\p{L}\p{N}_]{0,4})|(?P<HINT__hr>zovite)|(?P<HINT__lv>zvan[\p{L}\p{N}_]{0,5}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.'κ']
+regex = '(?P<HINT__el>καλεστ[\p{L}\p{N}_]{0,3}|καλεσ(?:τε|ε))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.latin.rule.'τ']
+regex = '(?P<HINT__el>τηλεφωνηστ[\p{L}\p{N}_]{0,3})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.cyr]
+word_start = true
+
+[call.cyr.rule.'з']
+regex = '(?P<HINT__ru>звъне[\p{L}\p{N}_]{0,3}|звон[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.cyr.rule.'н']
+regex = '(?P<HINT__hr>назови[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.cyr.rule.'о']
+regex = '(?P<HINT__ru>обад[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.cyr.rule.'п']
+regex = '(?:(?P<HINT__ru>позвон[\p{L}\p{N}_]{0,4})|(?P<HINT__hr>позови[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[call.other]
+word_start = false
+
+[hint.latin]
+word_start = true
+
+[hint.latin.rule.a]
+regex = '(?:(?P<HINT__fr>appel[\p{L}\p{N}_]{0,5})|(?P<HINT__de>anruf[\p{L}\p{N}_]{0,3}|anrufen)|(?P<HINT__tr>arayabilirsiniz|arayin))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.b]
+regex = '(?:(?P<HINT__nl>bereik(?:en|baar)|bel[\p{L}\p{N}_]{0,4})|(?P<HINT__hr>broj[\p{L}\p{N}_]{0,2}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.c]
+regex = '(?:(?P<HINT__en>call(?:ed|ing|s)?(?: (?:me|us|him|her|them))?(?: (?:at|on))?|contact(?:ed)?(?: (?:me|us|him|her|them))? (?:at|on))|(?P<HINT__fr>contacter|composer)|(?P<HINT__es>contactar)|(?P<HINT__pt>contacto|contato)|(?P<HINT__it>contatt[\p{L}\p{N}_]{0,6}|chiam[\p{L}\p{N}_]{0,5}|contattare)|(?P<HINT__cs>cisl[\p{L}\p{N}_]{0,3})|(?P<HINT__contact>contact(?:s|o|os)?|contatt[oi]))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.d]
+regex = '(?:(?P<HINT__en>dial(?:led|ed)?)|(?P<HINT__de>durchwahl)|(?P<HINT__pl>dzwon[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.e]
+regex = '(?:(?P<HINT__es>extension)|(?P<HINT__de>erreich[\p{L}\p{N}_]{0,5}|erreichbar))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.f]
+regex = '(?P<HINT__nordic>fange? (?:mig|meg|os|oss) pa)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.h]
+regex = '(?:(?P<HINT__nordic>hovednummer)|(?P<HINT__hu>hiv[\p{L}\p{N}_]{0,5})|(?P<HINT__tr>hat[\p{L}\p{N}_]{0,4})|(?P<HINT__et>helista[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.i]
+regex = '(?P<HINT__it>interno)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.j]
+regex = '(?P<HINT__fr>joint[\p{L}\p{N}_]{0,2} (?:au|sur)|joindre)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.k]
+regex = '(?:(?P<HINT__de>kontaktier[\p{L}\p{N}_]{0,4}(?: sie)?(?: (?:mich|uns))?(?: unter)?)|(?P<HINT__hu>kozpont[\p{L}\p{N}_]{0,3})|(?P<HINT__pl>kom\.)|(?P<HINT__hr>kontaktir[\p{L}\p{N}_]{0,5}(?: (?:nas|me|mene))?(?: na)?)|(?P<HINT__contact>kontakt(?:i|ai|s|u|y|e)?|kapcsolat))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.l]
+regex = '(?:(?P<HINT__en>landline|line)|(?P<HINT__fr>ligne)|(?P<HINT__es>llam[\p{L}\p{N}_]{0,5}|linea)|(?P<HINT__pt>lig[\p{L}\p{N}_]{0,5}|linha))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.m]
+regex = '(?:(?P<HINT__es>marcar)|(?P<HINT__pt>meu numero)|(?P<HINT__it>mio numero)|(?P<HINT__nordic>mit+ (?:nummer|nr\.?))|(?P<HINT__cs>(?:moje|me) cislo)|(?P<HINT__pl>moj (?:numer|nr\.?))|(?P<HINT__hr>moja stevilka|moj broj)|(?P<HINT__lt>mano (?:numeris|nr\.?))|(?P<HINT__lv>mans (?:numurs|nr\.?))|(?P<HINT__et>minu (?:number|nr\.?))|(?P<HINT__mob>mob\.?))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.n]
+regex = '(?:(?P<HINT__en>numbers?)|(?P<HINT__fr>numeros?)|(?P<HINT__es>numeros?)|(?P<HINT__pt>numeros?)|(?P<HINT__it>numeros?|numeri)|(?P<HINT__de>nummer)|(?P<HINT__nl>nummer)|(?P<HINT__nordic>na(?:s| (?:meg|mig|oss|os)) pa|nummer[\p{L}\p{N}_]{0,3})|(?P<HINT__fi>numero[\p{L}\p{N}_]{0,5})|(?P<HINT__tr>numara[\p{L}\p{N}_]{0,5})|(?P<HINT__pl>numer[\p{L}\p{N}_]{0,3})|(?P<HINT__hr>nazov[\p{L}\p{N}_]{0,4}|nazvati)|(?P<HINT__lt>numer[\p{L}\p{N}_]{0,3})|(?P<HINT__lv>numur[\p{L}\p{N}_]{0,3})|(?P<HINT__et>numbri[\p{L}\p{N}_]{0,3})|(?P<HINT__ro>numar[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.o]
+regex = '(?P<HINT__en>office)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.p]
+regex = '(?:(?P<HINT__fr>poste)|(?P<HINT__hr>pozov[\p{L}\p{N}_]{0,4}(?: (?:nas|me))?(?: na)?|poklic[\p{L}\p{N}_]{0,4})|(?P<HINT__lt>paskambin[\p{L}\p{N}_]{0,5})|(?P<HINT__lv>piezvan[\p{L}\p{N}_]{0,5}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.r]
+regex = '(?:(?P<HINT__en>reach(?:ed)?(?: (?:me|us|him|her|them))? at|reach(?:ed)?(?: (?:me|us|him|her|them))? on|ring(?: me| us)?(?: on)?)|(?P<HINT__fr>rappel[\p{L}\p{N}_]{0,5})|(?P<HINT__de>rufen sie(?: (?:mich|uns))?(?: (?:an|unter))?)|(?P<HINT__nordic>ring[\p{L}\p{N}_]{0,3}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.s]
+regex = '(?:(?P<HINT__en>sms)|(?P<HINT__nordic>sentralbord)|(?P<HINT__fi>soit[\p{L}\p{N}_]{0,6})|(?P<HINT__hu>szam[\p{L}\p{N}_]{0,4})|(?P<HINT__hr>stevilk[\p{L}\p{N}_]{0,2})|(?P<HINT__lt>skambin[\p{L}\p{N}_]{0,5})|(?P<HINT__ro>suna(?:-| )ma|sunati-ne|sunati))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.t]
+regex = '(?:(?P<HINT__en>text(?: me)?(?: at)?)|(?P<HINT__nl>terugbellen)|(?P<HINT__nordic>telefonnr\.?)|(?P<HINT__t>t\.))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.v]
+regex = '(?:(?P<HINT__nordic>vaxel)|(?P<HINT__fi>vaihde)|(?P<HINT__cs>volej[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.z]
+regex = '(?:(?P<HINT__de>zentrale)|(?P<HINT__cs>zavolej[\p{L}\p{N}_]{0,4})|(?P<HINT__pl>zadzwon[\p{L}\p{N}_]{0,4})|(?P<HINT__hr>zovite)|(?P<HINT__lv>zvan[\p{L}\p{N}_]{0,5}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.'α']
+regex = '(?P<HINT__el>(?:ο |τον )?αριθμ(?:οσ|ο) μου|αριθμ[\p{L}\p{N}_]{0,4})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.'ε']
+regex = '(?P<HINT__contact>επικοινωνια)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.'κ']
+regex = '(?P<HINT__el>καλεστ[\p{L}\p{N}_]{0,3}|καλεσ(?:τε|ε))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.'ν']
+regex = '(?P<HINT__el>(?:το )?νουμερο μου|νουμερ[\p{L}\p{N}_]{0,2})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.'ο']
+regex = '(?P<HINT__el>(?:ο |τον )?αριθμ(?:οσ|ο) μου)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.latin.rule.'τ']
+regex = '(?P<HINT__el>(?:ο |τον )?αριθμ(?:οσ|ο) μου|(?:το )?νουμερο μου|τηλεφωνηστ[\p{L}\p{N}_]{0,3})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.cyr]
+word_start = true
+
+[hint.cyr.rule.'б']
+regex = '(?P<HINT__hr>број[\p{L}\p{N}_]{0,2})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.cyr.rule.'з']
+regex = '(?P<HINT__ru>звон[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.cyr.rule.'к']
+regex = '(?P<HINT__contact>контакт[\p{L}\p{N}_]{0,2})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.cyr.rule.'м']
+regex = '(?P<HINT__hr>мој број)[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.cyr.rule.'н']
+regex = '(?:(?P<HINT__ru>номер[\p{L}\p{N}_]{0,3})|(?P<HINT__hr>назови[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.cyr.rule.'п']
+regex = '(?:(?P<HINT__ru>позвон[\p{L}\p{N}_]{0,4})|(?P<HINT__hr>позови[\p{L}\p{N}_]{0,3}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.cyr.rule.'с']
+regex = '(?P<HINT__ru>смс)[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[hint.other]
+word_start = false
+
+[hint.other.rule.'ב']
+regex = '(?P<HINT__he>במספר)'
+
+[hint.other.rule.'ה']
+regex = '(?P<HINT__he>התקשר[\p{L}\p{N}_]{0,2}|הטלפון|המספר)'
+
+[hint.other.rule.'ל']
+regex = '(?P<HINT__he>למספר)'
+
+[hint.other.rule.'מ']
+regex = '(?P<HINT__he>מספר)'
+
+[hint.other.rule.'ا']
+regex = '(?P<HINT__ar>الاتصال|التواصل|الرقم|اتصل)'
+
+[hint.other.rule.'ت']
+regex = '(?P<HINT__ar>تواصل)'
+
+[hint.other.rule.'ر']
+regex = '(?P<HINT__ar>رقمي|رقم)'
+
+[hint.other.rule.'क']
+regex = '(?P<HINT__hi>कॉल)'
+
+[hint.other.rule.'न']
+regex = '(?P<HINT__hi>नम्बर|नंबर)'
+
+[hint.other.rule.'स']
+regex = '(?P<HINT__hi>संपर्क)'
+
+[hint.other.rule.'ต']
+regex = '(?P<HINT__th>ติดต่อ)'
+
+[hint.other.rule.'ห']
+regex = '(?P<HINT__th>หมายเลข)'
+
+[hint.other.rule.'เ']
+regex = '(?P<HINT__th>เบอร์)'
+
+[hint.other.rule.'お']
+regex = '(?P<HINT__ja>お問合せ)'
+
+[hint.other.rule.'代']
+regex = '(?P<HINT__ja>代表)'
+
+[hint.other.rule.'來']
+regex = '(?P<HINT__zh>來電)'
+
+[hint.other.rule.'号']
+regex = '(?P<HINT__zh>号码)'
+
+[hint.other.rule.'問']
+regex = '(?P<HINT__ja>問い合わせ)'
+
+[hint.other.rule.'客']
+regex = '(?P<HINT__zh>客服)'
+
+[hint.other.rule.'拨']
+regex = '(?P<HINT__zh>拨打)'
+
+[hint.other.rule.'撥']
+regex = '(?P<HINT__zh>撥打)'
+
+[hint.other.rule.'来']
+regex = '(?P<HINT__zh>来电)'
+
+[hint.other.rule.'番']
+regex = '(?P<HINT__ja>番号)'
+
+[hint.other.rule.'联']
+regex = '(?P<HINT__zh>联系|联络)'
+
+[hint.other.rule.'聯']
+regex = '(?P<HINT__zh>聯繫|聯絡)'
+
+[hint.other.rule.'致']
+regex = '(?P<HINT__zh>致电|致電)'
+
+[hint.other.rule.'號']
+regex = '(?P<HINT__zh>號碼)'
+
+[hint.other.rule.'連']
+regex = '(?P<HINT__ja>連絡先)'
+
+[hint.other.rule.'문']
+regex = '(?P<HINT__ko>문의)'
+
+[hint.other.rule.'번']
+regex = '(?P<HINT__ko>번호)'
+
+[hint.other.rule.'센']
+regex = '(?P<HINT__ko>센터)'
+
+[hint.other.rule.'연']
+regex = '(?P<HINT__ko>연락)'
+
+[hint.other.rule.'통']
+regex = '(?P<HINT__ko>통화)'
+
+[id_hint.latin]
+word_start = true
+
+[id_hint.latin.rule.b]
+regex = '(?:(?P<HINT__nordic>bekrefte (?:min |din )?identitet|bekrafte (?:min |din )?identitet|bank ?id)|(?P<HINT__tr>beni sistemde bul[\p{L}\p{N}_]{0,6})|(?P<HINT__hr>broj[\p{L}\p{N}_]{0,2} identifikacij[\p{L}\p{N}_]{0,3}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.latin.rule.d]
+regex = '(?P<HINT__en>doc(?:ument)? ?id)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.latin.rule.e]
+regex = '(?:(?P<HINT__es>encontrarme en (?:el|su|tu) sistema)|(?P<HINT__pt>(?:me )?encontrar(?: me)? no sistema))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.latin.rule.f]
+regex = '(?:(?P<HINT__en>find me in (?:the|your) (?:system|records?|database))|(?P<HINT__nordic>finne meg i systemet|finde mig i systemet))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.latin.rule.h]
+regex = '(?:(?P<HINT__nordic>hitta mig i systemet)|(?P<HINT__fi>henkilollisyy[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.latin.rule.i]
+backtrack = '(?:(?P<HINT__en>identity (?:verification|check)|identification (?:number|no)|id (?:verification|check)|identify (?:me|myself))|(?P<HINT__es>identificarme)|(?P<HINT__pt>identificar me)|(?P<HINT__it>identificarmi)|(?P<HINT__de>identitat (?:zu )?(?:bestatigen|prufen|verifizieren)|identifikationsnummer|identitatsprufung)|(?P<HINT__nl>identiteit (?:te )?(?:verifieren|controleren|bevestigen)|identificatie ?nummer|identiteitscontrole)|(?P<HINT__nordic>identitetskontroll)|(?P<HINT__hr>identifikac[\p{L}\p{N}_]{0,6} broj[\p{L}\p{N}_]{0,2})|(?P<HINT__sl>identifikacijsk[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3}(?! za ddv))|(?P<HINT__lv>identifikacijas (?:numur|kod)[\p{L}\p{N}_]{0,3}))(?![^[^\p{L}\p{N}_]_])'
+prefilter = '(?:(?P<HINT__en>identity (?:verification|check)|identification (?:number|no)|id (?:verification|check)|identify (?:me|myself))|(?P<HINT__es>identificarme)|(?P<HINT__pt>identificar me)|(?P<HINT__it>identificarmi)|(?P<HINT__de>identitat (?:zu )?(?:bestatigen|prufen|verifizieren)|identifikationsnummer|identitatsprufung)|(?P<HINT__nl>identiteit (?:te )?(?:verifieren|controleren|bevestigen)|identificatie ?nummer|identiteitscontrole)|(?P<HINT__nordic>identitetskontroll)|(?P<HINT__hr>identifikac[\p{L}\p{N}_]{0,6} broj[\p{L}\p{N}_]{0,2})|(?P<HINT__sl>identifikacijsk[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3})|(?P<HINT__lv>identifikacijas (?:numur|kod)[\p{L}\p{N}_]{0,3}))'
+
+[id_hint.latin.rule.k]
+regex = '(?P<HINT__tr>kimligimi dogrula[\p{L}\p{N}_]{0,6}|kimlik dogrulama[\p{L}\p{N}_]{0,4})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.latin.rule.l]
+regex = '(?:(?P<HINT__en>look me up)|(?P<HINT__nordic>legitimere (?:meg|mig)|legitimera mig)|(?P<HINT__fi>loytaa minut jarjestelmasta))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.latin.rule.m]
+regex = '''(?:(?P<HINT__pt>(?:me )?encontrar(?: me)? no sistema)|(?P<HINT__fr>me (?:retrouver|trouver) dans (?:le|votre) systeme|m ?' ?identifier)|(?P<HINT__de>mich im system (?:zu )?finden|mich (?:zu )?identifizieren)|(?P<HINT__nl>mij in het systeem (?:te )?vinden)|(?P<HINT__nordic>mit ?id)|(?P<HINT__hu>megtalal[\p{L}\p{N}_]{0,6} (?:engem )?a rendszerben))'''
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.latin.rule.n]
+backtrack = '(?:(?P<HINT__pt>numero de identificacao)|(?P<HINT__it>numero di identificazione)|(?P<HINT__cs>najit (?:me|mne) v systemu)|(?P<HINT__pl>numer[\p{L}\p{N}_]{0,3} identyfikac[\p{L}\p{N}_]{0,6}(?! podatk))|(?P<HINT__ro>numar[\p{L}\p{N}_]{0,3} (?:de )?identificare))(?![^[^\p{L}\p{N}_]_])'
+prefilter = '(?:(?P<HINT__pt>numero de identificacao)|(?P<HINT__it>numero di identificazione)|(?P<HINT__cs>najit (?:me|mne) v systemu)|(?P<HINT__pl>numer[\p{L}\p{N}_]{0,3} identyfikac[\p{L}\p{N}_]{0,6})|(?P<HINT__ro>numar[\p{L}\p{N}_]{0,3} (?:de )?identificare))'
+
+[id_hint.latin.rule.o]
+regex = '(?P<HINT__cs>overit (?:mou |vasi )?totoznost|overeni totoznosti)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.latin.rule.p]
+regex = '(?P<HINT__pl>potwierdzi[\p{L}\p{N}_]{0,2} tozsamos[\p{L}\p{N}_]{0,2})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.latin.rule.s]
+regex = '(?P<HINT__hu>szemelyazonossag[\p{L}\p{N}_]{0,6})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.latin.rule.t]
+regex = '(?:(?P<HINT__it>trovarmi nel sistema)|(?P<HINT__fi>tunnistautu[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.latin.rule.v]
+regex = '''(?:(?P<HINT__en>verify (?:my |your |his |her |their |the )?identity|verify me)|(?P<HINT__es>verificar (?:mi |su |tu )?identidad|verificacion de (?:la )?identidad)|(?P<HINT__pt>verificar (?:a )?(?:minha |sua |tua )?identidade|verificacao de identidade)|(?P<HINT__fr>verifier (?:mon |votre |ton )?identite|verification d ?' ?identite)|(?P<HINT__it>verificare (?:la )?(?:mia |sua )?identita|verifica (?:dell ?' ?)?identita)|(?P<HINT__nordic>verifiera (?:min |din )?identitet))'''
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.latin.rule.w]
+regex = '(?P<HINT__pl>weryfikacj[\p{L}\p{N}_]{0,2} tozsamosci)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.latin.rule.z]
+regex = '(?P<HINT__pl>znalezc mnie w systemie|zidentyfikowac mnie)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.cyr]
+word_start = true
+
+[id_hint.cyr.rule.'и']
+regex = '(?:(?P<HINT__ru>идентифицир[\p{L}\p{N}_]{0,6})|(?P<HINT__hr>идентификацион[\p{L}\p{N}_]{0,3} број)|(?P<HINT__bg>идентификационен номер))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.cyr.rule.'н']
+regex = '(?P<HINT__ru>найти меня в системе)[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.cyr.rule.'п']
+regex = '(?P<HINT__ru>подтверждени[\p{L}\p{N}_]{0,2} личност[\p{L}\p{N}_]{0,2}|подтверд[\p{L}\p{N}_]{0,4} личност[\p{L}\p{N}_]{0,2})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_hint.other]
+word_start = false
+
+[id_hint.other.rule.'א']
+regex = '(?P<HINT__he>אימות זהות)'
+
+[id_hint.other.rule.'ל']
+regex = '(?P<HINT__he>למצוא אותי במערכת|לאמת את זהותי)'
+
+[id_hint.other.rule.'ا']
+regex = '(?P<HINT__ar>التحقق من (?:ال)?هوي|العثور علي في النظام)'
+
+[id_hint.other.rule.'ل']
+regex = '(?P<HINT__ar>لتأكيد هويتي)'
+
+[id_hint.other.rule.'प']
+regex = '(?P<HINT__hi>पहचान (?:सत्यापन|की पुष्टि|सत्यापित))'
+
+[id_hint.other.rule.'स']
+regex = '(?P<HINT__hi>सिस्टम में (?:मुझे )?(?:ढूंढ|खोज))'
+
+[id_hint.other.rule.'ย']
+regex = '(?P<HINT__th>ยืนยันตัวตน)'
+
+[id_hint.other.rule.'实']
+regex = '(?P<HINT__zh>实名认证)'
+
+[id_hint.other.rule.'實']
+regex = '(?P<HINT__zh>實名認證)'
+
+[id_hint.other.rule.'本']
+regex = '(?P<HINT__ja>本人確認|本人認証)'
+
+[id_hint.other.rule.'核']
+regex = '(?P<HINT__zh>核实身份|核實身份)'
+
+[id_hint.other.rule.'身']
+regex = '(?P<HINT__ja>身元確認)|(?P<HINT__zh>身份验证|身份驗證)'
+
+[id_hint.other.rule.'驗']
+regex = '(?P<HINT__zh>驗證身份)'
+
+[id_hint.other.rule.'验']
+regex = '(?P<HINT__zh>验证身份)'
+
+[id_hint.other.rule.'본']
+regex = '(?P<HINT__ko>본인 ?확인|본인 ?인증)'
+
+[id_hint.other.rule.'신']
+regex = '(?P<HINT__ko>신원 ?확인)'
+
+[id_number.latin]
+word_start = true
+
+[id_number.latin.rule.b]
+regex = '(?P<HINT__hr>broj[\p{L}\p{N}_]{0,2} identifikacij[\p{L}\p{N}_]{0,3})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_number.latin.rule.i]
+backtrack = '(?:(?P<HINT__en>identification (?:number|no))|(?P<HINT__hr>identifikac[\p{L}\p{N}_]{0,6} broj[\p{L}\p{N}_]{0,2})|(?P<HINT__sl>identifikacijsk[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3}(?! za ddv))|(?P<HINT__lv>identifikacijas (?:numur|kod)[\p{L}\p{N}_]{0,3})|(?P<HINT__nl>identificatie ?nummer)|(?P<HINT__de>identifikationsnummer))(?![^[^\p{L}\p{N}_]_])'
+prefilter = '(?:(?P<HINT__en>identification (?:number|no))|(?P<HINT__hr>identifikac[\p{L}\p{N}_]{0,6} broj[\p{L}\p{N}_]{0,2})|(?P<HINT__sl>identifikacijsk[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3})|(?P<HINT__lv>identifikacijas (?:numur|kod)[\p{L}\p{N}_]{0,3})|(?P<HINT__nl>identificatie ?nummer)|(?P<HINT__de>identifikationsnummer))'
+
+[id_number.latin.rule.n]
+backtrack = '(?:(?P<HINT__ro>numar[\p{L}\p{N}_]{0,3} (?:de )?identificare)|(?P<HINT__pl>numer[\p{L}\p{N}_]{0,3} identyfikac[\p{L}\p{N}_]{0,6}(?! podatk))|(?P<HINT__it>numero di identificazione)|(?P<HINT__pt>numero de identificacao))(?![^[^\p{L}\p{N}_]_])'
+prefilter = '(?:(?P<HINT__ro>numar[\p{L}\p{N}_]{0,3} (?:de )?identificare)|(?P<HINT__pl>numer[\p{L}\p{N}_]{0,3} identyfikac[\p{L}\p{N}_]{0,6})|(?P<HINT__it>numero di identificazione)|(?P<HINT__pt>numero de identificacao))'
+
+[id_number.cyr]
+word_start = true
+
+[id_number.cyr.rule.'и']
+regex = '(?:(?P<HINT__hr>идентификацион[\p{L}\p{N}_]{0,3} број)|(?P<HINT__bg>идентификационен номер))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[id_number.other]
+word_start = false
+
+[pneg.latin]
+word_start = true
+
+[pneg.latin.rule.a]
+regex = '(?:(?P<HINT__en>accounts?|amount|acct|acn|abn)|(?P<HINT__es>alumno)|(?P<HINT__pt>apolice|agencia|aluno)|(?P<HINT__de>aktenzeichen)|(?P<HINT__nordic>arende[\p{L}\p{N}_]{0,6})|(?P<HINT__fi>asia[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.b]
+regex = '(?:(?P<HINT__en>birth ?number|balance|badge|bank|bic)|(?P<HINT__fr>bancaire|banque)|(?P<HINT__es>bancaria|banco)|(?P<HINT__pt>bancaria|banco)|(?P<HINT__it>banca)|(?P<HINT__de>bestell[\p{L}\p{N}_]{0,6}|betrag|bank)|(?P<HINT__nl>bestel[\p{L}\p{N}_]{0,6}|bedrag|big)|(?P<HINT__nordic>bank[\p{L}\p{N}_]{0,6}|belopp|belop)|(?P<HINT__cs>bank[\p{L}\p{N}_]{0,4})|(?P<HINT__hu>bank[\p{L}\p{N}_]{0,4})|(?P<HINT__tr>banka[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.c]
+regex = '(?:(?P<HINT__en>codes?|claim|case)|(?P<HINT__fr>comptes?|commande)|(?P<HINT__es>colegiad[oa]|cuentas?|codigo|caso)|(?P<HINT__pt>contas?|codigo|chave)|(?P<HINT__it>codice|conto)|(?P<HINT__nordic>cpr)|(?P<HINT__cs>castk[\p{L}\p{N}_]{0,3}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.d]
+regex = '(?:(?P<HINT__fr>dossier)|(?P<HINT__nl>dossier[\p{L}\p{N}_]{0,6})|(?P<HINT__tr>dosya[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.e]
+regex = '(?:(?P<HINT__en>employee)|(?P<HINT__es>estudiante|expediente)|(?P<HINT__pt>estudante))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.f]
+regex = '(?:(?P<HINT__fr>facture)|(?P<HINT__es>factura)|(?P<HINT__pt>fatura)|(?P<HINT__it>fattura)|(?P<HINT__nordic>f(?:o|oe)dselsnummer|fnr\.?))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.g]
+regex = '(?P<HINT__es>guia)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.h]
+regex = '(?:(?P<HINT__fi>henkilotunnus[\p{L}\p{N}_]{0,4}|hetu)|(?P<HINT__tr>hesap[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.i]
+regex = '(?:(?P<HINT__en>invoice|iban|id)|(?P<HINT__fr>immatriculation)|(?P<HINT__es>importe)|(?P<HINT__it>importo))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.j]
+regex = '(?:(?P<HINT__cs>jednaci)|(?P<HINT__hu>jegyzokonyv[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.k]
+regex = '(?:(?P<HINT__de>konto[\p{L}\p{N}_]{0,6})|(?P<HINT__nordic>konto(?:nummer|nr\.?)?)|(?P<HINT__hu>kotveny[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.l]
+regex = '(?:(?P<HINT__en>license|licence)|(?P<HINT__es>licencia))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.m]
+regex = '(?:(?P<HINT__en>member(?:ship)?)|(?P<HINT__fr>matricule|montant)|(?P<HINT__es>matricula|monto)|(?P<HINT__pt>matricula|membro)|(?P<HINT__it>matricola)|(?P<HINT__de>matrikel[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.o]
+regex = '(?:(?P<HINT__en>org(?:anization|anisation)? ?(?:number|no|nr|nummer)|order|otp)|(?P<HINT__it>ordine)|(?P<HINT__nordic>org\.? ?n(?:umme)?r\.?|org ?nummer)|(?P<HINT__fi>opiskelija[\p{L}\p{N}_]{0,6})|(?P<HINT__hu>osszeg[\p{L}\p{N}_]{0,4})|(?P<HINT__tr>ogrenci[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.p]
+regex = '(?:(?P<HINT__en>personal ?number|policy|permit|pin)|(?P<HINT__fr>police|permis)|(?P<HINT__es>poliza|pedido)|(?P<HINT__pt>protocolo|processo|pedido)|(?P<HINT__it>polizza|pratica)|(?P<HINT__de>personalnummer|polizze|police)|(?P<HINT__nl>polis[\p{L}\p{N}_]{0,6})|(?P<HINT__nordic>police[\p{L}\p{N}_]{0,6}|polis[\p{L}\p{N}_]{0,6}|personnummer)|(?P<HINT__fi>pankki[\p{L}\p{N}_]{0,4})|(?P<HINT__cs>pojistk[\p{L}\p{N}_]{0,3})|(?P<HINT__tr>police[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.r]
+regex = '(?:(?P<HINT__en>registration|registry|routing)|(?P<HINT__es>registro)|(?P<HINT__pt>rastreamento|rastreio|registro|registo)|(?P<HINT__de>rechnung[\p{L}\p{N}_]{0,6})|(?P<HINT__nl>rekening[\p{L}\p{N}_]{0,6})|(?P<HINT__cs>rodn[\p{L}\p{N}_]{0,3} cisl[\p{L}\p{N}_]{0,3}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.s]
+regex = '(?:(?P<HINT__en>sort code|student|serial|swift|staff|saldo)|(?P<HINT__fr>sinistre|suivi|siren|siret)|(?P<HINT__es>seguimiento|siniestro|socio)|(?P<HINT__pt>sinistro)|(?P<HINT__it>spedizione|sinistro)|(?P<HINT__de>sendung[\p{L}\p{N}_]{0,6}|schaden[\p{L}\p{N}_]{0,6})|(?P<HINT__nordic>sak[\p{L}\p{N}_]{0,6})|(?P<HINT__fi>summa)|(?P<HINT__cs>spis[\p{L}\p{N}_]{0,3}|sledovani)|(?P<HINT__hu>szamla[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.t]
+regex = '(?:(?P<HINT__en>tracking|transit|ticket|total|tax)|(?P<HINT__pt>titulo)|(?P<HINT__fi>tili[\p{L}\p{N}_]{0,6})|(?P<HINT__tr>tc kimlik[\p{L}\p{N}_]{0,6}|tutar[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.u]
+regex = '(?:(?P<HINT__cs>ucet[\p{L}\p{N}_]{0,3})|(?P<HINT__hu>ugy[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.v]
+regex = '(?:(?P<HINT__en>vat)|(?P<HINT__pt>valor)|(?P<HINT__de>versicherungsschein[\p{L}\p{N}_]{0,6})|(?P<HINT__fi>vakuutus[\p{L}\p{N}_]{0,8})|(?P<HINT__tr>vergi[\p{L}\p{N}_]{0,6}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.w]
+regex = '(?P<HINT__en>waybill)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.y]
+regex = '(?P<HINT__fi>y ?tunnus[\p{L}\p{N}_]{0,4})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.latin.rule.z]
+regex = '(?P<HINT__nl>zaak[\p{L}\p{N}_]{0,6})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.cyr]
+word_start = true
+
+[pneg.cyr.rule.'б']
+regex = '(?P<HINT__ru>банк[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.cyr.rule.'д']
+regex = '(?P<HINT__ru>договор[\p{L}\p{N}_]{0,2}|дел[оа])[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.cyr.rule.'з']
+regex = '(?P<HINT__ru>заявк[\p{L}\p{N}_]{0,2})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.cyr.rule.'и']
+regex = '(?P<HINT__ru>инн)[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.cyr.rule.'н']
+regex = '(?P<HINT__ru>налог[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.cyr.rule.'п']
+regex = '(?P<HINT__ru>полис[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.cyr.rule.'с']
+regex = '(?P<HINT__ru>студенческ[\p{L}\p{N}_]{0,3}|сч[её]т[\p{L}\p{N}_]{0,3}|сумм[\p{L}\p{N}_]{0,2})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.cyr.rule.'т']
+regex = '(?P<HINT__ru>табельн[\p{L}\p{N}_]{0,3}|трек[\p{L}\p{N}_]{0,4})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[pneg.other]
+word_start = false
+
+[pneg.other.rule.'א']
+regex = '(?P<HINT__he>אישור)'
+
+[pneg.other.rule.'ב']
+regex = '(?P<HINT__he>בנק)'
+
+[pneg.other.rule.'ד']
+regex = '(?P<HINT__he>דו"ח)'
+
+[pneg.other.rule.'ח']
+regex = '(?P<HINT__he>חשבון)'
+
+[pneg.other.rule.'מ']
+regex = '(?P<HINT__he>מעקב)'
+
+[pneg.other.rule.'ס']
+regex = '(?P<HINT__he>סכום)'
+
+[pneg.other.rule.'פ']
+regex = '(?P<HINT__he>פוליסה)'
+
+[pneg.other.rule.'ת']
+regex = '(?P<HINT__he>תביעה|תיק)'
+
+[pneg.other.rule.'ا']
+regex = '(?P<HINT__ar>الطالب|القضية|الحساب|المبلغ|البنك)'
+
+[pneg.other.rule.'ب']
+regex = '(?P<HINT__ar>بوليصة|بلاغ|بنك)'
+
+[pneg.other.rule.'ت']
+regex = '(?P<HINT__ar>تقرير|تتبع)'
+
+[pneg.other.rule.'ح']
+regex = '(?P<HINT__ar>حساب)'
+
+[pneg.other.rule.'ق']
+regex = '(?P<HINT__ar>قضية)'
+
+[pneg.other.rule.'م']
+regex = '(?P<HINT__ar>مبلغ|ملف)'
+
+[pneg.other.rule.'و']
+regex = '(?P<HINT__ar>وثيقة)'
+
+[pneg.other.rule.'आ']
+backtrack = '(?P<HINT__hi_r2>(?:ऑर्डर|आर्डर|इनवॉइस|ट्रैकिंग|टिकट|रसीद)(?=[ \t]*(?:नंबर|संख्या|न\.|आईडी)?[ \t:]*\d))'
+prefilter = '(?P<HINT__hi_r2>(?:ऑर्डर|आर्डर|इनवॉइस|ट्रैकिंग|टिकट|रसीद))'
+
+[pneg.other.rule.'इ']
+backtrack = '(?P<HINT__hi_r2>(?:ऑर्डर|आर्डर|इनवॉइस|ट्रैकिंग|टिकट|रसीद)(?=[ \t]*(?:नंबर|संख्या|न\.|आईडी)?[ \t:]*\d))'
+prefilter = '(?P<HINT__hi_r2>(?:ऑर्डर|आर्डर|इनवॉइस|ट्रैकिंग|टिकट|रसीद))'
+
+[pneg.other.rule.'ऑ']
+backtrack = '(?P<HINT__hi_r2>(?:ऑर्डर|आर्डर|इनवॉइस|ट्रैकिंग|टिकट|रसीद)(?=[ \t]*(?:नंबर|संख्या|न\.|आईडी)?[ \t:]*\d))'
+prefilter = '(?P<HINT__hi_r2>(?:ऑर्डर|आर्डर|इनवॉइस|ट्रैकिंग|टिकट|रसीद))'
+
+[pneg.other.rule.'ख']
+regex = '(?P<HINT__hi>खाता|खाते)'
+
+[pneg.other.rule.'ट']
+backtrack = '(?P<HINT__hi_r2>(?:ऑर्डर|आर्डर|इनवॉइस|ट्रैकिंग|टिकट|रसीद)(?=[ \t]*(?:नंबर|संख्या|न\.|आईडी)?[ \t:]*\d))'
+prefilter = '(?P<HINT__hi_r2>(?:ऑर्डर|आर्डर|इनवॉइस|ट्रैकिंग|टिकट|रसीद))'
+
+[pneg.other.rule.'प']
+regex = '(?P<HINT__hi>पॉलिसी)'
+
+[pneg.other.rule.'ब']
+regex = '(?P<HINT__hi>बैंक)'
+
+[pneg.other.rule.'र']
+backtrack = '(?:(?P<HINT__hi>राशि)|(?P<HINT__hi_r2>(?:ऑर्डर|आर्डर|इनवॉइस|ट्रैकिंग|टिकट|रसीद)(?=[ \t]*(?:नंबर|संख्या|न\.|आईडी)?[ \t:]*\d)))'
+prefilter = '(?:(?P<HINT__hi>राशि)|(?P<HINT__hi_r2>(?:ऑर्डर|आर्डर|इनवॉइस|ट्रैकिंग|टिकट|रसीद)))'
+
+[pneg.other.rule.'ก']
+regex = '(?P<HINT__th>กรมธรรม์)'
+
+[pneg.other.rule.'ค']
+backtrack = '(?:(?P<HINT__th>คดี)|(?P<HINT__th_r2>(?:คำสั่งซื้อ|ใบสั่งซื้อ|ใบแจ้งหนี้|พัสดุ|ใบเสร็จ)(?=[ \t:]*(?:เลขที่|หมายเลข)?[ \t:]*\d)))'
+prefilter = '(?:(?P<HINT__th>คดี)|(?P<HINT__th_r2>(?:คำสั่งซื้อ|ใบสั่งซื้อ|ใบแจ้งหนี้|พัสดุ|ใบเสร็จ)))'
+
+[pneg.other.rule.'จ']
+regex = '(?P<HINT__th>จำนวนเงิน)'
+
+[pneg.other.rule.'ธ']
+regex = '(?P<HINT__th>ธนาคาร)'
+
+[pneg.other.rule.'บ']
+regex = '(?P<HINT__th>บัญชี)'
+
+[pneg.other.rule.'พ']
+backtrack = '(?:(?P<HINT__th>พัสดุ)|(?P<HINT__th_r2>(?:คำสั่งซื้อ|ใบสั่งซื้อ|ใบแจ้งหนี้|พัสดุ|ใบเสร็จ)(?=[ \t:]*(?:เลขที่|หมายเลข)?[ \t:]*\d)))'
+prefilter = '(?:(?P<HINT__th>พัสดุ)|(?P<HINT__th_r2>(?:คำสั่งซื้อ|ใบสั่งซื้อ|ใบแจ้งหนี้|พัสดุ|ใบเสร็จ)))'
+
+[pneg.other.rule.'ใ']
+backtrack = '(?P<HINT__th_r2>(?:คำสั่งซื้อ|ใบสั่งซื้อ|ใบแจ้งหนี้|พัสดุ|ใบเสร็จ)(?=[ \t:]*(?:เลขที่|หมายเลข)?[ \t:]*\d))'
+prefilter = '(?P<HINT__th_r2>(?:คำสั่งซื้อ|ใบสั่งซื้อ|ใบแจ้งหนี้|พัสดุ|ใบเสร็จ))'
+
+[pneg.other.rule.'会']
+regex = '(?P<HINT__ja>会員)'
+
+[pneg.other.rule.'保']
+regex = '(?P<HINT__zh>保单|保單)'
+
+[pneg.other.rule.'受']
+regex = '(?P<HINT__ja>受付)'
+
+[pneg.other.rule.'口']
+regex = '(?P<HINT__ja>口座)'
+
+[pneg.other.rule.'学']
+regex = '(?P<HINT__zh>学号)'
+
+[pneg.other.rule.'學']
+regex = '(?P<HINT__zh>學號)'
+
+[pneg.other.rule.'工']
+regex = '(?P<HINT__zh>工号|工號)'
+
+[pneg.other.rule.'帳']
+regex = '(?P<HINT__zh>帳戶|帳號)'
+
+[pneg.other.rule.'快']
+regex = '(?P<HINT__zh>快递|快遞)'
+
+[pneg.other.rule.'案']
+regex = '(?P<HINT__zh>案件)'
+
+[pneg.other.rule.'社']
+regex = '(?P<HINT__ja>社員番号)'
+
+[pneg.other.rule.'稅']
+regex = '(?P<HINT__zh>稅務|稅號)'
+
+[pneg.other.rule.'税']
+regex = '(?P<HINT__zh>税务|税号)'
+
+[pneg.other.rule.'編']
+regex = '(?P<HINT__zh>編碼)'
+
+[pneg.other.rule.'编']
+regex = '(?P<HINT__zh>编码)'
+
+[pneg.other.rule.'訂']
+regex = '(?P<HINT__zh>訂單)'
+
+[pneg.other.rule.'証']
+regex = '(?P<HINT__ja>証券番号)'
+
+[pneg.other.rule.'订']
+regex = '(?P<HINT__zh>订单)'
+
+[pneg.other.rule.'账']
+regex = '(?P<HINT__zh>账户|账号)'
+
+[pneg.other.rule.'身']
+regex = '(?P<HINT__zh>身份证|身分證)'
+
+[pneg.other.rule.'运']
+regex = '(?P<HINT__zh>运单)'
+
+[pneg.other.rule.'追']
+regex = '(?P<HINT__ja>追跡)'
+
+[pneg.other.rule.'運']
+regex = '(?P<HINT__zh>運單)'
+
+[pneg.other.rule.'金']
+regex = '(?P<HINT__ja>金額)|(?P<HINT__zh>金额|金額)'
+
+[pneg.other.rule.'銀']
+regex = '(?P<HINT__ja>銀行)|(?P<HINT__zh>銀行)'
+
+[pneg.other.rule.'银']
+regex = '(?P<HINT__zh>银行)'
+
+[pneg.other.rule.'계']
+regex = '(?P<HINT__ko>계좌)'
+
+[pneg.other.rule.'금']
+regex = '(?P<HINT__ko>금액)'
+
+[pneg.other.rule.'보']
+regex = '(?P<HINT__ko>보험증)'
+
+[pneg.other.rule.'사']
+regex = '(?P<HINT__ko>사건|사번)'
+
+[pneg.other.rule.'송']
+regex = '(?P<HINT__ko>송장)'
+
+[pneg.other.rule.'운']
+regex = '(?P<HINT__ko>운송장)'
+
+[pneg.other.rule.'은']
+regex = '(?P<HINT__ko>은행)'
+
+[pneg.other.rule.'주']
+regex = '(?P<HINT__ko>주민)'
+
+[pneg.other.rule.'증']
+regex = '(?P<HINT__ko>증권)'
+
+[pneg.other.rule.'학']
+regex = '(?P<HINT__ko>학번)'
+
+[pneg.other.rule.'회']
+regex = '(?P<HINT__ko>회원)'
+
+[reg_job.latin]
+word_start = true
+
+[reg_job.latin.rule.a]
+regex = '(?:(?P<HINT__en>artifacts?)|(?P<HINT__it>attivita pianificat[ae])|(?P<HINT__de>auftragslauf[\p{L}\p{N}_]{0,2}|aufgabe[\p{L}\p{N}_]{0,2})|(?P<HINT__fi>ajo[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.b]
+regex = '(?:(?P<HINT__en>batch(?:es)?|back ?ups?|builds?)|(?P<HINT__pt>backups?)|(?P<HINT__nl>back ?up)|(?P<HINT__cs>beh[\p{L}\p{N}_]{0,2}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.c]
+regex = '(?:(?P<HINT__en>commits?|cron)|(?P<HINT__es>copias? de seguridad|compilacion(?:es)?)|(?P<HINT__pt>copias? de seguranca|compilac(?:ao|oes))|(?P<HINT__de>charge[\p{L}\p{N}_]{0,2})|(?P<HINT__tr>calistirma[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.d]
+regex = '(?:(?P<HINT__en>deploy(?:ment)?s?|dumps?)|(?P<HINT__es>despliegues?)|(?P<HINT__fr>deploiements?)|(?P<HINT__de>durchlauf[\p{L}\p{N}_]{0,2})|(?P<HINT__cs>davk[\p{L}\p{N}_]{0,2}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.e]
+regex = '(?:(?P<HINT__en>exports?)|(?P<HINT__es>ejecucion(?:es)?)|(?P<HINT__pt>execuc(?:ao|oes))|(?P<HINT__fr>execution)|(?P<HINT__it>esecuzion[ei])|(?P<HINT__fi>eraajo[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.f]
+regex = '(?P<HINT__hu>feladat[\p{L}\p{N}_]{0,4}|futas[\p{L}\p{N}_]{0,4})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.g]
+regex = '(?P<HINT__tr>gunluk dosyasi|gorev[\p{L}\p{N}_]{0,4})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.i]
+regex = '(?:(?P<HINT__es>instantaneas?)|(?P<HINT__pt>implantac(?:ao|oes))|(?P<HINT__fr>instantanes?)|(?P<HINT__it>istantane[ae]))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.j]
+regex = '(?:(?P<HINT__en>jobs?)|(?P<HINT__fr>journaux|journal)|(?P<HINT__nordic>jobb(?:et|en)?))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.k]
+regex = '(?:(?P<HINT__nordic>korning(?:en|ar)?|korsel(?:en)?|korslen)|(?P<HINT__pl>kopi[\p{L}\p{N}_]{0,2} zapasow[\p{L}\p{N}_]{0,3})|(?P<HINT__hu>koteg[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.l]
+regex = '(?:(?P<HINT__en>log ?files?|logs?)|(?P<HINT__es>lotes?)|(?P<HINT__pt>lotes?)|(?P<HINT__fr>lots?)|(?P<HINT__it>lott[oi])|(?P<HINT__de>logdatei[\p{L}\p{N}_]{0,2}|laufe|lauf)|(?P<HINT__nl>logbestand[\p{L}\p{N}_]{0,2})|(?P<HINT__nordic>logg ?fil(?:en|er)?|log ?fil(?:en|er)?)|(?P<HINT__fi>lokitiedosto[\p{L}\p{N}_]{0,4}|loki[\p{L}\p{N}_]{0,3})|(?P<HINT__pl>logu?))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.m]
+regex = '(?:(?P<HINT__en>migrations?)|(?P<HINT__nl>momentopname[\p{L}\p{N}_]{0,2})|(?P<HINT__hu>mentes[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.n]
+regex = '(?:(?P<HINT__pl_serial>nr zamowienia)|(?P<HINT__sh_serial>narudzb[\p{L}\p{N}_]{0,2}|narocil[\p{L}\p{N}_]{0,2})|(?P<HINT__hu>naplo[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.o]
+regex = '(?:(?P<HINT__nordic>oppgave(?:n)?|opgave(?:n)?)|(?P<HINT__cs_serial>objednavk[\p{L}\p{N}_]{0,2}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.p]
+regex = '(?:(?P<HINT__en>pipelines?)|(?P<HINT__de>protokoll[\p{L}\p{N}_]{0,4})|(?P<HINT__nl>partij)|(?P<HINT__cs>protokol[\p{L}\p{N}_]{0,2})|(?P<HINT__pl>przebieg[\p{L}\p{N}_]{0,2}|parti[\p{L}\p{N}_]{0,2}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.r]
+regex = '(?:(?P<HINT__en>revisions?|releases?|rollouts?|runs?)|(?P<HINT__es>respaldos?)|(?P<HINT__it>rilasci?o?))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.s]
+regex = '(?:(?P<HINT__en>snapshots?)|(?P<HINT__fr>sauvegardes?)|(?P<HINT__it>salvataggi?o?)|(?P<HINT__de>sicherung[\p{L}\p{N}_]{0,2})|(?P<HINT__nordic>sikkerhedskopi[\p{L}\p{N}_]{0,3}|sikkerhetskopi[\p{L}\p{N}_]{0,3}|sakerhetskopi[\p{L}\p{N}_]{0,3})|(?P<HINT__cs>snimk?[\p{L}\p{N}_]{0,2})|(?P<HINT__pl_serial>seryjn[\p{L}\p{N}_]{0,2})|(?P<HINT__cs_serial>seriov[\p{L}\p{N}_]{0,2}|sarz[\p{L}\p{N}_]{0,2})|(?P<HINT__sh_serial>serijsk[\p{L}\p{N}_]{0,3}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.t]
+regex = '(?:(?P<HINT__en>tasks?)|(?P<HINT__es>tareas?)|(?P<HINT__pt>tarefas?)|(?P<HINT__fr>taches?)|(?P<HINT__nl>taken|taak)|(?P<HINT__fi>tehtava[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.u]
+regex = '(?:(?P<HINT__nordic>uppgift(?:en)?)|(?P<HINT__cs>uloh[\p{L}\p{N}_]{0,2}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.v]
+regex = '(?:(?P<HINT__fi>varmuuskopio[\p{L}\p{N}_]{0,4})|(?P<HINT__cs_serial>vyrobn[\p{L}\p{N}_]{0,2} cisl[\p{L}\p{N}_]{0,2}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.y]
+regex = '(?P<HINT__tr>yedek[\p{L}\p{N}_]{0,4})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.latin.rule.z]
+regex = '(?:(?P<HINT__cs>zaloh[\p{L}\p{N}_]{0,2})|(?P<HINT__pl>zadani[\p{L}\p{N}_]{0,2})|(?P<HINT__pl_serial>zamowieni[\p{L}\p{N}_]{0,2}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.cyr]
+word_start = true
+
+[reg_job.cyr.rule.'б']
+regex = '(?P<HINT__ru>бэкап[\p{L}\p{N}_]{0,2})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.cyr.rule.'ж']
+regex = '(?P<HINT__ru>журнал[\p{L}\p{N}_]{0,2})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.cyr.rule.'з']
+regex = '(?P<HINT__ru>задани[\p{L}\p{N}_]{0,2}|запуск[\p{L}\p{N}_]{0,2}|задач[\p{L}\p{N}_]{0,2})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.cyr.rule.'л']
+regex = '(?P<HINT__ru>лог[\p{L}\p{N}_]{0,2})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.cyr.rule.'п']
+regex = '(?:(?P<HINT__sh_serial>поруџбин[\p{L}\p{N}_]{0,2})|(?P<HINT__ru>парти[\p{L}\p{N}_]{0,2}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.cyr.rule.'р']
+regex = '(?P<HINT__ru>резервн[\p{L}\p{N}_]{0,3} копи[\p{L}\p{N}_]{0,2})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.cyr.rule.'с']
+regex = '(?:(?P<HINT__sh_serial>серијск[\p{L}\p{N}_]{0,3})|(?P<HINT__ru>снапшот[\p{L}\p{N}_]{0,2}))[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_job.other]
+word_start = false
+
+[reg_job.other.rule.'א']
+regex = '(?P<HINT__he>אצווה)'
+
+[reg_job.other.rule.'ג']
+regex = '(?P<HINT__he>גיבוי)'
+
+[reg_job.other.rule.'ה']
+regex = '(?P<HINT__he>המשימה)'
+
+[reg_job.other.rule.'י']
+regex = '(?P<HINT__he>יומן)'
+
+[reg_job.other.rule.'מ']
+regex = '(?P<HINT__he>משימה)'
+
+[reg_job.other.rule.'ר']
+regex = '(?P<HINT__he>ריצה)'
+
+[reg_job.other.rule.'ا']
+regex = '(?P<HINT__ar>المهمة)'
+
+[reg_job.other.rule.'ت']
+regex = '(?P<HINT__ar>تشغيل)'
+
+[reg_job.other.rule.'د']
+regex = '(?P<HINT__ar>دفعة)'
+
+[reg_job.other.rule.'م']
+regex = '(?P<HINT__ar>مهمة)'
+
+[reg_job.other.rule.'ن']
+regex = '(?P<HINT__ar>نسخة احتياطية|نسخ احتياطي)'
+
+[reg_job.other.rule.'क']
+regex = '(?P<HINT__hi>कार्य)'
+
+[reg_job.other.rule.'ज']
+regex = '(?P<HINT__hi>जॉब)'
+
+[reg_job.other.rule.'ब']
+regex = '(?P<HINT__hi>बैकअप|बैच)'
+
+[reg_job.other.rule.'ल']
+regex = '(?P<HINT__hi>लॉग)'
+
+[reg_job.other.rule.'ง']
+regex = '(?P<HINT__th>งาน)'
+
+[reg_job.other.rule.'ล']
+regex = '(?P<HINT__th>ล็อก)'
+
+[reg_job.other.rule.'ส']
+regex = '(?P<HINT__th>สำรองข้อมูล)'
+
+[reg_job.other.rule.'แ']
+regex = '(?P<HINT__th>แบ็กอัพ)'
+
+[reg_job.other.rule.'ジ']
+regex = '(?P<HINT__ja>ジョブ)'
+
+[reg_job.other.rule.'ス']
+regex = '(?P<HINT__ja>スナップショット)'
+
+[reg_job.other.rule.'タ']
+regex = '(?P<HINT__ja>タスク)'
+
+[reg_job.other.rule.'バ']
+regex = '(?P<HINT__ja>バックアップ|バッチ)'
+
+[reg_job.other.rule.'ロ']
+regex = '(?P<HINT__ja>ログ)'
+
+[reg_job.other.rule.'任']
+regex = '(?P<HINT__zh>任务|任務)'
+
+[reg_job.other.rule.'作']
+regex = '(?P<HINT__zh>作业|作業)'
+
+[reg_job.other.rule.'備']
+regex = '(?P<HINT__zh>備份)'
+
+[reg_job.other.rule.'备']
+regex = '(?P<HINT__zh>备份)'
+
+[reg_job.other.rule.'快']
+regex = '(?P<HINT__zh>快照)'
+
+[reg_job.other.rule.'批']
+regex = '(?P<HINT__zh>批次|批号|批號)'
+
+[reg_job.other.rule.'日']
+regex = '(?P<HINT__zh>日志|日誌)'
+
+[reg_job.other.rule.'로']
+regex = '(?P<HINT__ko>로그)'
+
+[reg_job.other.rule.'배']
+regex = '(?P<HINT__ko>배치)'
+
+[reg_job.other.rule.'백']
+regex = '(?P<HINT__ko>백업)'
+
+[reg_job.other.rule.'스']
+regex = '(?P<HINT__ko>스냅샷)'
+
+[reg_job.other.rule.'작']
+regex = '(?P<HINT__ko>작업)'
+
+[reg_other.latin]
+word_start = true
+
+[reg_other.latin.rule.a]
+regex = '(?P<HINT__pt>apolices?)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_other.latin.rule.c]
+regex = '(?:(?P<HINT__en>chassis)|(?P<HINT__pt>chassi))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_other.latin.rule.n]
+regex = '(?P<HINT__fr>numero de police)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_other.latin.rule.p]
+regex = '(?:(?P<HINT__en>polic(?:y|ies)(?: ?(?:id|number|no\.?|nr\.?|#))?)|(?P<HINT__es>polizas?)|(?P<HINT__fr>police d.assurance)|(?P<HINT__it>polizza)|(?P<HINT__de>polizzen? ?(?:nummer|nr\.?)))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_other.latin.rule.r]
+regex = '(?P<HINT__pt>renavam)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_other.latin.rule.v]
+regex = '(?P<HINT__de>versicherungs ?(?:schein|nummer|nr\.?)[\p{L}\p{N}_]{0,4})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_other.cyr]
+word_start = true
+
+[reg_other.cyr.rule.'п']
+regex = '(?P<HINT__ru>полис[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_other.other]
+word_start = false
+
+[reg_other.other.rule.'प']
+regex = '(?P<HINT__hi>पॉलिसी)'
+
+[reg_other.other.rule.'保']
+regex = '(?P<HINT__zh>保单号?|保單號?)'
+
+[reg_other.other.rule.'証']
+regex = '(?P<HINT__ja>証券番号)'
+
+[reg_other.other.rule.'보']
+regex = '(?P<HINT__ko>보험 ?증권)'
+
+[reg_other.other.rule.'증']
+regex = '(?P<HINT__ko>증권 ?번호)'
+
+[reg_staff.latin]
+word_start = true
+
+[reg_staff.latin.rule.a]
+regex = '(?P<HINT__nordic>anstallnings ?(?:nummer|nr\.?)|ansatt ?(?:nummer|nr\.?))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_staff.latin.rule.c]
+regex = '(?P<HINT__es>codigo de empleado)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_staff.latin.rule.e]
+regex = '(?P<HINT__en>employee(?: ?(?:id|number|no\.?|nr\.?|#))?)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_staff.latin.rule.i]
+regex = '(?P<HINT__es>id de empleado)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_staff.latin.rule.l]
+regex = '(?P<HINT__es>legajo)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_staff.latin.rule.m]
+regex = '(?:(?P<HINT__pt>matricula (?:do |de )?(?:funcionario|colaborador))|(?P<HINT__fr>matricule (?:salarie|employe|agent))|(?P<HINT__it>matricola (?:dipendente|aziendale))|(?P<HINT__de>mitarbeiter ?(?:nummer|nr\.?|id))|(?P<HINT__nordic>medarbejder ?(?:nummer|nr\.?)))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_staff.latin.rule.n]
+regex = '(?P<HINT__es>numero de empleado)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_staff.latin.rule.p]
+regex = '(?:(?P<HINT__en>payroll (?:id|number|no\.?))|(?P<HINT__de>personal ?(?:nummer|nr\.?)))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_staff.latin.rule.s]
+regex = '(?P<HINT__en>staff (?:id|number|no\.?))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_staff.cyr]
+word_start = true
+
+[reg_staff.cyr.rule.'т']
+regex = '(?P<HINT__ru>табельн[\p{L}\p{N}_]{0,3})[\p{L}\p{N}_]{0,4}'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[reg_staff.other]
+word_start = false
+
+[reg_staff.other.rule.'员']
+regex = '(?P<HINT__zh>员工编号)'
+
+[reg_staff.other.rule.'員']
+regex = '(?P<HINT__zh>員工編號)'
+
+[reg_staff.other.rule.'工']
+regex = '(?P<HINT__zh>工号|工號)'
+
+[reg_staff.other.rule.'従']
+regex = '(?P<HINT__ja>従業員番号)'
+
+[reg_staff.other.rule.'社']
+regex = '(?P<HINT__ja>社員番号)'
+
+[reg_staff.other.rule.'사']
+regex = '(?P<HINT__ko>사원 ?번호|사번)'
+
+[reg_staff.other.rule.'직']
+regex = '(?P<HINT__ko>직원 ?번호)'

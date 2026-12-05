@@ -1,0 +1,4 @@
+{
+ "corpus": ["../../../../../bindings/smoke/texts.json", "synthetic.json"],
+ "today": "2026-11-30"
+}

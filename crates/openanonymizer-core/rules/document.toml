@@ -1,0 +1,530 @@
+# Vehicle registration plates, passport and driving-licence numbers.
+
+[rule.ask_number]
+regex = '[^\p{L}\p{N}_]{0,3}(?:[^[^\p{L}\p{N}_]\p{Nd}_]+[\s\x1c-\x1f])?(?:szam[\p{L}\p{N}_]*|numb[\p{L}\p{N}_]*|nummer[\p{L}\p{N}_]*|numer[\p{L}\p{N}_]*|numero[\p{L}\p{N}_]*|cisl[\p{L}\p{N}_]*|stevilk[\p{L}\p{N}_]*|broj[\p{L}\p{N}_]*|numur[\p{L}\p{N}_]*|numeri[\p{L}\p{N}_]*|номер[\p{L}\p{N}_]*|αριθμ[\p{L}\p{N}_]*)'
+
+[rule.cue_field]
+regex = '[ _]?(?:exp|expiry|expires|valid[\p{L}\p{N}_]*|key|type|class|categor[\p{L}\p{N}_]*|de construire|de sejour|de sedere|de travail|de munca|de chasse|de peche|bei ?gefahr)'
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[rule.date_in_value]
+regex = '(?:(?:19|20)\d{2}[\-/.]\d{1,2}[\-/.]\d{1,2}|\d{1,2}[\-/.]\d{1,2}[\-/.]\d{2}(?:\d{2})?)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '\d' },
+]
+followed_by = '(?:[^\d]|\z)'
+
+[rule.dialog_q]
+regex = '[?？]'
+
+[rule.doc_value]
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9/\-]' },
+]
+at_start = [
+    { rule = { regex = '(?:[A-Z \-/.]*\d){5}' } },
+]
+backtrack = '(?<![A-Za-z0-9/\-])(?=(?:[A-Z \-/.]*\d){5})[A-Z0-9](?:[A-Z0-9]|[ \-/.](?=[A-Z0-9])){5,17}(?![A-Za-z0-9]|[\-/.]\d)'
+prefilter = '[A-Z0-9](?:[A-Z0-9]|[ \-/.]){5,17}'
+
+[rule.gap_number_mark]
+regex = '[:：=#№]|n[°º]|nr|no\.'
+
+[rule.gap_number_word]
+regex = '[^\p{Nd}]*(?:№|nº|n°|no\.?|nr\.?)[^\p{Nd}]*'
+
+[rule.gap_stop]
+regex = '[\n.!?;](?:[\s\x1c-\x1f]|\z)|[。！？]'
+
+[rule.gb_dl]
+regex = '[A-Z9]{5}\d{6}[A-Z9]{2}\d[A-Z]{2}(?:\d{2})?'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9]' },
+]
+followed_by = '(?:[^A-Za-z0-9]|\z)'
+
+[rule.label_colon]
+regex = '[:：][ \t]*'
+
+[rule.loose_short]
+regex = '[\s\x1c-\x1f:=#№.,()\-–—]*(?:[^[^\p{L}\p{N}_]\p{Nd}_]{1,12}[\s\x1c-\x1f:,.]+){1,3}'
+
+[rule.number_field]
+regex = '(?:\A|\n)[ \t\-–•]*(?:numbe?r|no\.?|nr\.?|n[°º]|nummer|numero|numer[\p{L}\p{N}_]{0,2}|cislo|stevilka|broj|szam|numur[\p{L}\p{N}_]{0,2}|numeris|numar[\p{L}\p{N}_]{0,2}|номер|αριθμ[\p{L}\p{N}_]{0,3})[ \t]*[:：][ \t]*'
+
+[rule.plate_after]
+regex = '[ \t]*(?:plakal[\p{L}\p{N}_]*|plakas[\p{L}\p{N}_]*|ナンバー|번호판|号牌)'
+
+[rule.registration_ctx]
+regex = 'vehicle|car|auto|vozil|registracija je|moja|regist[\p{L}\p{N}_]* (?:number|no|plate)'
+
+[rule.tight_short]
+regex = '''[\s\x1c-\x1f:=#№.,()\[\]"'«»\-–—]*(?:(?:n[°º]?|nr|no|č|c|cislo|nummer[\p{L}\p{N}_]{0,2}|number|numero|numer[\p{L}\p{N}_]{0,2}|numeris|numur[\p{L}\p{N}_]{0,2}|szam[\p{L}\p{N}_]*)\.?[\s\x1c-\x1f:#]*)?'''
+
+[rule.turn_prefix]
+regex = '[\s\x1c-\x1f]*(?:[\-–—•][\s\x1c-\x1f]*)?(?:\[[^\]\n]{1,30}\][\s\x1c-\x1f]*)?(?:[^\n:：]{1,40}[:：][\s\x1c-\x1f]*)?(?:[^[^\p{L}\p{N}_]\p{Nd}_]{1,12}[,.，!]?[\s\x1c-\x1f]+){0,5}(?:[^[^\p{L}\p{N}_]\p{Nd}_]{1,12}[:：][\s\x1c-\x1f]*)?'
+
+[rule.word_after]
+regex = ' [a-zà-ÿ]{3,}'
+
+# national plate layouts, tried in this order
+
+[[plate]]
+country = 'GB'
+[plate.rule]
+regex = '[A-ZÄÖÜÅÆØÞÐÉÁÍÓÚÝČĆŠŽĐŘ]{2}\d{2} ?[A-ZÄÖÜÅÆØÞÐÉÁÍÓÚÝČĆŠŽĐŘ]{3}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'ES'
+[plate.rule]
+regex = '\d{4}[ \-]?[BCDFGHJKLMNPRSTVWXYZ]{3}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'DE'
+[plate.rule]
+regex = '[A-ZÄÖÜÅÆØÞÐÉÁÍÓÚÝČĆŠŽĐŘ]{1,3}[\- ][A-Z]{1,2} ?\d{1,4}[EH]?'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'FR'
+[plate.rule]
+regex = '[A-Z]{2}[\- ]\d{3}[\- ][A-Z]{2}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+at_start = [
+    { at = 9, negate = true, rule = { regex = '[A-Za-z0-9À-ɏͰ-ӿ]|[\-.][\p{L}\p{N}_]' } },
+]
+
+[[plate]]
+country = 'IT'
+[plate.rule]
+regex = '[A-Z]{2} ?\d{3} ?[A-Z]{2}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'NL'
+[plate.rule]
+regex = '(?:[A-Z]{1,3}|\d{1,3})-(?:[A-Z]{1,3}|\d{1,3})-(?:[A-Z]{1,3}|\d{1,3})'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+at_start = [
+    { rule = { regex = '(?:[A-Z0-9]-?){6}', followed_by = '(?:[^A-Z0-9]|\z)' } },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'PT'
+[plate.rule]
+regex = '(?:[A-Z]{2}|\d{2})-(?:[A-Z]{2}|\d{2})-(?:[A-Z]{2}|\d{2})'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+at_start = [
+    { rule = { regex = '[A-Z0-9\-]*[A-Z]' } },
+    { at = 8, negate = true, rule = { regex = '[A-Za-z0-9À-ɏͰ-ӿ]|[\-.][\p{L}\p{N}_]' } },
+]
+
+[[plate]]
+country = 'BG'
+[plate.rule]
+regex = '[A-ZÄÖÜÅÆØÞÐÉÁÍÓÚÝČĆŠŽĐŘА-ЯІЇЄΑ-Ω]{1,2} ?\d{4} ?[A-ZÄÖÜÅÆØÞÐÉÁÍÓÚÝČĆŠŽĐŘА-ЯІЇЄΑ-Ω]{2}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'GR'
+[plate.rule]
+regex = '[A-ZÄÖÜÅÆØÞÐÉÁÍÓÚÝČĆŠŽĐŘА-ЯІЇЄΑ-Ω]{3}[\- ]?\d{4}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'DK'
+[plate.rule]
+regex = '[A-Z]{2} ?\d{2} ?\d{3}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'NO'
+[plate.rule]
+regex = '[A-Z]{2} ?\d{5}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'SE'
+[plate.rule]
+regex = '[A-Z]{3} ?\d{2}[A-Z0-9]'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'FI'
+[plate.rule]
+regex = '[A-ZÅÄÖ]{2,3}-\d{1,3}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'IS'
+[plate.rule]
+regex = '[A-ZÁÐÉÍÓÚÝÞÆÖ]{2}[A-Z]? ?\d{2,3}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'EE'
+[plate.rule]
+regex = '\d{3} ?[A-Z]{3}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'LV'
+[plate.rule]
+regex = '[A-Z]{1,2}-\d{1,4}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'LT'
+[plate.rule]
+regex = '[A-Z]{3} ?\d{3}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'PL'
+[plate.rule]
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+backtrack = '(?<![A-Za-z0-9À-ɏͰ-ӿ])[A-Z]{2,3} (?=[A-Z0-9]*\d)[A-Z0-9]{4,5}(?![A-Za-z0-9À-ɏͰ-ӿ]|[\-.][\p{L}\p{N}_])'
+prefilter = '[A-Z]{2,3} [A-Z0-9]{4,5}'
+
+[[plate]]
+country = 'CZ'
+[plate.rule]
+regex = '\d[A-Z][A-Z0-9] ?\d{4}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'SK'
+[plate.rule]
+regex = '[A-Z]{2}[\- ]?\d{3}[A-Z]{2}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'SI'
+[plate.rule]
+regex = '[A-ZČŠŽ]{2} ?[A-Z0-9]{1,2}-[A-Z0-9]{2,3}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'HR'
+[plate.rule]
+regex = '[A-ZČĆŠŽĐ]{2} ?\d{3,4}-?[A-Z]{1,2}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'HU'
+[plate.rule]
+regex = '(?:[A-Z]{3}-\d{3}|[A-Z]{2} ?[A-Z]{2}-\d{3})'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'RO'
+[plate.rule]
+regex = '[A-Z]{1,2} ?\d{2,3} ?[A-Z]{3}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'TR'
+[plate.rule]
+regex = '\d{2} ?[A-Z]{1,3} ?\d{2,4}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'IN'
+[plate.rule]
+regex = '(?:[A-Z]{2} ?\d{1,2} ?[A-Z]{1,3} ?\d{4}|\d{2} ?BH ?\d{4} ?[A-Z]{1,2})'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'US'
+[plate.rule]
+regex = '[A-Z0-9]{1,4}[\- ]?[A-Z0-9]{2,4}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+at_start = [
+    { rule = { regex = '[A-Z0-9\- ]*[A-Z]' } },
+    { rule = { regex = '[A-Z0-9\- ]*\d' } },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'IL'
+[plate.rule]
+regex = '(?:\d{2}-\d{3}-\d{2}|\d{3}-\d{2}-\d{3})'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'SA'
+[plate.rule]
+regex = '(?:[A-Z]{3} ?\d{1,4}|[ء-ي](?: ?[ء-ي]){2} ?\d{1,4})'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'JP'
+[plate.rule]
+regex = '[一-鿿ぁ-ヿ]{1,4} ?\d{2,3} ?[ぁ-ん] ?(?:\d{1,2}-\d{2}|[・･.]{0,3}\d{1,3})'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'KR'
+[plate.rule]
+regex = '(?:[가-힣]{2})?\d{2,3} ?[가-힣] ?\d{4}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'CN'
+[plate.rule]
+regex = '[一-鿿][A-Z][·• ]?[A-Z0-9]{5,6}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[[plate]]
+country = 'TH'
+[plate.rule]
+regex = '\d?[ก-ฮ]{1,2} ?\d{1,4}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9À-ɏͰ-ӿ]' },
+]
+followed_by = '(?:\z|[\-.](?:\z|[^[\p{L}\p{N}_]])|[^[A-Za-z0-9À-ɏͰ-ӿ][\-.]])'
+
+[words]
+cell_abbr = { rp = 'DRIVER_LICENSE', vp = 'DRIVER_LICENSE', dl = 'DRIVER_LICENSE', "dl no" = 'DRIVER_LICENSE', spz = 'LICENSE_PLATE', ecv = 'LICENSE_PLATE', rz = 'LICENSE_PLATE' }
+loose_layouts = ['IS', 'LV', 'SA', 'US']
+short_after_vehicle = ['IS', 'LV']
+
+[lexicon.doc_not]
+bounded = [
+    '''carte d ?' ?embarquement''', 'subscription', 'software', 'skipass', 'season', 'ski', 'licencj[\p{L}\p{N}_]*',
+    'lizenz[\p{L}\p{N}_]*', 'liquor', 'bordkarte', 'boarding', 'business', 'bus pass', 'tagespass', 'trade',
+    'mountain', 'medical', 'day pass', 'fishing', 'hunting', 'product', 'pilot', 'photo', 'office', 'radio', 'gym',
+    'key',
+]
+
+[lexicon.driving]
+bounded = [
+    'vairuotojo (?:pazymejim[\p{L}\p{N}_]*|teis[\p{L}\p{N}_]*)', 'voznisk[\p{L}\p{N}_]* dovoljenj[\p{L}\p{N}_]*',
+    'vodicsk[\p{L}\p{N}_]* preukaz[\p{L}\p{N}_]*', 'vaditaja apliecib[\p{L}\p{N}_]*',
+    'vozack[\p{L}\p{N}_]* dozvol[\p{L}\p{N}_]*', 'vezetoi engedely[\p{L}\p{N}_]*', 'voznisk[\p{L}\p{N}_]*',
+    'vozack[\p{L}\p{N}_]*', 'vp', 'свидетелство за управление[\p{L}\p{N}_]*', 'свидетелство[\p{L}\p{N}_]*',
+    '''driv(?:er|ing)'?s? licen[cs]e''', 'driving permit', 'dl',
+    'водительск[\p{L}\p{N}_]* удостоверени[\p{L}\p{N}_]*', 'водійськ[\p{L}\p{N}_]* посвідчен[\p{L}\p{N}_]*',
+    '(?:numero|n\.? ?º?) da carta', 'licencia(?: de conducir)?', 'licen[cs]e', 'permis(?: de conduire)?',
+    'permis[\p{L}\p{N}_]* de conducere', 'patente(?: di guida)?', 'permiso de conduccion', 'permis de conduccio',
+    'permiso de conducir', 'permiso previo', 'permis[\p{L}\p{N}_]* auto', 'prawa jazdy', 'prawo jazdy',
+    'prawk[\p{L}\p{N}_]*', 'carnet(?: de conduir)?', 'carne?t? de conducir', 'carta de conducao', 'cnh',
+    'ridicsk[\p{L}\p{N}_]* prukaz[\p{L}\p{N}_]*', 'rijbewijs[\p{L}\p{N}_]*', 'ridicak[\p{L}\p{N}_]*',
+    'διπλωμα[\p{L}\p{N}_]* οδηγησ[\p{L}\p{N}_]*', 'шофьорск[\p{L}\p{N}_]* книжк[\p{L}\p{N}_]*',
+    'посвідчен[\p{L}\p{N}_]* водія', 'посвідчен[\p{L}\p{N}_]*', 'права', 'αδεια[\p{L}\p{N}_]* οδηγησ[\p{L}\p{N}_]*',
+    'surucu belges[\p{L}\p{N}_]*', 'juhtimisoigus[\p{L}\p{N}_]*', 'jogositvany[\p{L}\p{N}_]*',
+    'juhiloa[\p{L}\p{N}_]*', 'juhilub[\p{L}\p{N}_]*', 'jogsi[\p{L}\p{N}_]*', 'fahrerlaubnis[\p{L}\p{N}_]*',
+    'fuhrerschein[\p{L}\p{N}_]*', 'forerkort[\p{L}\p{N}_]*', 'okuskírteini[\p{L}\p{N}_]*',
+    'okuskirteini[\p{L}\p{N}_]*', 'korekort[\p{L}\p{N}_]*', 'korkort[\p{L}\p{N}_]*', 'tiesibu[\p{L}\p{N}_]*',
+    'tiesibas', 'ajokort[\p{L}\p{N}_]*', 'ehliyet[\p{L}\p{N}_]*',
+]
+unbounded = [
+    'رخصة (?:ال)?(?:قيادة|سياقة)', 'رخصة', '운전 ?면허(?:증)?(?: ?번호)?',
+    'ड\x{094D}र\x{093E}इव\x{093F}\x{0902}ग ल\x{093E}इस\x{0947}न\x{094D}स',
+    'ड\x{094D}र\x{093E}इव\x{093F}\x{0902}ग ल\x{093E}इस\x{0947}\x{0902}स', 'ड\x{0940}एल',
+    'ใบอน\x{0E38}ญาตข\x{0E31}บ[\p{L}\p{N}_]*', 'ใบข\x{0E31}บข\x{0E35}\x{0E48}', '運転免許証?(?:番号)?', 'רישיון נהיגה',
+    'רשיון נהיגה', 'רישיון', '免許証?(?:番号)?', 'ल\x{093E}इस\x{0947}\x{0902}स', '면허 ?번호', 'الرخصة', '驾驶证号?', '驾照',
+    '駕駛執照', '駕照',
+]
+
+[lexicon.passport]
+bounded = [
+    'закордонн[\p{L}\p{N}_]* паспорт[\p{L}\p{N}_]*', 'задграничен паспорт', 'passport (?:number|no)',
+    'pass ?(?:nummer|nr\.?)', 'potn[\p{L}\p{N}_]* list[\p{L}\p{N}_]*', 'pas(?:set|sen)?',
+    'passi number[\p{L}\p{N}_]*', 'passinumero[\p{L}\p{N}_]*', 'passnummer[\p{L}\p{N}_]*',
+    'passaporte[\p{L}\p{N}_]*', 'pasnummer[\p{L}\p{N}_]*', 'passaport[\p{L}\p{N}_]*', 'passi[\p{L}\p{N}_]{0,4}',
+    'putovnic[\p{L}\p{N}_]*', 'paspoort[\p{L}\p{N}_]*', 'pass(?:et)?', 'passeports?', 'pasaport[\p{L}\p{N}_]*',
+    'passnumr[\p{L}\p{N}_]*', 'paszport[\p{L}\p{N}_]*', 'passports?', 'pasu c\.', 'passi nr', 'pas c\.', 'pases?',
+    'pasas', 'paso', 'pasi', 'pasa', 'pasu', 'cestovn[\p{L}\p{N}_]* pas[\p{L}\p{N}_]*', 'travel document',
+    'utlevelszam[\p{L}\p{N}_]*', 'utlevel[\p{L}\p{N}_]*', 'reisepass[\p{L}\p{N}_]*', 'διαβατηρι[\p{L}\p{N}_]*',
+    'vegabref[\p{L}\p{N}_]*', 'паспорт[\p{L}\p{N}_]*',
+]
+unbounded = [
+    'جواز(?: السفر)?', 'หน\x{0E31}งส\x{0E37}อเด\x{0E34}นทาง', 'رقم الجواز', 'พาสปอร\x{0E4C}ต',
+    'प\x{093E}सप\x{094B}र\x{094D}ट', 'パスポート', 'דרכון', '旅券', '여권', '护照', '護照',
+]
+
+[lexicon.plate_label]
+bounded = [
+    'registrsk[\p{L}\p{N}_]* (?:stevilk[\p{L}\p{N}_]*|tablic[\p{L}\p{N}_]*|oznak[\p{L}\p{N}_]*)',
+    'registarsk[\p{L}\p{N}_]* (?:oznak[\p{L}\p{N}_]*|plocic[\p{L}\p{N}_]*|tablic[\p{L}\p{N}_]*)',
+    'reg(?:istration)? (?:number|no|plate|mark)', 'reg\.? st\.?(?: vozila)?', 'registreringsnummer[\p{L}\p{N}_]*',
+    'registracijas numur[\p{L}\p{N}_]*', 'registreerimisnumb[\p{L}\p{N}_]*', 'registreerimismark[\p{L}\p{N}_]*',
+    'registracni znack[\p{L}\p{N}_]*', 'rekisterinumero[\p{L}\p{N}_]*', 'rekisterikilp[\p{L}\p{N}_]*',
+    'reg\.? oznak[\p{L}\p{N}_]*', 'registracij[\p{L}\p{N}_]*', 'reg\.? ?nr\.?', 'registration',
+    'rendszam[\p{L}\p{N}_]*', 'rek\.? ?nro', 'reg\.? ?nr', 'regnummer', 'regnr\.?', 'reg\.?', 'rz',
+    'vehicle registration(?: number| mark)?', 'valstybin[\p{L}\p{N}_]* numeri[\p{L}\p{N}_]*',
+    'valst\.? numeri[\p{L}\p{N}_]*', 'valsts numur[\p{L}\p{N}_]*', 'vrn',
+    '(?:masinas|auto|automasinas) numur[\p{L}\p{N}_]*', 'номер на (?:автомобил|колата|мпс)',
+    'номер (?:авто|машини|автомобіля)', 'номерн[\p{L}\p{N}_]* знак[\p{L}\p{N}_]*', 'номер',
+    '''plaque(?: d ?' ?immatriculation)?''', 'plate (?:number|no)', 'plaka[\p{L}\p{N}_]*', 'placas?', 'plates?',
+    'patente', 'nr\.? rej\.?(?:estracyjn[\p{L}\p{N}_]*)?', 'numer[\p{L}\p{N}_]{0,3} rejestracyjn[\p{L}\p{N}_]*',
+    '''numero d ?' ?immatriculation''', 'nr\.? (?:de )?inmatriculare', 'numar[\p{L}\p{N}_]* de inmatriculare',
+    'nummernschild[\p{L}\p{N}_]*', 'number plates?', 'nummerplade[\p{L}\p{N}_]*', 'nummerskylt[\p{L}\p{N}_]*',
+    'numbrimark[\p{L}\p{N}_]*', 'numeraplat[\p{L}\p{N}_]*', 'nummerplaat', 'numurzim[\p{L}\p{N}_]*', 'numurs',
+    'evidencn[\p{L}\p{N}_]* cisl[\p{L}\p{N}_]* vozidl[\p{L}\p{N}_]*', 'ecv',
+    'tablic[\p{L}\p{N}_]* rejestracyjn[\p{L}\p{N}_]*', 'targat[oa]', 'tag number', 'targa',
+    'реєстраційн[\p{L}\p{N}_]* номер[\p{L}\p{N}_]*', 'регистрационен номер', 'рег\.? ?(?:№|номер)', 'рег\.? номер',
+    'automobilio numeri[\p{L}\p{N}_]*', 'amtl\.? kennzeichen', 'αριθμο[\p{L}\p{N}_]* κυκλοφοριασ',
+    'αρ\.? κυκλοφοριασ', 'skraningarnumer[\p{L}\p{N}_]*', 'skiltnummer', 'spz', 'licen[cs]e plates?',
+    'kfz ?kennzeichen', 'kennzeichen[\p{L}\p{N}_]*', 'kenteken[\p{L}\p{N}_]*', 'inmatricula[\p{L}\p{N}_]*',
+    'immatricul[\p{L}\p{N}_]*', 'matricula[\p{L}\p{N}_]*', 'matriculas?', 'держномер[\p{L}\p{N}_]*',
+    'πινακιδ[\p{L}\p{N}_]*', 'bilnummer',
+]
+unbounded = [
+    'प\x{0902}ज\x{0940}करण (?:स\x{0902}\.?|स\x{0902}ख\x{094D}य\x{093E}|न\x{0902}बर)',
+    'व\x{093E}हन (?:क\x{093E} )?(?:न\x{0902}बर|स\x{0902}ख\x{094D}य\x{093E})', 'व\x{093E}हन',
+    'ग\x{093E}ड\x{093C}\x{0940} (?:क\x{093E} )?न\x{0902}बर', 'ग\x{093E}ड\x{0940} न\x{0902}बर',
+    'रज\x{093F}स\x{094D}ट\x{094D}र\x{0947}शन न\x{0902}बर', 'ทะเบ\x{0E35}ยน(?:รถ)?', 'หมายเลขทะเบ\x{0E35}ยน',
+    '자동차 ?등록 ?번호', 'ป\x{0E49}ายทะเบ\x{0E35}ยน', 'לוחית רישוי', 'ज\x{093F}सक\x{093E} न\x{0902}बर', 'رقم اللوحة',
+    'מספר רישוי', 'מספר רכב', 'ナンバープレート', 'ナンバー', '自動車登録番号', '车牌号?码?', '车辆牌号', 'اللوحة', '차량 ?번호', '차량', '車牌號?碼?',
+    '車両番号', '車輛牌號', 'لوحات', 'لوحة', '登録番号', '번호판', 'רכב', '号牌', '號牌', '牌照',
+]
+
+[lexicon.plate_neg]
+bounded = [
+    'delivery (?:vans|vehicles)', 'dostavn[\p{L}\p{N}_]* vozil[\p{L}\p{N}_]*', 'do provozu',
+    'taxi (?:company|service)', 'tiskov[\p{L}\p{N}_]* zprav[\p{L}\p{N}_]*', 'taksi sluzba', 'tramvaj[\p{L}\p{N}_]*',
+    'tranvia[\p{L}\p{N}_]*', 'tramvai[\p{L}\p{N}_]*', 'tiedote', 'tram[\p{L}\p{N}_]*', 'primeira matricula',
+    'pressemitteilung', 'pressmeddelande', 'pressemelding', 'press release', 'persbericht', 'musterkennzeichen',
+    'mikroautobuss[\p{L}\p{N}_]*', 'mikroautobus[\p{L}\p{N}_]*', 'mit license', 'verkehrsbetriebe', 'vervoerder',
+    'vagnpark', 'vognpark', 'w eksploatacj[\p{L}\p{N}_]*', 'wagenpark', 'license version', 'licence version',
+    'sajtokozlemeny', 'straeto', 'σε κυκλοφορια', 'συγκοινωνι[\p{L}\p{N}_]*', 'in circulatie', 'into service',
+    'in servizio', 'in service', 'in betrieb', 'in dienst', 'i trafik', 'i drift', 'basin bulteni', 'bus(?:es)?',
+    'bussi[\p{L}\p{N}_]*', 'busse[\p{L}\p{N}_]*', 'busz[\p{L}\p{N}_]*', 'buszok', 'bussen', 'bussar', 'buss',
+    'тролейбус[\p{L}\p{N}_]*', 'трамва[\p{L}\p{N}_]*', 'komunikat[\p{L}\p{N}_]*', 'open source',
+    'otobus[\p{L}\p{N}_]*', 'autocarr[\p{L}\p{N}_]*', 'autobus[\p{L}\p{N}_]*', 'avtobus[\p{L}\p{N}_]*',
+    'autobuz[\p{L}\p{N}_]*', 'apache', 'first plate', 'forgalomba', 'fuhrpark', 'flotte', 'flota', 'fleet',
+    'λεωφορει[\p{L}\p{N}_]*', 'radiowoz[\p{L}\p{N}_]*', 'rutu[\p{L}\p{N}_]*', 'rutan', 'en servicio', 'en service',
+    'em servico', 'novo modelo', 'nova serie', 'neue serie', 'new series', 'communique', 'comunicato', 'comunicado',
+    'автобус[\p{L}\p{N}_]*', 'u promet', 'gpl',
+]
+unbounded = [
+    'אוטובוס[\p{L}\p{N}_]*', 'รถโดยสาร', 'รถเมล\x{0E4C}', 'מוניות', 'حافلات', 'حافلة', 'تعليم', '出租车公司', '公共交通',
+    '公交', '都営バス', '버스', '车队', '巴士', 'बस', 'バス', '배차', '운수',
+]
+
+[lexicon.ref]
+bounded = [
+    'rezervasyon[\p{L}\p{N}_]*', 'reservation', 'rendeles[\p{L}\p{N}_]*', 'rezerwac[\p{L}\p{N}_]*',
+    'reserv[\p{L}\p{N}_]*', 'ref[\p{L}\p{N}_]*', 'prenotazion[\p{L}\p{N}_]*', 'pedido', 'bestilling[\p{L}\p{N}_]*',
+    'bestell[\p{L}\p{N}_]*', 'boeking[\p{L}\p{N}_]*', 'buchung[\p{L}\p{N}_]*', 'bokning[\p{L}\p{N}_]*', 'booking',
+    'zamowieni[\p{L}\p{N}_]*', 'замовлен[\p{L}\p{N}_]*', 'заказ[\p{L}\p{N}_]*', 'objednav[\p{L}\p{N}_]*', 'ordine',
+    'order', 'foglalas[\p{L}\p{N}_]*', 'siparis[\p{L}\p{N}_]*', 'serial', 'κρατηση[\p{L}\p{N}_]*',
+    'tilaus[\p{L}\p{N}_]*', 'ticket', 'type', 'бронир[\p{L}\p{N}_]*', 'varaus[\p{L}\p{N}_]*', 'vin', 'category',
+    'commande', 'model[\p{L}\p{N}_]*', 'invoice',
+]
+unbounded = ['การจอง', '주문', '订单', '注文', '予約', '预订', '예약']
+
+[lexicon.vehicle]
+bounded = [
+    'transportlidzekl[\p{L}\p{N}_]*', 'truck', 'bil(?:en|ens)?', 'bifrei[dð][\p{L}\p{N}_]*', 'bill[\p{L}\p{N}_]*',
+    'bilinn', 'busje', 'αυτοκινητο[\p{L}\p{N}_]*', 'autoturism[\p{L}\p{N}_]*', 'automobil[\p{L}\p{N}_]*',
+    'avto[\p{L}\p{N}_]{0,3}', 'ajoneuvo[\p{L}\p{N}_]*', 'autovettura', 'auto[\p{L}\p{N}_]{0,3}',
+    'araba[\p{L}\p{N}_]*', 'arac[\p{L}\p{N}_]*', 'автомобіл[\p{L}\p{N}_]*', 'автомобил[\p{L}\p{N}_]*',
+    'kamyonet[\p{L}\p{N}_]*', 'kjoretoy[\p{L}\p{N}_]*', 'koretoj[\p{L}\p{N}_]*', 'kocsi[\p{L}\p{N}_]*',
+    'samochod[\p{L}\p{N}_]*', 'sõiduk[\p{L}\p{N}_]*', 'soiduk[\p{L}\p{N}_]*', 'scooter', 'fahrzeug[\p{L}\p{N}_]*',
+    'furgoneta', 'fordon[\p{L}\p{N}_]*', 'motorcycle', 'motorbike', 'masina[\p{L}\p{N}_]*', 'macchina',
+    'masin[\p{L}\p{N}_]*', 'vozidl[\p{L}\p{N}_]*', 'vehiculo', 'vozil[\p{L}\p{N}_]*', 'vehicule', 'voertuig',
+    'vehicle', 'veiculo', 'viatura', 'veicolo', 'voiture', 'pojazd[\p{L}\p{N}_]*', 'pkw', 'машин[\p{L}\p{N}_]*',
+    'мпс', 'jarmu[\p{L}\p{N}_]*', 'οχημα[\p{L}\p{N}_]*', 'кола[\p{L}\p{N}_]*', 'cotxe', 'carro', 'coche', 'car',
+    'wagen', 'lkw',
+]
+unbounded = [
+    'المركبة', 'سيارة', 'सव\x{093E}र\x{0940}', 'مركبة', 'ग\x{093E}ड\x{093C}\x{0940}', 'רכב', '자동차', 'क\x{093E}र',
+    'รถ', '车辆', '汽车', '車',
+]

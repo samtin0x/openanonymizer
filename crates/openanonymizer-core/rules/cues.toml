@@ -1,0 +1,111 @@
+# Cue extraction: labels, markers and keys that announce an identifier.
+
+[rule.acro_value]
+regex = '[ \t]*[:=#№]?[ \t]*(?:(?:mi|mu|joj|nam|vam|im)[ \t]+)?(?:(?:is|es|est|ist|e|je|jest|to|on|er|ar|eh)[ \t]+)?((?:[A-Z]{2} ?)?\d+(?:[ \-./]\d+){0,4})'
+followed_by = '(?:[^\p{L}\p{N}_]|\z)'
+
+[rule.assign]
+regex = '''["']?[:=]'''
+
+[rule.camel_hint]
+regex = '[a-z0-9][A-Z]'
+
+[rule.counted]
+regex = '\d{1,4}[ \t]'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_.,:/\-]' },
+]
+followed_by = '\n?\z'
+
+[rule.has_cyr]
+regex = '[Ѐ-ӿ]'
+
+[rule.has_other]
+regex = '[֐-￿]'
+
+[rule.id_label]
+backtrack = '''(?:\A|(?<=[\n(\[{,;|｜]))[ \t]*["']?id["']?[ \t]*[:=：]'''
+prefilter = '''(?:\A|)[ \t]*["']?id["']?[ \t]*[:=：]'''
+
+[rule.key]
+regex = '[A-Za-z][A-Za-z0-9_]*[A-Za-z0-9]'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_.]' },
+]
+at_start = [
+    { at = 0, negate = false, rule = { regex = '[A-Za-z0-9_]*(?:_|[a-z0-9][A-Z])' } },
+]
+followed_by = '''["']?[ \t]*(?:\([^)\n]{0,8}\)[ \t]*)?[:=：]'''
+
+[rule.label_open]
+regex = '''(?:\A|[\n.!?;,:(\[|/\-–—])[ \t"'«“]*'''
+followed_by = '\n?\z'
+
+[rule.marker]
+backtrack = '''["']?[ \t]*[(\[]?[ \t]*(?:[:=#№]|n[r°º]\.?(?![a-z])|no\.?(?![a-z])|(?:nummer|number|numero|szam|cislo|numarasi|номер|broj|број|stevilk[aeo]|numer|numeris|numurs|numar|αριθμοσ)(?![a-z]))'''
+prefilter = '''["']?[ \t]*[(\[]?[ \t]*(?:[:=#№]|n[r°º]\.?|no\.?|(?:nummer|number|numero|szam|cislo|numarasi|номер|broj|број|stevilk[aeo]|numer|numeris|numurs|numar|αριθμοσ))'''
+
+[rule.marker_r2]
+regex = '[ \t]*(?:[:=#№]|n\.?[ \t]?[º°o]\.?|br\.|бр\.|broj|број|nr\.?|no\.)'
+
+[rule.op_label]
+regex = '(?:c\. ?|cislo )op|op (?:c\.|cislo)'
+
+[rule.passport_value]
+regex = '[ \t]*[:(\[#№\-–]?[ \t]*[A-Z]{1,3}\d{6,9}'
+followed_by = '(?:[^A-Za-z0-9]|\z)'
+
+[rule.rx]
+before = [
+    { at = 0, width = 1, negate = true, regex = '[a-z0-9]' },
+]
+backtrack = '(?<![a-z0-9])(?:(?P<ES_NSS>seguridad social|n\.?u\.?s\.?s\.?|n\.?s\.?s\.?|(?:numero|n\.?|no\.?) de afiliacion|afiliacion)|(?P<US_SSN>social security|s\.?s\.?n\.?|ss ?#|ss (?:number|no)|my social|seguro social)|(?P<US_ITIN>i\.?t\.?i\.?n\.?|taxpayer(?: id[\p{L}\p{N}_]*)?(?: number| no)?|tin number|numero de contribuyente)|(?P<PASSPORT>passports?|pasaportes?|travel document)|(?P<DRIVER_LICENSE>driver.?s?.? ?licen[sc]e|driving licen[sc]e|licencia de (?:conducir|conduccion|manejo)|carne?t? de conducir|permiso de (?:conducir|conduccion)|licen[sc]e (?:number|no)|dl (?:number|no)|dl(?= ?#))|(?P<UK_NINO>national insurance|ni (?:number|no)|numero ni|n\.?i\.?n\.?o\.?)|(?P<UK_NHS>n\.?h\.?s\.?|health service number)|(?P<IBAN>i\.?b\.?a\.?n\.?|(?:bank )?account(?: number| no)?|(?:numero de )?cuenta(?: bancaria| corriente)?|clabe|cbu)|(?P<NATIONAL_ID>(?:national|spanish|argentine|colombian|chilean|mexican|personal|government|photo) id[\p{L}\p{N}_]*(?: card)?(?: number| no)?|identity (?:card|number|document)|id (?:card|document|number|no)|tax id[\p{L}\p{N}_]*|vat number|document number|(?:numero de )?documento(?: de identidad| nacional de identidad)?|numero de identificacion(?: fiscal)?|identificacion|carne?t? de identidad|nit|foreigner (?:number|id[\p{L}\p{N}_]*)|numero de extranjero|tarjeta de (?:identidad de )?extranjero|clave unica(?: de registro)?|registro federal de contribuyentes|clave tributaria|tax number)|(?P<CARD>(?:credit|debit|payment|bank) ?card|card|tarjeta|visa|mastercard|amex|american express|cc (?:number|no))|(?P<AR_DNI>dni argentino|argentine dni)|(?P<ES_NIE>n\.?i\.?e\.?)|(?P<ES_CIF>c\.?i\.?f\.?)|(?P<ES_DNI>d\.?n\.?i\.?|n\.?i\.?f\.?)|(?P<MX_CURP>c\.?u\.?r\.?p\.?)|(?P<MX_RFC>r\.?f\.?c\.?)|(?P<CL_RUT>r\.?u\.?t\.?|r\.u\.n\.?)|(?P<AR_CUIT>c\.?u\.?i\.?t\.?|c\.?u\.?i\.?l\.?)|(?P<CO_CEDULA>cedula(?: de (?:ciudadania|identidad))?|c\.c\.?)|(?P<PHONE>(?:tele)?phone|mobile|cell(?:phone)?|movil|celular|telefono|tel|tlf|tfno|whatsapp|fax|contact (?:number|no)|numero de contacto|my number|mi numero)|(?P<UK_POSTCODE>post ?code|postal code|codigo postal|zip(?: code)?)|(?P<NEG>orders?|pedidos?|shipments?|envios?|shipping|tracking|seguimiento|parcels?|paquetes?|packages?|invoices?|facturas?|receipts?|recibos?|tickets?|incidencias?|models?|modelos?|lot|lote|batch|part|pieza|recambio|repuesto|sku|ref|references?|referencias?|isbn|serial|serie|transactions?|transaccion(?:es)?|products?|productos?|items?|articulos?|version|build|customer(?: id| number| no)?|client id|user id|id de cliente|id cliente|(?:numero de )?cliente|localizador|expediente))(?![a-z0-9])'
+prefilter = '(?:(?P<ES_NSS>seguridad social|n\.?u\.?s\.?s\.?|n\.?s\.?s\.?|(?:numero|n\.?|no\.?) de afiliacion|afiliacion)|(?P<US_SSN>social security|s\.?s\.?n\.?|ss ?#|ss (?:number|no)|my social|seguro social)|(?P<US_ITIN>i\.?t\.?i\.?n\.?|taxpayer(?: id[\p{L}\p{N}_]*)?(?: number| no)?|tin number|numero de contribuyente)|(?P<PASSPORT>passports?|pasaportes?|travel document)|(?P<DRIVER_LICENSE>driver.?s?.? ?licen[sc]e|driving licen[sc]e|licencia de (?:conducir|conduccion|manejo)|carne?t? de conducir|permiso de (?:conducir|conduccion)|licen[sc]e (?:number|no)|dl (?:number|no)|dl)|(?P<UK_NINO>national insurance|ni (?:number|no)|numero ni|n\.?i\.?n\.?o\.?)|(?P<UK_NHS>n\.?h\.?s\.?|health service number)|(?P<IBAN>i\.?b\.?a\.?n\.?|(?:bank )?account(?: number| no)?|(?:numero de )?cuenta(?: bancaria| corriente)?|clabe|cbu)|(?P<NATIONAL_ID>(?:national|spanish|argentine|colombian|chilean|mexican|personal|government|photo) id[\p{L}\p{N}_]*(?: card)?(?: number| no)?|identity (?:card|number|document)|id (?:card|document|number|no)|tax id[\p{L}\p{N}_]*|vat number|document number|(?:numero de )?documento(?: de identidad| nacional de identidad)?|numero de identificacion(?: fiscal)?|identificacion|carne?t? de identidad|nit|foreigner (?:number|id[\p{L}\p{N}_]*)|numero de extranjero|tarjeta de (?:identidad de )?extranjero|clave unica(?: de registro)?|registro federal de contribuyentes|clave tributaria|tax number)|(?P<CARD>(?:credit|debit|payment|bank) ?card|card|tarjeta|visa|mastercard|amex|american express|cc (?:number|no))|(?P<AR_DNI>dni argentino|argentine dni)|(?P<ES_NIE>n\.?i\.?e\.?)|(?P<ES_CIF>c\.?i\.?f\.?)|(?P<ES_DNI>d\.?n\.?i\.?|n\.?i\.?f\.?)|(?P<MX_CURP>c\.?u\.?r\.?p\.?)|(?P<MX_RFC>r\.?f\.?c\.?)|(?P<CL_RUT>r\.?u\.?t\.?|r\.u\.n\.?)|(?P<AR_CUIT>c\.?u\.?i\.?t\.?|c\.?u\.?i\.?l\.?)|(?P<CO_CEDULA>cedula(?: de (?:ciudadania|identidad))?|c\.c\.?)|(?P<PHONE>(?:tele)?phone|mobile|cell(?:phone)?|movil|celular|telefono|tel|tlf|tfno|whatsapp|fax|contact (?:number|no)|numero de contacto|my number|mi numero)|(?P<UK_POSTCODE>post ?code|postal code|codigo postal|zip(?: code)?)|(?P<NEG>orders?|pedidos?|shipments?|envios?|shipping|tracking|seguimiento|parcels?|paquetes?|packages?|invoices?|facturas?|receipts?|recibos?|tickets?|incidencias?|models?|modelos?|lot|lote|batch|part|pieza|recambio|repuesto|sku|ref|references?|referencias?|isbn|serial|serie|transactions?|transaccion(?:es)?|products?|productos?|items?|articulos?|version|build|customer(?: id| number| no)?|client id|user id|id de cliente|id cliente|(?:numero de )?cliente|localizador|expediente))'
+
+[words]
+fold_pairs = '''áa ée íi óo úu üu ñn àa èe ìi òo ùu âa êe îi ôo ûu äa ëe ïi öo çc _  ’' `' ãa õo åa øo æa ßs čc řr šs žz ýy ěe ůu ňn ťt ďd őo űu łl ąa ęe śs źz żz ćc ńn ıi şs ğg ăa șs ţt țt ÿy -  ‐  ‑  –  ״" ׳' أا إا آا ىي āa ēe īi ūu ģg ķk ļl ņn ėe įi ųu đd ĺl ľl ŕr άα έε ήη ίι όο ύυ ώω ϊι ϋυ ΐι ΰυ ςσ'''
+key_not_value = [
+    'back', 'cipher', 'count', 'country', 'date', 'digest', 'enc', 'encrypted', 'expiration', 'expires', 'expiry',
+    'file', 'flag', 'format', 'front', 'hash', 'hashed', 'image', 'issued', 'kind', 'len', 'length', 'mask',
+    'masked', 'md5', 'path', 'pattern', 'photo', 'regex', 'scan', 'sha', 'state', 'status', 'token', 'tokenized',
+    'type', 'url', 'valid', 'validated', 'verified',
+]
+lower_labels = ['gsm']
+# cue words that are also given names ("Rut"): written with a capital and lower case, they count only as a label
+name_words = ['rut']
+marker_only = ['b.i', 'b.i.', 'bi', 'cc', 'lk', 'oi', 'vid', 'л. к.', 'л.к.', 'лк']
+upper_only = [
+    'atin', 'bis', 'c.i.', 'cb', 'cc', 'cccd', 'ci', 'cmnd', 'cnic', 'dic', 'ein', 'ine', 'insz', 'ird', 'ktp',
+    'mst', 'nas', 'nid', 'nik', 'nin', 'nis', 'nuit', 'op', 'peid', 'phn', 'rif', 'rnc', 'rp', 'ruc', 'sin', 'spi',
+    'tan', 'tc', 'tin', 'vkn',
+]
+weak_words = ['pas', 'pasa', 'pasas', 'pase', 'pasi', 'paso', 'pasos', 'pass']
+
+[words.shape]
+CARD = [8, 8]
+IBAN = [10, 6]
+US_SSN = [6, 6]
+US_ITIN = [6, 6]
+ES_NSS = [8, 8]
+PASSPORT = [5, 4]
+DRIVER_LICENSE = [5, 4]
+UK_NINO = [6, 4]
+UK_NHS = [6, 6]
+NATIONAL_ID = [6, 5]
+AR_DNI = [6, 6]
+ES_NIE = [6, 5]
+ES_CIF = [6, 5]
+ES_DNI = [6, 5]
+MX_CURP = [10, 4]
+MX_RFC = [8, 4]
+CL_RUT = [6, 5]
+AR_CUIT = [7, 7]
+CO_CEDULA = [5, 5]
+PHONE = [6, 6]
+UK_POSTCODE = [4, 1]
+SOCIAL_SECURITY = [6, 4]
+HEALTH_ID = [6, 4]
+TAX_ID = [6, 4]
+COMPANY_ID = [8, 7]
+RESIDENCE_PERMIT = [6, 4]
+ID_SERIES = [4, 4]

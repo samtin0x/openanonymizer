@@ -1,0 +1,52 @@
+# Special categories of personal data (SPECIAL_*): the label families of health, religion, ethnic origin, criminal
+# record, political and trade-union membership, and genetic or biometric data fields.
+
+[words.labels]
+health = [
+    'diagnosis', 'diagnoses', 'medical history', 'health status', 'allergies', 'allergy', 'disability',
+    'reason for admission', 'reason for absence', 'diagnose', 'diagnosen', 'vorerkrankung*', 'anamnese',
+    'schwerbehinderung', 'antecedents', 'antecedent*', 'diagnostico', 'antecedentes', 'diagnosi', 'anamnesi',
+    'diagnosi di dimissione', 'motivo del ricovero', 'voorgeschiedenis', 'anamnes', 'sygdom*', 'sykdom*',
+    'tidligere sykdommer', 'sjukdom*', 'diagnoosi', 'esitiedot', 'diagnoos', 'anamnees', 'diagnoze', 'anamneze',
+    'diagnozė', 'rozpoznanie*', 'diagnoza', 'anamneza', 'zdravotni stav', 'zdravotny stav', 'zdravstveno stanje',
+    'zdravstvena opomba', 'dijagnoza', 'diagnozis', 'kortortenet', 'antecedente', 'диагноза', 'анамнеза', 'діагноз',
+    'анамнез', 'διαγνωση', 'ιστορικο', 'tani', 'tanı', 'oyku', 'öykü', 'saglik durumu', 'التشخيص', 'الحالة الصحية',
+    'אבחנה', 'היסטוריה רפואית', 'निदान', 'पिछला इतिहास', 'การวินิจฉัย', 'โรคประจำตัว', '診断名', '既往歴', '病名', '健康状態',
+    '진단명', '과거력', '건강 상태', '诊断', '病史', '既往史', '健康状况', 'диагноз'
+]
+religion = [
+    'religion', 'confession', 'denomination', 'konfession', 'religionszugehorigkeit', 'religiao', 'religione',
+    'religio', 'godsdienst', 'religie', 'trossamfund', 'trossamfunn', 'trosamfund', 'uskonto', 'religija', 'wyznanie',
+    'vyznani', 'nabozenstvo', 'vallas', 'вероизповедание', 'віросповідання', 'θρησκευμα', 'θρησκεια', 'الديانة',
+    'الدين', 'דת', 'धर्म', 'ศาสนา', '宗教', '종교', 'вероисповедание', 'религия'
+]
+ethnicity = [
+    'ethnicity', 'ethnic origin', 'ethnie', 'etnia', 'etnicidad', 'etnicitet', 'etnisk', 'etninen tausta', 'tautiba',
+    'tautybe', 'narodnost', 'narodna pripadnost', 'nemzetiseg', 'etnie', 'етническа принадлежност',
+    'етнічне походження', 'εθνικοτητα', 'etnik kokan', 'العرق', 'מוצא', 'เชื้อชาติ', '民族', '인종'
+]
+criminal = [
+    'criminal record', 'vorstrafe*', 'verurteilung', 'casier judiciaire', 'condamnation', 'antecedentes penales',
+    'registo criminal', 'crime imputado', 'casellario giudiziale', 'strafblad', 'veroordeling', 'straffeattest',
+    'belastningsregister', 'rikosrekisteri', 'karistusregister', 'sodamiba', 'teistumas', 'karalnosc', 'przestepstwo',
+    'trestni rejstrik', 'kazenska evidenca', 'kaznena evidencija', 'buntetett', 'cazier', 'съдимост', 'судимість',
+    'ποινικο μητρωο', 'adli sicil', 'السجل الجنائي', 'רישום פלילי', 'आपराधिक रिकॉर्ड', 'ประวัติอาชญากรรม', '前科',
+    '범죄경력', '犯罪记录', 'previous convictions', 'prior convictions', 'criminal convictions', 'vorstrafen'
+]
+politics = [
+    'political party', 'trade union', 'gewerkschaft', 'vakbond', 'fagforening', 'fackforbund', 'stettarfelag',
+    'ammattiliitto', 'ametiuhing', 'arodbiedriba', 'profsajunga', 'zwiazek zawodowy', 'volebni strana', 'odbory',
+    'szakszervezet', 'синдикат', 'профспілка', 'συνδικατο', 'نقابة', 'מפלגה', 'איגוד', 'สหภาพ', '政党', '정당', '党派',
+    '工会', 'party membership', 'political affiliation', 'parteimitglied*', 'parteizugehorigkeit',
+    'gewerkschaftsmitglied*', 'union member*', 'trade union member*', 'affiliation politique', 'afiliacion politica',
+    'afiliacao partidaria', 'iscrizione al partito', 'politieke voorkeur', 'partijlidmaatschap',
+    'fagforeningsmedlem*', 'membre du syndicat', 'afiliacion sindical', 'filiacao sindical', 'iscritto al sindacato',
+    'przynaleznosc partyjna', 'przynaleznosc zwiazkowa', 'clenstvi v odborech', 'politicka prislusnost',
+    'partijska pripadnost', 'партийна принадлежност', 'партійна належність', 'κομματικη ταυτοτητα', 'parti uyeligi',
+    'sendika uyeligi', 'الانتماء السياسي', 'השתייכות פוליטית', '政党支持', '支持政党', '所属政党', '政治面貌', '소속 정당', '노조 가입'
+]
+biometric = [
+    'genetic result', 'genotype', 'karyotype', 'fingerprint', 'biometric', 'fingeravtryck', 'fingerabdruck',
+    'empreinte', 'huella', 'impronta', 'vingerafdruk', 'odcisk', 'otisk', 'ujjlenyomat', 'amprenta',
+    'пръстов отпечатък', 'δακτυλικο'
+]

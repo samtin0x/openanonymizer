@@ -1,0 +1,131 @@
+# Cue-bound identifier values and their shape checks.
+
+[rule.code_year]
+regex = '[A-Z]{1,6}[\-_/](?:(?:19|20)\d\d(?:[\-_/.]\d{1,4}[A-Z]?)?|\d{1,4}[\-_/.](?:19|20)\d\d)'
+
+[rule.coord]
+regex = '-?\d{1,3}\.\d{3,}'
+
+[rule.device_ids]
+regex = '\b(?:imei|imsi|meid|serial|uuid|guid|lat|lon|lng|coord[\p{L}\p{N}_]*)\b'
+
+[rule.dmy_spaced]
+backtrack = '(0?[1-9]|[12]\d|3[01])([ .\-/])(0?[1-9]|1[0-2])\2(?:19|20)\d\d'
+prefilter = '(0?[1-9]|[12]\d|3[01])([ .\-/])(0?[1-9]|1[0-2]).*?(?:19|20)\d\d'
+
+[rule.dotted]
+regex = '\d+(?:\.\d+){2,}(?:/\d+)?'
+
+[rule.driving]
+regex = 'driv|conduc|conduir|manejo|fuhrer|fuehrer|patente|rijbewijs|korkort|forerkort|korekort|ajokort|ridic|jogosit|vezeto|ehliyet|surucu|водител|נהיגה|قيادة|سياقة|ड्राइविंग|運転|운전|驾|駕|ขับ|vehic|motor|cnh|habilita'
+
+[rule.eu_116]
+regex = '116[ \-.]?\d{3}'
+
+[rule.file_no]
+regex = '(?:[A-Z]{1,3} )?(?:\d{1,5}/(?:19|20)\d\d|(?:19|20)\d\d/\d{1,5})'
+
+[rule.generic_licence]
+regex = '\A(?:licen[sc]e (?:number|no)|dl (?:number|no)|dl(?: ?#)?|numero d[ue] permis|permis|면허 ?번호|लाइसें?न्?स (?:नंबर|संख्या))'
+followed_by = '\n?\z'
+
+[rule.hex]
+regex = '0[xX][0-9a-fA-F]+'
+
+[rule.hours_range]
+regex = '([01]\d|2[0-3])([0-5]\d) ?[\-–] ?([01]\d|2[0-4])([0-5]\d)'
+
+[rule.id_label_det]
+regex = '''(?:the|il|lo|la|l ?'|o|a|het|de|die|der|das)[ \t]+'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]_]' },
+]
+followed_by = '\n?\z'
+
+[rule.id_label_owner]
+regex = '(?:my|your|his|her|our|their|mio|mia|tuo|suo|nostro|vostro|meu|minha|teu|seu|sua|nosso|mijn|uw|jouw|meine?|deine?|seine?|ihre?|unsere?|moj[\p{L}\p{N}_]{0,2}|twoj[\p{L}\p{N}_]{0,2}|tvoj[\p{L}\p{N}_]{0,2}|vas[\p{L}\p{N}_]{0,2}|jego|jej|mans|mana|jusu|tavs|моят|твоят|вашият|нашият|моя|вашия)[ \t]+'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]_]' },
+]
+followed_by = '\n?\z'
+
+[rule.id_value_end]
+backtrack = '[ \t]*(?:(?=\n?\z)|[\n!?;,)\]|]|[.:](?:[\s\x1c-\x1f]|(?=\n?\z))|[ \t](?:and|or|e|o|ou|y|et|und|oder|en|si|sau|i|lub|oraz|ili|in|ali|un|vai|и|или|issued|valid|expires?|rilasciat[\p{L}\p{N}_]|valid[\p{L}\p{N}_]|scad[\p{L}\p{N}_]+|emitid[\p{L}\p{N}_]|ausgestellt|gultig|afgegeven|geldig|eliberat[\p{L}\p{N}_]{0,2}|wydan[\p{L}\p{N}_]|izdan[\p{L}\p{N}_]?|издаден[\p{L}\p{N}_]?|izsniegt[\p{L}\p{N}_]{0,2})(?![^[^\p{L}\p{N}_]_]))'
+prefilter = '[ \t]*(?:|[\n!?;,)\]|]|[.:](?:[\s\x1c-\x1f]|)|[ \t](?:and|or|e|o|ou|y|et|und|oder|en|si|sau|i|lub|oraz|ili|in|ali|un|vai|и|или|issued|valid|expires?|rilasciat[\p{L}\p{N}_]|valid[\p{L}\p{N}_]|scad[\p{L}\p{N}_]+|emitid[\p{L}\p{N}_]|ausgestellt|gultig|afgegeven|geldig|eliberat[\p{L}\p{N}_]{0,2}|wydan[\p{L}\p{N}_]|izdan[\p{L}\p{N}_]?|издаден[\p{L}\p{N}_]?|izsniegt[\p{L}\p{N}_]{0,2}))'
+
+[rule.ifsc]
+regex = '[A-Z]{4}0[A-Z0-9]{6}'
+
+[rule.iso_basic]
+regex = '(?:19|20)\d\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?:T\d{2,6}(?:[.,]\d+)?(?:Z|[+\-]\d{2,4})?)?'
+
+[rule.labelled_date]
+regex = '[A-Z]{2,4} (?:\d{4}[\-./]\d{1,2}[\-./]\d{1,2}|\d{1,2}[\-./]\d{1,2}[\-./]\d{2,4})'
+
+[rule.leet_digit]
+backtrack = '[OoIlSZB](?=[\p{Nd}OoIlSZB ]*\d)|(?<=\d)[OoIlSZB]'
+prefilter = '[OoIlSZB]|[OoIlSZB]'
+
+[rule.list_gap]
+regex = '[ \t]*(?:[,;/\&+][ \t]*(?:(?:and|or|i|a|e|es|ja|ir|un|και|η|и|или|en|och|og|et|y|und|oder|oraz|lub|sau|ili|ali|alebo|nebo|vai|voi|bei|tai|ou|o|of|eller)[ \t]+)?|(?:and|or|i|a|e|es|ja|ir|un|και|η|и|или|en|och|og|et|y|und|oder|oraz|lub|sau|ili|ali|alebo|nebo|vai|voi|bei|tai|ou|o|of|eller)[ \t]+)'
+
+[rule.mask_ch]
+regex = '[*•●Xx#]'
+
+[rule.md_rule]
+regex = '[\s\x1c-\x1f|:\-]+'
+
+[rule.money]
+backtrack = '''\d{1,3}(?:(?P<g>[ ,.'\x{a0}\x{202f}])\d{3})+(?!(?P=g))[.,]\d{2}|\d{1,6}[.,]\d{2}'''
+prefilter = '''\d{1,3}(?:(?P<g>[ ,.'\x{a0}\x{202f}])\d{3})+[.,]\d{2}|\d{1,6}[.,]\d{2}'''
+
+[rule.money_before]
+backtrack = '(?:[$€£¥₩₹₺₪₽]|(?<![^[^\p{L}\p{N}_]\p{Nd}_])(?:EUR|USD|GBP|CHF|PLN|SEK|NOK|DKK|CZK|HUF|RON|BGN|ISK|zł|Kč|kr|Ft|lei|R\$))[ \t\x{a0}]?(?=\n?\z)'
+prefilter = '(?:[$€£¥₩₹₺₪₽]|(?:EUR|USD|GBP|CHF|PLN|SEK|NOK|DKK|CZK|HUF|RON|BGN|ISK|zł|Kč|kr|Ft|lei|R\$))[ \t\x{a0}]?\n?\z'
+
+[rule.number_word]
+regex = 'numb|num|\bnr\b|\bno\b|nummer|numer|szam|cislo|номер|番号|번호|号|號|رقم|מספר|संख्या|नंबर|เลข'
+
+[rule.passport_adj]
+regex = '(?:техническ|технічн|энергетическ|енергетичн|санитарн|ветеринарн|экологическ|строительн|инвестиционн|кадастров)[\p{L}\p{N}_]{0,4}[ \t]+'
+followed_by = '\n?\z'
+
+[rule.passport_of_thing]
+regex = '[\p{L}\p{N}_]{0,3}[ \t]+(?:на[ \t]+)?(?:объект|издели|здани|сооружени|оборудовани|продук|проект|качеств|безопасност|сделк|транспортн|самоходн|программ|об.?єкт|виріб|вироб|будівл|обладнанн|якост|проєкт|сградат|машин|автомобил|прибор|устройств|изделия)'
+
+[rule.permit_other]
+regex = '''(?:de construire|d ?' ?amenager|de demolir|de chasse|de peche|de travail|de sejour|de port d ?' ?armes?|d ?' ?exploitation|environnemental|minier|de recherche|de lotir)'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]_]' },
+]
+
+[rule.profession]
+regex = 'profes|profis|engineer|ingenier|physician|doctor|\bdr\.? |\bdra\.? |medic|clinic|klinik|hospital|nurs|pharmac|attorney|lawyer|solicitor|barrister|\bbar\b|avocat|abogad|advoga|anwalt|arzt|architect|accountant|comptable|notar|의사|약사|변호사|간호|医師|弁護士|医师|律师|醫師|律師|طبيب|محام|רופא|עורך דין|डॉक्टर|वकील|แพทย์|ทนาย'
+
+[rule.professional]
+regex = '[\s\x1c-\x1f]*(?:profesional|profissional)'
+
+[rule.ref_year]
+regex = '(?:[A-Z]{2,}[ \-_])+(?:19|20)\d\d'
+
+[rule.series_after]
+regex = '[ \t]*:?[ \t]*(?P<ser>[A-Z]{1,3}|[Α-Ω]{1,3}|[Ё-Я]{1,3})[ \t]*,?[ \t]*(?:(?i:nr|no|n[°º]|num[aă]r(?:ul)?|номер|№)\.?[ \t]*:?[ \t]*)?'
+
+[rule.series_digits]
+regex = '\d{5,9}'
+
+[rule.series_gap]
+regex = '[ \t]*[:,]?[ \t]*(?i:ser[iIİı][ae]|сер[иі][яиіаї])[ \t]*:?[ \t]*(?P<ser>[A-Z]{1,3}|[Α-Ω]{1,3}|[Ё-Я]{1,3})[ \t]*,?[ \t]*(?:(?i:nr|no|n[°º]|num[aă]r(?:ul)?|номер|№)\.?[ \t]*:?[ \t]*)?'
+
+[rule.software]
+regex = 'software|activation|subscription|product key|licen[sc]e key|plugin|edition|seats?\b|saas'
+
+[rule.year_ref]
+regex = '(?:19|20)\d\d[\-/]\d{1,5}|\d{1,6}/(?:19|20)\d\d|\d{1,6}/\d\d'
+
+[words]
+lower_acronyms = [
+    'cif', 'cuil', 'cuit', 'curp', 'dni', 'ine', 'itin', 'nhs', 'nid', 'nie', 'nif', 'nin', 'nino', 'nss', 'nuss',
+    'rfc', 'run', 'rut', 'ssn',
+]
+pass_words = ['pas', 'pass', 'passen', 'passet']

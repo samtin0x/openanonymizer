@@ -1,0 +1,225 @@
+# Label-first typing of national identifiers (detectors/identity/schemes.rs).
+#
+# Several national schemes accept the same digits (a Luhn number, an 11-proof, a Verhoeff check digit), so the
+# check alone cannot tell which one a value belongs to. A label that names a scheme can: after the overlap
+# resolution, a value bound to such a label takes, in order,
+#
+# 1. the first scheme of the label whose check the value passes (reason `checksum`);
+# 2. else the first scheme of the label whose shape the value has (reason `context`: typed by its label, not
+#    verified);
+# 3. else the label's generic type (reason `context`), so that a label shared by several countries ("NIF", "RUT",
+#    "DNI", "cédula") never gives a value the type of a country whose check and shape it does not fit.
+#
+# A `[[label]]` entry: `rule` is matched against the whole folded cue text (lower case, without accents), so the
+# label must be a cue of the cue tables. `case` restricts it to labels written `upper` ("TFN") or with `capital`
+# words ("My Number", also all capitals). `over` lists the non-identifier types (PHONE, CARD) a value may have and
+# still take the label's type, only when it passes the scheme's check: "My Number: 1234 5678 9018" is a phone
+# number to the phone finder. A `[[scheme]]` entry: the type, its check (a python-stdnum scheme, or `custom.` and a
+# validator of openanonymizer-stdnum's `custom` module; none when the engine has no check for it) and its shape,
+# matched against the value's letters and digits in capitals.
+
+[[label]]
+rule = { regex = '''(?:sin|social insurance)(?: number| no\.?)?|(?:numero (?:d ?' ?)?)?assurance sociale|nas''' }
+schemes = ['CA_SIN']
+generic = 'SOCIAL_SECURITY'
+
+[[label]]
+rule = { regex = 'tfn' }
+case = 'upper'
+schemes = ['AU_TFN']
+generic = 'TAX_ID'
+
+[[label]]
+rule = { regex = 'tax file(?: number| no\.?)?' }
+schemes = ['AU_TFN']
+generic = 'TAX_ID'
+
+[[label]]
+rule = { regex = 'ird(?: number| no\.?)?' }
+schemes = ['NZ_IRD']
+generic = 'TAX_ID'
+
+[[label]]
+rule = { regex = '''emso|enotn[\p{L}\p{N}_]{0,3} maticn[\p{L}\p{N}_]{0,3} stevilk[\p{L}\p{N}_]{0,3}''' }
+schemes = ['SI_EMSO']
+generic = 'NATIONAL_ID'
+
+[[label]]
+rule = { regex = '''jmbg|јмбг|jedinstven[\p{L}\p{N}_]{0,3} maticn[\p{L}\p{N}_]{0,3} broj[\p{L}\p{N}_]{0,3}|јединствен[\p{L}\p{N}_]{0,3} матичн[\p{L}\p{N}_]{0,3} број''' }
+schemes = ['YU_JMBG']
+generic = 'NATIONAL_ID'
+
+[[label]]
+rule = { regex = 'my number' }
+case = 'capital'
+over = ['PHONE']
+schemes = ['JP_MY_NUMBER']
+generic = 'NATIONAL_ID'
+
+[[label]]
+rule = { regex = 'マイナンバー|個人番号' }
+schemes = ['JP_MY_NUMBER']
+generic = 'NATIONAL_ID'
+
+[[label]]
+rule = { regex = 'vid|virtual id(?: number| no)?' }
+over = ['CARD']
+schemes = ['IN_VID']
+generic = 'NATIONAL_ID'
+
+[[label]]
+rule = { regex = 'आधार(?: संख्या| नंबर| कार्ड)?' }
+schemes = ['IN_AADHAAR']
+generic = 'NATIONAL_ID'
+
+[[label]]
+rule = { regex = '''תעודת ה?זהות|ת[".]ז\.?|teudat zehut''' }
+schemes = ['IL_ID']
+generic = 'NATIONAL_ID'
+
+[[label]]
+rule = { regex = '''t\.? ?c\.? ?kimlik[\p{L}\p{N}_]{0,4}(?: ?(?:no|numarasi|numara))?|tckn''' }
+schemes = ['TR_TCKN']
+generic = 'NATIONAL_ID'
+
+# Chile's RUT and RUN; Uruguay's RUT (12 digits) has no check in the engine and takes the generic type
+[[label]]
+rule = { regex = 'r\.?u\.?t\.?|r\.u\.n\.?' }
+schemes = ['CL_RUT']
+generic = 'TAX_ID'
+
+# Spain's NIF is a DNI, NIE or CIF; Portugal's is 9 digits; Algeria's and France's have no check in the engine
+[[label]]
+rule = { regex = 'n\.?i\.?f\.?' }
+schemes = ['ES_DNI', 'ES_NIE', 'ES_CIF', 'PT_NIF']
+generic = 'TAX_ID'
+
+[[label]]
+rule = { regex = 'numero de identificacao fiscal|numero de contribuinte|contribuinte' }
+schemes = ['PT_NIF']
+generic = 'TAX_ID'
+
+[[label]]
+rule = { regex = '''numero fiscal(?: de reference)?|numero d ?'? ?identification fiscale|identifiant fiscal|spi''' }
+schemes = []
+generic = 'TAX_ID'
+
+# Spain's DNI (or a NIE given as one); Peru's and Argentina's DNI are digits only and take the generic type
+[[label]]
+rule = { regex = 'd\.?n\.?i\.?' }
+schemes = ['ES_DNI', 'ES_NIE']
+generic = 'NATIONAL_ID'
+
+# "cédula de ciudadanía" and "C.C." are Colombia's; a bare "cédula" is also the Dominican one (11 digits with a
+# Luhn check), Ecuador's, Venezuela's and others
+[[label]]
+rule = { regex = 'cedula de ciudadania' }
+schemes = ['CO_CEDULA']
+generic = 'NATIONAL_ID'
+
+# "C.C." is Colombia's cédula de ciudadanía and Portugal's cartão de cidadão
+[[label]]
+rule = { regex = 'c\.c\.?' }
+schemes = ['PT_CARTAO_CIDADAO', 'CO_CEDULA']
+generic = 'NATIONAL_ID'
+
+[[label]]
+rule = { regex = 'cedula(?: de identidad)?' }
+schemes = ['DO_CEDULA']
+generic = 'NATIONAL_ID'
+
+[[scheme]]
+type = 'CA_SIN'
+check = 'ca.sin'
+shape = '\d{9}'
+
+[[scheme]]
+type = 'AU_TFN'
+check = 'custom.au_tfn'
+shape = '\d{8,9}'
+
+[[scheme]]
+type = 'NZ_IRD'
+check = 'nz.ird'
+shape = '\d{8,9}'
+
+[[scheme]]
+type = 'SI_EMSO'
+check = 'si.emso'
+shape = '\d{13}'
+
+[[scheme]]
+type = 'YU_JMBG'
+check = 'si.emso'
+shape = '\d{13}'
+
+[[scheme]]
+type = 'JP_MY_NUMBER'
+check = 'custom.jp_my_number'
+shape = '\d{12}'
+
+[[scheme]]
+type = 'IN_VID'
+check = 'in_.vid'
+shape = '\d{16}'
+
+[[scheme]]
+type = 'IN_AADHAAR'
+check = 'in_.aadhaar'
+shape = '\d{12}'
+
+[[scheme]]
+type = 'CL_RUT'
+check = 'cl.rut'
+shape = '\d{7,8}[0-9K]'
+
+[[scheme]]
+type = 'ES_DNI'
+check = 'es.dni'
+shape = '\d{8}[A-Z]'
+
+[[scheme]]
+type = 'ES_NIE'
+check = 'custom.nie'
+shape = '[XYZ]\d{7}[A-Z]'
+
+[[scheme]]
+type = 'ES_CIF'
+check = 'es.cif'
+shape = '[A-HJNP-SUVW]\d{7}[0-9A-J]'
+
+[[scheme]]
+type = 'PT_NIF'
+check = 'pt.nif'
+shape = '\d{9}'
+
+[[scheme]]
+type = 'DO_CEDULA'
+check = 'do.cedula'
+shape = '\d{11}'
+
+[[scheme]]
+type = 'IL_ID'
+check = 'il.idnr'
+shape = '\d{8,9}'
+
+[[scheme]]
+type = 'TR_TCKN'
+check = 'tr.tckimlik'
+shape = '\d{11}'
+
+[[scheme]]
+type = 'PT_CARTAO_CIDADAO'
+check = 'pt.cc'
+shape = '\d{9}[A-Z0-9]{2}\d'
+
+[[scheme]]
+type = 'CO_CEDULA'
+shape = '\d{6,10}'
+
+[words]
+# the identifier types a label may retype, besides the registry's, the schemes' and the generic ones
+retype = [
+    'AR_CUIT', 'CL_RUT', 'CO_CEDULA', 'ES_CIF', 'ES_DNI', 'ES_NIE', 'ES_NSS', 'HEALTH_ID', 'ID_UNVERIFIED',
+    'NATIONAL_ID', 'SOCIAL_SECURITY', 'TAX_ID', 'UK_NHS',
+]

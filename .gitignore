@@ -1,0 +1,101 @@
+# --- Rust -------------------------------------------------------------------------------------------------------
+/target/
+**/*.rs.bk
+*.pdb
+
+# --- Build artefacts of the bindings ----------------------------------------------------------------------------
+*.node
+*.wasm
+*.dylib
+*.so
+*.so.*
+*.dll
+*.a
+*.lib
+*.whl
+*.tar.gz
+*.tgz
+*.exe
+/bindings/node/npm/
+# copies of the root LICENSE, THIRD_PARTY_NOTICES and COPYING.LESSER made at packaging time (bindings/LICENSE:
+# wasm-pack wrote one there while the metadata used license-file)
+/bindings/LICENSE
+/bindings/node/LICENSE
+/bindings/node/THIRD_PARTY_NOTICES
+/bindings/node/COPYING.LESSER
+/bindings/wasm/LICENSE
+/bindings/go/LICENSE
+/bindings/go/THIRD_PARTY_NOTICES
+/bindings/go/COPYING.LESSER
+/bindings/wasm/pkg/
+/bindings/wasm/pkg-*/
+/bindings/python/python/openanonymizer/*.so
+/bindings/python/python/openanonymizer/*.pyd
+/dist/
+/wheels/
+
+# --- Python -----------------------------------------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+/bindings/python/build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.python-version
+
+# --- Node -------------------------------------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+# package-lock.json is committed for bindings/node (npm ci in the release workflow)
+yarn.lock
+pnpm-lock.yaml
+
+# --- Go ---------------------------------------------------------------------------------------------------------
+/bindings/go/vendor/
+/bindings/go/cmd/smoke/smoke
+*.test
+go.work
+go.work.sum
+
+# --- Coverage and profiling -------------------------------------------------------------------------------------
+coverage/
+*.profraw
+*.profdata
+lcov.info
+cobertura.xml
+tarpaulin-report.*
+.coverage
+.coverage.*
+htmlcov/
+perf.data
+perf.data.old
+flamegraph.svg
+*.trace/
+callgrind.out.*
+dhat-heap.json
+
+# --- Golden and benchmark outputs (they hold corpus text: keep them outside the repository) ---------------------
+# A golden directory recorded on a private corpus lives outside the repository; corpus dumps and benchmark results
+# are ignored anywhere as a second guard.
+/bench/*.json
+rs.jsonl
+rs_strict.jsonl
+
+# --- Editors and OS ---------------------------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.env
+.env.*

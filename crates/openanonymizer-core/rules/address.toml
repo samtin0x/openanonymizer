@@ -1,0 +1,804 @@
+# Postal addresses: street, postcode, label and script anchors, and address records by field name.
+# Word lists hold folded spellings (lower case, accents removed: cues.fold_pairs).
+
+[rule.airport]
+regex = '(?:boarding|ombordstigning|fly|flyet|flyg|flyget|flight|flug|avgang|avgangen|avgång|avgangsgate|departure|terminal|flyplass|lufthavn|flygplats|airport)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[rule.ca_before]
+backtrack = '''(?:[A-ZÀ-Þ][\p{L}\p{N}_'’.\-]+|\))[ \t,]*(?=\n?\z)|(?i:post|z[iIİı]p|code postal)[\p{L}\p{N}_ ]*[:=]?[ \t"']*(?=\n?\z)'''
+prefilter = '''(?:[A-ZÀ-Þ][\p{L}\p{N}_'’.\-]+|\))[ \t,]*|(?i:post|z[iIİı]p|code postal)[\p{L}\p{N}_ ]*[:=]?[ \t"']*'''
+
+[rule.ca_glued]
+regex = '[A-Z]\d[A-Z]\d[A-Z]\d'
+
+[rule.ca_postcode]
+regex = '[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z] ?\d[ABCEGHJ-NPRSTV-Z]\d'
+
+[rule.camel_part]
+regex = '[A-ZÀ-Þ][a-zß-ÿ]+|[a-zß-ÿ]+'
+
+[rule.cap_house_shape]
+regex = '\d{1,5}(?:[A-Za-z]?[\-–/]\d{1,5}[A-Za-z]?|[A-Za-z])'
+followed_by = '\n?\z'
+
+[rule.cap_number]
+backtrack = '''[A-ZÀ-ÞĀ-ŽА-ЯЁЂ-ЏΆΈ-ΏΑ-Ϋ][\p{L}\p{N}_'’.\-]*(?:[ \t]+[A-ZÀ-ÞĀ-ŽА-ЯЁЂ-ЏΆΈ-ΏΑ-Ϋ][\p{L}\p{N}_'’.\-]*){0,3}[ \t]+(?:(?i:nr|br|č|c|číslo|c[iIİı]slo|numer|num[aă]r(?:ul)?|n[°º]|no|broj|бр|№|αριθ[\p{L}\p{N}_]*)\.?[ \t]*)?№?(?!(?:19|20)\d\d(?!\d))\d{1,5}(?:[A-Za-z]?[\-–/]\d{1,5}[A-Za-z]?|[A-Za-z])?(?![\p{L}\p{N}_\-/:.,]\d)'''
+prefilter = '''[A-ZÀ-ÞĀ-ŽА-ЯЁЂ-ЏΆΈ-ΏΑ-Ϋ][\p{L}\p{N}_'’.\-]*(?:[ \t]+[A-ZÀ-ÞĀ-ŽА-ЯЁЂ-ЏΆΈ-ΏΑ-Ϋ][\p{L}\p{N}_'’.\-]*){0,3}[ \t]+(?:(?i:nr|br|č|c|číslo|c[iIİı]slo|numer|num[aă]r(?:ul)?|n[°º]|no|broj|бр|№|αριθ[\p{L}\p{N}_]*)\.?[ \t]*)?№?\d{1,5}(?:[A-Za-z]?[\-–/]\d{1,5}[A-Za-z]?|[A-Za-z])?'''
+
+[rule.cap_number_marked]
+regex = '(?:nr|br|č|c|číslo|c[iIİı]slo|numer|num[aă]r(?:ul)?|n[°º]|no|broj|бр|№|αριθ[\p{L}\p{N}_]*)\.?[ \t]*№?\d'
+ignore_case = true
+
+[rule.cap_words]
+regex = '''[A-ZÀ-ÞĀ-ŽА-ЯЁЂ-ЏΆΈ-ΏΑ-Ϋ][\p{L}\p{N}_'’.\-]*(?:[ \t]+[A-ZÀ-ÞĀ-ŽА-ЯЁЂ-ЏΆΈ-ΏΑ-Ϋ][\p{L}\p{N}_'’.\-]*)*'''
+
+[rule.city_after]
+regex = '''(?:[ \t]+[A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]*){1,3}(?:,[ \t]*[A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]+){0,2}'''
+
+[rule.city_comma]
+regex = '''[ \t]*[,،][ \t]*(?:[A-ZÀ-ÞĀ-ŽА-ЯЁİ][\p{L}\p{N}_'’\-]+|[֐-׿\x{0600}-ۿ\x{0900}-ॿ฀-๿]+)(?:[ \t\-](?:[A-ZÀ-ÞĀ-ŽА-ЯЁİ][\p{L}\p{N}_'’\-]+|[֐-׿\x{0600}-ۿ\x{0900}-ॿ฀-๿]+)){0,2}'''
+after = [
+    { rule = { backtrack = '''[ \t]*(?:(?=\n?\z)|[,،.;!?)\n"']|\d{4,6}(?!\d|[:.,]\d)|[A-Z]{2,3}[ \t]+\d{4,6})''', prefilter = '''[ \t]*(?:|[,،.;!?)\n"']|\d{4,6}|[A-Z]{2,3}[ \t]+\d{4,6})''' } },
+]
+backtrack = '''[ \t]*[,،][ \t]*(?:[A-ZÀ-ÞĀ-ŽА-ЯЁİ][\p{L}\p{N}_'’\-]+|[֐-׿\x{0600}-ۿ\x{0900}-ॿ฀-๿]+)(?:[ \t\-](?:[A-ZÀ-ÞĀ-ŽА-ЯЁİ][\p{L}\p{N}_'’\-]+|[֐-׿\x{0600}-ۿ\x{0900}-ॿ฀-๿]+)){0,2}(?=[ \t]*(?:(?=\n?\z)|[,،.;!?)\n"']|\d{4,6}(?!\d|[:.,]\d)|[A-Z]{2,3}[ \t]+\d{4,6}))'''
+
+[rule.city_line]
+regex = '''(?:,[ \t]*[^[^\p{L}\p{N}_]\p{Nd}_][\p{L}\p{N}_.]{1,10}\.?[ \t]+[\p{L}\p{N}_]{1,6})?,?[ \t]*\n[ \t]*[A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]+(?:[ \-][A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]+){0,2}(?:[ \t]*\([^()\n]{1,20}\))?,?[ \t]+'''
+
+[rule.cjk_core]
+backtrack = '(?:\d+|[一二三四五六七八九十百〇]+|[*＊X]+) ?(?:[号號](?:之\d+)?|丁目|番地?)|(?<!\d)(?!(?:19|20)\d\d-)\d{1,4}(?:[\-－]\d{1,4}){1,3}(?![\p{Nd}\-])'
+prefilter = '(?:\d+|[一二三四五六七八九十百〇]+|[*＊X]+) ?(?:[号號](?:之\d+)?|丁目|番地?)|\d{1,4}(?:[\-－]\d{1,4}){1,3}'
+
+[rule.cjk_numeral]
+regex = '[一二三四五六七八九十百〇]'
+
+[rule.cjk_run]
+regex = '[㐀-鿿豈-﫿々〇ヶケ぀-ヿー0-9A-Za-z#*＊\-－・]+(?: [㐀-鿿豈-﫿々〇ヶケ぀-ヿー0-9A-Za-z#*＊\-－・]+)*'
+
+[rule.cjk_sep]
+regex = '''["']?[ \t]*(?:[:：=]|은|는|은요|は|が|为|為|是|：)?[ \t]*["「『“(（]?[ \t]*'''
+
+[rule.cjk_unit_end]
+regex = '\d+[A-Za-z]? ?(?:楼|樓|层|層|階|室|号室|F|座|棟|栋)|之\d+|[A-Z]座|\d+单元'
+
+[rule.code_key]
+regex = '''(?:=|(?:code|[iIİı]d|key|token|ref|otp|p[iIİı]n|hash|sku|ser[iIİı]al)["']?[ \t]*[:=]?)[ \t]*["']?'''
+ignore_case = true
+followed_by = '\n?\z'
+
+[rule.count_tok]
+regex = '%|\d+(?:[.,]\d+)?(?:k?m|cm|mm|kg|gb|mb|tb|kb|ms|h|m[iIİı]n|°c?)|°c?|×|x\d*'
+ignore_case = true
+
+[rule.date]
+regex = '\d{1,2}[/.\-]\d{1,2}[/.\-]\d{2,4}|\d{4}[/.\-]\d{1,2}[/.\-]\d{1,2}|\d{1,2}:\d\d(?::\d\d)?'
+
+[rule.en_plural_next]
+backtrack = '[ \t]+(?!(?:was|has|does|this|thus|plus|yes|always|perhaps|towards)\b)[a-z]{2,}[^su[^\p{L}\p{N}_]]s\b'
+prefilter = '[ \t]+[a-z]{2,}[^su[^\p{L}\p{N}_]]s\b'
+
+[rule.en_qty_before]
+regex = '(?i)\b(?:buy|bought|buy[iIİı]ng|order|ordered|order[iIİı]ng|book|booked|book[iIİı]ng|sell|sold|sell[iIİı]ng|reserve|reserved|purchase|purchased|get|got|grab|need|want|pr[iIİı]nt|pr[iIİı]nted|add|added|the|these|those|all|both)(?:[ \t]+(?:me|us|h[iIİı]m|her|them|you))?[ \t]+'
+ignore_case = true
+followed_by = '\n?\z'
+
+[rule.en_street]
+regex = '''\d{1,6}[A-Za-z]?(?:[ \t]+\n?|\n)[ \t]*(?:[A-Z][\p{L}\p{N}_'’\-]*(?:[ \t]+\n?|\n)[ \t]*){1,4}?(?:Crossroads|Expressway|Extensions|Throughway|Trafficway|Boulevard|Crossroad|Extension|Junctions|Mountains|Stravenue|Underpass|Causeway|Crescent|Crossing|Junction|Motorway|Mountain|Overpass|Parkways|Turnpike|Villages|Centers|Circles|Commons|Corners|Estates|Freeway|Gardens|Gateway|Harbors|Heights|Highway|Islands|Landing|Meadows|Mission|Orchard|Parkway|Passage|Prairie|Springs|Squares|Station|Streets|Terrace|Trailer|Valleys|Viaduct|Village|Avenue|Bluffs|Bottom|Branch|Bridge|Brooks|Bypass|Canyon|Center|Circle|Cliffs|Common|Corner|Course|Courts|Divide|Drives|Estate|Fields|Forest|Forges|Garden|Greens|Groves|Harbor|Hollow|Island|Knolls|Lights|Manors|Meadow|Plains|Points|Radial|Rapids|Ridges|Shoals|Shores|Skyway|Spring|Square|Stream|Street|Summit|Tunnel|Unions|Valley|Alley|Bayou|Beach|Bluff|Brook|Burgs|Cliff|Close|Court|Coves|Creek|Crest|Curve|Drive|Falls|Ferry|Field|Flats|Fords|Forge|Forks|Glens|Green|Grove|Haven|Hills|Inlet|Knoll|Lakes|Light|Locks|Lodge|Manor|Mills|Mount|Parks|Pines|Place|Plain|Plaza|Point|Ports|Ranch|Rapid|Ridge|River|Roads|Route|Shoal|Shore|Spurs|Trace|Track|Trail|Union|Views|Ville|Vista|Walks|Wells|Bend|Blvd|Burg|Camp|Cape|Club|Cove|Dale|Fall|Flat|Ford|Fork|Fort|Glen|Hill|Isle|Keys|Lake|Land|Lane|Loaf|Lock|Loop|Mall|Mews|Mill|Neck|Oval|Park|Pkwy|Pass|Path|Pike|Pine|Port|Ramp|Rest|Rise|Road|Spur|View|Walk|Wall|Ways|Well|Ave|Cir|Dam|Hwy|Key|Row|Rue|Run|Ter|Trl|Via|Way|Ct|Dr|Ln|Pl|Rd|Sq|St)\b\.?'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_.\-:]' },
+]
+
+[rule.excl_qual]
+backtrack = 'memo|speicher|geheugen|minne|muisti|bellek|pamie|pamet|pamat|памят|ячейк|регистр(?!ац)|rejestr(?!ac)|register|cell|celda|zelle|solu|hucre|bunk|komork|זיכרון|الذاكرة|स\x{094D}म\x{0943}त\x{093F}|\bip\b|\bmac\b|url|\bweb|wallet|bitcoin|server|netzwerk|network'
+prefilter = 'memo|speicher|geheugen|minne|muisti|bellek|pamie|pamet|pamat|памят|ячейк|регистр|rejestr|register|cell|celda|zelle|solu|hucre|bunk|komork|זיכרון|الذاكرة|स\x{094D}म\x{0943}त\x{093F}|\bip\b|\bmac\b|url|\bweb|wallet|bitcoin|server|netzwerk|network'
+
+[rule.first_number]
+regex = '\d+(?:[ .,]\d{3})*(?:[.,]\d+)?'
+
+[rule.gap]
+regex = '[ ,،]{0,3}|[ ,]{0,2}\([^()\n]{1,12}\)[ ,]{0,2}'
+
+[rule.glued]
+regex = '(?s).{3,}(chaussee|aukiolla|rannalla|strasse|kadulla|kadulle|kadulta|ntiella|ntielle|ntielta|kujalla|kujalle|polulla|torilla|burgwal|strase|graben|torget|stigen|strade|aukion|rannan|straat|gracht|singel|kanaal|allee|platz|gasse|steig|gatan|vagen|grand|backe|plads|veien|vegen|gaten|plass|polku|vayla|kaari|rinne|aukio|ranta|kadun|ntien|kujan|polun|torin|plein|steeg|dreef|damm|ufer|pfad|plan|gade|torv|gata|gate|katu|ntie|kuja|tori|laan|kade|dijk|str|weg|vej)'
+
+[rule.glued_abbr]
+regex = '''([^[^\p{L}\p{N}_]\p{Nd}_][\p{L}\p{N}_'’\- ]{2,})(str|gt|g)'''
+
+[rule.glued_abbr_no]
+regex = '(.+?)\.(\d{1,4}[A-Za-z]?)'
+
+[rule.han_hangul]
+regex = '[぀-ヿ㐀-鿿가-힣]'
+
+[rule.hard_stop]
+regex = '[|;\t"”»」』。，<>{}\[\]]|\n|[\s\x1c-\x1f][\-–—]{2,}|[\s\x1c-\x1f][^[^\p{L}\p{N}_]\p{Nd}][\p{L}\p{N}_\-]{1,25}[ \t]?[:：][ \t]|[\s\x1c-\x1f]\(|\)'
+
+[rule.hex]
+regex = '0x[0-9a-f]+'
+ignore_case = true
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_]' },
+]
+
+[rule.house_field]
+ignore_case = true
+backtrack = '(?im)^[ \t\-*•]*[^\n:：]{0,24}(?<![^[^\p{L}\p{N}_]\p{Nd}_])(?:n[or]|num[\p{L}\p{N}_]*|nr[\p{L}\p{N}_]*|nummer|c[iIİı]slo|broj|szam|house|haus[\p{L}\p{N}_]*|husnr|bu[iIİı]ld[iIİı]ng|bldg|dom[\p{L}\p{N}_]*|talo|kucn[iIİı]|postcode|post[\p{L}\p{N}_]*|z[iIİı]p|plz|psc|cap|cp)(?![^[^\p{L}\p{N}_]\p{Nd}_])[^\n:：]{0,20}[:：][ \t]*(?!(?:19|20)\d\d\b)\d{1,5}[A-Za-ziI\u{130}\u{131}]?(?:[ /\-]\d{1,5}[A-Za-ziI\u{130}\u{131}]?)?[ \t]*$'
+prefilter = '(?im)^[ \t\-*•]*[^\n:：]{0,24}(?:n[or]|num[\p{L}\p{N}_]*|nr[\p{L}\p{N}_]*|nummer|c[iIİı]slo|broj|szam|house|haus[\p{L}\p{N}_]*|husnr|bu[iIİı]ld[iIİı]ng|bldg|dom[\p{L}\p{N}_]*|talo|kucn[iIİı]|postcode|post[\p{L}\p{N}_]*|z[iIİı]p|plz|psc|cap|cp)[^\n:：]{0,20}[:：][ \t]*\d{1,5}[A-Za-ziI\u{130}\u{131}]?(?:[ /\-]\d{1,5}[A-Za-ziI\u{130}\u{131}]?)?[ \t]*$'
+
+[rule.house_mark]
+regex = '(?:#|\bN[°º]|\bn[°º.]|\bNo[.:]|\bnº|\bNr\.?|\bnr\.?|\bNúm\.?|\bд\.|\bдом\b|\bs/n\b|\bbr\.|\bč\.|\bčíslo|\bnumer|\bnum[aă]r(?:ul)?|\bbroj|№|αριθ[\p{L}\p{N}_]*\.?|\bбр\.)[ \t]?\d'
+ignore_case = true
+
+[rule.houseno]
+regex = '\d{1,5}(?:[A-Za-z]?[\-–/]\d{1,5}[A-Za-z]?|[A-Za-z]|-[A-Za-z])?[.,]?'
+
+[rule.hu_time]
+regex = '(?:masodperc|perc|ora|nap|het|hete|honap|ev|eve)(?:ig|et|ot|at|t|en|on|an|n|ra|re|ja|je|nyi)?'
+
+[rule.in_city]
+regex = '''\d[\p{L}\p{N}_/\-]*\.?,?(?:[ \t]+\d{4,6})?[ \t]+(?:in|i|te|à|en|em|na|w|v|ve)[ \t]+(?:[A-ZÀ-ÞĀ-ŽА-ЯЁİ][\p{L}\p{N}_'’\-]+|[֐-׿\x{0600}-ۿ\x{0900}-ॿ฀-๿]+)'''
+after = [
+    { negate = true, rule = { regex = '[ \t]*\d' } },
+]
+backtrack = '''\d[\p{L}\p{N}_/\-]*\.?,?(?:[ \t]+\d{4,6})?[ \t]+(?:in|i|te|à|en|em|na|w|v|ve)[ \t]+(?:[A-ZÀ-ÞĀ-ŽА-ЯЁİ][\p{L}\p{N}_'’\-]+|[֐-׿\x{0600}-ۿ\x{0900}-ॿ฀-๿]+)(?![ \t]*\d)'''
+
+[rule.ip]
+regex = '\b\d{1,3}(?:\.\d{1,3}){3}\b|\b[0-9a-f]{2}(?::[0-9a-f]{2}){5}\b|\b[0-9a-f]{1,4}(?::[0-9a-f]{0,4}){3,}'
+ignore_case = true
+
+[rule.jp_postal]
+regex = '〒[\s\x1c-\x1f]?\d{3}-?\d{4}'
+
+[rule.json_array]
+regex = '"([^"\n]{1,40})"[\s\x1c-\x1f]*:[\s\x1c-\x1f]*\[[\s\x1c-\x1f]*"([^"\n]*)"'
+
+[rule.json_pair]
+regex = '"([^"\n]{1,40})"[\s\x1c-\x1f]*:[\s\x1c-\x1f]*"([^"\n]*)"'
+
+[rule.ko]
+regex = '(?:[가-힣]{1,6}(?:특별시|광역시|특별자치시|특별자치도|도|시)[\s\x1c-\x1f]+)?(?:[가-힣]{1,6}(?:시|군|구)[\s\x1c-\x1f]+){0,2}(?:[가-힣0-9]{1,8}(?:읍|면|동|리)[\s\x1c-\x1f]+)?(?:[가-힣0-9]{1,12}(?:대로|로|길)(?:[\s\x1c-\x1f]*\d+(?:번길|가길|길))?[\s\x1c-\x1f]*\d+(?:-\d+)?|[가-힣]{1,6}동[\s\x1c-\x1f]*\d+(?:-\d+)?(?:번지)?)(?:(?:,[\s\x1c-\x1f]*|[\s\x1c-\x1f]+)(?:[가-힣A-Za-z]+[\s\x1c-\x1f]*){0,2}\d+(?:층|호|동|번지)|[\s\x1c-\x1f]*\([가-힣0-9\s\x1c-\x1f,]{1,20}\))*'
+
+[rule.ko_admin]
+regex = '[가-힣](?:특별시|광역시|시|도|군|구)[\s\x1c-\x1f]'
+
+[rule.ko_unit]
+regex = '\d+(?:층|호)'
+
+[rule.label_cjk]
+regex = '地址|住址|住所|居住地|現居地|现居地|所在地|办公地点|辦公地點|工作地点|工作地點|住处|住處|居所|勤務地|お届け先|配送先|届け先|送り先|주소|배송지|근무지|소재지|거주지|사업장|수령지|ท\x{0E35}\x{0E48}อย\x{0E39}\x{0E48}|ท\x{0E35}\x{0E48}ต\x{0E31}\x{0E49}ง|สำน\x{0E31}กงานใหญ\x{0E48}|ภ\x{0E39}ม\x{0E34}ลำเนา|สถานท\x{0E35}\x{0E48}ทำงาน'
+
+[rule.label_end]
+regex = '[^[^\p{L}\p{N}_]\p{Nd}_][\p{L}\p{N}_\-]{0,25}[ \t]?[:：][ \t]*'
+followed_by = '\n?\z'
+
+[rule.label_start]
+regex = '[^[^\p{L}\p{N}_]\p{Nd}_][\p{L}\p{N}_\-]{1,25}[ \t]?[:：][ \t]'
+
+[rule.label_stem]
+regex = 'address|adress|adres|addr|anschrift|osoit|indirizz|endereco|morada|domicil|residen(?:ce|cia|za|tial|cial|z)|direcci|bydlist|sidl|adresa|adresu|adrese|ikamet|bopal|logradouro|szekhely|lakcim|wohnort|bostadsort'
+
+[rule.label_word]
+before = [
+    { at = 0, width = 1, negate = true, regex = '[a-z0-9]' },
+]
+backtrack = '(?<![a-z0-9])(?:cim|cime|cimem|cimen|cimre|cimunk|sede|siege|sitz|адрес[а-я]*|местонахождени[а-я]*|местожительств[а-я]*|כתובת[֐-׿]*|מען|عنوان[\x{0600}-ۿ]*|العنوان|مقر(?![\x{0600}-ۿ])|पत\x{093E}(?![\x{0900}-ॿ])|पत\x{0947}(?![\x{0900}-ॿ])|न\x{093F}व\x{093E}स)(?![a-z0-9])'
+prefilter = '(?:cim|cime|cimem|cimen|cimre|cimunk|sede|siege|sitz|адрес[а-я]*|местонахождени[а-я]*|местожительств[а-я]*|כתובת[֐-׿]*|מען|عنوان[\x{0600}-ۿ]*|العنوان|مقر|पत\x{093E}|पत\x{0947}|न\x{093F}व\x{093E}स)'
+
+[rule.latin_str]
+backtrack = '''(?:\A|[ '’\-])(?:ab|sub|ob|in|kon|con|de|di|re|ad|ex)(?=\n?\z)|(?:lu|mini|regi|magi|demon|indu|orche|seque)(?=\n?\z)'''
+prefilter = '''(?:\A|[ '’\-])(?:ab|sub|ob|in|kon|con|de|di|re|ad|ex)|(?:lu|mini|regi|magi|demon|indu|orche|seque)'''
+
+[rule.list_tail]
+regex = '[ \t,]*\n[ \t]*\d{1,2}'
+followed_by = '\n?\z'
+
+[rule.loc_prep]
+regex = '(?:na|u|v|ve|w|we|pri|przy|po|при|на|у|в|по)[ \t]+'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '\n?\z'
+
+[rule.masked]
+backtrack = '(?<=[^\s\x1c-\x1f])[*█]{2,}|(?<=[\p{L}\p{N}_] )[*█]{2,}|X{2,}'
+prefilter = '[*█]{2,}|[*█]{2,}|X{2,}'
+
+[rule.next_line_ok]
+backtrack = '''[ \t]*(?:\d{3,6}(?:[ \-]\d{2,4})?[ \t]+[A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]+|[A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]+(?:[ \t]+[A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]+)?,?[ \t]+\d{3,6}(?:[ \-]\d{2,4})?(?![\p{Nd}\-])|[A-Z]\d[A-Z] ?\d[A-Z]\d)'''
+prefilter = '''[ \t]*(?:\d{3,6}(?:[ \-]\d{2,4})?[ \t]+[A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]+|[A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]+(?:[ \t]+[A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]+)?,?[ \t]+\d{3,6}(?:[ \-]\d{2,4})?|[A-Z]\d[A-Z] ?\d[A-Z]\d)'''
+
+[rule.nordic_in]
+regex = '(?:i|på|paa)[ \t]+'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '\n?\z'
+
+[rule.num_first]
+regex = '\d{1,5}(?:[ \t]?(?:bis|ter|quater)|[\-/]?[A-Za-z]|[\-/]\d{1,4})?,?(?:[ \t]{1,2}|[ \t]?\n[ \t]?)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_.,\-/:]' },
+]
+followed_by = '\n?\z'
+
+[rule.numtok]
+regex = '#\d[\p{L}\p{N}_\-/]*|#|№[\s\x1c-\x1f]?\d[\p{L}\p{N}_\-/]*|№|N[°º]|n\.?[ºo°]\.?|s/n|(?:no|nr|kat|da[iIİı]re|d|blok|apt)[:.][\s\x1c-\x1f]?\d[\p{L}\p{N}_/\-]*|\d(?:[\p{L}\p{N}_\-–ºª°/\x{0300}-\x{036F}\x{0483}-\x{0489}\x{0591}-\x{05C7}\x{0610}-\x{061A}\x{064B}-\x{065F}\x{0670}\x{06D6}-\x{06ED}\x{0900}-\x{0903}\x{093A}-\x{094F}\x{0951}-\x{0957}\x{0962}\x{0963}\x{0E31}\x{0E34}-\x{0E3A}\x{0E47}-\x{0E4E}\x{3099}\x{309A}]|\.[\p{L}\p{N}_ºª°])*'
+ignore_case = true
+
+[rule.obj_key]
+regex = '"([^"\n]{1,40})"[\s\x1c-\x1f]*:[\s\x1c-\x1f]*\{'
+
+[rule.ord_unit]
+regex = '\d{1,3}(?:[ºª°]|\.?º)'
+
+[rule.ordinal]
+regex = '\d{1,3}\.'
+
+[rule.pc_city_before]
+regex = '''(?:\d{4,6}|\d{2}-\d{3}|\d{3} \d{2})[ \t]+(?:[A-ZÀ-ÞĀ-ŽА-ЯЁİ][\p{L}\p{N}_'’\-]+|[֐-׿\x{0600}-ۿ\x{0900}-ॿ฀-๿]+)(?:[ \t\-](?:[A-ZÀ-ÞĀ-ŽА-ЯЁİ][\p{L}\p{N}_'’\-]+|[֐-׿\x{0600}-ۿ\x{0900}-ॿ฀-๿]+))?[ \t]*,'''
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_\-]' },
+]
+
+[rule.pc_next]
+regex = '''[ \t]*[,|\-–\n][ \t]*(?:\d{4} ?[A-Z]{2}|\d{4,6}|\d{3} \d{2}|\d{2}-\d{3}|\d{4}-\d{3})[ \t]+(?:[A-ZÀ-ÞĀ-ŽА-ЯЁİ][\p{L}\p{N}_'’\-]+|[֐-׿\x{0600}-ۿ\x{0900}-ॿ฀-๿]+)'''
+
+[rule.phone_only]
+regex = '[\p{Nd}\s\x1c-\x1f+().\-/xX*–—:]+'
+
+[rule.po_box]
+regex = '(?:(?P<s>(?:P\.?[ \t]?O\.?|Post[ \t]+Off[iIİı]ce)[ \t]?Box|Apartado[ \t]+(?:de[ \t]+correos|postal|a[ée]reo)|Apdo\.?[ \t]+(?:de[ \t]+correos|postal)|skr\.[ \t]?poczt\.|skrytka[ \t]+pocztowa|Postbus|Postboks|Ca[iIİı]xa[ \t]+Postal|Casella[ \t]+postale|Bo[iîiI\u{130}\u{131}]te[ \t]+postale)|Apartado|Apdo\.)[ \t]*(?:n[º°o]\.?|nr\.?|#)?[ \t]*(?P<n>\d{1,6})'
+ignore_case = true
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_.]' },
+]
+followed_by = '(?:[^\d]|\z)'
+
+[rule.postal_key]
+regex = 'post|z[iIİı]p|cp\b|cod[iIİı]go|code postal|postcode|postle[iIİı]tzahl'
+ignore_case = true
+
+[rule.postcode_alone]
+regex = '[A-Z]\d[A-Z] ?\d[A-Z]\d|[A-Z]{1,2}\d[A-Z\p{Nd}]? ?\d[A-Z]{2}|\d{4,6}(?:-\d{3,4})?|\d{3} \d{2}'
+
+# The prefilter consumes what each alternative looks ahead for.
+[rule.postcode_strong]
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_\-]' },
+]
+backtrack = '''(?<![\p{L}\p{N}_\-])(?:\d{4} ?[A-Z]{2}(?= [A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]+)|\d{4}-\d{3}(?= [A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]+)|\d{3} \d{2}(?= [A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]+)|[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z] ?\d[ABCEGHJ-NPRSTV-Z]\d|CEP:? ?\d{5}-?\d{3})(?![\p{L}\p{N}_\-])'''
+prefilter = '''\d{4} ?[A-Z]{2} [A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]|\d{4}-\d{3} [A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]|\d{3} \d{2} [A-ZÀ-ÞĀ-ŽА-ЯЁ][\p{L}\p{N}_'’\-]|(?:[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z] ?\d[ABCEGHJ-NPRSTV-Z]\d|CEP:? ?\d{5}-?\d{3})(?:[^\p{L}\p{N}_\-]|\z)'''
+
+# Every alternative rules out a word character, '-', '.', ',' or '/' before the code (the last one by asking for a
+# space), so that is a start check; the prefilter consumes each alternative's lookahead.
+[rule.postcode_weak]
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_\-.,/]' },
+]
+backtrack = '(?<![\p{L}\p{N}_\-.,/])\d{4,6}(?= [A-ZÀ-ÞĀ-ŽА-ЯЁ][a-zß-ÿā-žа-я])|(?<![\p{L}\p{N}_\-.,/])\d{2}-\d{3}(?= [A-ZÀ-ÞĀ-ŽА-ЯЁ][a-zß-ÿā-ž])|(?<![\p{L}\p{N}_\-.,/])(?:LV-\d{4}|LT-\d{5})(?![\p{L}\p{N}_\-])|(?<= )(?:\d{5,6}|\d{3} \d{2})(?![\p{L}\p{N}_\-])'
+prefilter = '\d{4,6} [A-ZÀ-ÞĀ-ŽА-ЯЁ][a-zß-ÿā-žа-я]|\d{2}-\d{3} [A-ZÀ-ÞĀ-ŽА-ЯЁ][a-zß-ÿā-ž]|LV-\d{4}|LT-\d{5}|(?:\d{5,6}|\d{3} \d{2})(?:[^\p{L}\p{N}_\-]|\z)'
+
+[rule.reside_before]
+regex = '(?:(?:wohn(?:e|st|t|en|te|ten)|leb(?:e|st|t|en|te|ten)|woon|woont|wonen|woonde|woonden|bor|bodde|bott|live|lives|lived|living|habite|habites|habitons|habitez|habitent|habitais|habitait|reside|resides|resido|residimos|residen|vivo|vive|vives|vivimos|viven|vivia|moro|mora|moramos|moram|morava|abito|abita|abitiamo|abitano|zivim|zivi|zivimo|zive|stanujem|stanuje|stanujemo|stanujejo|stanujes|bydlim|bydli|bydlime|byvam|byva|byvame|mieszkam|mieszka|mieszkamy|mieszkaja|locuiesc|locuieste|locuim|μενω|μενει|μενουμε|sidlime|sidli|sidlim|sidlia|sidlite)(?:[ \t]+[^[^\p{L}\p{N}_]\p{Nd}_]{2,12}){0,2}?[ \t]+(?:im|am|in der|an der|auf der|op|aan|op de|aan de|in de|pa|at|on|in|i|au|a|en|em|na|no|nella|nel|al|alla|u|v|ve|w|przy|pe|la|στην|στο|στη)|elan|elab|elame|elavad|lakom|lakik|lakunk|cimem|lakcimem|asun|asuu|asumme|gyvenu|gyvena|dzivoju|dzivo|habite)[ \t]+'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '\n?\z'
+
+[rule.roman_floor]
+regex = '[IVX]{1,4}\.?/\d{1,3}'
+
+[rule.seat]
+regex = '\d{1,3}[A-K]'
+followed_by = '(?:[^\p{L}\p{N}_]|\z)'
+
+[rule.sep]
+backtrack = '''(?:[ \t]*\([^)\n]{0,25}\))?(?:(?:[ \t_\-]+[^[^\p{L}\p{N}_]\p{Nd}_][\p{L}\p{N}_'\-\x{0300}-\x{036F}\x{0483}-\x{0489}\x{0591}-\x{05C7}\x{0610}-\x{061A}\x{064B}-\x{065F}\x{0670}\x{06D6}-\x{06ED}\x{0900}-\x{0903}\x{093A}-\x{094F}\x{0951}-\x{0957}\x{0962}\x{0963}\x{0E31}\x{0E34}-\x{0E3A}\x{0E47}-\x{0E4E}\x{3099}\x{309A}]*){0,4}?[ \t]*["']?[ \t]*(?:[:：=]|->|=>)[ \t]*\n?|[ \t]+(?:is|was|er|ist|est|e|é|è|är|on|je|es|era|var|zijn|wordt|ser|sera|será|olarak|hai|hain|هو|هي)[ \t]+(?:[^[^\p{L}\p{N}_]\p{Nd}]+:[ \t]*)?|[ \t]*\n(?=[ \t]*[^\s\x1c-\x1f])|[ \t]+(?=\([^)\n]{6,80}\)))[ \t]*["'«“„(\[]?[ \t]*'''
+prefilter = '''(?:[ \t]*\([^)\n]{0,25}\))?(?:(?:[ \t_\-]+[^[^\p{L}\p{N}_]\p{Nd}_][\p{L}\p{N}_'\-\x{0300}-\x{036F}\x{0483}-\x{0489}\x{0591}-\x{05C7}\x{0610}-\x{061A}\x{064B}-\x{065F}\x{0670}\x{06D6}-\x{06ED}\x{0900}-\x{0903}\x{093A}-\x{094F}\x{0951}-\x{0957}\x{0962}\x{0963}\x{0E31}\x{0E34}-\x{0E3A}\x{0E47}-\x{0E4E}\x{3099}\x{309A}]*){0,4}?[ \t]*["']?[ \t]*(?:[:：=]|->|=>)[ \t]*\n?|[ \t]+(?:is|was|er|ist|est|e|é|è|är|on|je|es|era|var|zijn|wordt|ser|sera|será|olarak|hai|hain|هو|هي)[ \t]+(?:[^[^\p{L}\p{N}_]\p{Nd}]+:[ \t]*)?|[ \t]*\n|[ \t]+)[ \t]*["'«“„(\[]?[ \t]*'''
+
+[rule.slash_no]
+regex = '\d{1,5}/\d{1,5}[A-Za-z]?'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{Nd}/.]' },
+]
+followed_by = '(?:[^\p{Nd}/.]|\z)'
+
+[rule.street_label]
+backtrack = '''(?m)(?:^[ \t]*(?:[\-*•]|\d{1,2}[.)])?|(?<=[(,;|])|(?<=[:：] ))[ \t]*(?<![^[^\p{L}\p{N}_]\p{Nd}_])(?P<w>street(?: name)?|strasse|strase|straat(?:naam)?|rua|calle|ulice|ulica|utca|iela|gatve|katu|katuosoite|vejnavn|gadenavn|gatenavn|gatunamn|gata|tanav|strada|οδοσ|улица|ulitsa)(?:[ \t]*[:：][ \t]*[<"'«„(]?|[ \t]+\()'''
+prefilter = '''(?m)(?:^[ \t]*(?:[\-*•]|\d{1,2}[.)])?||)[ \t]*(?P<w>street(?: name)?|strasse|strase|straat(?:naam)?|rua|calle|ulice|ulica|utca|iela|gatve|katu|katuosoite|vejnavn|gadenavn|gatenavn|gatunamn|gata|tanav|strada|οδοσ|улица|ulitsa)(?:[ \t]*[:：][ \t]*[<"'«„(]?|[ \t]+\()'''
+
+# The label word and its colon or bracket, which every street_label match holds: a text without them needs no
+# street_label search.
+[rule.street_label_gate]
+regex = '''(?:street(?: name)?|strasse|strase|straat(?:naam)?|rua|calle|ulice|ulica|utca|iela|gatve|katu|katuosoite|vejnavn|gadenavn|gatenavn|gatunamn|gata|tanav|strada|οδοσ|улица|ulitsa)(?:[ \t]*[:：]|[ \t]+\()'''
+
+[rule.street_script]
+regex = 'ถนน|ซอย|แขวง|ตำบล|\d(?:층|호)|[로길][\s\x1c-\x1f]?\d'
+
+[rule.table_row]
+regex = '(?m)^[ \t]*\|[ \t]*([^|\n]{1,40}?)[ \t]*\|[ \t]*([^|\n]*?)[ \t]*\|[ \t]*$'
+
+[rule.th]
+backtrack = '(?:(?:บ\x{0E49}านเลขท\x{0E35}\x{0E48}|เลขท\x{0E35}\x{0E48})[\s\x1c-\x1f]*)?(?:\d{1,5}(?:/\d{1,5})?[\s\x1c-\x1f]+)?[฀-๿]{0,12}?(?:ซอย|ซ\.|ถนน|ถ\.|หม\x{0E39}\x{0E48}|ม\.|อาคาร|หม\x{0E39}\x{0E48}บ\x{0E49}าน)[^\n|;"]{0,140}?(?:\d{5}(?!\d)|กร\x{0E38}งเทพ[฀-๿]*)'
+prefilter = '(?:(?:บ\x{0E49}านเลขท\x{0E35}\x{0E48}|เลขท\x{0E35}\x{0E48})[\s\x1c-\x1f]*)?(?:\d{1,5}(?:/\d{1,5})?[\s\x1c-\x1f]+)?[฀-๿]{0,12}?(?:ซอย|ซ\.|ถนน|ถ\.|หม\x{0E39}\x{0E48}|ม\.|อาคาร|หม\x{0E39}\x{0E48}บ\x{0E49}าน)[^\n|;"]{0,140}?(?:\d{5}|กร\x{0E38}งเทพ[฀-๿]*)'
+
+[rule.th_label_tail]
+regex = '[฀-๿]{0,25}?(?:[:：]|ค\x{0E37}อ)[ \t]*'
+
+[rule.th_soi]
+regex = '(?:ซอย|ซ\.)[฀-๿]{2,30} ?\d{1,3}(?:/\d{1,3})?'
+followed_by = '(?:[^\p{Nd}/]|\z)'
+
+[rule.title]
+regex = '''[A-ZÀ-ÞĀ-ŽА-ЯЁİ][a-zß-ÿā-žа-яё'’\-]+'''
+
+[rule.town_before]
+regex = '''(?:\A|[,،\n])[ \t]*(?:[A-ZÀ-ÞĀ-ŽА-ЯЁİ][\p{L}\p{N}_'’\-]+|[֐-׿\x{0600}-ۿ\x{0900}-ॿ฀-๿]+)(?:[ \t\-](?:[A-ZÀ-ÞĀ-ŽА-ЯЁİ][\p{L}\p{N}_'’\-]+|[֐-׿\x{0600}-ۿ\x{0900}-ॿ฀-๿]+)){0,2}[ \t]+'''
+followed_by = '\n?\z'
+
+[rule.uk_postcode]
+regex = '[A-PR-UWYZ](?:[0-9]{1,2}|[A-HK-Y][0-9]{1,2}|[0-9][A-HJKS-UW]|[A-HK-Y][0-9][ABEHMNPRV-Y]) ?[0-9][ABD-HJLNP-UW-Z]{2}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9]' },
+]
+followed_by = '(?:[^A-Za-z0-9]|\z)'
+
+[rule.us]
+regex = ',[\s\x1c-\x1f]*(?:AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC|PR)(?:[ ]+(\d{5}(?:-\d{4})?))?'
+followed_by = '(?:[^A-Za-z0-9]|\z)'
+
+[rule.weak_label]
+regex = '(?:naslov[\p{L}\p{N}_]{0,2}|διευθυνσ[\p{L}\p{N}_]{0,2})'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[rule.wordtok]
+regex = '''[^[^\p{L}\p{N}_]\p{Nd}_](?:[\p{L}\p{N}_'’\-/׳״\x{0300}-\x{036F}\x{0483}-\x{0489}\x{0591}-\x{05C7}\x{0610}-\x{061A}\x{064B}-\x{065F}\x{0670}\x{06D6}-\x{06ED}\x{0900}-\x{0903}\x{093A}-\x{094F}\x{0951}-\x{0957}\x{0962}\x{0963}\x{0E31}\x{0E34}-\x{0E3A}\x{0E47}-\x{0E4E}\x{3099}\x{309A}]|\.[^[^\p{L}\p{N}_]\p{Nd}_])*'''
+
+[rule.year]
+regex = '(?:19|20)\d\d'
+
+[words]
+# the languages whose street name is a capitalised proper noun right after a prefix type ('ul. Długa')
+cap_name_languages = ['bg', 'el', 'hr', 'pl', 'ro', 'sk', 'uk']
+# street abbreviations written in lower case after the name ('Pilies g. 22', 'Narva mnt 7'); capitalised they
+# are an initial or a time zone
+abbr_lower_only = ['c', 'g', 'mnt', 'pr', 'pst', 'tn']
+# of those, the ones that are also a time zone, 'mount' or a section mark: they need a second signal
+abbr_weak = ['c', 'mnt', 'pst', 'tn']
+# abbreviations that may keep their period inside a street run (besides the street, unit and marker words)
+abbrev_extra = [
+    'av', 'ave', 'bd', 'blvd', 'boul', 'c', 'cad', 'cd', 'ct', 'dr', 'g', 'krt', 'ln', 'mah', 'mh', 'nam', 'pl',
+    'prosp', 'r', 'rd', 'sk', 'sok', 'sq', 'st', 'sta', 'sto', 'str', 'ter', 'u',
+]
+# articles, demonstratives, possessives and prepositions: never the first word of a street name
+articles = [
+    'as', 'das', 'de', 'dem', 'den', 'der', 'des', 'det', 'die', 'een', 'ein', 'eine', 'einen', 'el', 'gli', 'her',
+    'het', 'his', 'il', 'its', 'jusu', 'la', 'las', 'le', 'les', 'lo', 'los', 'meie', 'minu', 'mojej', 'mojoj',
+    'musu', 'my', 'na', 'nad', 'nasej', 'nasoj', 'naszej', 'o', 'onaj', 'onoj', 'os', 'our', 'ova', 'ovaj', 'ovoj',
+    'ovom', 'ovu', 'po', 'pod', 'pri', 'przy', 'saja', 'selle', 'sellel', 'sinu', 'sioje', 'sios', 'sitoje',
+    'svojoj', 'taj', 'taja', 'tamtej', 'teie', 'tej', 'tejto', 'teto', 'that', 'the', 'their', 'this', 'toj',
+    'toje', 'tvojej', 'tvojoj', 'twojej', 'tym', 'u', 'um', 'uma', 'un', 'una', 'une', 'uno', 'v', 'vasej', 'vasoj',
+    've', 'w', 'waszej', 'we', 'your', 'za', 'в', 'вашей', 'вашій', 'во', 'до', 'за', 'из', 'моей', 'моїй', 'на',
+    'над', 'нашей', 'нашій', 'от', 'по', 'под', 'при', 'твоей', 'твоїй', 'той', 'тому', 'тій', 'у', 'цьому', 'цій',
+    'этой', 'этом',
+]
+# words after a number that make it a clock time
+clock = ['a.m', 'am', 'h', 'hrs', '''o'clock''', 'oclock', 'p.m', 'pm', 'uhr']
+# unit and count words after a number: a quantity, not a house number ('30 Minuten', '8 km', '2 400 000 жителей')
+count_words = [
+    '%', 'aar', 'aastaks', 'aastat', 'abitanti', 'adet', 'adim', 'adimda', 'alkalommal', 'ani', 'anni', 'anno',
+    'ano', 'anos', 'ans', 'ar', 'askel', 'askelta', 'asukasta', 'bajtov', 'bajtu', 'bayt', 'berni', 'bernu',
+    'bolum', 'byte', 'bytes', 'capitolo', 'capitulo', 'chapitre', 'chapter', 'cilveku', 'cm', 'copii', 'czk', 'dag',
+    'dagar', 'dage', 'dagen', 'dakika', 'dana', 'day', 'days', 'db', 'dece', 'degrees', 'degres', 'deti', 'dia',
+    'dias', 'dienas', 'dienos', 'dienu', 'djece', 'dkk', 'dna', 'dneva', 'dni', 'dnia', 'dnu', 'dollar', 'dollars',
+    'dzieci', 'dzien', 'einwohner', 'elevi', 'ember', 'estrellas', 'etape', 'etapes', 'etoiles', 'eur', 'euro',
+    'euros', 'fejezet', 'filas', 'fois', 'forint', 'ft', 'gadi', 'gadu', 'gadus', 'gange', 'ganger', 'gb', 'gbit',
+    'ghz', 'giorni', 'giorno', 'godina', 'godine', 'godinu', 'godzin', 'godzine', 'godziny', 'graadi', 'grad',
+    'gradi', 'grados', 'graus', 'habitantes', 'habitants', 'henkiloa', 'heure', 'heures', 'hodin', 'hodina',
+    'hodiny', 'hohenmeter', 'honap', 'hoofdstuk', 'hora', 'horas', 'hour', 'hours', 'hr', 'hrs', 'hz', 'inch',
+    'inches', 'indbyggere', 'inhabitants', 'inimesi', 'inimest', 'innbyggere', 'invanare', 'inwoners', 'items',
+    'jahr', 'jahre', 'jahren', 'jour', 'jours', 'kapitel', 'kapittel', 'kartu', 'kartus', 'kb', 'kc', 'keer',
+    'kerran', 'kertaa', 'kez', 'kg', 'kilometara', 'kilometer', 'kilometers', 'kilometrai', 'kilometre',
+    'kilometres', 'kilometri', 'kilometrit', 'kilometro', 'kilometros', 'kilometrov', 'kilometrow', 'kilometru',
+    'kilometrus', 'kilometry', 'kisi', 'km', 'kms', 'korda', 'kpl', 'kr', 'krat', 'kroner', 'kronor', 'kuud',
+    'kuukautta', 'kuuks', 'kw', 'kwh', 'laipsniu', 'lakos', 'lapas', 'lat', 'lata', 'lehekulge', 'lepes', 'lepest',
+    'lidi', 'lignes', 'linhas', 'lira', 'ljudi', 'ludi', 'ludzi', 'luku', 'luni', 'mal', 'manad', 'manader',
+    'maned', 'maneder', 'mb', 'mbit', 'menesi', 'menesiu', 'menesus', 'mensen', 'mes', 'mese', 'meseca', 'mesece',
+    'mesecev', 'meseci', 'meses', 'mesi', 'mesiace', 'mesiacov', 'mesice', 'mesicu', 'metai', 'metara', 'meter',
+    'meteres', 'meters', 'metrai', 'metre', 'metres', 'metri', 'metria', 'metrit', 'metro', 'metros', 'metrov',
+    'metrow', 'metru', 'metrua', 'metrus', 'metry', 'metu', 'metus', 'mhz', 'miesiace', 'miesiecy', 'milhoes',
+    'milioni', 'miljoen', 'miljoner', 'miljoonaa', 'millio', 'million', 'millionen', 'millions', 'millones',
+    'milyon', 'min', 'mins', 'minuciu', 'minusu', 'minut', 'minuta', 'minute', 'minuten', 'minuter', 'minutes',
+    'minuti', 'minutit', 'minuto', 'minutos', 'minutter', 'minutu', 'minuty', 'minuutin', 'minuuttia', 'mjeseca',
+    'mjeseci', 'mm', 'mois', 'mokiniu', 'monat', 'monate', 'month', 'months', 'ms', 'mw', 'nadalat', 'nedelas',
+    'nedelu', 'nok', 'oameni', 'obyvatel', 'obyvatelu', 'obyvatelé', 'octets', 'oldal', 'ora', 'ore', 'ori', 'oseb',
+    'osob', 'osoba', 'osoby', 'otrok', 'paeva', 'paevaks', 'page', 'pages', 'pagina', 'paginas', 'pagine', 'paivaa',
+    'paivan', 'paso', 'pasos', 'passi', 'passo', 'passos', 'pct', 'pecas', 'people', 'perc', 'percent', 'percento',
+    'perces', 'persoane', 'personas', 'persone', 'personen', 'personer', 'personnes', 'persons', 'pessoas', 'pezzi',
+    'pieces', 'points', 'pontos', 'porcentaje', 'pourcent', 'procent', 'procento', 'prosent', 'prosentti',
+    'prozent', 'puan', 'punkte', 'punti', 'puntos', 'puslapiu', 'puta', 'rad', 'radek', 'rader', 'rady', 'razy',
+    'reizes', 'righe', 'rokmi', 'rokov', 'roku', 'roky', 'rows', 'saat', 'saptamani', 'sata', 'sati', 'savaiciu',
+    'savaites', 'schritt', 'schritte', 'sec', 'sedmica', 'sedmice', 'seiten', 'sek', 'semaine', 'semaines',
+    'semana', 'semanas', 'settimana', 'settimane', 'sider', 'sidor', 'sivua', 'stap', 'stappen', 'stars', 'std',
+    'steg', 'step', 'steps', 'sterne', 'stk', 'stopinj', 'stopni', 'stran', 'strani', 'stranic', 'stranica',
+    'stron', 'stuck', 'studentov', 'studentu', 'stuks', 'stundas', 'stunde', 'stunden', 'stundu', 'stupne',
+    'stupnjeva', 'stupnov', 'stupnu', 'styck', 'szazalek', 'tag', 'tage', 'tagen', 'tavua', 'tb', 'tedna', 'tednov',
+    'timer', 'timmar', 'tisic', 'tjedan', 'tjedana', 'tjedna', 'tl', 'trin', 'tundi', 'tunniks', 'tunti', 'tuntia',
+    'tydne', 'tydnu', 'tydny', 'tygodni', 'tygodnie', 'tysiecy', 'tyzdne', 'tyzdnov', 'ucencev', 'ucenika',
+    'uczniow', 'uge', 'uger', 'unidades', 'ur', 'ura', 'ure', 'usd', 'vaiku', 'valandas', 'valandos', 'valandu',
+    'veces', 'vecka', 'veckor', 'vez', 'vezes', 'viikkoa', 'volte', 'vuoden', 'vuotta', 'week', 'weeks', 'woche',
+    'wochen', 'year', 'years', 'yil', 'yuzde', 'zaku', 'zeilen', 'ziakov', 'zile', 'zl', 'zloty', 'zmoniu', 'zoll',
+    'ανθρωποι', 'ανθρωπουσ', 'ατομα', 'εβδομαδεσ', 'ετη', 'ημερεσ', 'λεπτα', 'μερεσ', 'μετρα', 'μηνεσ', 'παιδια',
+    'σελιδεσ', 'φορεσ', 'χιλιομετρα', 'χλμ', 'χρονια', 'ωρα', 'ωρεσ', 'года', 'години', 'градус', 'градуса',
+    'градуси', 'градусов', 'градусів', 'дена', 'деца', 'дней', 'дни', 'дня', 'души', 'кг', 'километра', 'километри',
+    'км', 'лет', 'м', 'месеца', 'месеци', 'метра', 'метри', 'миллиона', 'миллионов', 'минут', 'минути', 'минуты',
+    'процентов', 'пъти', 'раз', 'седмици', 'см', 'страниц', 'страница', 'страници', 'страницы', 'тысяч', 'хора',
+    'часа', 'часов', 'часове', 'человек', 'шага', 'шагов', 'אחוז', 'אנשים', 'דקות', 'ימים', 'מטר', 'פעמים', 'צעדים',
+    'ק"מ', 'שלבים', 'שנים', 'שעות', 'أشخاص', 'أيام', 'بالمئة', 'خطوات', 'خطوة', 'دقائق', 'دقيقة', 'ساعات', 'ساعة',
+    'سنوات', 'كم', 'متر', 'مرات', 'يوم', 'किमी', 'घंटे', 'चरण', 'दिन', 'प्रतिशत', 'बार', 'महीना', 'महीने', 'मिनट',
+    'मीटर', 'लोग', 'वर्ष', 'साल', 'हफ्ते', 'กิโลเมตร', 'คน', 'ครั้ง', 'ชั่วโมง', 'นาที', 'บาท', 'ปี', 'วัน',
+    'เปอร์เซ็นต์', 'เมตร', '个', '人', '個', '元', '円', '分', '年', '日', '時', '月', '개', '년', '명', '번째', '분', '시', '원',
+    '월', '일', '회',
+]
+# near a CJK / Korean / Thai label: an e-mail, IP, web or wallet address label
+excl_cjk = [
+    'ip', 'mail', 'อีเมล', 'ウェブ', 'ウォレット', 'メール', '电邮', '網址', '网址', '邮件', '邮箱', '郵件', '錢包', '钱包', '電郵', '이메일', '지갑',
+]
+# words with an address stem that are not an address label ('addressee', 'adressiert')
+excl_label = [
+    'addressable', 'addressed', 'addressee', 'addressing', 'adressat', 'adressaten', 'adressee', 'adressering',
+    'adressieren', 'adressiert', 'osoitin', 'osoittimen', 'osoittimet',
+]
+# the word before an address label that makes it a memory, network, web or wallet address
+excl_prev = [
+    'bitcoin', 'btc', 'contract', 'crypto', 'e-', 'eth', 'hash', 'ip', 'ip-', 'mac', 'memory', 'network',
+    'netzwerk', 'posta', 'proxy', 'server', 'url', 'wallet', 'web', 'wifi', 'сайта',
+]
+# inside an address label or the word before it: an e-mail or wallet address
+excl_word = ['correo', 'courriel', 'eposta', 'mail', 'sahkoposti', 'wallet', 'электрон']
+# Nordic street words written after a genitive name ('Olavs gate 6')
+genitive_types = ['gade', 'gata', 'gate', 'plads', 'plass', 'torg', 'veg', 'vei']
+# glued street types that also end common nouns ('Sitzplatz', 'Lehrplan', 'Takakuja'): a second signal is needed
+glued_weak = [
+    'aukio', 'aukiolla', 'aukion', 'backe', 'damm', 'gate', 'graben', 'kaari', 'kadulla', 'kadulle', 'kadulta',
+    'kadun', 'kanaal', 'kuja', 'kujalla', 'kujalle', 'kujan', 'ntiella', 'ntielle', 'ntielta', 'ntien', 'pfad',
+    'plads', 'plan', 'plass', 'platz', 'plein', 'polku', 'polulla', 'polun', 'rannalla', 'rannan', 'ranta', 'rinne',
+    'steig', 'stigen', 'torget', 'tori', 'torilla', 'torin', 'torv', 'ufer', 'vayla', 'weg',
+]
+# record keys that hold a house number
+house_keys = [
+    'buildingnumber', 'cislodomu', 'cislopopisne', 'gatunummer', 'hausnummer', 'hazszam', 'housenumber', 'huisnr',
+    'huisnummer', 'husnr', 'husnummer', 'numerdomu', 'streetnumber', 'talonumero',
+]
+# house-number markers of the national address grammars ('nr. 12', 'br. 7', 'č. 43/24', 'numer 881')
+house_markers = [
+    'br', 'broj', 'c', 'cislo', 'nr', 'numar', 'numarul', 'numer', 'numero', 'szam', 'αριθ', 'αριθμο', 'αριθμοσ',
+    'бр',
+]
+# prefix types that count in lower case before a capitalised name and a house number ('via Rossini 17')
+lower_named = ['corso', 'cours', 'largo', 'place', 'route', 'strada', 'via']
+# record values that mean no value
+null = ['', '-', '--', '?', 'n/a', 'na', 'nil', 'none', 'null', 'tbd', 'unknown']
+# lower-case particles inside a street name ('de', 'van', 'della')
+particles = [
+    'aan', 'al', 'alla', 'am', 'an', 'au', 'auf', 'aux', 'bei', 'bij', 'd', 'da', 'das', 'de', 'degli', 'dei',
+    'del', 'della', 'delle', 'dello', 'den', 'der', 'des', 'di', 'do', 'dos', 'du', 'e', 'el', 'en', 'et', 'het',
+    'i', 'im', 'l', 'la', 'las', 'le', 'los', 'na', 'nad', 'of', 'og', 'on', 'op', 'pa', 'pod', 'sur', 't', 'ter',
+    'u', 'upon', 'v', 'van', 'ved', 'y', 'zum', 'zur',
+]
+# form placeholders written in a street field instead of a name
+placeholders = [
+    'confidential', 'n/a', 'na', 'nil', 'no', 'none', 'null', 'other', 'pending', 'private', 'redacted', 'same',
+    'tbc', 'tbd', 'unknown', 'withheld', 'yes',
+]
+# record keys that hold a postcode
+postal_keys = [
+    'cap', 'cep', 'codepostal', 'codigopostal', 'cp', 'iranyitoszam', 'plz', 'postakodu', 'postalcode', 'postcode',
+    'postinumero', 'postleitzahl', 'postnr', 'postnummer', 'psc', 'zip', 'zipcode', 'индекс', 'รหัสไปรษณีย์', '邮编',
+    '郵便番号', '郵遞區號', '우편번호',
+]
+# one-letter prefix abbreviations, also a person's initial ('R. Augusta'): a second signal is needed
+prefix_weak = ['r']
+# phrases that introduce an address ('wohnhaft in', 'bosatt pa', 'по адресу', 'przy ulicy'; folded)
+preps = [
+    'aadressil', 'aadressile', 'abita in', 'adresi olan', 'adresinde', 'ansassig in', 'asuu', 'based at',
+    'belagen pa', 'beliggende i', 'beliggende pa', 'boende pa', 'bolig pa', 'bor pa', 'bosat pa', 'bosatt i',
+    'bosatt pa', 'bydli na', 'bydli v', 'bydlim na', 'bydlim v', 'bytem', 'com sede em', 'com sede na',
+    'com sede no', 'con domicilio en', 'con sede in', 'deliver to', 'delivered to', 'demeurant a', 'demeurant au',
+    'domiciliado en', 'domiciliata in', 'domiciliato in', 'domicilie a', 'domicilie au', 'domiciliee a',
+    'domiciliee au', 'folkbokford pa', 'gevestigd aan', 'gevestigd op', 'gevestigd te', 'habite a', 'habite au',
+    'headquartered at', 'ikamet eden', 'ikametgahi', 'in strada', 'la adresa', 'lakik', 'lakos', 'lives at',
+    'living at', 'located at', 'mit sitz in', 'mora em', 'mora na', 'mora no', 'morador na', 'moradora na',
+    'moved to', 'na adrese', 'na adresi', 'na adresie', 'na adresu', 'na adresy', 'na naslovu', 'na ulici',
+    'na ulicy', 'office at', 'office is at', 'offices at', 'osoitteeseen', 'osoitteessa', 'osoitteesta',
+    'pa adressen', 'pe strada', 'pod adresem', 'pod adresou', 'przy ulicy', 'relocated to', 'reside a', 'reside au',
+    'reside en', 'resident of', 'residente a', 'residente em', 'residente in', 'residente na', 'residente no',
+    'resides at', 'residing at', 'sede a', 'sede in', 'ship to', 'shipped to', 'sidlem', 'sis au', 'sise au',
+    'sita in', 'sito in', 'sito na', 'situada na', 'situado em', 'situado na', 'situated at', 'situe a', 'situe au',
+    'situee a', 'situee au', 'u ulici', 'v ulici', 'vive en', 'wohnhaft', 'wohnhaft in', 'wohnt in', 'wonende aan',
+    'wonende te', 'woonachtig aan', 'woonachtig te', 'woont aan', 'woont op', 'στη διευθυνση', 'στην οδο',
+    'на адрес', 'по адрес', 'по адресу', 'проживает', 'проживает в', 'проживающая', 'проживающий', 'прописан',
+    'прописана', 'תושב', 'תושבת', 'الكائن في', 'الكائنة في', 'مقيم في', 'يسكن في', 'يقيم في', 'निवासी', 'रहता है',
+    'रहते हैं',
+]
+# case forms of the street words after a name that count only in lower case ('Pilies gatvėje 14')
+r2_lower_only = [
+    'aiksteje', 'aikstes', 'alejoje', 'alejos', 'bulevara', 'bulevaru', 'bulvara', 'cela', 'ceste', 'cesti',
+    'cesto', 'cestom', 'cestu', 'dambi', 'dambis', 'gatveje', 'gatves', 'gatvi', 'ielai', 'ielas', 'ielu', 'kelio',
+    'kelyje', 'krastmala', 'krastmalas', 'laukuma', 'laukumu', 'maanteele', 'nabrezia', 'nabrezje', 'nabrezju',
+    'namestia', 'namestim', 'obale', 'obali', 'plente', 'plento', 'poigu', 'poik', 'prospekta', 'prospekte',
+    'prospekto', 'skersgatvio', 'skersgatvyje', 'skersiela', 'soseja', 'sosejas', 'tanava', 'tanavale', 'teel',
+    'trga', 'trgom', 'trgu', 'tride', 'tridou', 'tridu', 'tridy', 'triede', 'triedou', 'triedu', 'triedy', 'ulici',
+    'ulico', 'ulicom', 'ulicou', 'ulicu', 'valjak', 'valjaku', 'valjakul', 'булевара', 'булевару', 'бульваре',
+    'бульварі', 'вулицю', 'вулиця', 'вулиці', 'майдан', 'майдані', 'набережна', 'набережній', 'переулка',
+    'переулке', 'провулку', 'провулок', 'проспекта', 'проспекті', 'трга', 'тргу', 'узвозі', 'узвіз', 'улице',
+    'улици', 'улицу', 'улицы',
+]
+# record keys that hold a state or region
+region_keys = ['bundesland', 'departamento', 'estado', 'region', 'state', 'uf']
+# locative / dative forms of the weak Slavic street words: a locative preposition before the name is the second signal
+slavic_locative = [
+    'ceste', 'cesti', 'cesto', 'cestom', 'cestu', 'trgom', 'trgu', 'tride', 'tridou', 'tridu', 'triede', 'triedou',
+    'triedu',
+]
+# greetings and thanks: they end a street run
+stop = [
+    'also', 'bedankt', 'cheers', 'dank', 'danke', 'gracias', 'grazie', 'hello', 'hi', 'hola', 'kiitos', 'merci',
+    'obrigada', 'obrigado', 'please', 'regards', 'saludos', 'tack', 'takk', 'thank', 'thanks',
+]
+# record keys that hold a street line or a whole address
+street_keys = [
+    'address', 'address1', 'address2', 'addressline', 'addressline1', 'addressline2', 'adres', 'adresse',
+    'adresszeile', 'anschrift', 'building', 'cadde', 'calle', 'cim', 'direccion', 'domicilio', 'endereco', 'gade',
+    'gadenavn', 'gata', 'gate', 'gateadresse', 'gatenavn', 'gatuadress', 'gatunamn', 'hausnummer', 'housenumber',
+    'huisnummer', 'indirizzo', 'katu', 'katuosoite', 'ligne1', 'ligne2', 'line', 'line1', 'line2', 'linea1',
+    'linea2', 'lines', 'logradouro', 'morada', 'osoite', 'rua', 'rue', 'sokak', 'straat', 'straatnaam', 'strada',
+    'strase', 'strasse', 'street', 'streetaddress', 'streetline', 'streetname', 'streetnumber', 'ulica', 'ulice',
+    'utca', 'vej', 'vejnavn', 'via', 'voie', 'адрес', 'улица', 'כתובת', 'רחוב', 'الشارع', 'العنوان', 'عنوان', 'पता',
+    'ที่อยู่', '住址', '住所', '地址', '詳細地址', '详细地址', '도로명주소', '상세주소', '주소',
+]
+# record keys that can only hold a street name, so a name without a number counts
+street_name_keys = [
+    'addressline1', 'cadde', 'calle', 'gade', 'gadenavn', 'gata', 'gate', 'gatenavn', 'gatunamn', 'katu', 'line1',
+    'logradouro', 'rua', 'rue', 'sokak', 'straat', 'straatnaam', 'strase', 'strasse', 'street', 'streetaddress',
+    'streetline', 'streetname', 'ulica', 'ulice', 'utca', 'vej', 'vejnavn', 'улица', 'רחוב', 'الشارع',
+]
+# of the phrases, those that say 'at the address' or 'in the street'
+street_preps = [
+    'aadressil', 'aadressile', 'adresinde', 'in strada', 'la adresa', 'na adrese', 'na adresi', 'na adresie',
+    'na adresu', 'na adresy', 'na naslovu', 'na ulici', 'na ulicy', 'osoitteeseen', 'osoitteessa', 'pa adressen',
+    'pe strada', 'pod adresem', 'pod adresou', 'przy ulicy', 'u ulici', 'v ulici', 'στη διευθυνση', 'στην οδο',
+    'на адрес', 'по адрес', 'по адресу',
+]
+# of those, the ones that name the street type itself
+street_word_preps = ['in strada', 'na ulici', 'na ulicy', 'pe strada', 'przy ulicy', 'u ulici', 'v ulici', 'στην οδο']
+# record keys of an address record
+strong_keys = [
+    'address', 'address1', 'address2', 'addressline1', 'addressline2', 'addresslocality', 'addressregion', 'adres',
+    'adresse', 'anschrift', 'bairro', 'barrio', 'by', 'calle', 'cap', 'cep', 'cidade', 'cim', 'citta', 'city',
+    'ciudad', 'codepostal', 'codigopostal', 'colonia', 'comune', 'county', 'cp', 'direccion', 'domicilio',
+    'endereco', 'gata', 'gateadresse', 'gatuadress', 'huisnummer', 'ilce', 'indirizzo', 'iranyitoszam',
+    'katuosoite', 'kaupunki', 'line1', 'line2', 'localidad', 'logradouro', 'mahalle', 'mesto', 'morada',
+    'municipio', 'neighborhood', 'neighbourhood', 'obec', 'ort', 'osoite', 'plaats', 'plz', 'poblacion',
+    'postakodu', 'postalcode', 'postcode', 'postinumero', 'postitoimipaikka', 'postleitzahl', 'postnr',
+    'postnummer', 'postort', 'poststed', 'province', 'provincia', 'psc', 'rue', 'sehir', 'stad', 'stadt', 'sted',
+    'straat', 'straatnaam', 'strase', 'strasse', 'street', 'streetaddress', 'streetname', 'streettype', 'tipovia',
+    'town', 'ulice', 'utca', 'varos', 'ville', 'wohnort', 'woonplaats', 'zip', 'zipcode', 'адрес', 'город',
+    'индекс', 'улица', 'כתובת', 'עיר', 'العنوان', 'المدينة', 'عنوان', 'पता', 'शहर', 'จังหวัด', 'ที่อยู่',
+    'รหัสไปรษณีย์', '住址', '住所', '区域', '區域', '地址', '城市', '市区町村', '省份', '詳細地址', '详细地址', '邮编', '郵便番号', '郵遞區號', '都道府県',
+    '상세주소', '시군구', '시도', '우편번호', '주소',
+]
+# the case forms of the suffix street words, written after the name with a house number
+suffix_case_forms = [
+    'aiksteje', 'aikstes', 'alejoje', 'alejos', 'bulevara', 'bulevaru', 'bulvara', 'bulvari', 'cela', 'ceste',
+    'cesti', 'cesto', 'cestom', 'cestu', 'dambi', 'dambis', 'gatveje', 'gatves', 'gatvi', 'ielai', 'ielas', 'ielu',
+    'kelio', 'kelyje', 'krastmala', 'krastmalas', 'laukuma', 'laukumu', 'maanteele', 'nabrezi', 'nabrezia',
+    'nabrezje', 'nabrezju', 'namesti', 'namestia', 'namestim', 'obale', 'obali', 'plente', 'plento', 'poigu',
+    'poik', 'prospekta', 'prospekte', 'prospekto', 'skersgatvio', 'skersgatvyje', 'skersiela', 'soseja', 'sosejas',
+    'tanava', 'tanavale', 'teel', 'trga', 'trgom', 'trgu', 'tride', 'tridou', 'tridu', 'tridy', 'triede', 'triedou',
+    'triedu', 'triedy', 'ulice', 'ulici', 'ulico', 'ulicom', 'ulicou', 'ulicu', 'valjak', 'valjaku', 'valjakul',
+    'булевара', 'булевару', 'бульвар', 'бульваре', 'бульварі', 'вулицю', 'вулиця', 'вулиці', 'майдан', 'майдані',
+    'набережна', 'набережній', 'переулка', 'переулке', 'провулку', 'провулок', 'проспект', 'проспекта', 'проспекті',
+    'трга', 'тргу', 'узвозі', 'узвіз', 'улица', 'улице', 'улици', 'улицу', 'улицы',
+]
+# suffix street words written in lower case ('Kölcsey utca', 'Bjørns gate')
+suffix_lower = [
+    'aikste', 'aiksteje', 'aikstes', 'aleja', 'alejoje', 'alejos', 'bulevar', 'bulevara', 'bulevaru', 'bulvar',
+    'bulvara', 'bulvari', 'bulvaris', 'c', 'cela', 'cels', 'cesta', 'ceste', 'cesti', 'cesto', 'cestom', 'cestu',
+    'dambi', 'dambis', 'fasor', 'g', 'gade', 'gata', 'gatan', 'gate', 'gatve', 'gatveje', 'gatves', 'gatvi', 'gt',
+    'iela', 'ielai', 'ielas', 'ielu', 'kelias', 'kelio', 'kelyje', 'korut', 'koz', 'krastmala', 'krastmalas', 'krt',
+    'lakotelep', 'laukuma', 'laukums', 'laukumu', 'maantee', 'maanteel', 'maanteele', 'mnt', 'naberezhnaya',
+    'nabrezi', 'nabrezia', 'nabrezie', 'nabrezje', 'nabrezju', 'nam', 'namesti', 'namestia', 'namestie', 'namestim',
+    'obala', 'obale', 'obali', 'pereulok', 'plentas', 'plente', 'plento', 'poigu', 'poik', 'pot', 'pr', 'prospekt',
+    'prospekta', 'prospektas', 'prospekte', 'prospekto', 'prospekts', 'pst', 'puiestee', 'puiesteel', 'put',
+    'rakpart', 'setany', 'shosse', 'skersgatvio', 'skersgatvis', 'skersgatvyje', 'skersiela', 'sor', 'soseja',
+    'sosejas', 'strase', 'tanav', 'tanava', 'tanaval', 'tanavale', 'tee', 'teel', 'ter', 'tere', 'tn', 'tr', 'trg',
+    'trga', 'trgom', 'trgu', 'trida', 'tride', 'tridou', 'tridu', 'tridy', 'trieda', 'triede', 'triedou', 'triedu',
+    'triedy', 'u', 'ulica', 'ulice', 'ulici', 'ulico', 'ulicom', 'ulicou', 'ulicu', 'ulitsa', 'ut', 'utca', 'utja',
+    'valjak', 'valjaku', 'valjakul', 'veg', 'vei', 'vej', 'булевар', 'булевара', 'булевару', 'бульвар', 'бульваре',
+    'бульварі', 'вулицю', 'вулиця', 'вулиці', 'майдан', 'майдані', 'наб', 'набережна', 'набережная', 'набережной',
+    'набережній', 'пер', 'переулка', 'переулке', 'переулок', 'пр', 'пр-т', 'провулку', 'провулок', 'проспект',
+    'проспекта', 'проспекте', 'проспекті', 'пут', 'трг', 'трга', 'тргу', 'узвозі', 'узвіз', 'улица', 'улице',
+    'улици', 'улицу', 'улицы', 'шоссе',
+]
+# suffix street words with a common-noun reading ('Fashion Platz 4', 'Terminal gate 9'): a second signal is needed
+suffix_weak = [
+    'aikste', 'aiksteje', 'aikstes', 'avenue', 'cd', 'cela', 'cels', 'cesta', 'ceste', 'cesti', 'cesto', 'cestom',
+    'cestu', 'close', 'crescent', 'damm', 'drive', 'gate', 'kelias', 'kelio', 'kelyje', 'lane', 'laukuma',
+    'laukums', 'laukumu', 'obala', 'plads', 'platz', 'poigu', 'poik', 'pot', 'put', 'ring', 'road', 'sor', 'steig',
+    'street', 'tee', 'teel', 'ter', 'tere', 'tr', 'trg', 'trga', 'trgom', 'trgu', 'trida', 'tride', 'tridou',
+    'tridu', 'tridy', 'trieda', 'triede', 'triedou', 'triedu', 'triedy', 'ufer', 'weg',
+]
+# street words written after the name, as a separate word ('Kölcsey utca 63', 'Quarry Street 7')
+suffix_words = [
+    'aikste', 'aleja', 'alle', 'allee', 'avenue', 'blv.', 'bulevar', 'bulvar', 'bulvari', 'bulvaris', 'cad.',
+    'caddesi', 'cd.', 'cels', 'cesta', 'chaussee', 'close', 'colony', 'crescent', 'damm', 'drive', 'fasor', 'g.',
+    'gade', 'gasse', 'gata', 'gatan', 'gate', 'gatve', 'gt.', 'iela', 'kelias', 'korut', 'koz', 'krt.', 'lakotelep',
+    'lane', 'laukums', 'maantee', 'maanteel', 'mah.', 'mahallesi', 'marg', 'mh.', 'mnt', 'naberezhnaya', 'nabrezi',
+    'nabrezie', 'nagar', 'nam.', 'namesti', 'namestie', 'obala', 'pereulok', 'plads', 'platz', 'plentas', 'pot',
+    'pr.', 'prospect', 'prospekt', 'prospektas', 'prospekts', 'pst', 'puiestee', 'puiesteel', 'put', 'rakpart',
+    'ring', 'road', 'setany', 'shosse', 'sk.', 'skersgatvis', 'sok.', 'sokagi', 'sokak', 'sor', 'steig', 'str.',
+    'strase', 'strasse', 'street', 'tanav', 'tanaval', 'tee', 'ter', 'tere', 'tn', 'tr.', 'trg', 'trida', 'trieda',
+    'u.', 'ufer', 'ulica', 'ulice', 'ulitsa', 'ut', 'utca', 'utja', 'vagen', 'veg', 'vei', 'vej', 'weg', 'булевар',
+    'бульвар', 'наб.', 'набережная', 'набережной', 'пер.', 'переулок', 'пр-т', 'пр.', 'проспект', 'проспекте',
+    'пут', 'трг', 'улица', 'шоссе',
+]
+# Thai administrative words; a Thai address names two of them
+th_admin = ['กรุงเทพ', 'จ.', 'จังหวัด', 'ซอย', 'ต.', 'ตำบล', 'ถนน', 'อ.', 'อำเภอ', 'เขต', 'แขวง']
+# Turkish street words that need no house number right after them
+tr_suffix = [
+    'blv', 'bulvari', 'cad', 'caddesi', 'cd', 'mah', 'mahallesi', 'mh', 'sk', 'sok', 'sokagi', 'sokak',
+]
+# street labels of languages whose street names carry their own type: the value needs one too
+typed_labels = [
+    'gadenavn', 'gata', 'gatenavn', 'gatunamn', 'katu', 'katuosoite', 'straat', 'straatnaam', 'strase', 'strasse',
+    'street', 'street name', 'vejnavn',
+]
+# flat, floor and staircase words after a house number ('4º A', 'piso 3', 'Whg. 4', 'кв. 41')
+unit_floor = [
+    'ajto', 'andar', 'apartamento', 'apartment', 'app', 'appt', 'apt', 'apto', 'as', 'atico', 'bajo', 'bat',
+    'batiment', 'bldg', 'bloco', 'blok', 'bte', 'building', 'bur', 'bureau', 'buro', 'bus', 'byt', 'casa', 'daire',
+    'dcha', 'depto', 'der', 'despacho', 'dg', 'dpto', 'dto', 'edificio', 'eg', 'em', 'emelet', 'esc', 'escalera',
+    'etage', 'etasje', 'etg', 'fl', 'flat', 'floor', 'fsz', 'huoneisto', 'int', 'interior', 'interno', 'izda',
+    'izq', 'kat', 'kontor', 'krs', 'lagenhet', 'leil', 'lgh', 'lok', 'lokal', 'lph', 'm', 'mf', 'mieszkanie',
+    'office', 'oficina', 'og', 'piano', 'piso', 'porte', 'puerta', 'room', 'sal', 'sala', 'scala', 'st', 'ste',
+    'suite', 'szam', 'th', 'torre', 'tower', 'tv', 'ufficio', 'unit', 'whg', 'wohnung', 'кв', 'корп', 'оф', 'офис',
+    'пом', 'стр', 'этаж', 'דירה', 'כניסה', 'קומה', 'شقة', 'طابق', 'फ्लैट', 'मंजिल',
+]
+# record keys that hold a flat, floor or unit
+unit_keys = [
+    'andar', 'apartment', 'apt', 'complemento', 'emelet', 'etage', 'exterior', 'flat', 'floor', 'interior',
+    'kerros', 'piso', 'puerta', 'unit',
+]
+# unit and locality words that may stand inside a street run
+unit_words = [
+    'ajto', 'andar', 'app', 'appt', 'apt', 'apto', 'as', 'atico', 'bairro', 'bajo', 'bat', 'batiment', 'behind',
+    'bis', 'block', 'bloco', 'blok', 'bp', 'casa', 'cedex', 'cep', 'cj', 'col', 'colonia', 'conj', 'cp', 'd',
+    'daire', 'dcha', 'depto', 'dir', 'dpto', 'dto', 'east', 'edificio', 'eg', 'em', 'emelet', 'esc', 'escalera',
+    'esq', 'este', 'etage', 'etasje', 'etg', 'flat', 'fsz', 'fte', 'house', 'hrsz', 'hs', 'huone', 'int',
+    'interior', 'izda', 'kat', 'km', 'krs', 'kv', 'leil', 'lgh', 'liter', 'lj', 'local', 'loja', 'lote', 'lph',
+    'lt', 'manzana', 'mf', 'n', 'near', 'no', 'norte', 'north', 'num', 'oeste', 'og', 'opp', 'phase', 'piano',
+    'piso', 'plot', 'pom', 'porte', 'puerta', 'qd', 'quadra', 'sal', 'sala', 'sc', 'scala', 'sector', 'south', 'st',
+    'ste', 'suite', 'sur', 'th', 'torre', 'tv', 'unit', 'west', 'whg', 'г', 'д', 'дом', 'к', 'кв', 'квартира',
+    'корп', 'корпус', 'лит', 'обл', 'оф', 'офис', 'пом', 'пос', 'р-н', 'район', 'стр', 'строение', 'ул', 'этаж',
+]
+# USPS street suffixes
+usps = [
+    'alley', 'ave', 'avenue', 'bayou', 'beach', 'bend', 'bluff', 'bluffs', 'blvd', 'bottom', 'boulevard', 'branch',
+    'bridge', 'brook', 'brooks', 'burg', 'burgs', 'bypass', 'camp', 'canyon', 'cape', 'causeway', 'center',
+    'centers', 'cir', 'circle', 'circles', 'cliff', 'cliffs', 'close', 'club', 'common', 'commons', 'corner',
+    'corners', 'course', 'court', 'courts', 'cove', 'coves', 'creek', 'crescent', 'crest', 'crossing', 'crossroad',
+    'crossroads', 'ct', 'curve', 'dale', 'dam', 'divide', 'dr', 'drive', 'drives', 'estate', 'estates',
+    'expressway', 'extension', 'extensions', 'fall', 'falls', 'ferry', 'field', 'fields', 'flat', 'flats', 'ford',
+    'fords', 'forest', 'forge', 'forges', 'fork', 'forks', 'fort', 'freeway', 'garden', 'gardens', 'gateway',
+    'glen', 'glens', 'green', 'greens', 'grove', 'groves', 'harbor', 'harbors', 'haven', 'heights', 'highway',
+    'hill', 'hills', 'hollow', 'hwy', 'inlet', 'island', 'islands', 'isle', 'junction', 'junctions', 'key', 'keys',
+    'knoll', 'knolls', 'lake', 'lakes', 'land', 'landing', 'lane', 'light', 'lights', 'ln', 'loaf', 'lock', 'locks',
+    'lodge', 'loop', 'mall', 'manor', 'manors', 'meadow', 'meadows', 'mews', 'mill', 'mills', 'mission', 'motorway',
+    'mount', 'mountain', 'mountains', 'neck', 'orchard', 'oval', 'overpass', 'park', 'parks', 'parkway', 'parkways',
+    'pass', 'passage', 'path', 'pike', 'pine', 'pines', 'pkwy', 'pl', 'place', 'plain', 'plains', 'plaza', 'point',
+    'points', 'port', 'ports', 'prairie', 'radial', 'ramp', 'ranch', 'rapid', 'rapids', 'rd', 'rest', 'ridge',
+    'ridges', 'rise', 'river', 'road', 'roads', 'route', 'row', 'rue', 'run', 'shoal', 'shoals', 'shore', 'shores',
+    'skyway', 'spring', 'springs', 'spur', 'spurs', 'sq', 'square', 'squares', 'st', 'station', 'stravenue',
+    'stream', 'street', 'streets', 'summit', 'ter', 'terrace', 'throughway', 'trace', 'track', 'trafficway',
+    'trail', 'trailer', 'trl', 'tunnel', 'turnpike', 'underpass', 'union', 'unions', 'valley', 'valleys', 'via',
+    'viaduct', 'view', 'views', 'village', 'villages', 'ville', 'vista', 'walk', 'walks', 'wall', 'way', 'ways',
+    'well', 'wells',
+]
+# USPS suffixes that are also product, route or game names ('Hiking Trail'): a second signal is needed
+usps_weak = ['park', 'pass', 'point', 'run', 'station', 'track', 'trail']
+# record keys masked only next to a street line
+weak_keys = [
+    'andar', 'apartment', 'apt', 'buildingnumber', 'bundesland', 'cislodomu', 'cislopopisne', 'complemento',
+    'departamento', 'emelet', 'estado', 'etage', 'exterior', 'flat', 'floor', 'gatunummer', 'hausnummer', 'hazszam',
+    'housenumber', 'huisnr', 'husnr', 'husnummer', 'interior', 'kerros', 'nr', 'num', 'number', 'numerdomu',
+    'numero', 'piso', 'puerta', 'region', 'state', 'streetnumber', 'talonumero', 'toevoeging', 'uf', 'unit',
+]
+# phrases that also take times, rooms and dates ('moved to 4 pm'): the street evidence must follow at once
+weak_preps = [
+    'deliver to', 'delivered to', 'moved to', 'office at', 'office is at', 'offices at', 'relocated to', 'ship to',
+    'shipped to',
+]
+# record keys that hold a whole address
+whole_keys = [
+    'address', 'address1', 'addressline1', 'adres', 'adresse', 'anschrift', 'cim', 'direccion', 'domicilio',
+    'endereco', 'indirizzo', 'morada', 'osoite', 'streetaddress', 'адрес', 'כתובת', 'العنوان', 'عنوان', 'पता',
+    'ที่อยู่', '住址', '住所', '地址', '주소',
+]
+# key endings that make a key hold a whole address ('home_address')
+whole_suffix = [
+    'addr', 'address', 'adres', 'adress', 'adresse', 'anschrift', 'cim', 'endereco', 'indirizzo', 'osoite', 'адрес',
+    'ที่อยู่', '住所', '地址', '주소',
+]
+# CJK locality markers (region to street)
+cjk_local = '乡区區县巷市府弄村町省県縣街路道都鄉鎮镇'
+# every CJK address marker (locality, street, block, number, floor, room)
+cjk_mark = '丁乡区區县号地室层層巷市府座弄村栋棟楼樓段町番目省県縣號街路道都鄉鎮镇階'
+# CJK region markers (province, prefecture, city, district)
+cjk_region = '区區县市府省県縣道都'
+# characters that end a CJK place name: particles, punctuation, spaces
+cjk_stop = "\u0009\u000A \"'(),:=|、。「」『』がでにはへもを与为于住到及和在址寄居往於是為的至與送（），：＝"
+# Hebrew one-letter prefixes glued to a word (in, to, the, and, from, that)
+he_prefix = 'בלהומש'
+
+# street types written before the name, per language: '*' = also valid in lower case, a trailing '.' = only
+# as an abbreviation
+[words.prefix_types]
+es = [
+    'calle*', 'callejon', 'avenida*', 'avda*', 'av.', 'paseo', 'plaza', 'pza', 'plazuela', 'carretera', 'ctra',
+    'camino', 'ronda', 'travesia', 'glorieta', 'rambla', 'urbanizacion', 'urb', 'pasaje', 'pje', 'via', 'bulevar',
+    'boulevard', 'blvd', 'blv', 'calzada', 'cerrada', 'circuito', 'circunvalacion', 'privada', 'prolongacion',
+    'andador', 'periferico', 'eje', 'viaducto', 'retorno', 'continuacion', 'ampliacion', 'corredor', 'peatonal',
+    'diagonal', 'diag', 'dg', 'transversal', 'tv', 'tr', 'carrera*', 'cra', 'cr', 'kr', 'cl', 'cll', 'autopista',
+    'vereda', 'kilometro', 'costanera', 'pasillo', 'alameda',
+]
+fr = [
+    'rue*', 'avenue*', 'boulevard*', 'boul.*', 'bd.*', 'chemin*', 'allee*', 'impasse*', 'quai*', 'place', 'cours',
+    'route', 'voie', 'sentier', 'square', 'faubourg', 'montee', 'rang',
+]
+it = [
+    'viale*', 'piazza*', 'piazzale*', 'corso', 'largo', 'vicolo*', 'strada', 'contrada', 'lungomare', 'lungotevere',
+    'borgo', 'localita', 'frazione', 'v.le*', 'p.zza*', 'p.le*', 'c.so*', 'l.go*', 'v.lo*',
+]
+pt = ['rua*', 'travessa*', 'praca*', 'estrada', 'largo', 'rodovia', 'beco', 'ladeira*', 'calcada', 'r.']
+ca = ['carrer*', 'avinguda*', 'passeig*']
+ru = [
+    'ул.*', 'д.*', 'улица*', 'пр-т*', 'проспект*', 'пр.*', 'пер.*', 'переулок*', 'наб.*', 'набережная*', 'ш.*',
+    'шоссе*', 'б-р*', 'бульвар*', 'пл.*', 'площадь*', 'мкр.*', 'микрорайон*', 'улице*', 'улицы*', 'проспекте*',
+    'переулке*', 'набережной*', 'бульваре*', 'площади*',
+]
+he = ['רחוב*', '''רח'*''', 'שדרות*', '''שד'*''', 'דרך*', 'סמטת*', 'כיכר*']
+ar = ['شارع*', 'حي*', 'طريق*', 'ميدان*', 'جادة*', 'شقة*', 'عمارة*']
+cs = ['ul.*', 'namesti*', 'nam.*']
+hi = ['flat*', 'plot*', 'sector', 'house', 'फ्लैट*', 'प्लॉट*', 'सेक्टर*', 'मकान*']
+pl = [
+    'ul.*', 'ulica*', 'ulicy*', 'aleja*', 'al.*', 'plac*', 'os.*', 'osiedle*', 'skwer*', 'alei*', 'aleje*',
+    'placu*', 'placem*', 'osiedlu*', 'osiedlem*', 'rondo*', 'rondzie*', 'skwerze*', 'skweru*', 'bulwar*',
+    'bulwarze*', 'bulwaru*',
+]
+ro = [
+    'strada*', 'str.*', 'bulevardul*', 'bd.*', 'b-dul*', 'aleea*', 'calea*', 'soseaua*', 'sos.*', 'piata*',
+    'splaiul*', 'intrarea*',
+]
+bg = ['бул.*', 'булевард*', 'ж.к.*', 'ulitsa*', 'bulevard*', 'ploshtad*']
+el = [
+    'οδοσ*', 'οδο*', 'οδ.*', 'λεωφοροσ*', 'λεωφ.*', 'πλατεια*', 'οδου*', 'λεωφορου*', 'λεωφορο*', 'πλατειασ*',
+    'παροδοσ*', 'παροδου*', 'παροδο*',
+]
+hr = [
+    'ulica*', 'ulici*', 'trg*', 'bulevar*', 'булевар*', 'улица*', 'трг*', 'ulicu*', 'ulicom*', 'trga*', 'trgu*',
+    'trgom*', 'bulevara*', 'bulevaru*', 'avenija*', 'aveniji*', 'prilaz*', 'prilazu*', 'setaliste*', 'setalistu*',
+    'улици*', 'улицу*', 'трга*', 'тргу*', 'булевара*', 'булевару*',
+]
+uk = [
+    'вулиця*', 'вулиці*', 'вулицю*', 'вулицею*', 'вул.*', 'просп.*', 'провулок*', 'провулку*', 'пров.*', 'бульв.*',
+    'набережна*', 'набережній*', 'узвіз*', 'узвозі*', 'майдан*', 'майдані*', 'шосе*',
+]
+sk = ['namestie*', 'nam.*']

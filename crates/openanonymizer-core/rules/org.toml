@@ -1,0 +1,51 @@
+# The names of companies and organisations (ORGANIZATION, opt-in): legal forms, the words around a company's name,
+# and the mail domains that name no organisation. Written from the languages' own conventions; no evaluation text.
+# Words are compared folded (lower case, no accents).
+
+[words]
+# The legal forms after a company's name, as their letters folded without dots and spaces
+# ("S.p.A." is "spa", "Pty Ltd" is "ptyltd"). A form of one to three letters counts only when it is written with
+# capitals or dots ("AG", "S.A."), and "co" and "ev" only with their dots ("Co.", "e.V.").
+forms = [
+    'inc', 'incorporated', 'llc', 'llp', 'ltd', 'limited', 'plc', 'corp', 'corporation', 'co', 'coinc',
+    'coltd', 'cokg', 'gmbh', 'gmbhcokg', 'ag', 'kg', 'kgaa', 'ohg', 'ug', 'ev', 'sa', 'sas', 'sasu', 'sarl',
+    'eurl', 'snc', 'sl', 'slu', 'sll', 'sau', 'scp', 'srl', 'srls', 'spa', 'sapa', 'scarl', 'bv', 'nv', 'vof',
+    'ptyltd', 'pty', 'lda', 'ltda', 'sgps', 'eireli', 'cialtda', 'sadecv', 'gesmbh', 'asa', 'aps', 'oy', 'oyj',
+    'spzoo', 'sro', 'kft', 'zrt',
+]
+# Forms that count written in lower case too ("Acme plc", "Acme ltd"); "inc." and "corp." in lower case are
+# abbreviations of words ("prices inc. VAT").
+forms_lower = ['plc', 'ltd', 'llc', 'pty', 'lda', 'ltda', 'srl', 'gmbh']
+
+# Legal forms that are abbreviations, so a dot after them is their own ("Inc.", "Ltd.", "Co."); after any other form
+# a final dot ends the sentence ("Söhne GmbH."). Forms written with inner dots ("S.A.") keep theirs too.
+dotted = ['inc', 'corp', 'ltd', 'co', 'lda', 'ltda', 'cia', 'pty', 'bros', 'mfg', 'intl']
+
+# Capitalised words that may open a sentence before a company's name and are not part of it. Folded.
+lead = [
+    'the', 'a', 'an', 'at', 'in', 'on', 'by', 'for', 'from', 'to', 'with', 'via', 'our', 'your', 'their', 'my', 'we',
+    'i', 'this', 'that', 'these', 'and', 'but', 'or', 'dear', 'hi', 'thanks', 'contact', 'call', 'ask', 'join',
+    'die', 'der', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einer', 'bei', 'von', 'mit', 'fur', 'unsere', 'ihre',
+    'el', 'la', 'los', 'las', 'un', 'una', 'en', 'con', 'por', 'para', 'nuestra', 'nuestro', 'le', 'les', 'une',
+    'chez', 'avec', 'pour', 'notre', 'votre', 'il', 'lo', 'gli', 'uno', 'per', 'presso', 'nostra', 'nostro', 'o',
+    'os', 'as', 'um', 'uma', 'em', 'no', 'na', 'com', 'pela', 'pelo', 'nossa', 'nosso',
+]
+
+# Words that join the words of a company's name ("Johnson & Johnson", "Bank of America", "Banco de España").
+joiners = [
+    '&', 'and', 'und', 'y', 'e', 'et', 'of', 'de', 'del', 'der', 'den', 'di', 'della', 'du', 'des', 'van', 'von',
+    'la', 'le', 'for', 'fur', 'für', 'do', 'da', 'dos', 'das', 'the',
+]
+
+# Free and consumer mail domains of the six languages' countries, and placeholders: their names are no
+# organisation of the sender. The label before the top-level domain, folded.
+free_mail = [
+    'gmail', 'googlemail', 'yahoo', 'ymail', 'hotmail', 'outlook', 'live', 'msn', 'icloud', 'me', 'mac', 'aol', 'gmx',
+    'web', 't-online', 'freenet', 'posteo', 'orange', 'free', 'laposte', 'sfr', 'wanadoo', 'libero', 'virgilio',
+    'tiscali', 'alice', 'proton', 'protonmail', 'pm', 'tutanota', 'yandex', 'mail', 'btinternet', 'sky', 'comcast',
+    'verizon', 'att', 'telefonica', 'movistar', 'terra', 'sapo', 'uol', 'bol', 'zoho', 'fastmail', 'example', 'test',
+    'localhost', 'mailinator',
+]
+
+# Second-level labels of country domains: the organisation's name is the label before ("acme.co.uk").
+second_level = ['co', 'com', 'org', 'net', 'gov', 'ac', 'edu', 'ltd', 'plc', 'gob', 'gouv', 'nhs', 'or', 'ne', 'go']

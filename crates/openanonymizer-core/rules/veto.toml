@@ -1,0 +1,30 @@
+# Vetoes on the category finders' values: round quantities, dated reference codes taken for secrets, and
+# platform names, field keys or a client's User-Agent taken for usernames.
+
+[rule.digits_only]
+regex = '''[\p{Nd}\s\x1c-\x1f.,']+'''
+
+[rule.iso_date]
+regex = '(?:19|20)\d\d-[01]\d-[0-3]\d'
+
+[rule.field_key]
+regex = '[a-z]+(?:_[a-z]+)+'
+
+[rule.key_sep]
+regex = '[ \t]+[:=]'
+
+[rule.speaker_end]
+regex = '[\]>)][\s\x1c-\x1f]*'
+followed_by = '\n?\z'
+
+[rule.user_agent]
+regex = '''user[ _\-]?agent[\s\x1c-\x1f]*[:=][\s\x1c-\x1f]*["']?'''
+ignore_case = true
+followed_by = '\n?\z'
+
+[words]
+platform_names = [
+    'bluesky', 'discord', 'facebook', 'github', 'gitlab', 'instagram', 'kakaotalk', 'line', 'linkedin', 'mastodon',
+    'pinterest', 'reddit', 'signal', 'skype', 'slack', 'snapchat', 'teams', 'telegram', 'threads', 'tiktok',
+    'twitch', 'twitter', 'viber', 'vk', 'wechat', 'weibo', 'whatsapp', 'xing', 'youtube', 'zoom',
+]

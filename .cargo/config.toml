@@ -1,0 +1,7 @@
+[alias]
+# Repository tasks (xtask/): `cargo xtask` lists them (release checks and publishing, generated tables).
+xtask = "run --quiet --package xtask --"
+
+[env]
+# Clippy reads its configuration (function-length limit, doc identifiers) from .cargo/clippy.toml.
+CLIPPY_CONF_DIR = { value = ".cargo", relative = true }

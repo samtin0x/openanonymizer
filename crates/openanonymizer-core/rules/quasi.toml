@@ -1,0 +1,67 @@
+# Quasi-identifiers (QUASI_*): the label families of age, gender, nationality, occupation and place fields, and the
+# words of an age or gender after a person's name.
+
+[words]
+age_units = [
+    'years', 'year', 'yrs', 'yr', 'y.o.', 'y/o', 'year-old', 'years-old', 'jahre', 'jahren', 'jahrig', 'j.', 'ans',
+    'an', 'années', 'annees', 'años', 'anos', 'anys', 'any', 'anni', 'anno', 'jaar', 'jaren', 'år', 'ar', 'gammel',
+    'ara', 'vuotta', 'vuoden', 'v.', 'aastat', 'aastane', 'a.', 'gadi', 'gadu', 'gadus', 'gadiem', 'metai', 'metu',
+    'metų', 'm.', 'lat', 'lata', 'roku', 'let', 'lety', 'roků', 'rokov', 'rokú', 'godina', 'godine', 'god.', 'god',
+    'év', 'éves', 'eves', 'ani', 'ani.', 'години', 'г.', 'годин', 'год', 'лет', 'років', 'роки', 'рік', 'р.', 'ετών',
+    'ετων', 'χρονών', 'χρονων', 'χρονια', 'yaşında', 'yasinda', 'yaş', 'yas', 'عامًا', 'عاما', 'عام', 'سنة', 'سنوات',
+    'שנים', 'שנה', 'वर्ष', 'वर्षीय', 'साल', 'ปี', '歳', '才', '岁', '周岁', '세', '살'
+]
+gender_words = [
+    'berniukas', 'boy', 'băiat', 'bărbat', 'chlapec', 'chłopiec', 'deklica', 'deček', 'dievča', 'djevojčica',
+    'dječak', 'donna', 'dreng', 'dziewczynka', 'dívka', 'erkek', 'f', 'fată', 'female', 'femeie', 'femenino', 'femme',
+    'femmina', 'fille', 'fiú', 'flicka', 'frau', 'féminin', 'férfi', 'garçon', 'girl', 'hombre', 'homme', 'jongen',
+    'junge', 'kadın', 'kobieta', 'kvinde', 'kvinna', 'kız', 'lány', 'm', 'male', 'man', 'mand', 'mann', 'mannelijk',
+    'maschio', 'masculin', 'masculino', 'mees', 'meisje', 'meitene', 'mergaitė', 'mies', 'moteris', 'moški', 'mujer',
+    'muškarac', 'muž', 'mädchen', 'männlich', 'mężczyzna', 'naine', 'nainen', 'niña', 'niño', 'nő', 'pige', 'poika',
+    'poiss', 'pojke', 'ragazza', 'ragazzo', 'sieviete', 'tyttö', 'tüdruk', 'uomo', 'vrouwelijk', 'vyras', 'vīrietis',
+    'weiblich', 'woman', 'zēns', 'žena', 'ženska', 'άνδρας', 'αγόρι', 'γυναίκα', 'κορίτσι', 'дівчинка', 'жена',
+    'жінка', 'момиче', 'момче', 'мъж', 'хлопчик', 'чоловік', 'זכר', 'נקבה', 'أنثى', 'ذكر', 'पुरुष', 'महिला', 'ชาย',
+    'หญิง', '女', '男', '남', '남성', '여', '여성'
+]
+
+[words.labels]
+age = [
+    '=age', 'alter', 'edad', 'edat', 'idade', '=eta', 'età', 'leeftijd', 'alder', 'ålder', 'aldur', 'ika', 'ikä',
+    'vanus', 'vecums', 'amzius', 'amžius', 'wiek', '=vek', 'věk', 'starost', '=dob', '=kor', 'életkor', 'eletkor',
+    'varsta', 'vârsta', 'възраст', 'вік', 'ηλικια', 'yas', 'yaş', 'العمر', 'السن', 'גיל', 'आयु', 'उम्र', 'อายุ', '年齢',
+    '나이', '연령', '年龄', 'возраст'
+]
+gender = [
+    '=sex', 'gender', 'geschlecht', 'geschlechtseintrag', 'sexe', 'genre', 'sexo', 'genero', 'género', 'sesso',
+    'genere', 'geslacht', 'kon', 'køn', 'kjonn', 'kjønn', 'kyn', 'sukupuoli', 'sugu', 'dzimums', 'lytis', 'plec',
+    'płeć', 'pohlavi', 'pohlavie', '=spol', '=nem', 'пол', 'стать', 'φυλο', 'cinsiyet', 'الجنس', 'מין', 'लिंग', 'เพศ',
+    '性別', '성별', '性别'
+]
+nationality = [
+    'nationality', 'citizenship', 'staatsangehorigkeit', 'nationalite', 'nacionalidad', 'nacionalidade',
+    'nazionalita', 'nacionalitat', 'nationaliteit', 'statsborgerskab', 'statsborgerskap', 'medborgarskap',
+    'rikisborgararettur', 'kansalaisuus', 'kodakondsus', 'pilsoniba', 'pilietybe', 'obywatelstwo', 'narodowosc',
+    'statni obcanstvi', 'statna prislusnost', 'drzavljanstvo', 'allampolgarsag', 'nationalitate', 'cetatenie',
+    'гражданство', 'громадянство', 'υπηκοοτητα', 'ιθαγενεια', 'uyruk', 'uyrugu', 'vatandaslik', 'الجنسية', 'אזרחות',
+    'राष्ट्रीयता', 'สัญชาติ', '国籍', '국적'
+]
+occupation = [
+    'occupation', 'profession', 'job title', 'beruf', 'tatigkeit', 'ausgeubter beruf', 'metier', 'profesion',
+    'ocupacion', 'profissao', 'professione', 'mansione', 'occupazione', 'lloc de treball', 'beroep', 'erhverv',
+    'stilling', 'yrke', 'befattning', 'ammatti', 'tehtava', 'profesija', 'amats', 'pareigos', 'zawod', 'stanowisko',
+    'povolani', 'pracovna pozicia', 'zamestnanie', 'poklic', 'delovno mesto', 'zanimanje', 'radno mjesto',
+    'foglalkozas', 'munkakor', 'ocupatie', 'profesie', 'функция', 'професия', 'длъжност', 'професія', 'посада',
+    'επαγγελμα', 'meslek', 'gorevi', 'görevi', 'unvan', 'المهنة', 'الوظيفة', 'מקצוע', 'תפקיד', 'व्यवसाय', 'อาชีพ',
+    'ตำแหน่ง', '職業', '職種', '役職', '직업', '직위', '职业', '岗位', '职位', 'профессия', 'род занятий'
+]
+place = [
+    'city', 'place of birth', 'place of residence', 'wohnort', 'geburtsort', 'stadt', 'ville', 'lieu de naissance',
+    'lieu de residence', 'ciudad', 'lugar de nacimiento', 'cidade', 'naturalidade', 'citta', 'luogo di nascita',
+    'woonplaats', 'geboorteplaats', 'bopael', 'bosted', 'bostadsort', 'fodelseort', 'kaupunki', 'kotikunta',
+    'syntymapaikka', 'elukoht', 'sunnikoht', 'pilseta', 'dzimsanas vieta', 'miestas', 'gimimo vieta', 'miasto',
+    'miejsce urodzenia', 'miejscowosc', 'misto narozeni', 'miesto narodenia', 'trvaly pobyt', 'kraj rojstva',
+    'mjesto', 'mjesto rodenja', 'varos', 'szuletesi hely', 'lakohely', '=oras', 'localitate', 'locul nasterii',
+    'град', 'населено място', 'місто', 'місце народження', 'πολη', 'τοπος κατοικιας', 'τοπος γεννησης', '=sehir',
+    'dogum yeri', 'المدينة', 'مكان الولادة', 'עיר', 'יישוב', 'עיר מגורים', 'शहर', 'जन्म स्थान', 'เมือง', '居住地', '出生地',
+    '市区町村', '거주지', '근무지', '출생지', '城市', '籍贯', 'город', 'место рождения', 'место жительства'
+]

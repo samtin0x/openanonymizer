@@ -1,0 +1,74 @@
+# Shared by the device and document finders: sentence bounds and the example / first-person word lists.
+# A lexicon lists its words in the order they are tried: `bounded` words match whole words (no letter right
+# before or after), `unbounded` words (scripts written without spaces) match anywhere.
+
+[rule.sent_end_hard_mark]
+regex = '[。！？\n]'
+
+[rule.sent_end_mark]
+regex = '[;。！？\n]'
+
+[rule.sent_end_stop]
+regex = '[.!?]'
+before = [
+    { at = 0, width = 2, negate = false, regex = '''[^[^\p{L}\p{N}_]\p{Nd}_](?:[^[^\p{L}\p{N}_]\p{Nd}_]|["'»”)])''' },
+]
+followed_by = '[\s\x1c-\x1f]'
+
+[alternation]
+sent_end = ['sent_end_stop', 'sent_end_mark']
+sent_end_hard = ['sent_end_stop', 'sent_end_hard_mark']
+
+[lexicon.example]
+bounded = [
+    'dokumentatsioon[\p{L}\p{N}_]*', 'dokumentacijsk[\p{L}\p{N}_]*', 'dokumantasyon[\p{L}\p{N}_]*',
+    'dokumentasjon[\p{L}\p{N}_]*', 'dokumentaatio[\p{L}\p{N}_]*', 'dokumentacij[\p{L}\p{N}_]*', 'dokumentationen',
+    'dokumentacio[\p{L}\p{N}_]*', 'documentazione', 'dokumentacj[\p{L}\p{N}_]*', 'documentati[\p{L}\p{N}_]*',
+    'documentation', 'dokumentac[\p{L}\p{N}_]*', 'dokumentation', 'documentacion', 'documentacao', 'documentatie',
+    'documentacio', 'de exemplu', 'de prueba', 'daemi[\p{L}\p{N}_]*', 'de prova', 'de teste', 'di prova', 'de test',
+    'dummy', 'docs', 'документаци[\p{L}\p{N}_]*', 'документац[\p{L}\p{N}_]*', 'przykladow[\p{L}\p{N}_]*',
+    'par exemple', 'przyklad[\p{L}\p{N}_]*', 'placeholder', 'primjer[\p{L}\p{N}_]*', 'priklad[\p{L}\p{N}_]*',
+    'pavyzd[\p{L}\p{N}_]*', 'primer[\p{L}\p{N}_]*', 'piemer[\p{L}\p{N}_]*', 'pelda[\p{L}\p{N}_]*',
+    'prof[\p{L}\p{N}_]*', 'voorbeeld[\p{L}\p{N}_]*', 'illustrative', 'παραδειγμ[\p{L}\p{N}_]*', 'π\.χ\.',
+    'rfc ?\d{3,4}', 'підручник[\p{L}\p{N}_]*', 'приклад[\p{L}\p{N}_]*', 'примерн[\p{L}\p{N}_]*',
+    'пример[\p{L}\p{N}_]*', 'τεκμηριωσ[\p{L}\p{N}_]*', 'test(?:ing)?', 'testovac[\p{L}\p{N}_]*',
+    'testimis[\p{L}\p{N}_]*', 'testnummer', 'testnumber', 'testin[\p{L}\p{N}_]*', 'testow[\p{L}\p{N}_]*',
+    'testov[\p{L}\p{N}_]*', 'testgerat', 'textbook', 'tutorial', 'testn[\p{L}\p{N}_]*', 'testi[\p{L}\p{N}_]*',
+    'teszt[\p{L}\p{N}_]*', 'testes', 't\.d\.', 'teste', 'testa', 'esimerkki[\p{L}\p{N}_]*',
+    'emulator[\p{L}\p{N}_]*', 'esempi[oa]?', 'eksempel[\p{L}\p{N}_]*', 'esimerki[\p{L}\p{N}_]*',
+    'emulador[\p{L}\p{N}_]*', 'exemplu[\p{L}\p{N}_]*', 'exempel[\p{L}\p{N}_]*', 'emulators?', 'exemplos?',
+    'ejemplos?', 'examples?', 'exemples?', 'e\.g\.', 'beispiel[\p{L}\p{N}_]*', 'ficticio[\p{L}\p{N}_]*',
+    'fejlesztoi', 'fittizi[\p{L}\p{N}_]*', 'factices?', 'fictifs?', 'formats?', 'formatet', 'formatu', 'formato',
+    'formaat', 'fake', 'ukazkov[\p{L}\p{N}_]*', 'ukazk[\p{L}\p{N}_]*', 'εικονικ[\p{L}\p{N}_]*',
+    'muster[\p{L}\p{N}_]*', 'minta[\p{L}\p{N}_]*', 'muoto', 'формат[\p{L}\p{N}_]*', 'standard', 'specimen',
+    'sample', 'naide[\p{L}\p{N}_]*', 'naiteks', 'napr\.', 'npr\.', 'norme', 'np\.', 'ornek[\p{L}\p{N}_]*',
+    'δοκιμ[\p{L}\p{N}_]*', 'z\. ?b\.', 'тест[\p{L}\p{N}_]*', 'μορφη',
+]
+unbounded = [
+    'ต\x{0E31}วอย\x{0E48}าง', 'エミュレーター', 'पर\x{0940}क\x{094D}षण', 'التوثيق', 'اختبار', 'לדוגמה', 'לדוגמא',
+    'उद\x{093E}हरण', 'تجريبي', 'ドキュメント', 'ट\x{0947}स\x{094D}ट', 'מדומה', '에뮬레이터', 'דוגמה', 'דוגמא', 'בדיקה',
+    'תיעוד', 'नम\x{0942}न\x{093E}', 'ทดสอบ', 'وهمي', 'サンプル', 'مثال', 'ダミー', '記載例', '테스트', 'テスト', '模拟器', '文件中', '文档',
+    '例えば', '例:', '例：', '例如', '表記例', '测试', '예시', '예:', '样例', '샘플', '測試', '문서', '示例',
+]
+
+[lexicon.first_person]
+bounded = [
+    '''je (?:suis|me|m ?'|t ?'|vais|serai|pars|rentre|reste|cherche|viens)''', '''j ?'(?:ai|etais|habite|arrive)''',
+    'jestesmy', 'jestem', 'jsme', 'jsem', 'jag', 'jeg', 'jaz', 'jo', 'мо[йяеи][\p{L}\p{N}_]{0,3}', 'мене', 'мені',
+    'моє', 'мій', 'мої', 'ме', 'ми', 'unser[\p{L}\p{N}_]{0,3}', 'uns', 'us', 'nuestr[oa]s?', 'nostr[ea]s?',
+    'nasz[\p{L}\p{N}_]{0,3}', 'nostr[oaie]', 'nosotr[oa]s', 'nas[\p{L}\p{N}_]{0,3}', 'noss[oa]s?', 'noastra',
+    'nostru', 'nalam', 'notre', 'nekem', 'nous', 'noi', 'nos', '(?<!\d )min', 'mein[\p{L}\p{N}_]{0,3}',
+    'moj[\p{L}\p{N}_]{0,3}', 'minulla', 'minhas', 'meidan', 'minun', 'mulla', 'meves', 'minha', 'mana', 'mijn',
+    'mele', 'mnie', 'manu', 'minn', 'moje', 'meus', 'mani', 'mina', 'mane', 'meie', 'minu', 'mine', 'mano', 'miei',
+    'musu', 'mich', 'mitt', 'mans', 'meho', 'mene', 'meva', 'mia', 'mie', 'muj', 'moi', 'mij', 'meg', 'mei', 'mne',
+    'mea', 'mun', 'mir', 'mig', 'mon', 'meu', 'mis', 'mio', 'mi', 'mu', 'me', 'my', 'наш[\p{L}\p{N}_]{0,3}', 'ние',
+    'sunt aici', 'siamo', 'suis', 'sono', 'sem', 'sam', 'smo', 'sme', 'estamos', 'eu sunt', 'estou', 'estoy',
+    'estic', 'engem', 'enyem', 'esmu', 'esu', 'eg', 'eu', '''we'?re''', 'wij', 'wir', 'we', 'vagyok', 'vores', 'vi',
+    'okkar', 'onze', 'olen', 'ons', 'our', 'oss', 'ειμαι', 'εγω', 'benim', 'bizim', 'ben', 'biz', 'ich', '''i'm''',
+    'ik', 'io', 'съм', 'μου', 'μασ', 'yo', 'аз', 'я',
+]
+unbounded = [
+    'हम\x{093E}र\x{093E}', 'हम\x{093E}र\x{0947}', 'हम\x{093E}र\x{0940}', 'हम', 'مكاني', 'موقعي', 'אנחנו', 'אני',
+    'שלנו', 'שלי', 'म\x{0947}र\x{093E}', 'म\x{0947}र\x{0940}', 'म\x{0947}र\x{0947}', 'म\x{0948}\x{0902}', 'เรา',
+    'نحن', 'ฉ\x{0E31}น', 'หน\x{0E39}', 'わたし', 'انا', '自分', '나는', 'ผม', '저는', '우리', '내 ', '제 ', '私', '俺', '我', '僕',
+]

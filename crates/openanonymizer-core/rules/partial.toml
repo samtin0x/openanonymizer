@@ -1,0 +1,537 @@
+# Partly disclosed values: mask runs, last-N phrases and partial-value field names, their context words.
+
+[rule.birth_prefix]
+regex = '(\d\d)(\d\d)(\d\d)[\-+A]\*{3,4}'
+
+[rule.cc_only]
+regex = '\+ ?\d{1,3}[^0-9]*'
+
+[rule.clause_end]
+regex = '[.!?。！？][\s\x1c-\x1f]|\n|\||;'
+
+[rule.ellipsis]
+regex = '\.{3}'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[\p{L}\p{N}_.]' },
+]
+followed_by = '[\d]'
+
+[rule.explicit]
+regex = '[4四네]|four|cuatro|quatro|quattro|quatre|vier|fire|fyra|nelja|negy|ctyri|dort|четыре|digit|chiffre|cifr|ziffer|stellen|cijfer|siffr|sifr|siffer|numerot|szamjegy|jegy|cislic|cisla|hane|rakam|цифр|桁|位|码|碼|号|號|数|數|자리|หลัก|ספרות|ارقام|अंक'
+
+[rule.generic_card]
+regex = '[\p{L}\p{N}_]*(?:card|carte|carta|cartao|tarjeta|karten?|kaart(?:je)?|kort(?:et|s|ets)?|kortt?i[\p{L}\p{N}_]{0,5}|kart[\p{L}\p{N}_]{0,7}|kartya[\p{L}\p{N}_]{0,4}|карт[\p{L}\p{N}_]{0,3})|卡|カード|카드|บัตร|כרטיס|بطاق[\p{L}\p{N}_]*|कार्ड'
+
+[rule.has_mask]
+regex = '[*•●∗＊⁎✱◦█■…]|###|XX|xx|\d[Xx]|[Xx]\d|\.\.\.\d'
+
+[rule.hashes]
+regex = '#{3,}'
+
+[rule.ip]
+regex = '\(?[0-9*]{1,3}(?:\.[0-9*]{1,3}){3}'
+
+[rule.key_form]
+regex = '''["']?[ \t]*[:=：]'''
+
+[rule.key_head]
+regex = '[^[^\p{L}\p{N}_]\p{Nd}][\p{L}\p{N}_ ]*'
+followed_by = '\n?\z'
+
+# the Latin, Cyrillic and Greek "ends in / last N" phrases, word-bounded (with labelled_ends_other:
+# matching::Split)
+[rule.labelled_ends]
+regex = '(?:ends?(?: (?:in|with))?|ending(?: in| with)?|last (?:four|4|three|3|five|5|six|6|digits?|characters?)|final (?:digits?|four)|termina(?:da|do)?(?: en| em| in)?|acaba(?:da|do)?(?: en| em)?|ultim[oae]s?|darrer[\p{L}\p{N}_]*|se termine par|finit par|derniers? (?:chiffres?|caracteres?)|endet (?:auf|mit)|letzte[\p{L}\p{N}_]*|eindigt (?:op|met)|laatste|slutter (?:pa|med)|sidste|ender (?:pa|med)|siste|slutar (?:pa|med)|sista|paattyy|viimeis[\p{L}\p{N}_]*|loppu[\p{L}\p{N}_]*|lopeb|viimas[\p{L}\p{N}_]*|konczy sie|koncowk[\p{L}\p{N}_]*|ostatni[\p{L}\p{N}_]*|konci|posledn[\p{L}\p{N}_]*|zadnj[\p{L}\p{N}_]*|koncuje|vegzodik|utolso|se termina (?:in|cu)|ultimele|baigiasi|paskutin[\p{L}\p{N}_]*|beidzas|pedej[\p{L}\p{N}_]*|endar a|sidustu|seinustu|завършва[\p{L}\p{N}_]*|последн[\p{L}\p{N}_]*|закінчу[\p{L}\p{N}_]*|останн[\p{L}\p{N}_]*|оканчива[\p{L}\p{N}_]*|τελειωνει|τελευται[\p{L}\p{N}_]*|ile biter|son (?:dort|4|uc|3))'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+# the phrases of the scripts without spaces
+[rule.labelled_ends_other]
+regex = 'מסתיים|האחרונות|האחרונים|الأخيرة|ينتهي|آخر|आखिरी|अंतिम|लास्ट|ลงท้าย|ตัวท้าย|ท้าย|末尾|下[4４]桁|끝자리|뒷자리|尾号|后四位|末四位'
+
+[rule.labelled_last]
+regex = '''[\s\x1c-\x1f:=#.,;\-–—…'"«»„“”()]*(?:[^[^\p{L}\p{N}_]\p{Nd}_]+[\s\x1c-\x1f:=#.,;\-–—…'"«»„“”()]+){0,3}?([0-9A-Z]{3,6})'''
+followed_by = '(?:[^0-9A-Za-z]|\z)'
+
+[rule.labelled_mask_run]
+before = [
+    { at = 0, width = 1, negate = true, regex = '[0-9A-Za-z*xX•●#]' },
+]
+backtrack = '(?<![0-9A-Za-z*xX•●#])(?:[A-Z]{2}(?=[*xX•●#]))?(?:[*xX•●#0-9A-Z]|[ .\-/](?=[*xX•●#0-9A-Z])){4,40}(?![0-9A-Za-z*•●#])'
+prefilter = '(?:[A-Z]{2})?(?:[*xX•●#0-9A-Z]|[ .\-/]){4,40}'
+
+[rule.labelled_unit_cjk]
+regex = '[\s\x1c-\x1f]?[぀-ヿ一-鿿가-힯]'
+
+[rule.labelled_unit_word]
+regex = '[\s\x1c-\x1f]?[^[^\p{L}\p{N}_]\p{Nd}_]'
+
+[rule.labelled_year]
+regex = '(?:19|20)\d\d'
+
+[rule.local_phone]
+regex = '\(?0[0-9*]{1,4}\)?(?:[ \-][0-9*]{2,4}){1,4}'
+
+[rule.loose_tail]
+regex = '\*[ (]+\d'
+
+[rule.not_pay]
+regex = '(?:decks?|games?|playing|trading|tarot|loyalty|rewards?|club|membership|gift|memory|sd|micro ?sd|graphics?|video|sound|network|sim|boarding|business|library|greeting|birthday|flash|access|juegos?|baraja|cartas|memoria|grafica|embarque|regalo|fidelidad|fidelizacion|socio|sonido|felicitacion|jeu|jeux|graphique|memoire|embarquement|fidelite|membre|cadeau|grise|postale|visite|reseau|spiel[\p{L}\p{N}_]*|speicher[\p{L}\p{N}_]*|grafik[\p{L}\p{N}_]*|bord[\p{L}\p{N}_]*|kunden[\p{L}\p{N}_]*|treue[\p{L}\p{N}_]*|geschenk[\p{L}\p{N}_]*|mitglied[\p{L}\p{N}_]*|wander[\p{L}\p{N}_]*|netzwerk[\p{L}\p{N}_]*|jogos?|fidelidade|gioco|giochi|imbarco|fedelta|geheugen[\p{L}\p{N}_]*|grafische|instap[\p{L}\p{N}_]*|klanten[\p{L}\p{N}_]*|spel[\p{L}\p{N}_]*|spil[\p{L}\p{N}_]*|kortstokk[\p{L}\p{N}_]*|kortlek[\p{L}\p{N}_]*|minne[\p{L}\p{N}_]*|medlem[\p{L}\p{N}_]*|muisti[\p{L}\p{N}_]*|peli[\p{L}\p{N}_]*|jasen[\p{L}\p{N}_]*|lahja[\p{L}\p{N}_]*|kanta ?asiakas[\p{L}\p{N}_]*|pamet[\p{L}\p{N}_]*|hry|hern[\p{L}\p{N}_]*|vernost[\p{L}\p{N}_]*|darkov[\p{L}\p{N}_]*|pakli|jatek[\p{L}\p{N}_]*|memoria[\p{L}\p{N}_]*|torzsvasarloi|ajandek[\p{L}\p{N}_]*|beszallo[\p{L}\p{N}_]*|hafiza|oyun[\p{L}\p{N}_]*|binis|sadakat|hediye|памят[\p{L}\p{N}_]*|видео[\p{L}\p{N}_]*|игр[\p{L}\p{N}_]*|игральн[\p{L}\p{N}_]*|посадочн[\p{L}\p{N}_]*|клубн[\p{L}\p{N}_]*|подарочн[\p{L}\p{N}_]*|сим|скидочн[\p{L}\p{N}_]*|бонусн[\p{L}\p{N}_]*|メモリ|グラフィック|ゲーム|ポイント|会員|搭乗|円周率|메모리|그래픽|게임|멤버십|포인트|탑승|뒤집기|存储|内存|显卡|游戏|遊戲|会员|會員|积分|登机|登機|礼品|禮品|卡牌|ความจำ|เกม|สมาชิก|ขึ้นเครื่อง|זיכרון|משחק|מועדון|עלייה למטוס|מתנה|الذاكرة|الشاشة|لعب|النادي|الصعود|هدية|عضوية|मेमोरी|ग्राफिक्स|गेम|सदस्यता|बोर्डिंग)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[a-z0-9À-ɏЀ-ӿ]' },
+]
+followed_by = '(?:[^a-z0-9À-ɏЀ-ӿ]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[rule.num_word]
+regex = '[ \t]+(?:number|no\.?|nr\.?|numero|nummer|numer|numarasi|номер)'
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[rule.of_noun]
+regex = '[ \t]+(?:(?:of|de|del|da|do|di|du|des|van|von|der|av|af|ze|z|iz)[ \t]+)?(?:(?:my|your|his|her|our|their|the|this|that|mon|ma|mes|votre|vos|son|sa|mi|tu|su|sus|meu|minha|seu|sua|mio|mia|il|la|le|el|o|a|mein[\p{L}\p{N}_]{0,2}|dein[\p{L}\p{N}_]{0,2}|ihr[\p{L}\p{N}_]{0,2}|sein[\p{L}\p{N}_]{0,2}|dies[\p{L}\p{N}_]{0,2}|mijn|uw|zijn|haar|min|mitt|mina|din|ditt|dina)[ \t]+)?'
+
+[rule.pay]
+regex = '(?:visa|master ?card|amex|american express|maestro|jcb|union ?pay|rupay|diners|discover|hipercard|dankort|cb|credit|debit|debito|credito|kredit[\p{L}\p{N}_]*|kreditt[\p{L}\p{N}_]*|debet[\p{L}\p{N}_]*|bank[\p{L}\p{N}_]*|banca[\p{L}\p{N}_]*|bancari[\p{L}\p{N}_]*|payment|paiement|pagamento|pago|zahlung[\p{L}\p{N}_]*|betal[\p{L}\p{N}_]*|betaal[\p{L}\p{N}_]*|maksu[\p{L}\p{N}_]*|luotto[\p{L}\p{N}_]*|pankki[\p{L}\p{N}_]*|hitel[\p{L}\p{N}_]*|platebn[\p{L}\p{N}_]*|kreditn[\p{L}\p{N}_]*|banka[\p{L}\p{N}_]*|kredi|кредит[\p{L}\p{N}_]*|дебет[\p{L}\p{N}_]*|банк[\p{L}\p{N}_]*|платежн[\p{L}\p{N}_]*|girocard|ec ?karte|pinpas|bankpas|bancomat|carte bleue|prepag[\p{L}\p{N}_]*|(?:card|carte|carta|cartao|tarjeta|kart|karten|kaart|kort|kortti|kartya|карт[\p{L}\p{N}_]{0,2}) ?(?:number|no|nr|num[\p{L}\p{N}_]*|numer[\p{L}\p{N}_]*|nummer[\p{L}\p{N}_]*|szam[\p{L}\p{N}_]*|cislo|numarasi|номер)|[\p{L}\p{N}_]*kartennummer|[\p{L}\p{N}_]*kortnummer[\p{L}\p{N}_]*|kaartnummer|kartyaszam[\p{L}\p{N}_]*|korttinumero[\p{L}\p{N}_]*|номер карты|信用卡|银行卡|銀行卡|借记卡|借記卡|储蓄卡|金融卡|卡号|卡號|银联|銀聯|クレジット|デビット|カード番号|신용카드|체크카드|카드 ?번호|บัตรเครดิต|บัตรเดบิต|אשראי|ויזה|מאסטרקארד|ائتمان|بنكي|مصرفي|فيزا|ماستر ?كارد|क्रेडिट|डेबिट)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[a-z0-9À-ɏЀ-ӿ]' },
+]
+followed_by = '(?:[^a-z0-9À-ɏЀ-ӿ]|\z)'
+scan_starts = '[\p{L}\p{N}_]'
+
+[rule.power]
+regex = '\d{1,3}\*\*\d{1,3}'
+
+[rule.pw_rate]
+regex = '(?:password|passwort|kennwort|contrasena|mot de passe|senha|wachtwoord|losenord|passord|adgangskode|salasana|heslo|jelszo|sifre|пароль|パスワード|비밀번호|密码|密碼|รหัสผ่าน|סיסמה|كلمة (?:ال)?(?:مرور|سر)|पासवर्ड|ratings?|rated|stars?|reviews?|sterne?|bewertung[\p{L}\p{N}_]*|estrellas?|valoracion[\p{L}\p{N}_]*|etoiles?|avis|estrelas?|avaliac[\p{L}\p{N}_]*|stelle|recension[\p{L}\p{N}_]*|valutazion[\p{L}\p{N}_]*|sterren|beoordeling[\p{L}\p{N}_]*|stjarn[\p{L}\p{N}_]*|stjern[\p{L}\p{N}_]*|betyg|vurdering[\p{L}\p{N}_]*|arvosana[\p{L}\p{N}_]*|tahte[\p{L}\p{N}_]*|arvio[\p{L}\p{N}_]*|hvezd[\p{L}\p{N}_]*|hodnoceni|csillag[\p{L}\p{N}_]*|ertekeles[\p{L}\p{N}_]*|yildiz[\p{L}\p{N}_]*|puan[\p{L}\p{N}_]*|degerlendirme[\p{L}\p{N}_]*|звезд[\p{L}\p{N}_]*|оценк[\p{L}\p{N}_]*|рейтинг[\p{L}\p{N}_]*|評価|星|평점|별점|评分|評分|คะแนน|ดาว|רייטינג|כוכבים|דירוג|تقييم|نجوم|रेटिंग|स्टार)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[a-z0-9À-ɏЀ-ӿ]' },
+]
+followed_by = '(?:[^a-z0-9À-ɏЀ-ӿ]|\z)'
+
+[rule.mask_run]
+regex = '(?:\+ ?)?(?:\( ?)?[0-9A-Z*]*[0-9*][0-9A-Z*]*(?:(?:\) ?| ?\( ?| ?[\-–/] ?|\.| )[0-9A-Z*]*[0-9*][0-9A-Z*]*)*'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9*_]' },
+]
+followed_by = '(?:[^A-Za-z0-9*]|\z)'
+
+[rule.sent_end]
+regex = '[.!?。！？][\s\x1c-\x1f]|\n'
+
+[rule.stars]
+regex = '\*+'
+
+[rule.status_class]
+regex = '[1-5]\*\*(?:[\s\x1c-\x1f]?/[\s\x1c-\x1f]?[1-5]\*\*)*'
+
+[rule.tail]
+backtrack = '''[ \t:：=()（）「」『』"'#№ـ—–*•●?]{0,6}?(?:(?:numeroon|numerolla|numero|number|nummer|numer|cifre|digits?|is|are|was|es|son|est|sont|c'?est|ist|sind|ar|er|on|ovat|e|sao|sono|je|jsou|van|は|是|为|為|은|는|이|가)[ \t:：=()（）「」『』"'#№ـ—–*•●?]{0,4}?)?(?<![0-9])(\d{2,6})(?![0-9])'''
+prefilter = '''[ \t:：=()（）「」『』"'#№ـ—–*•●?]{0,6}?(?:(?:numeroon|numerolla|numero|number|nummer|numer|cifre|digits?|is|are|was|es|son|est|sont|c'?est|ist|sind|ar|er|on|ovat|e|sao|sono|je|jsou|van|は|是|为|為|은|는|이|가)[ \t:：=()（）「」『』"'#№ـ—–*•●?]{0,4}?)?(\d{2,6})'''
+
+[rule.unit]
+backtrack = '(?:[.,:]\d|[\s\x1c-\x1f]?(?:%|[€$£¥₩₪₺₹฿₽]|(?:eur|usd|gbp|chf|sek|nok|dkk|kr|huf|czk|kc|pln|try|tl|rub|jpy|cny|rmb|krw|ils|inr|thb|brl|aud|cad|ft|km|kg|mg|ml|cm|mm|mb|gb|tb|ms|min|h|days?|years?|months?|hours?|minutes?|dias?|jours?|ans?|tage?|jahre?)(?![^[^\p{L}\p{N}_]\p{Nd}_])))'
+prefilter = '(?:[.,:]\d|[\s\x1c-\x1f]?(?:%|[€$£¥₩₪₺₹฿₽]|(?:eur|usd|gbp|chf|sek|nok|dkk|kr|huf|czk|kc|pln|try|tl|rub|jpy|cny|rmb|krw|ils|inr|thb|brl|aud|cad|ft|km|kg|mg|ml|cm|mm|mb|gb|tb|ms|min|h|days?|years?|months?|hours?|minutes?|dias?|jours?|ans?|tage?|jahre?)))'
+
+[rule.word]
+regex = '[A-Z]{3,}'
+
+[rule.x_token]
+regex = '(?:X+\d*|\d+X+|x+\d*|\d+x+)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[A-Za-z0-9]' },
+]
+followed_by = '(?:[^A-Za-z0-9]|\z)'
+
+[rule.year]
+regex = '(?:19|20)\d\d'
+
+[[shape]]
+name = 'card_groups'
+kind = 'CARD'
+rule = { backtrack = '[0-9*]{4}([ \-])[0-9*]{4}\1[0-9*]{4}\1[0-9*]{2,4}', prefilter = '[0-9*]{4}([ \-])[0-9*]{4}.*?[0-9*]{4}.*?[0-9*]{2,4}' }
+
+[[shape]]
+name = 'card_tail'
+kind = 'CARD'
+rule = { regex = '\*{8,12}\d{4}' }
+
+[[shape]]
+name = 'ssn'
+kind = 'ID'
+rule = { regex = '[0-9*]{3}-[0-9*]{2}-[0-9*]{4}' }
+
+[[shape]]
+name = 'cpf'
+kind = 'ID'
+rule = { regex = '[0-9*]{3}\.[0-9*]{3}\.[0-9*]{3}-[0-9*]{2}' }
+
+[[shape]]
+name = 'kr_rrn'
+kind = 'ID'
+rule = { regex = '\d{6}-[1-8]\*{6}' }
+
+[[shape]]
+name = 'cn_id'
+kind = 'ID'
+rule = { regex = '\d{6}[0-9*]{11}[0-9X*]' }
+
+[[shape]]
+name = 'cn_mobile'
+kind = 'PHONE'
+rule = { regex = '1[3-9]\d\*{4}\d{4}' }
+
+[context.word]
+word_start = true
+
+[context.word.rule.a]
+regex = '(?:(?P<CARD>american express|amex)|(?P<ACCOUNT>account))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.c]
+regex = '(?:(?P<CARD>carte bleue|cartao|carte|carta|card)|(?P<ACCOUNT>cuenta|compte|conta|conto))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.d]
+regex = '(?:(?P<CARD>diners(?: club)?|discover|dankort)|(?P<MASKED>delvis))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.e]
+regex = '(?P<MASKED>enmascarad[oa])'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.g]
+regex = '(?P<MASKED>gedeeltelijk|gemaskeerd)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.h]
+regex = '(?:(?P<CARD>hipercard)|(?P<ACCOUNT>hesap[\p{L}\p{N}_]{0,4}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.j]
+regex = '(?P<CARD>jcb)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.k]
+regex = '(?:(?P<CARD>kart(?:lar)?(?:im|in|i|imiz|iniz|lari)?(?:in|nin|da|ta|daki|ndaki|nda|dan|ndan|a|na|i|ni|la|yla)?|kart(?:a|y|ou|e|u))|(?P<ACCOUNT>konto)|(?P<MASKED>kismi))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.m]
+regex = '(?:(?P<CARD>master ?card|maestro)|(?P<MASKED>maskovan[\p{L}\p{N}_]{0,2}|mascarad[oa]|masque(?:e)?|maskelenmis|maskiert|maskerad|maskeret|maszkolt|masking|maskert|masked))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.o]
+regex = '(?P<MASKED>osittain)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.p]
+regex = '(?P<MASKED>parcial(?:mente)?|partial(?:ly)?|partiel(?:le)?|peitetty)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.r]
+regex = '(?:(?P<CARD>rupay)|(?P<ACCOUNT>rekening)|(?P<MASKED>reszleges[\p{L}\p{N}_]{0,2}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.s]
+regex = '(?P<ACCOUNT>szamla[\p{L}\p{N}_]{0,4})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.t]
+regex = '(?:(?P<CARD>tarjeta)|(?P<ACCOUNT>tili[\p{L}\p{N}_]{0,4})|(?P<MASKED>teilweise))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.u]
+regex = '(?:(?P<CARD>union ?pay)|(?P<ACCOUNT>ucet[\p{L}\p{N}_]{0,2}))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule.v]
+regex = '(?P<CARD>visa)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule."з"]
+regex = '(?P<MASKED>замаскирован[\p{L}\p{N}_]{0,3})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule."к"]
+regex = '(?P<CARD>карт[\p{L}\p{N}_]{0,3})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule."с"]
+regex = '(?P<ACCOUNT>сч[её]т[\p{L}\p{N}_]{0,2})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.word.rule."ч"]
+regex = '(?P<MASKED>частичн[\p{L}\p{N}_]{0,3})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.infix]
+word_start = false
+
+[context.infix.rule.k]
+regex = '(?P<CARD>kort(?:et|s|ets)?|kortt?i[\p{L}\p{N}_]{0,5}|kartya[\p{L}\p{N}_]{0,4}|kaart(?:je)?|karten?)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[context.other]
+word_start = false
+
+[context.other.rule."ו"]
+regex = '(?P<CARD>ויזה)'
+
+[context.other.rule."ח"]
+regex = '(?P<ACCOUNT>חשבון)'
+
+[context.other.rule."כ"]
+regex = '(?P<CARD>כרטיס)'
+
+[context.other.rule."מ"]
+regex = '(?P<CARD>מאסטרקארד)|(?P<MASKED>מוסתר|ממוסך)'
+
+[context.other.rule."ب"]
+regex = '(?P<CARD>بطاق)'
+
+[context.other.rule."ج"]
+regex = '(?P<MASKED>جزئي)'
+
+[context.other.rule."ح"]
+regex = '(?P<ACCOUNT>حساب)'
+
+[context.other.rule."ف"]
+regex = '(?P<CARD>فيزا)'
+
+[context.other.rule."م"]
+regex = '(?P<CARD>ماستر ?كارد)|(?P<MASKED>مخفي)'
+
+[context.other.rule."आ"]
+regex = '(?P<MASKED>आंशिक)'
+
+[context.other.rule."क"]
+regex = '(?P<CARD>कार्ड)'
+
+[context.other.rule."ख"]
+regex = '(?P<ACCOUNT>खाता)'
+
+[context.other.rule."บ"]
+regex = '(?P<CARD>บัตร)|(?P<ACCOUNT>บัญชี)'
+
+[context.other.rule."ป"]
+regex = '(?P<MASKED>ปกปิด)'
+
+[context.other.rule."カ"]
+regex = '(?P<CARD>カード)'
+
+[context.other.rule."マ"]
+regex = '(?P<MASKED>マスク)'
+
+[context.other.rule."卡"]
+regex = '(?P<CARD>卡)'
+
+[context.other.rule."口"]
+regex = '(?P<ACCOUNT>口座)'
+
+[context.other.rule."掩"]
+regex = '(?P<MASKED>掩码)'
+
+[context.other.rule."脱"]
+regex = '(?P<MASKED>脱敏)'
+
+[context.other.rule."遮"]
+regex = '(?P<MASKED>遮蔽)'
+
+[context.other.rule."銀"]
+regex = '(?P<CARD>銀聯)'
+
+[context.other.rule."银"]
+regex = '(?P<CARD>银联)'
+
+[context.other.rule."계"]
+regex = '(?P<ACCOUNT>계좌)'
+
+[context.other.rule."마"]
+regex = '(?P<MASKED>마스킹)'
+
+[context.other.rule."카"]
+regex = '(?P<CARD>카드)'
+
+[phrases.word]
+word_start = true
+
+[phrases.word.rule.4]
+regex = '(?P<LAST>(?:4|quatre) derniers(?: chiffres)?)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.a]
+regex = '(?P<LAST>acabad[ao] en)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.c]
+regex = '(?P<LAST>(?:che )?termina (?:con|in|per)|(?:che )?finisce (?:con|in|per)|com final)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.d]
+regex = '(?:(?P<LAST>derniers chiffres)|(?P<KEY>(?:last|ultim[oa]s?|ultime|derniers?|letzten?|siste|sista|sidste?|son|viimeiset|utolso|posledni) ?(?:4|four|cuatro|quatro|quattro|quatre|vier|fire|fyra|dort|nelja|negy|ctyri|digits?|digitos|cifre|chiffres)|masked|maskert|maskiert|maskeret|mascarad[oa]|enmascarad[oa]|tail))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.e]
+regex = '(?:(?P<LAST>eindigend (?:op|met|in)|ending(?: in| with)?|endet (?:auf|mit|in)|(?:mit der )?endung|endend (?:auf|mit)|eindigt (?:op|met)|endende (?:pa|med)|ends? (?:in|with)|ended (?:in|with)|ender (?:pa|med)|endziffern)|(?P<KEY>(?:last|ultim[oa]s?|ultime|derniers?|letzten?|siste|sista|sidste?|son|viimeiset|utolso|posledni) ?(?:4|four|cuatro|quatro|quattro|quatre|vier|fire|fyra|dort|nelja|negy|ctyri|digits?|digitos|cifre|chiffres)|masked|maskert|maskiert|maskeret|mascarad[oa]|enmascarad[oa]|tail))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.f]
+regex = '(?P<LAST>(?:che )?finisce (?:con|in|per)|final (?:4|four)(?: digits)?|finalizad[ao] en|finalizad[ao] em|finissant par|finit par|final)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.i]
+regex = '(?P<LAST>ile biten)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.k]
+regex = '(?P<LAST>koncici(?: na| cislem| cisly)?|konci na)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.l]
+regex = '(?:(?P<LAST>letzten? (?:4|vier)(?: ziffern| stellen)?|last ?(?:4|four)(?: digits?)?(?: of)?|laatste (?:4|vier)(?: cijfers)?|letzte ziffern|last digits)|(?P<KEY>(?:last|ultim[oa]s?|ultime|derniers?|letzten?|siste|sista|sidste?|son|viimeiset|utolso|posledni) ?(?:4|four|cuatro|quatro|quattro|quatre|vier|fire|fyra|dort|nelja|negy|ctyri|digits?|digitos|cifre|chiffres)|masked|maskert|maskiert|maskeret|mascarad[oa]|enmascarad[oa]|tail))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.m]
+regex = '(?:(?P<LAST>(?:mit der )?endung)|(?P<KEY>(?:last|ultim[oa]s?|ultime|derniers?|letzten?|siste|sista|sidste?|son|viimeiset|utolso|posledni) ?(?:4|four|cuatro|quatro|quattro|quatre|vier|fire|fyra|dort|nelja|negy|ctyri|digits?|digitos|cifre|chiffres)|masked|maskert|maskiert|maskeret|mascarad[oa]|enmascarad[oa]|tail))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.p]
+regex = '(?:(?P<LAST>posledni (?:4|ctyri)(?: cislice| cisla)?|paatty[\p{L}\p{N}_]{0,4}(?: numeroon| numerolla)?)|(?P<KEY>(?:last|ultim[oa]s?|ultime|derniers?|letzten?|siste|sista|sidste?|son|viimeiset|utolso|posledni) ?(?:4|four|cuatro|quatro|quattro|quatre|vier|fire|fyra|dort|nelja|negy|ctyri|digits?|digitos|cifre|chiffres)|masked|maskert|maskiert|maskeret|mascarad[oa]|enmascarad[oa]|tail))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.q]
+regex = '(?P<LAST>(?:4|quatre) derniers(?: chiffres)?)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.s]
+regex = '(?:(?P<LAST>sista (?:4|fyra)(?: siffrorna| siffror(?:na)?)?|son (?:4|dort)(?: hane[\p{L}\p{N}_]{0,4}| rakam[\p{L}\p{N}_]{0,4})?|siste (?:4|fire)(?: siffer| sifre| siffre)?|(?:se )?termin(?:e|ait) (?:par|en)|sidste? (?:4|fire)(?: cifre)?|se terminant (?:par|en)|slutter (?:pa|med)|slutar (?:pa|med)|slutsiffr[\p{L}\p{N}_]{0,4}|slutning|sonu)|(?P<KEY>(?:last|ultim[oa]s?|ultime|derniers?|letzten?|siste|sista|sidste?|son|viimeiset|utolso|posledni) ?(?:4|four|cuatro|quatro|quattro|quatre|vier|fire|fyra|dort|nelja|negy|ctyri|digits?|digitos|cifre|chiffres)|masked|maskert|maskiert|maskeret|mascarad[oa]|enmascarad[oa]|tail))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.t]
+regex = '(?:(?P<LAST>(?:se )?termin(?:e|ait) (?:par|en)|(?:che )?termina (?:con|in|per)|terminante (?:in|con|per)|termina(?:d[ao])? em|terminacion(?: en)?|terminad[ao] en|terminando em|termina en)|(?P<KEY>(?:last|ultim[oa]s?|ultime|derniers?|letzten?|siste|sista|sidste?|son|viimeiset|utolso|posledni) ?(?:4|four|cuatro|quatro|quattro|quatre|vier|fire|fyra|dort|nelja|negy|ctyri|digits?|digitos|cifre|chiffres)|masked|maskert|maskiert|maskeret|mascarad[oa]|enmascarad[oa]|tail))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.u]
+regex = '(?:(?P<LAST>utolso (?:4|negy)(?: szamjegy[\p{L}\p{N}_]{0,4}| jegy[\p{L}\p{N}_]{0,4})?|ultimos (?:4|cuatro)(?: digitos)?|ultimos (?:4|quatro)(?: digitos)?|ultime (?:4|quattro)(?: cifre)?|ultimos digitos|ultime cifre)|(?P<KEY>(?:last|ultim[oa]s?|ultime|derniers?|letzten?|siste|sista|sidste?|son|viimeiset|utolso|posledni) ?(?:4|four|cuatro|quatro|quattro|quatre|vier|fire|fyra|dort|nelja|negy|ctyri|digits?|digitos|cifre|chiffres)|masked|maskert|maskiert|maskeret|mascarad[oa]|enmascarad[oa]|tail))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule.v]
+regex = '(?:(?P<LAST>viimeiset (?:4|nelja)(?: numeroa)?|viimeiset numerot|vegu)|(?P<KEY>(?:last|ultim[oa]s?|ultime|derniers?|letzten?|siste|sista|sidste?|son|viimeiset|utolso|posledni) ?(?:4|four|cuatro|quatro|quattro|quatre|vier|fire|fyra|dort|nelja|negy|ctyri|digits?|digitos|cifre|chiffres)|masked|maskert|maskiert|maskeret|mascarad[oa]|enmascarad[oa]|tail))'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule."з"]
+regex = '(?P<LAST>заканчивающ[\p{L}\p{N}_]{0,4} на|заканчивается на)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule."н"]
+regex = '(?P<LAST>на конце)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule."о"]
+regex = '(?P<LAST>оканчивающ[\p{L}\p{N}_]{0,4} на|оканчивается на)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.word.rule."п"]
+regex = '(?P<LAST>последние (?:4 |четыре )?цифры(?: карты| номера| телефона| паспорта)?)'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.infix]
+word_start = false
+
+[phrases.infix.rule.v]
+regex = '(?P<LAST>vegzod[\p{L}\p{N}_]{0,6})'
+followed_by = '(?:[[^\p{L}\p{N}_]_]|\z)'
+
+[phrases.other]
+word_start = false
+
+[phrases.other.rule.4]
+regex = '(?P<LAST>(?:4|ארבע) הספרות האחרונות|[4สี่] ?หลักสุดท้าย)'
+
+[phrases.other.rule."א"]
+regex = '(?P<LAST>(?:4|ארבע) הספרות האחרונות)'
+
+[phrases.other.rule."מ"]
+regex = '(?P<LAST>מסתיי(?:ם|מת) ב(?:ספרות)?)'
+
+[phrases.other.rule."ס"]
+regex = '(?P<LAST>ספרות אחרונות)'
+
+[phrases.other.rule."ا"]
+regex = '(?P<LAST>(?:ينتهي|تنتهي|المنتهي(?:ة)?) ب(?:ال)?(?:ارقام)?|اخر (?:4|اربعة|اربع) ارقام)'
+
+[phrases.other.rule."ت"]
+regex = '(?P<LAST>(?:ينتهي|تنتهي|المنتهي(?:ة)?) ب(?:ال)?(?:ارقام)?)'
+
+[phrases.other.rule."ي"]
+regex = '(?P<LAST>(?:ينتهي|تنتهي|المنتهي(?:ة)?) ب(?:ال)?(?:ارقام)?)'
+
+[phrases.other.rule."अ"]
+regex = '(?P<LAST>अंतिम (?:4|चार) अंक)'
+
+[phrases.other.rule."आ"]
+regex = '(?P<LAST>आखिरी (?:4|चार) अंक)'
+
+[phrases.other.rule."प"]
+regex = '(?P<LAST>(?:पर|से) समाप्त होने वाल[\p{L}\p{N}_]{0,2})'
+
+[phrases.other.rule."स"]
+regex = '(?P<LAST>(?:पर|से) समाप्त होने वाल[\p{L}\p{N}_]{0,2})'
+
+[phrases.other.rule."ล"]
+regex = '(?P<LAST>ลงท้าย(?:ด้วย)?)'
+
+[phrases.other.rule."ส"]
+regex = '(?P<LAST>[4สี่] ?หลักสุดท้าย)'
+
+[phrases.other.rule."ี"]
+regex = '(?P<LAST>[4สี่] ?หลักสุดท้าย)'
+
+[phrases.other.rule."เ"]
+regex = '(?P<LAST>เลขท้าย)'
+
+[phrases.other.rule."่"]
+regex = '(?P<LAST>[4สี่] ?หลักสุดท้าย)'
+
+[phrases.other.rule."下"]
+regex = '(?P<LAST>下[4四]桁)'
+
+[phrases.other.rule."后"]
+regex = '(?P<LAST>后四位)'
+
+[phrases.other.rule."尾"]
+regex = '(?P<LAST>尾号|尾號|尾码|尾碼|尾数|尾數)'
+
+[phrases.other.rule."後"]
+regex = '(?P<LAST>後四位)'
+
+[phrases.other.rule."最"]
+regex = '(?P<LAST>最后四位|最後四位)'
+
+[phrases.other.rule."末"]
+regex = '(?P<LAST>末尾(?:[4四]桁)?|末四[位码碼]|末4[位码碼]|末尾)'
+
+[phrases.other.rule."結"]
+regex = '(?P<LAST>結尾為?)'
+
+[phrases.other.rule."结"]
+regex = '(?P<LAST>结尾为?)'
+
+[phrases.other.rule."끝"]
+regex = '(?P<LAST>끝 ?[4네] ?자리|끝 ?자리|끝 ?번호)'
+
+[phrases.other.rule."뒤"]
+regex = '(?P<LAST>뒤 ?[4네] ?자리)'
+
+[phrases.other.rule."뒷"]
+regex = '(?P<LAST>뒷 ?자리)'
+
+[phrases.other.rule."마"]
+regex = '(?P<LAST>마지막 ?[4네] ?자리)'
+
+[words]
+mask_chars = ['•', '…', '⁎', '∗', '█', '■', '●', '◦', '✱', '＊']
+labelled_mask_chars = ['#', '*', 'X', 'x', '•', '●']
+labelled_not_id_kinds = ['ID_SERIES', 'NEG', 'PHONE', 'UK_POSTCODE']

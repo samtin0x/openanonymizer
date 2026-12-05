@@ -1,0 +1,49 @@
+# Payment card numbers and their context.
+
+[rule.nonpay_more]
+backtrack = '(?<![^[^\p{L}\p{N}_]\p{Nd}_])(?:deck|game|oyun[\p{L}\p{N}_]*|sd|microsd|memory|speicher|cadeau|club)(?![^[^\p{L}\p{N}_]\p{Nd}_])|النادي|نادي|المكافآت|ولاء|מועדון|הטבות|מתנה|会员|積分|积分|ポイント|멤버십|포인트'
+prefilter = '(?:deck|game|oyun[\p{L}\p{N}_]*|sd|microsd|memory|speicher|cadeau|club)|النادي|نادي|المكافآت|ولاء|מועדון|הטבות|מתנה|会员|積分|积分|ポイント|멤버십|포인트'
+
+# the Latin, Cyrillic and Greek card words, word-bounded (with card_word_other: matching::Split)
+[rule.card_word]
+regex = '(?:card|carte|karte|kart|karta|karty|kartu|kartou|kartica|kartice|kartya|kartyaszam|kortel[\p{L}\p{N}_]*|kaart|kort|kortet|kortti|kortin|kaardi|tarjeta|targeta|carta|cartao|debit[\p{L}\p{N}_]*|credit[\p{L}\p{N}_]*|kredit[\p{L}\p{N}_]*|debet[\p{L}\p{N}_]*|visa|mastercard|master card|amex|american express|maestro|dankort|bankkort|betaalpas|pinpas|bankomat[\p{L}\p{N}_]*|карт[\p{L}\p{N}_]*|κάρτα|καρτα|καρτας|πιστωτικ[\p{L}\p{N}_]*|χρεωστικ[\p{L}\p{N}_]*)'
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+# the card words of the scripts without spaces
+[rule.card_word_other]
+regex = 'כרטיס|אשראי|بطاق|مدى|कार्ड|क्रेडिट|डेबिट|บัตร|カード|クレカ|クレジット|デビット|카드|신용|체크카드|卡号|信用卡|银行卡|借记卡'
+
+[rule.iin]
+regex = '4|5[1-5]|2(?:2[2-9]|[3-6]\d|7[01]|720)|3[47]|6(?:011|5|4[4-9]|2)|35(?:2[89]|[3-8])|3(?:0[0-5]|6|8)|5[06-9]|6[0-9]'
+
+[rule.shape]
+before = [
+    { at = 0, width = 1, negate = true, regex = '[0-9A-Za-z]' },
+]
+backtrack = '(?<![0-9A-Za-z])(?:\d{4}([ .\-/])\d{4}\1\d{4}\1\d{4}(?:\1\d{1,3})?|\d{4}([ .\-/])\d{6}\2\d{4,5}|\d{13,19})(?![0-9A-Za-z])'
+prefilter = '(?:\d{4}([ .\-/])\d{4}.*?\d{4}.*?\d{4}(?:.*?\d{1,3})?|\d{4}([ .\-/])\d{6}.*?\d{4,5}|\d{13,19})'
+
+[rule.bare_card]
+regex = 'card|tarjeta|cartao|carte|karte|karta|карт[аыу]|visa'
+
+[rule.card_no_before]
+regex = '(?:numb[\p{L}\p{N}_]*|numero|nummer|numer|n[°º]\.?|nr\.?|no\.?)[ \t]+(?:(?:de|di|do|da|del|della|du|la|of|the|my|your|mi|su|tu)[ \t]+){0,2}'
+followed_by = '\n?\z'
+
+[rule.card_qual]
+backtrack = '(?:[ \t]*(?:[:=#]|(?:number|numb|no\.?|nr\.?|n[°º]|numero|nummer|numer)(?![^[^\p{L}\p{N}_]\p{Nd}_])|(?:de |di |do |da )?(?:credito|debito|credit|debit|pagamento|pago|paiement|bancaria|bancaire)(?![^[^\p{L}\p{N}_]\p{Nd}_]))){1,2}'
+prefilter = '(?:[ \t]*(?:[:=#]|(?:number|numb|no\.?|nr\.?|n[°º]|numero|nummer|numer)|(?:de |di |do |da )?(?:credito|debito|credit|debit|pagamento|pago|paiement|bancaria|bancaire))){1,2}'
+
+[rule.nonpay]
+backtrack = 'librar|biblio|knihov|knjizn|loyal|lojal|fidel|huseg|gift|geschenk|cadeau|regalo|podarun|darkov|fuel|paliw|carbur|combust|member|mitglied|membr|czlonk|clensk|club|klub|bonus|reward|student|estudiant|etudiant|transit|iccid|(?<![^[^\p{L}\p{N}_]\p{Nd}_])(?:sim[ \-]?(?:card|kort|kaart|karte?|kartica|kartya)|(?:karta|carte|tarjeta|cartao|scheda|kartica) sim)(?![^[^\p{L}\p{N}_]\p{Nd}_])'
+prefilter = 'librar|biblio|knihov|knjizn|loyal|lojal|fidel|huseg|gift|geschenk|cadeau|regalo|podarun|darkov|fuel|paliw|carbur|combust|member|mitglied|membr|czlonk|clensk|club|klub|bonus|reward|student|estudiant|etudiant|transit|iccid|(?:sim[ \-]?(?:card|kort|kaart|karte?|kartica|kartya)|(?:karta|carte|tarjeta|cartao|scheda|kartica) sim)'
+
+[rule.num_in_gap]
+before = [
+    { at = 0, width = 1, negate = true, regex = '[^[^\p{L}\p{N}_]\p{Nd}_]' },
+]
+backtrack = '(?<![^[^\p{L}\p{N}_]\p{Nd}_])(?:(?:numb|nummer|numr|numer|numero|numar|numur|numeris|numara|broj|број|stevilk|cisl|szam(?![li])|номер|αριθμ)[^[^\p{L}\p{N}_]\p{Nd}_]*|n[°º]\.?|nr\.?|no\.?)(?![^[^\p{L}\p{N}_]\p{Nd}_])'
+prefilter = '(?:(?:numb|nummer|numr|numer|numero|numar|numur|numeris|numara|broj|број|stevilk|cisl|szam|номер|αριθμ)[^[^\p{L}\p{N}_]\p{Nd}_]*|n[°º]\.?|nr\.?|no\.?)'

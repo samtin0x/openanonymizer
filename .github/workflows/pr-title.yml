@@ -1,0 +1,49 @@
+# Squash merges use the PR title as the commit message on main, and release-please reads those messages to pick
+# the next version and write the CHANGELOG. So the title must be a Conventional Commit.
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conventional-commit:
+    name: Conventional Commits
+    # Only pull requests opened by maintainers, like CI.
+    if: github.event_name == 'pull_request' && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association)
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read # read the pull request's title
+    steps:
+      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          # Keep in sync with changelog-sections in .github/release-please-config.json.
+          types: |
+            feat
+            fix
+            perf
+            revert
+            deps
+            docs
+            refactor
+            test
+            build
+            ci
+            chore
+            style
+          requireScope: false
+          # "feat(core): add IBAN check digits", not "feat(core): Add IBAN check digits."
+          subjectPattern: ^(?![A-Z]).+[^.]$
+          subjectPatternError: |
+            The subject "{subject}" of the PR title "{title}" should start with a lower-case letter and not end
+            with a period, e.g. "fix(wasm): keep offsets in UTF-16 code units".
+          # No single-commit check: the repository squash-merges with the PR title as the commit message
+          # (docs/releasing.md, setup step 1), so the branch's own commit messages never reach main.

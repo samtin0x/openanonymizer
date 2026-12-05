@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# Generated files: collapsed in diffs, excluded from language statistics.
+crates/openanonymizer-core/src/text/char_tables.rs linguist-generated=true -diff
+crates/openanonymizer-stdnum/src/tables.rs linguist-generated=true -diff
+crates/openanonymizer-stdnum/tests/fixtures/stdnum.jsonl.gz linguist-generated=true binary
+bindings/c/openanonymizer.h linguist-generated=true
+crates/openanonymizer-core/tests/fixtures/golden/*.jsonl linguist-generated=true -diff
+
+# The smoke-test placeholder key: its exact bytes are the key, so no line-ending conversion.
+bindings/smoke/placeholder.key -text

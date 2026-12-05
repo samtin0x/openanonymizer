@@ -1,0 +1,89 @@
+# cargo-deny configuration: https://embarkstudios.github.io/cargo-deny/
+# Run locally with `cargo deny check` (CI runs advisories, bans, licenses and sources on every PR).
+
+[graph]
+# Check the whole workspace (bindings included) with every feature enabled, for the platforms we ship.
+all-features = true
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-unknown-linux-musl",
+    "aarch64-unknown-linux-musl",
+    "x86_64-apple-darwin",
+    "aarch64-apple-darwin",
+    "x86_64-pc-windows-msvc",
+    "wasm32-unknown-unknown",
+]
+
+[output]
+feature-depth = 1
+
+[advisories]
+# RustSec advisories are errors; yanked crates are errors. Unmaintained/unsound notices are reported for
+# the whole graph. Add an `ignore` entry only with an issue link and an expiry note in the reason.
+yanked = "deny"
+unmaintained = "all"
+unsound = "all"
+ignore = [
+    # paste (a macro crate, compile time only) reaches the judge model through tokenizers 0.22, which has no
+    # release without it. Remove when tokenizers 1.0 ships or 0.22 drops it.
+    { id = "RUSTSEC-2024-0436", reason = "https://rustsec.org/advisories/RUSTSEC-2024-0436 via tokenizers 0.22; expires with the tokenizers 1.0 release" },
+]
+
+[licenses]
+# Permissive licences only for third-party code. Copyleft (GPL/LGPL/AGPL/MPL) is not allowed in the graph.
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+confidence-threshold = 0.9
+# Keep common permissive licences on the list even when no current dependency uses them.
+unused-allowed-license = "allow"
+# The workspace's own crates carry the project licence (BUSL-1.1), and openanonymizer-stdnum also the
+# LGPL-2.1-or-later of its python-stdnum-derived parts. They are allowed for those crates only, so a third-party
+# BUSL or LGPL crate would still fail the check.
+exceptions = [
+    { crate = "openanonymizer", allow = ["BUSL-1.1"] },
+    { crate = "openanonymizer-core", allow = ["BUSL-1.1"] },
+    { crate = "openanonymizer-stdnum", allow = ["BUSL-1.1", "LGPL-2.1-or-later"] },
+    { crate = "openanonymizer-cli", allow = ["BUSL-1.1"] },
+    { crate = "openanonymizer-model", allow = ["BUSL-1.1"] },
+    # Mozilla's CA certificates, compiled in as data (rustls's trust roots for the model download, through
+    # ureq). The Community Data License Agreement Permissive 2.0 is a permissive data licence: use and share, keep
+    # the notice. Allowed for this crate only.
+    { crate = "webpki-roots", allow = ["CDLA-Permissive-2.0"] },
+]
+
+[licenses.private]
+# Crates with `publish = false` (the binding crates, and any crate not yet released) are not licence-checked.
+ignore = true
+registries = []
+
+[bans]
+multiple-versions = "warn"
+# `*` version requirements are not allowed for registry crates; workspace path dependencies are exempt.
+wildcards = "deny"
+allow-wildcard-paths = true
+highlight = "all"
+workspace-default-features = "allow"
+external-default-features = "allow"
+deny = [
+    # OpenSSL is never needed by this project; pulling it in is almost always an accident (use rustls).
+    { crate = "openssl-sys", reason = "use rustls; no system OpenSSL in the release artefacts" },
+]
+skip = []
+skip-tree = []
+
+[sources]
+# Only crates.io. Git dependencies make releases non-reproducible and cannot be published to crates.io.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

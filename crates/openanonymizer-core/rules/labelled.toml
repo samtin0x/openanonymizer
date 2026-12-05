@@ -1,0 +1,39 @@
+# Labelled identifier values.
+
+[rule.counter]
+regex = '[\s\x1c-\x1f]?[枚本件人个個名次张張台份万億亿]'
+
+[rule.gap_stop]
+regex = '\d|[.!?][\s\x1c-\x1f]+[A-ZА-ЯΑ-Ω]|\n[\s\x1c-\x1f]*\n'
+
+[rule.group]
+regex = '[A-Za-z0-9]+'
+
+[rule.mark]
+ignore_case = true
+backtrack = '(?<![^[^\p{L}\p{N}_]\p{Nd}_])(?:no|nr|n°|nº|n\.?º|num|numb[\p{L}\p{N}_]*|number|nummer|numero|numer[\p{L}\p{N}_]*|número|номер[\p{L}\p{N}_]*|број|broj|c[iIİı]slo|číslo|č|szam|szám|numur[\p{L}\p{N}_]*|numer[iIİı]s|numara[\p{L}\p{N}_]*|[iIİı]s|es|[iIİı]st|est|é|è|är|er|on|je|jest|е|є|είναι|was|lautet|är|αριθμ[\p{L}\p{N}_]*|αρ|מספר|رقم|番号|번호|号码|编号|号|หมายเลข|เลข)(?![^[^\p{L}\p{N}_]\p{Nd}_])|#'
+prefilter = '(?:no|nr|n°|nº|n\.?º|num|numb[\p{L}\p{N}_]*|number|nummer|numero|numer[\p{L}\p{N}_]*|número|номер[\p{L}\p{N}_]*|број|broj|c[iIİı]slo|číslo|č|szam|szám|numur[\p{L}\p{N}_]*|numer[iIİı]s|numara[\p{L}\p{N}_]*|[iIİı]s|es|[iIİı]st|est|é|è|är|er|on|je|jest|е|є|είναι|was|lautet|är|αριθμ[\p{L}\p{N}_]*|αρ|מספר|رقم|番号|번호|号码|编号|号|หมายเลข|เลข)|#'
+
+[rule.stamp]
+regex = '(?:19|20)\d\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?:[._\-][\p{L}\p{N}_]+)?'
+
+[rule.tight]
+regex = '''[\s\x1c-\x1f:=#.,;\-–—…'"«»„“”()\[\]/|]*(?:(?:no|nr|n°|nº|n\.?º|num|numb[\p{L}\p{N}_]*|number|nummer|numero|numer[\p{L}\p{N}_]*|número|номер[\p{L}\p{N}_]*|број|broj|c[iIİı]slo|číslo|č|szam|szám|numur[\p{L}\p{N}_]*|numer[iIİı]s|numara[\p{L}\p{N}_]*|[iIİı]s|es|[iIİı]st|est|é|è|är|er|on|je|jest|е|є|είναι|was|lautet|är|αριθμ[\p{L}\p{N}_]*|αρ|מספר|رقم|番号|번호|号码|编号|号|หมายเลข|เลข)[\s\x1c-\x1f:=#.,;\-–—…'"«»„“”()\[\]/|]*){0,2}'''
+ignore_case = true
+
+[rule.unit]
+regex = '[\s\x1c-\x1f]?(?:%|€|\$|£|eur|usd|gbp|chf|kr|kc|zl|ft|le[iIİı]|lv|грн|лв|руб|₺|tl|kg|km|ml|mm|cm|m2|m²|ms|mb|gb)'
+ignore_case = true
+followed_by = '(?:[[^\p{L}\p{N}_]\p{Nd}_]|\z)'
+
+[rule.value]
+regex = '[A-Za-z0-9](?:[ .\-/]?[A-Za-z0-9])*'
+
+[words]
+ambiguous = [
+    'ak', 'bi', 'cc', 'ci', 'cns', 'id', 'ik', 'ine', 'inn', 'kt', 'nam', 'nas', 'nid', 'nin', 'nis', 'op', 'pk',
+    'rc', 'rg', 'secu', 'sin', 'sns', 'spi', 'ssk', 'taj', 'tc',
+]
+not_id = [
+    'CARD', 'COMPANY_ID', 'DRIVER_LICENSE', 'IBAN', 'ID_SERIES', 'NEG', 'PASSPORT', 'PHONE', 'UK_POSTCODE',
+]

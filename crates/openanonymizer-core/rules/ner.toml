@@ -1,0 +1,69 @@
+# The name tagger of Full mode (judge/ner): the words its decoder and its engine filters read.
+# General naming and calendar conventions of the supported languages; no evaluation text. Words are compared in
+# lower case.
+
+[words]
+# Words that join a given and a family name into one person when they stand alone between them ("Ludwig van
+# Beethoven", "Maria da Silva"). The model's reference decoder uses the same list, so a change here changes how
+# the model's output is decoded.
+particles = [
+    'van', 'von', 'de', 'da', 'di', 'do', 'dos', 'das', 'del', 'della', 'der', 'den', 'du', 'le', 'la', 'al', 'el',
+    'bin', 'binti', 'ibn', 'ben', 'ter', 'ten'
+]
+
+# Common words that are also given names. A person the tagger finds as one lower-case word from this list needs a
+# score of at least `common_word_score` (and the mode's threshold): "will you send it", "may I", "mark it done".
+common_words = [
+    'will', 'may', 'mark', 'bill', 'june', 'rose', 'grant', 'page', 'summer', 'hope', 'faith', 'joy', 'grace',
+    'art', 'dawn', 'sunny', 'rich', 'frank', 'pat', 'sue', 'rob', 'ray', 'guy', 'jack', 'max', 'april', 'august',
+    'autumn', 'ruby', 'pearl', 'crystal', 'amber', 'iris', 'ivy', 'lily', 'daisy', 'holly', 'violet', 'heather',
+    'olive', 'sky', 'river', 'chase', 'hunter', 'cliff', 'dale', 'glen', 'wade', 'miles', 'sterling', 'rocky',
+    'sandy', 'penny', 'ginger', 'cherry', 'honey', 'candy', 'angel', 'rusty', 'buck', 'bud', 'chip', 'chuck',
+    'don', 'drew', 'earl', 'gene', 'gale', 'jay', 'kit', 'lane', 'lee', 'norm', 'reed', 'rod', 'royal', 'sage',
+    'storm', 'tank', 'victor', 'warren', 'win', 'york', 'bear', 'brook', 'carol', 'clay', 'dusty', 'eve',
+    'forest', 'gay', 'jewel', 'king', 'lark', 'misty', 'noble', 'patience', 'prince', 'rain', 'robin', 'rowan',
+    'major', 'price', 'young', 'long', 'little', 'white', 'black', 'brown', 'green', 'gray', 'grey', 'stone',
+    'rosa', 'paz', 'luz', 'sol', 'mar', 'pilar', 'amparo', 'consuelo', 'dolores', 'rocío', 'blanca', 'clara',
+    'ernst', 'fromm', 'frieda', 'pierre', 'claire', 'aimé', 'désiré', 'fidèle', 'serena', 'felice',
+    'vera', 'bella', 'fortunato', 'onda', 'chiara'
+]
+
+# A person found as a common word needs at least this score.
+common_word_score = 0.95
+
+# Organisation spans that name no organisation: a generic noun alone, with or without an article.
+org_generic = [
+    'team', 'teams', 'the team', 'our team', 'company', 'the company', 'our company', 'support', 'the office',
+    'office', 'management', 'the management', 'staff', 'hr', 'it', 'admin', 'board', 'the board', 'department',
+    'everyone', 'group', 'the group', 'client', 'the client', 'customer', 'customers', 'vendor', 'partner',
+    'headquarters', 'hq', 'head office', 'legal', 'finance', 'sales', 'marketing', 'engineering', 'operations',
+    'security', 'helpdesk', 'help desk', 'service desk', 'it support', 'customer service', 'customer support',
+    'the firm', 'firm', 'agency', 'the agency', 'bank', 'the bank', 'school', 'the school', 'university',
+    'hospital', 'the hospital', 'clinic', 'government', 'council', 'committee', 'ministry', 'court', 'police',
+    'equipo', 'empresa', 'la empresa', 'soporte', 'oficina', 'dirección', 'departamento',
+    'firma', 'unternehmen', 'die firma', 'abteilung', 'büro', 'verwaltung', 'vorstand',
+    'équipe', "l'équipe", 'société', 'la société', 'entreprise', "l'entreprise", 'bureau', 'direction', 'service',
+    'squadra', 'azienda', "l'azienda", 'società', 'ufficio', 'direzione', 'reparto',
+    'equipa', 'a empresa', 'escritório', 'direção',
+    'bedrijf', 'het bedrijf', 'kantoor', 'afdeling', 'directie'
+]
+
+# Days and months, which a tagger may read as an organisation when written with a capital.
+calendar_words = [
+    'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday',
+    'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november',
+    'december',
+    'montag', 'dienstag', 'mittwoch', 'donnerstag', 'freitag', 'samstag', 'sonntag',
+    'januar', 'februar', 'märz', 'mai', 'juni', 'juli', 'oktober', 'dezember',
+    'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche',
+    'janvier', 'février', 'mars', 'avril', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
+    'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo',
+    'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre',
+    'diciembre',
+    'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica',
+    'gennaio', 'febbraio', 'aprile', 'maggio', 'giugno', 'luglio', 'settembre', 'ottobre', 'dicembre',
+    'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira',
+    'janeiro', 'fevereiro', 'março', 'maio', 'junho', 'julho', 'setembro', 'outubro', 'novembro', 'dezembro',
+    'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag',
+    'januari', 'februari', 'maart', 'mei', 'augustus'
+]

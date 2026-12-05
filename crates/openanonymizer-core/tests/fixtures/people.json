@@ -1,0 +1,910 @@
+[
+ {
+  "id": "h01-en-portal",
+  "text": "Log in to the Patient Portal to see test results.\nPatient: please bring your insurance card.\nPortal name: MyChart\nSupport: Help Desk",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h02-en-dearcust",
+  "text": "Dear Customer,\n\nYour order has shipped and will arrive on Tuesday.\n\nKind regards,\nCustomer Service Team",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h03-de-company",
+  "text": "Name: Acme Holdings\nAnschrift: Industriestraße 4, 70565 Stuttgart\nAnsprechpartner: Vertrieb Süd\nTelefon: siehe Website",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h04-en-jobad",
+  "text": "Job title: Senior Staff Nurse\nLocation: Manchester\nAge requirement: 18+\nContact person: Recruitment Team\nReligion: not relevant to this role",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h05-en-medart",
+  "text": "Diagnosis: Type 2 diabetes is usually diagnosed with an HbA1c test.\nTreatment: lifestyle changes and metformin.\nAuthor: NHS Inform Editorial Team",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h06-es-religious",
+  "text": "Aviso a las familias\nReligión: el viernes 2 de abril (Viernes Santo) no habrá clase.\nOrganiza: Parroquia San José\nResponsable: Equipo Directivo",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h07-en-bot-chat",
+  "text": "Bot: Hi! How can I help you today?\nUser: I want to change my delivery address.\nBot: Sure, I can help with that. What is the new address?\nUser: Same street, different flat number.",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h08-en-minutes-teams",
+  "text": "Minutes of the Q3 planning meeting\nAttendees: Finance Team, Legal, IT Operations\nApologies: Marketing\nChair: Board Secretary",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h09-en-team-signoff",
+  "text": "Hi there,\n\nThanks for signing up! Your trial starts today.\n\nCheers,\nThe Spotify Team",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h10-py-config",
+  "text": "name = \"Tokyo\"\nregion = \"ap-northeast-1\"\nowner = \"platform\"\nclient = Client(name=\"Default Pool\")",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h11-en-recipe",
+  "text": "Lemon Drizzle Cake\nServes: 8\nAuthor: Good Food Kitchen\nCuisine: British",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h12-en-form-placeholder",
+  "text": "Please complete the form in BLOCK CAPITALS.\nName: ____________\nSignature: ____________\nExample: Name: JOHN SMITH",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h13-ja-dept",
+  "text": "お客様各位\n\n平素よりご愛顧いただき誠にありがとうございます。\n担当：営業部\n株式会社サンプル",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h14-pl-letter",
+  "text": "Szanowni Państwo,\n\ninformujemy, że biuro będzie nieczynne 11 listopada.\n\nZ poważaniem,\nDział Obsługi Klienta",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h15-en-itsm",
+  "text": "Ticket INC0012345\nAssignee: Network Team\nReporter: Monitoring\nStatus: Resolved\nResolution: Restarted the core switch.",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h16-de-email-hdr",
+  "text": "Von: Amazon.de <versandbestaetigung@amazon.de>\nAn: Kunde\nBetreff: Ihre Bestellung wurde versandt",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h17-fr-street",
+  "text": "Adresse du cabinet : 12 rue Victor Hugo, 69002 Lyon. Accès par la place Jean Jaurès.\nNom : Cabinet Médical des Terreaux",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h18-it-product",
+  "text": "Nome prodotto: Gioconda\nNome: Bella Vista\nCategoria: Ristorante\nCittà: Firenze",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h19-en-stats",
+  "text": "Survey respondents\nAge: 35\nGender: Female\nReligion: Christian\nHealth condition: Asthma\n(values shown are the most common answer in each column)",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h20-de-feiertag",
+  "text": "Hinweis der Gemeinde: Am Fronleichnam (katholischer Feiertag) bleibt das Rathaus geschlossen.\nKonfession: Feiertag gilt nur in katholischen Regionen.",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h21-en-pharmacy-chat",
+  "text": "Pharmacist: Good morning, how can I help?\nCustomer: Do you have something for hay fever?\nPharmacist: Yes, cetirizine works well for most people.\nCustomer: Great, I'll take a pack.",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h22-nl-company-sign",
+  "text": "Beste klant,\n\nUw pakket is onderweg.\n\nMet vriendelijke groet,\nPostNL Klantenservice",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "h23-en-fiction",
+  "text": "Character sheet\nName: Gandalf the Grey\nRace: Maia\nClass: Wizard",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "p01-de-form",
+  "text": "Vorname: Jürgen\nNachname: Weiß\nAlter: 47\nBeruf: Elektriker\nKonfession: römisch-katholisch",
+  "masked": [
+   "Jürgen",
+   "Weiß",
+   "47",
+   "Elektriker",
+   "römisch-katholisch"
+  ],
+  "missed": []
+ },
+ {
+  "id": "p02-en-email",
+  "text": "Hi Priya,\n\nJust checking you got the slides for Thursday.\n\nCheers,\nTom",
+  "masked": [
+   "Priya",
+   "Tom"
+  ],
+  "missed": []
+ },
+ {
+  "id": "p03-es-chat",
+  "text": "[09:12] Lucía Fernández: ¿llegas a tiempo?\n[09:13] Marcos: sí, cinco minutos\n[09:13] Lucía Fernández: vale",
+  "masked": [
+   "Lucía Fernández",
+   "Marcos"
+  ],
+  "missed": []
+ },
+ {
+  "id": "p04-fr-prose",
+  "text": "Mme Dubois, 54 ans, souffre de diabète depuis 2015 et vit seule à Grenoble.",
+  "masked": [
+   "Dubois"
+  ],
+  "missed": [
+   "54 ans",
+   "diabète",
+   "Grenoble"
+  ]
+ },
+ {
+  "id": "p05-pl-clinic",
+  "text": "Pacjent: Tomasz Wiśniewski, lat 63\nRozpoznanie: cukrzyca typu 2, nadciśnienie",
+  "masked": [
+   "Tomasz Wiśniewski",
+   "cukrzyca typu 2"
+  ],
+  "missed": [
+   "63"
+  ]
+ },
+ {
+  "id": "p06-ja-form",
+  "text": "氏名：佐藤健一\n年齢：45歳\n職業：会社員",
+  "masked": [
+   "佐藤健一",
+   "45歳",
+   "会社員"
+  ],
+  "missed": []
+ },
+ {
+  "id": "p07-ar-form",
+  "text": "الاسم: محمد العلي\nالجنسية: أردني",
+  "masked": [
+   "محمد العلي",
+   "أردني"
+  ],
+  "missed": []
+ },
+ {
+  "id": "p08-en-lowercase",
+  "text": "name: john smith\nage: 34\noccupation: plumber",
+  "masked": [],
+  "missed": [
+   "john smith",
+   "34",
+   "plumber"
+  ]
+ },
+ {
+  "id": "p09-en-emergency",
+  "text": "Emergency contact: Mum (Sarah Jones), 07700 900123",
+  "masked": [
+   "Sarah Jones"
+  ],
+  "missed": []
+ },
+ {
+  "id": "p10-it-salut",
+  "text": "Gentile Dott. Rossi,\n\nle confermo l'appuntamento di lunedì.\n\nCordiali saluti,\nGiulia Bianchi",
+  "masked": [
+   "Rossi",
+   "Giulia Bianchi"
+  ],
+  "missed": []
+ },
+ {
+  "id": "p11-nl-particle",
+  "text": "Met vriendelijke groet,\nPieter de Vries",
+  "masked": [
+   "Pieter de Vries"
+  ],
+  "missed": []
+ },
+ {
+  "id": "p12-en-csv",
+  "text": "first_name,last_name,age,city\nmaria,lopez,34,Valencia\nAhmed,Khan,51,Leeds",
+  "masked": [
+   "Ahmed",
+   "Khan",
+   "34",
+   "51"
+  ],
+  "missed": [
+   "maria",
+   "lopez"
+  ]
+ },
+ {
+  "id": "p13-en-slack",
+  "text": "alex.k  10:02 AM\nare we still on for the demo?\nsam.r  10:03 AM\nyes, 3pm",
+  "masked": [],
+  "missed": [
+   "alex.k",
+   "sam.r"
+  ]
+ },
+ {
+  "id": "p15-ko-form",
+  "text": "이름: 박지훈\n연락처: 010-1234-5678",
+  "masked": [
+   "박지훈"
+  ],
+  "missed": []
+ },
+ {
+  "id": "p16-en-patient-label",
+  "text": "Patient: Tomasz Wiśniewski, 63\nDiagnosis: type 2 diabetes",
+  "masked": [
+   "Tomasz Wiśniewski",
+   "type 2 diabetes"
+  ],
+  "missed": [
+   "63"
+  ]
+ },
+ {
+  "id": "p17-pl-specimen-real",
+  "text": "Najemca: Jan Kowalski\nPESEL: (w załączniku)",
+  "masked": [],
+  "missed": [
+   "Jan Kowalski"
+  ]
+ },
+ {
+  "id": "p14-de-hospital-letter",
+  "text": "Sehr geehrte Frau Dr. Wagner,\n\nwir berichten über Ihre Patientin Frau Elke Brandt, geb. 03.05.1958, die sich vom 2. bis 9. März in unserer stationären Behandlung befand.\nDiagnose: Pneumonie\n\nMit freundlichen Grüßen\nProf. Dr. med. K. Hoffmann",
+  "masked": [
+   "Wagner",
+   "Pneumonie",
+   "Hoffmann",
+   "Elke Brandt"
+  ],
+  "missed": []
+ },
+ {
+  "id": "o01-en-company-page",
+  "text": "About us\nName: Northwind Traders Ltd\nFounded: 1998\nHeadquarters: Bristol\nContact: hello@northwind.example",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o02-de-impressum",
+  "text": "Impressum\nAnbieter: Bergblick Software GmbH\nVertreten durch: die Geschäftsführung\nRegistergericht: Amtsgericht München\nKontakt: Kundenservice",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o03-fr-mentions",
+  "text": "Mentions légales\nÉditeur : Atelier Lumière SAS\nResponsable de la publication : Service Communication\nHébergeur : OVH",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o04-es-factura",
+  "text": "Factura nº 2024-118\nCliente: Construcciones Ebro, S.L.\nVendedor: Departamento Comercial\nForma de pago: transferencia",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o05-it-ticket",
+  "text": "Richiesta n. 4471\nAssegnatario: Ufficio Tecnico\nRichiedente: Amministrazione\nStato: chiuso",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o06-nl-email",
+  "text": "Van: Bol.com <service@bol.example>\nAan: klant\nOnderwerp: Je bestelling is onderweg\n\nBeste klant,\n\nJe pakket komt morgen.\n\nMet vriendelijke groet,\nTeam Klantenservice",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o07-pl-letter",
+  "text": "Szanowni Państwo,\n\nuprzejmie informujemy o zmianie godzin otwarcia.\n\nZ wyrazami szacunku,\nZarząd Spółdzielni",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o08-sv-mail",
+  "text": "Hej!\n\nTack för din beställning. Vi skickar den inom två dagar.\n\nVänliga hälsningar,\nKundtjänst",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o09-en-jobad",
+  "text": "We are hiring!\nJob title: Data Engineer\nLocation: Remote (EU)\nReports to: Head of Platform\nContact person: Talent Acquisition\nApply by: 30 June",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o10-de-stelle",
+  "text": "Stellenanzeige\nPosition: Pflegefachkraft (m/w/d)\nArbeitsort: Klinikum Nord\nAnsprechpartner: Personalabteilung\nBeginn: ab sofort",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o11-en-health-article",
+  "text": "Type 1 diabetes: what to know\nDiagnosis: usually made with a blood glucose test.\nTreatment: insulin therapy.\nReviewed by: Medical Editorial Board",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o12-es-salud",
+  "text": "Gripe estacional\nSíntomas: fiebre, tos y dolor muscular.\nDiagnóstico: clínico en la mayoría de los casos.\nFuente: Ministerio de Sanidad",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o13-fr-sante",
+  "text": "Fiche pratique\nAllergies : le pollen de bouleau est fréquent au printemps.\nConseil : aérer le matin.\nRédaction : Équipe Santé Magazine",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o14-en-product",
+  "text": "Product name: Aurora Desk Lamp\nBrand: Lumio\nPrice: 49.00 EUR\nColour: Matte Black\nName: Aurora",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o15-en-restaurant",
+  "text": "Name: Golden Dragon\nCuisine: Cantonese\nRating: 4.5 stars\nOpening hours: 12:00-23:00",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o16-en-yaml",
+  "text": "service:\n  name: billing-api\n  owner: payments-team\n  region: eu-west-1",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o17-py-code",
+  "text": "user = User(name=\"Guest\")\nconfig = {\"name\": \"Default\", \"timeout\": 30}\nlogger.info(\"started\")",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o18-en-git",
+  "text": "commit 3f2a1b\nAuthor: CI Bot <ci@builds.example>\nDate: Mon Jan 5\n\n    Bump dependencies",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o19-en-minutes",
+  "text": "Board meeting minutes\nPresent: Finance Committee, Audit Team\nApologies: Legal Department\nChair: Vice President Operations",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o20-en-support-chat",
+  "text": "[10:01] Support: Hello, how can I help you today?\n[10:02] Customer: My parcel has not arrived yet.\n[10:03] Support: Sorry to hear that, let me check.",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o21-de-chat-roles",
+  "text": "Kunde: Guten Tag, meine Rechnung ist falsch.\nMitarbeiter: Das tut mir leid, ich prüfe das sofort.\nKunde: Vielen Dank für Ihre Hilfe.\nMitarbeiter: Gern geschehen, schönen Tag noch.",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o22-en-street",
+  "text": "Our office moved to 14 Abraham Lincoln Avenue, next to the Martin Luther King Library.",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o23-de-religion-topic",
+  "text": "Feiertage 2026\nReligion: Christi Himmelfahrt ist ein gesetzlicher Feiertag.\nHinweis: Schulen bleiben geschlossen.",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o24-en-poll",
+  "text": "Poll results\nAge: 25-34 (most common)\nGender: no majority\nNationality: mixed",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o25-ja-company",
+  "text": "会社名：株式会社サンプル\n担当：総務部\n所在地：東京都千代田区",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o26-zh-notice",
+  "text": "通知\n联系人：人事部\n日期：三月五日",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o27-ko-notice",
+  "text": "안내\n담당: 고객지원팀\n문의: 대표번호",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o28-en-dear-team",
+  "text": "Dear Hiring Manager,\n\nPlease find my portfolio attached.\n\nBest regards",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o29-en-signoff-company",
+  "text": "Hello,\n\nYour subscription renews next week.\n\nThanks,\nThe Acme Billing Team",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o30-fr-signoff",
+  "text": "Bonjour,\n\nVotre commande est prête.\n\nCordialement,\nService Client",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o31-en-placeholder-form",
+  "text": "Registration form\nFull name: ______________\nDate: ___ / ___ / ______\nSignature: ______________",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o32-en-template",
+  "text": "Dear {first_name},\n\nThanks for joining {company}.\n\nRegards,\n{sender_name}",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o33-it-sample-form",
+  "text": "Esempio di compilazione\nNome: Mario\nCognome: Rossi",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o34-en-book",
+  "text": "Title: The Silent Harbour\nAuthor: Penguin Classics\nGenre: Mystery\nPages: 320",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o35-en-pet",
+  "text": "Name: Biscuit\nBreed: Beagle\nAge: 3\nColour: tricolour",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o36-es-chat-bot",
+  "text": "Asistente: ¡Hola! ¿En qué puedo ayudarte?\nUsuario: Quiero cambiar mi contraseña.\nAsistente: Claro, te envío un enlace ahora mismo.\nUsuario: Perfecto, muchas gracias.",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o37-en-sports",
+  "text": "Match report\nHome: Riverside United\nAway: Hill Town Rovers\nReferee: Match Officials Panel",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o38-en-email-hdr",
+  "text": "From: Booking.com <noreply@booking.example>\nTo: Guest\nSubject: Your reservation",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o39-de-brief-amt",
+  "text": "Sehr geehrte Damen und Herren,\n\nanbei erhalten Sie den Bescheid.\n\nMit freundlichen Grüßen\nIhr Bürgeramt",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o40-pt-aviso",
+  "text": "Aviso aos clientes\nResponsável: Equipa de Apoio\nAssunto: manutenção programada",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "q01-en-patient-form",
+  "text": "Patient: Laura Bennett\nDate of birth: 12/04/1979\nAge: 46\nDiagnosis: hypertension, type 2 diabetes\nOccupation: teacher",
+  "masked": [
+   "Laura Bennett",
+   "46",
+   "hypertension, type 2 diabetes",
+   "teacher"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q02-de-mail",
+  "text": "Hallo Katrin,\n\nkannst du mir die Unterlagen bis Freitag schicken?\n\nViele Grüße\nStefan Krüger",
+  "masked": [
+   "Katrin",
+   "Stefan Krüger"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q03-fr-lettre",
+  "text": "Madame Durand,\n\nNous accusons réception de votre dossier.\n\nCordialement,\nJulien Moreau",
+  "masked": [
+   "Julien Moreau"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q04-es-formulario",
+  "text": "Nombre: Carmen\nApellidos: Ortega Ruiz\nNacionalidad: española\nCiudad: Zaragoza",
+  "masked": [
+   "Carmen",
+   "Ortega Ruiz",
+   "española",
+   "Zaragoza"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q05-it-chat",
+  "text": "[18:02] Giulia Ferri: arrivo tra dieci minuti\n[18:03] Marco Neri: ok ti aspetto al bar\n[18:05] Giulia Ferri: perfetto",
+  "masked": [
+   "Giulia Ferri",
+   "Marco Neri"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q06-nl-closing",
+  "text": "Beste Sanne,\n\nBedankt voor je snelle reactie.\n\nMet vriendelijke groet,\nThomas van den Berg",
+  "masked": [
+   "Sanne",
+   "Thomas van den Berg"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q07-pl-umowa",
+  "text": "Najemca: Katarzyna Zielińska\nWynajmujący: Piotr Lewandowski\nOkres najmu: 12 miesięcy",
+  "masked": [
+   "Katarzyna Zielińska",
+   "Piotr Lewandowski"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q08-en-next-of-kin",
+  "text": "Next of kin: daughter Emma Lindqvist\nRelationship: daughter",
+  "masked": [
+   "Emma Lindqvist"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q09-ja-form",
+  "text": "氏名：高橋美咲\n性別：女性\n国籍：日本",
+  "masked": [
+   "高橋美咲",
+   "女性",
+   "日本"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q10-zh-letter",
+  "text": "尊敬的李明先生：\n\n感谢您的来信。",
+  "masked": [
+   "李明"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q11-ko-closing",
+  "text": "확인 부탁드립니다.\n\n이수진 드림",
+  "masked": [
+   "이수진"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q12-el-form",
+  "text": "Ονοματεπώνυμο: Νίκος Παπαδάκης\nΘρήσκευμα: Ορθόδοξος",
+  "masked": [
+   "Νίκος Παπαδάκης",
+   "Ορθόδοξος"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q13-ru-form",
+  "text": "ФИО: Иванова Мария Сергеевна\nВозраст: 34",
+  "masked": [
+   "Иванова Мария Сергеевна",
+   "34"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q14-en-minutes",
+  "text": "Minutes\nAttendees: Sarah Collins, David Osei and Priya Raman\nApologies: Tom Hughes",
+  "masked": [
+   "Sarah Collins",
+   "David Osei",
+   "Priya Raman",
+   "Tom Hughes"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q15-en-ticket",
+  "text": "Ticket 5512\nAssignee: Rachel Kim\nReporter: Omar Haddad\nStatus: open",
+  "masked": [
+   "Rachel Kim",
+   "Omar Haddad"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q16-de-patient",
+  "text": "Patientin: Helga Schmitt, 71 Jahre\nVorerkrankungen: Herzinsuffizienz\nKonfession: evangelisch",
+  "masked": [
+   "Helga Schmitt",
+   "71 Jahre",
+   "Herzinsuffizienz",
+   "evangelisch"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q17-en-reply",
+  "text": "On Tue, 3 Mar 2026 at 09:12, Daniel Price <daniel.price@example.org> wrote:\n> Can we move the call?",
+  "masked": [
+   "Daniel Price"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q18-en-table",
+  "text": "| Name | Age | City |\n|---|---|---|\n| Ana Ruiz | 34 | Lugo |\n| Ben Clark | 51 | Leeds |",
+  "masked": [
+   "Ana Ruiz",
+   "34",
+   "Lugo",
+   "Ben Clark",
+   "51",
+   "Leeds"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q19-tr-form",
+  "text": "Ad Soyad: Elif Yıldız\nUyruk: Türk\nMeslek: hemşire",
+  "masked": [
+   "Elif Yıldız",
+   "Türk",
+   "hemşire"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q20-ar-form",
+  "text": "الاسم: سارة الحربي\nالديانة: الإسلام",
+  "masked": [
+   "سارة الحربي",
+   "الإسلام"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q21-en-signature",
+  "text": "Hi all,\n\nThe report is attached.\n\nBest,\nMichael O'Connor\nSenior Analyst",
+  "masked": [
+   "Michael O'Connor"
+  ],
+  "missed": []
+ },
+ {
+  "id": "q22-cs-form",
+  "text": "Jméno: Petra\nPříjmení: Novotná\nPohlaví: žena",
+  "masked": [
+   "Petra",
+   "Novotná",
+   "žena"
+  ],
+  "missed": []
+ },
+ {
+  "id": "o41-en-sent-from",
+  "text": "Hi,\n\nSee the agenda below.\n\nThanks,\nSent from my iPhone",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o42-de-gruesse-ort",
+  "text": "Hallo zusammen,\n\ndas Treffen ist verschoben.\n\nViele Grüße aus Berlin",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o43-en-regards-company",
+  "text": "Hello,\n\nYour ticket was resolved.\n\nRegards,\nMicrosoft Support",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o44-es-equipo",
+  "text": "Hola,\n\nGracias por tu compra.\n\nSaludos,\nEquipo de Ventas",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o45-en-wiki",
+  "text": "Abraham Lincoln Memorial\nLocation: Washington, D.C.\nArchitect: Henry Bacon\nOpened: 1922",
+  "masked": [],
+  "known_masked": [
+   "Henry Bacon"
+  ]
+ },
+ {
+  "id": "o46-en-city",
+  "text": "Name: Paris\nCountry: France\nPopulation: 2.1 million\nArea: 105 km2",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o47-en-ship",
+  "text": "Vessel name: Queen Mary\nFlag: Bermuda\nTonnage: 149,215",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o48-fr-rue",
+  "text": "Le marché a lieu place Charles de Gaulle et avenue Victor Hugo chaque samedi.",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o49-en-character",
+  "text": "Name: Sherlock Holmes\nOccupation: consulting detective\nAddress: 221B Baker Street\nCreated by: a novelist",
+  "masked": [],
+  "known_masked": [
+   "Sherlock Holmes",
+   "consulting detective"
+  ]
+ },
+ {
+  "id": "o50-it-azienda",
+  "text": "Ragione sociale: Rossi & Figli S.p.A.\nReferente: Ufficio Acquisti\nPartita IVA: vedi allegato",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o51-en-chatgpt",
+  "text": "User: Explain photosynthesis in simple terms please.\nAssistant: Plants use sunlight to turn water and air into sugar.\nUser: Thanks, that makes sense now.\nAssistant: Glad it helped, ask anything else.",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o52-en-recipe-author",
+  "text": "Recipe: Banana Bread\nBy: The Test Kitchen\nPrep time: 15 minutes",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o53-de-formular-leer",
+  "text": "Antrag auf Elternzeit\nName, Vorname: ....................\nGeburtsdatum: ....................\nUnterschrift: ....................",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o54-en-hotel",
+  "text": "Dear Guest,\n\nWelcome to the Grand Plaza Hotel.\n\nWarm regards,\nFront Office Manager",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o55-nl-gemeente",
+  "text": "Geachte heer/mevrouw,\n\nUw aanvraag is ontvangen.\n\nMet vriendelijke groet,\nGemeente Utrecht",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o56-en-legal",
+  "text": "This Agreement is made between Brightline Media Inc. (\"Licensor\") and the Customer.\nLicensor: Brightline Media Inc.\nLicensee: as stated in the order form",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o57-en-medicine-leaflet",
+  "text": "Package leaflet\nPatient information: read carefully before use.\nAllergies: do not use if allergic to ibuprofen.\nManufacturer: Pharma Labs GmbH",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o58-fi-tiedote",
+  "text": "Hei,\n\nToimisto on suljettu juhannuksena.\n\nTerveisin,\nAsiakaspalvelu",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o59-en-agenda-roles",
+  "text": "Agenda\nChair: Head of Engineering\nNote taker: Project Office\nAttendees: all staff",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o60-en-headers",
+  "text": "From: Calendar <calendar-notification@google.example>\nTo: Team Inbox\nSubject: Invitation: Weekly sync",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o61-pt-empresa",
+  "text": "Olá,\n\nObrigado pelo contacto.\n\nCumprimentos,\nApoio ao Cliente",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o62-en-quote-org",
+  "text": "On Monday, the Support Team <help@shop.example> wrote:\n> Your refund was issued.",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o63-en-award",
+  "text": "The Nobel Prize in Physics was awarded at the ceremony in Stockholm.\nPrize: Nobel Prize\nCategory: Physics",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o64-en-faq",
+  "text": "Q: How do I reset my password?\nA: Use the link on the login page.\nQ: Can I change my email?\nA: Yes, in the settings menu.",
+  "masked": [],
+  "known_masked": []
+ },
+ {
+  "id": "o65-en-ingredients",
+  "text": "Name: Margherita\nIngredients: tomato, mozzarella, basil\nPrice: 9.50",
+  "masked": [],
+  "known_masked": []
+ }
+]
