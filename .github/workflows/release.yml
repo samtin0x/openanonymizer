@@ -231,7 +231,7 @@ jobs:
       matrix:
         include:
           - { name: manylinux-x86_64, os: ubuntu-latest, target: x86_64, manylinux: auto, test: true }
-          - { name: manylinux-aarch64, os: ubuntu-latest, target: aarch64, manylinux: auto, test: false }
+          - { name: manylinux-aarch64, os: ubuntu-latest, target: aarch64, manylinux: "2_28", test: false }
           - { name: musllinux-x86_64, os: ubuntu-latest, target: x86_64, manylinux: musllinux_1_2, test: false }
           - { name: musllinux-aarch64, os: ubuntu-latest, target: aarch64, manylinux: musllinux_1_2, test: false }
           - { name: macos-x86_64, os: macos-15-intel, target: x86_64, manylinux: "", test: true }
@@ -498,11 +498,12 @@ jobs:
           mkdir -p "$capi/include" "$capi/lib"
           # the committed header; CI fails when it differs from what cbindgen generates
           cp bindings/c/openanonymizer.h "$capi/include/"
-          shopt -s nullglob
+          # each target builds only some of these (static everywhere, .so on Linux, .dylib on macOS, .dll on Windows)
           for f in "$dir"/libopenanonymizer.a "$dir"/libopenanonymizer.so "$dir"/libopenanonymizer.dylib \
                    "$dir"/openanonymizer.lib "$dir"/openanonymizer.dll "$dir"/openanonymizer.dll.lib; do
-            cp "$f" "$capi/lib/"
+            if [[ -f $f ]]; then cp "$f" "$capi/lib/"; fi
           done
+          if [[ -z $(ls -A "$capi/lib") ]]; then echo "::error::no C library built in $dir"; exit 1; fi
           (( ${#docs[@]} )) && cp "${docs[@]}" "$capi/"
           ls -lR "$capi"
 
