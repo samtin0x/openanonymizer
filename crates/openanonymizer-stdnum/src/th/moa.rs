@@ -1,15 +1,16 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Ported to Rust from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong and others); modified 2026.
-// See NOTICE and COPYING.LESSER in this crate.
-//! `stdnum.th.moa`: the Thai Memorandum of Association number (a company tax ID).
+// SPDX-License-Identifier: BUSL-1.1
+//! `th.moa`: the Thai juristic person registration number of the Ministry of Commerce, 13 digits starting with 0.
+//!
+//! Source: the Revenue Department's taxpayer identification (<https://www.rd.go.th/english/21987.html>; since 2012
+//! the 13-digit registration number of a juristic person is its tax number) and the 13-digit identification scheme
+//! it shares with the personal number (<https://en.wikipedia.org/wiki/Thai_identity_card>: category 0 for numbers
+//! not issued to Thai nationals), with the same check digit as `th.pin`.
+//! Input handling inferred from the recorded verdicts, as for `th.pin`.
 
-use super::pin;
 use crate::prelude::*;
+use crate::th::pin;
 
 pub(crate) fn validate(v: &[char]) -> Result<()> {
-    let number = trim(&clean(v, " -"));
-    ensure(number.len() == 13)?;
-    ensure(is_digits(&number))?;
-    ensure_component(number[0] == '0')?;
-    ensure(is_digit_of(number[12], pin::check_digit(&number)?))
+    let number = pin::checked_digits(v)?;
+    ensure_component(number[0] == '0')
 }

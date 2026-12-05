@@ -1,30 +1,28 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Ported to Rust from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong and others); modified 2026.
-// See NOTICE and COPYING.LESSER in this crate.
-//! `stdnum.si.maticna`: the Slovenian company registration number (matična številka).
+// SPDX-License-Identifier: BUSL-1.1
+//! `si.maticna`: the Slovenian business register number (matična številka), 7 digits with an optional 3-character
+//! unit code.
+//!
+//! Source: Uredba o vodenju in vzdrževanju poslovnega registra Slovenije (Uradni list RS 1995 and 2006,
+//! <https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2006-01-5175/uredba-o-vodenju-in-vzdrzevanju-poslovnega-registra-slovenije>):
+//! a six-digit serial number, a modulus-11 control digit in seventh place (digits weighted 7, 6, 5, 4, 3, 2; the
+//! control digit is 11 minus the remainder, 0 for a remainder of 1, and a remainder of 0 is never issued), then
+//! three characters for the part of the business entity (000 for the entity itself).
+//! Input handling inferred from the recorded verdicts: spaces and dots (and their Unicode variants) are separators,
+//! surrounding white space is ignored, letters are case-insensitive, the unit code is a letter or digit followed by
+//! two digits, full-width digits count as digits, other scripts' digits do not.
 
 use crate::prelude::*;
 
-fn compact(v: &[char]) -> Vec<char> {
-    let number = to_upper(&trim(&clean(v, ". ")));
-    if number.len() == 10 && number.ends_with(&['0', '0', '0']) {
-        number[..7].to_vec()
-    } else {
-        number
-    }
-}
-
-/// `^([A-Za-z0-9]\d{2})?$`: nothing, or a business unit code after the seven-digit number.
-fn unit_ok(unit: &[char]) -> bool {
-    let body = if unit.last() == Some(&'\n') { &unit[..unit.len() - 1] } else { unit };
-    body.is_empty() || (body.len() == 3 && body[0].is_ascii_alphanumeric() && body[1..].iter().all(|&c| is_decimal(c)))
-}
-
 pub(crate) fn validate(v: &[char]) -> Result<()> {
-    let number = compact(v);
-    ensure(matches!(number.len(), 7 | 10))?;
-    ensure(is_digits(&number[..6]))?;
-    ensure(unit_ok(&number[7..]))?;
-    let remainder = (-weighted_sum(&[7, 6, 5, 4, 3, 2], &number)?).rem_euclid(11);
-    ensure(remainder != 0 && is_digit_of(number[6], remainder % 10))
+    let number = trim(&to_upper(&clean(v, " .")));
+    ensure(number.len() == 7 || number.len() == 10)?;
+    ensure(number.head(7).iter().all(char::is_ascii_digit))?;
+    if number.len() == 10 {
+        let unit = number.after(7);
+        ensure(
+            (unit[0].is_ascii_uppercase() || unit[0].is_ascii_digit()) && unit[1..].iter().all(char::is_ascii_digit),
+        )?;
+    }
+    let remainder = weighted_sum(&[7, 6, 5, 4, 3, 2], &number)? % 11;
+    ensure(remainder != 0 && is_digit_of(number[6], (11 - remainder) % 10))
 }

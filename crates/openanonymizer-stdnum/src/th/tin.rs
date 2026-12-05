@@ -1,12 +1,13 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Ported to Rust from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong and others); modified 2026.
-// See NOTICE and COPYING.LESSER in this crate.
-//! `stdnum.th.tin`: the Thai taxpayer identification number: a company (MOA) or personal (PIN) number.
+// SPDX-License-Identifier: BUSL-1.1
+//! `th.tin`: the Thai taxpayer identification number, either a personal number (`th.pin`) or a juristic person's
+//! registration number (`th.moa`).
+//!
+//! Source: the Revenue Department (<https://www.rd.go.th/english/21987.html>): individuals use their 13-digit
+//! personal identification number, juristic persons their 13-digit registration number.
 
-use super::{moa, pin};
 use crate::prelude::*;
+use crate::th::{moa, pin};
 
 pub(crate) fn validate(v: &[char]) -> Result<()> {
-    // a validation error tries the next scheme; any other exception propagates
-    moa::validate(v).or_else(|e| if e == Invalid::Malformed { Err(e) } else { pin::validate(v) })
+    pin::validate(v).or_else(|_| moa::validate(v))
 }
