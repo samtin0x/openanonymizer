@@ -6,6 +6,19 @@ Each release's section is written by release-please from the Conventional Commit
 release (docs/releasing.md). This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Until 1.0.0, a minor version may change detection results; every such change is listed here.
 
+## 0.1.0 (2026-12-05)
+
+
+### Features
+
+* initial public release ([9b54b73](https://github.com/samtin0x/openanonymizer/commit/9b54b73559f02ee49351bafcd9220044af510384))
+
+
+### Bug Fixes
+
+* **release:** package only the C libraries a target builds, build aarch64 manylinux wheels on 2_28 ([5f2a454](https://github.com/samtin0x/openanonymizer/commit/5f2a45434a8c1c5dcb6610ca2952fdd16a207b15))
+* **release:** strip embedded LLVM bitcode from the Go module's static libraries ([5b3af4e](https://github.com/samtin0x/openanonymizer/commit/5b3af4e280496d1a3a5bb93cd2de3d9643df029b))
+
 ## [Initial development]
 
 Written by hand before release automation: what the first release (0.1.0) contains.
