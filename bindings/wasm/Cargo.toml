@@ -5,8 +5,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
-# links openanonymizer-stdnum, whose python-stdnum-derived parts are LGPL-2.1-or-later
-license = "BUSL-1.1 AND LGPL-2.1-or-later"
+license = "BUSL-1.1"
 repository.workspace = true
 homepage.workspace = true
 publish = false

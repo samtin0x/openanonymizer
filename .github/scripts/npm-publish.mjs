@@ -3,7 +3,7 @@
 // after a partial failure resume instead of failing):
 //
 //   1. the napi-rs platform packages in <node-dir>/npm/* (prepared by `napi create-npm-dir` + `napi artifacts`),
-//      each with the repository's LICENSE, THIRD_PARTY_NOTICES and COPYING.LESSER added
+//      each with the repository's LICENSE and THIRD_PARTY_NOTICES added
 //   2. the main Node package <node-dir>, with optionalDependencies pointing at exactly those platform packages
 //   3. the @openanonymizer/wasm tarball (built by `npm pack` in the build job)
 //
@@ -95,7 +95,7 @@ if (locked.length) {
   console.log(`::warning::locked against publishing: ${locked.join(", ")}; the dry run continues`);
 }
 
-const notices = ["LICENSE", "THIRD_PARTY_NOTICES", "COPYING.LESSER"];
+const notices = ["LICENSE", "THIRD_PARTY_NOTICES"];
 for (const f of notices) check(existsSync(join(root, f)), `${join(root, f)} is missing (--root)`);
 
 // 1. platform packages: npm always packs LICENSE, but the other notices only when `files` lists them

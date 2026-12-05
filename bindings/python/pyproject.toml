@@ -17,8 +17,8 @@ classifiers = [
     "Typing :: Typed",
 ]
 dynamic = ["version"]
-license = "BUSL-1.1 AND LGPL-2.1-or-later"
-license-files = ["LICENSE", "THIRD_PARTY_NOTICES", "COPYING.LESSER"]
+license = "BUSL-1.1"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES"]
 
 [project.optional-dependencies]
 # Microsoft's official ONNX Runtime, for the judge model of mode="full" (openanonymizer._runtime

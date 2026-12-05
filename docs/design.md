@@ -95,8 +95,8 @@ has an `i`.
 
 ## Checksums (`openanonymizer-stdnum`)
 
-A crate with no dependencies (WASM-safe), derived from python-stdnum 2.2 (LGPL-2.1-or-later, see
-THIRD_PARTY_NOTICES). `Scheme::is_valid(s)` and `is_valid_on(s, today)` give python-stdnum's verdict for any input,
+A crate with no dependencies (WASM-safe), partly derived from python-stdnum 2.2 (used under BUSL-1.1 with its
+author's permission, see THIRD_PARTY_NOTICES). `Scheme::is_valid(s)` and `is_valid_on(s, today)` give python-stdnum's verdict for any input,
 including its compaction of separators, case and prefixes. It has 122 schemes plus validators python-stdnum lacks
 (`custom.rs`). Date-dependent schemes take `today`; the engine passes its date (system clock in UTC, the JS clock
 in WASM, or a date fixed on the builder). Where python-stdnum would raise an error, the validators return false.

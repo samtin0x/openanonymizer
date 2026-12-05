@@ -17,16 +17,14 @@
 *.tgz
 *.exe
 /bindings/node/npm/
-# copies of the root LICENSE, THIRD_PARTY_NOTICES and COPYING.LESSER made at packaging time (bindings/LICENSE:
+# copies of the root LICENSE and THIRD_PARTY_NOTICES made at packaging time (bindings/LICENSE:
 # wasm-pack wrote one there while the metadata used license-file)
 /bindings/LICENSE
 /bindings/node/LICENSE
 /bindings/node/THIRD_PARTY_NOTICES
-/bindings/node/COPYING.LESSER
 /bindings/wasm/LICENSE
 /bindings/go/LICENSE
 /bindings/go/THIRD_PARTY_NOTICES
-/bindings/go/COPYING.LESSER
 /bindings/wasm/pkg/
 /bindings/wasm/pkg-*/
 /bindings/python/python/openanonymizer/*.so

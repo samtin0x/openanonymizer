@@ -10,8 +10,8 @@ const COPIES: &[(&str, &[&str])] = &[
     ("crates/openanonymizer-core", &["LICENSE", "THIRD_PARTY_NOTICES"]),
     ("crates/openanonymizer-cli", &["LICENSE", "THIRD_PARTY_NOTICES"]),
     ("crates/openanonymizer-model", &["LICENSE", "THIRD_PARTY_NOTICES"]),
-    ("crates/openanonymizer-stdnum", &["LICENSE", "THIRD_PARTY_NOTICES", "COPYING.LESSER"]),
-    ("bindings/python", &["LICENSE", "THIRD_PARTY_NOTICES", "COPYING.LESSER"]),
+    ("crates/openanonymizer-stdnum", &["LICENSE", "THIRD_PARTY_NOTICES"]),
+    ("bindings/python", &["LICENSE", "THIRD_PARTY_NOTICES"]),
 ];
 
 fn repository_root() -> PathBuf {

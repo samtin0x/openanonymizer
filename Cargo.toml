@@ -30,7 +30,6 @@ edition = "2021"
 rust-version = "1.88"
 authors = ["the OpenAnonymizer authors"]
 # Business Source License 1.1 (LICENSE). openanonymizer-stdnum and the binding crates, which link it, declare
-# "BUSL-1.1 AND LGPL-2.1-or-later" for its python-stdnum-derived parts (THIRD_PARTY_NOTICES).
 license = "BUSL-1.1"
 repository = "https://github.com/samtin0x/openanonymizer"
 homepage = "https://openanonymizer.com"

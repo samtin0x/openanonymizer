@@ -1,14 +1,13 @@
-openanonymizer-stdnum is derived from python-stdnum 2.2:
+openanonymizer-stdnum is partly derived from python-stdnum 2.2:
 
     python-stdnum - parse, validate and reformat standard numbers and codes
-    Copyright (C) 2010-2026 Arthur de Jong and others
+    Copyright (C) 2010-2026 Arthur de Jong
     https://arthurdejong.org/python-stdnum/
 
-python-stdnum is free software, licensed under the GNU Lesser General Public License version 2.1 or (at your
-option) any later version (LGPL-2.1-or-later).
-
-The validation logic in src/checksum/, src/iban.rs, the country modules (src/es/, src/fr/ and the others named by a
-country code) and src/chars.rs is ported from python-stdnum's modules, and the data tables in src/tables.rs are
-generated from python-stdnum's data files by `cargo xtask gen-stdnum-tables`. The terms of the LGPL-2.1-or-later
-apply to those derived parts; its text is in COPYING.LESSER. The rest of this crate, like the rest of OpenAnonymizer,
-is licensed under the Business Source License 1.1 (LICENSE; see also THIRD_PARTY_NOTICES).
+The validation logic in src/checksum/, src/iban.rs, src/chars.rs and the country modules whose header says
+"Derived from python-stdnum" is ported from python-stdnum's modules, and the data tables in src/tables.rs are
+generated from python-stdnum's data files by `cargo xtask gen-stdnum-tables`. Arthur de Jong, who holds the copyright
+in those parts, permitted their use, modification and distribution under the Business Source License 1.1 instead of
+the GNU Lesser General Public License (5 December 2026), with attribution to python-stdnum. The other country modules
+were written independently from the official specifications they cite. The whole crate, like the rest of
+OpenAnonymizer, is licensed under the Business Source License 1.1 (LICENSE; see also THIRD_PARTY_NOTICES).

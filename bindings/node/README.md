@@ -37,4 +37,4 @@ Errors are thrown as `Error`s with a `code`: `ERR_INPUT_TOO_LARGE`, `ERR_INCOMPL
 Docs: [modes and the model](https://github.com/samtin0x/openanonymizer/blob/main/docs/modes.md), [surrogates](https://github.com/samtin0x/openanonymizer/blob/main/docs/surrogates.md),
 [security](https://github.com/samtin0x/openanonymizer/blob/main/docs/security.md), [all docs](https://github.com/samtin0x/openanonymizer#documentation).
 
-Licence: BUSL-1.1, and LGPL-2.1-or-later for the parts derived from python-stdnum ([LICENSE](https://github.com/samtin0x/openanonymizer/blob/main/LICENSE)).
+Licence: BUSL-1.1 ([LICENSE](https://github.com/samtin0x/openanonymizer/blob/main/LICENSE)).

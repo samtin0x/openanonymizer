@@ -134,7 +134,7 @@ upstream files and check each one's SHA-256:
 | `bindings/c/openanonymizer.h` | `cbindgen --config bindings/c/cbindgen.toml --crate openanonymizer-c --output bindings/c/openanonymizer.h` | a change to `bindings/c/src/lib.rs` |
 | `bindings/smoke/expected.jsonl` | `./target/release/openanonymizer json bindings/smoke/texts.json > bindings/smoke/expected.jsonl` | a deliberate engine change (review the diff) |
 
-The licence files at the root (`LICENSE`, `THIRD_PARTY_NOTICES`, `COPYING.LESSER`) are the authoritative ones.
+The licence files at the root (`LICENSE`, `THIRD_PARTY_NOTICES`) are the authoritative ones.
 Every crate and the Python binding keep real copies of the ones they ship, because a package can only include files
 from its own directory; after changing a root file, copy it over the package copies (`cargo test` checks that they
 match).
