@@ -1,26 +1,29 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Ported to Rust from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong and others); modified 2026.
-// See NOTICE and COPYING.LESSER in this crate.
-//! `stdnum.es.ccc`: the Spanish bank account number (Código Cuenta Cliente).
+// SPDX-License-Identifier: BUSL-1.1
+//! `es.ccc`: the Spanish bank account code (Código Cuenta Cliente, CCC), 20 digits.
+//!
+//! Source: <https://es.wikipedia.org/wiki/C%C3%B3digo_cuenta_cliente>: entity (4 digits), office (4), two control
+//! digits and the account number (10). The first control digit covers `00` + entity + office, the second the
+//! account number, each with the weights 1, 2, 4, 8, 5, 10, 9, 7, 3, 6: 11 minus the sum modulo 11, where 11
+//! becomes 0 and 10 becomes 1.
 
 use crate::prelude::*;
 
-fn calc_check_digit(v: &[char]) -> Result<String> {
-    let mut check: i64 = 0;
-    for (i, &c) in v.iter().enumerate() {
-        check += digit_value(c)? * (1i64 << i);
-    }
-    let check = check % 11;
-    Ok((if check < 2 { check } else { 11 - check }).to_string())
+/// One control digit of ten digits.
+fn control_digit(ten: &[char]) -> Result<i64> {
+    let d = 11 - weighted_sum(&[1, 2, 4, 8, 5, 10, 9, 7, 3, 6], ten)? % 11;
+    Ok(match d {
+        11 => 0,
+        10 => 1,
+        d => d,
+    })
 }
 
-/// stdnum.es.ccc.validate
 pub(crate) fn validate(v: &[char]) -> Result<()> {
-    let number = to_upper(&trim(&clean(v, " -")));
-    ensure(number.len() == 20)?;
+    let number = trim(&clean(v, " -"));
     ensure(is_digits(&number))?;
-    let mut a = to_chars("00");
-    a.extend(number.head(8));
-    let calc = calc_check_digit(&a)? + &calc_check_digit(number.after(10))?;
-    ensure(number.span(8, 10).is(&calc))
+    ensure(number.len() == 20)?;
+    let mut office = vec!['0', '0'];
+    office.extend_from_slice(&number[..8]);
+    ensure(is_digit_of(number[8], control_digit(&office)?))?;
+    ensure(is_digit_of(number[9], control_digit(&number[10..])?))
 }
