@@ -819,19 +819,28 @@ jobs:
           pattern: binaries-*
           path: ${{ runner.temp }}/binaries
           merge-multiple: true
-      - name: Rust toolchain from rust-toolchain.toml (stable, rustfmt, clippy, wasm32)
-        run: rustup toolchain install --no-self-update
+      - name: Rust toolchain from rust-toolchain.toml (stable, rustfmt, clippy, wasm32) and llvm-objcopy
+        run: rustup toolchain install --no-self-update && rustup component add llvm-tools
       - name: Vendor the static libraries into bindings/go
         env:
           VERSION: ${{ needs.plan.outputs.version }}
           BIN: ${{ runner.temp }}/binaries
         run: |
+          objcopy=$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-objcopy
           libs=()
           for pair in linux_amd64:x86_64-unknown-linux-gnu linux_arm64:aarch64-unknown-linux-gnu \
                       darwin_amd64:x86_64-apple-darwin darwin_arm64:aarch64-apple-darwin; do
             plat=${pair%%:*} target=${pair#*:}
             tar -xzf "$BIN/openanonymizer-capi-$VERSION-$target.tar.gz" -C "$RUNNER_TEMP"
-            libs+=(--lib "$plat=$RUNNER_TEMP/openanonymizer-capi-$VERSION-$target/lib/libopenanonymizer.a")
+            lib=$RUNNER_TEMP/openanonymizer-capi-$VERSION-$target/lib/libopenanonymizer.a
+            # Drop the embedded LLVM bitcode (only an input to link-time optimisation, never linked): Go 1.27.4
+            # refuses an archive in #cgo LDFLAGS that carries it ("disallowed LTO section .llvmbc").
+            if [[ $plat == linux_* ]]; then
+              "$objcopy" --remove-section=.llvmbc --remove-section=.llvmcmd "$lib"
+            else
+              "$objcopy" --remove-section=__LLVM,__bitcode --remove-section=__LLVM,__cmdline "$lib"
+            fi
+            libs+=(--lib "$plat=$lib")
           done
           header=$RUNNER_TEMP/openanonymizer-capi-$VERSION-x86_64-unknown-linux-gnu/include/openanonymizer.h
           cargo xtask vendor-go-module --module bindings/go --header "$header" "${libs[@]}"
