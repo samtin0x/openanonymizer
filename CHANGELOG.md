@@ -6,6 +6,13 @@ Each release's section is written by release-please from the Conventional Commit
 release (docs/releasing.md). This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Until 1.0.0, a minor version may change detection results; every such change is listed here.
 
+## [0.2.0](https://github.com/samtin0x/openanonymizer/compare/v0.1.0...v0.2.0) (2026-12-06)
+
+
+### Features
+
+* **licence:** license OpenAnonymizer under BUSL-1.1 only ([#33](https://github.com/samtin0x/openanonymizer/issues/33)) ([cde9bf6](https://github.com/samtin0x/openanonymizer/commit/cde9bf6b41c0d8f43f7f32b8bdfde4224a036ba3))
+
 ## 0.1.0 (2026-12-05)
 
 
