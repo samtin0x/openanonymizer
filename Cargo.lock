@@ -397,7 +397,7 @@ dependencies = [
 
 [[package]]
 name = "gen-phone-metadata"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "roxmltree",
 ]
@@ -745,14 +745,14 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "openanonymizer"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "openanonymizer-core",
 ]
 
 [[package]]
 name = "openanonymizer-c"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "openanonymizer-core",
  "serde_json",
@@ -760,7 +760,7 @@ dependencies = [
 
 [[package]]
 name = "openanonymizer-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "openanonymizer-core",
  "openanonymizer-model",
@@ -770,7 +770,7 @@ dependencies = [
 
 [[package]]
 name = "openanonymizer-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aho-corasick",
  "crc32fast",
@@ -795,7 +795,7 @@ dependencies = [
 
 [[package]]
 name = "openanonymizer-model"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ort",
  "serde_json",
@@ -806,7 +806,7 @@ dependencies = [
 
 [[package]]
 name = "openanonymizer-node"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "napi",
  "napi-build",
@@ -816,7 +816,7 @@ dependencies = [
 
 [[package]]
 name = "openanonymizer-python"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "openanonymizer-core",
  "pyo3",
@@ -824,7 +824,7 @@ dependencies = [
 
 [[package]]
 name = "openanonymizer-stdnum"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "flate2",
  "proptest",
@@ -832,7 +832,7 @@ dependencies = [
 
 [[package]]
 name = "openanonymizer-wasm"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "js-sys",
  "openanonymizer-core",
@@ -1704,7 +1704,7 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "regex",
  "serde_json",

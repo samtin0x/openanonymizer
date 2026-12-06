@@ -1,6 +1,6 @@
 {
   "name": "openanonymizer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Rules-first PII detection and redaction (Rust engine, native Node.js addon)",
   "main": "index.js",
   "types": "index.d.ts",

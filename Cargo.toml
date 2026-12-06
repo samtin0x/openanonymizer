@@ -25,7 +25,7 @@ default-members = [
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.88"
 authors = ["the OpenAnonymizer authors"]
@@ -38,9 +38,9 @@ keywords = ["pii", "redaction", "anonymization", "privacy", "dlp"]
 categories = ["text-processing", "parser-implementations"]
 
 [workspace.dependencies]
-openanonymizer-core = { path = "crates/openanonymizer-core", version = "0.1.0", default-features = false }
-openanonymizer-model = { path = "crates/openanonymizer-model", version = "0.1.0" }
-openanonymizer-stdnum = { path = "crates/openanonymizer-stdnum", version = "0.1.0" }
+openanonymizer-core = { path = "crates/openanonymizer-core", version = "0.2.0", default-features = false }
+openanonymizer-model = { path = "crates/openanonymizer-model", version = "0.2.0" }
+openanonymizer-stdnum = { path = "crates/openanonymizer-stdnum", version = "0.2.0" }
 
 aho-corasick = "1"
 crc32fast = "1"
