@@ -36,4 +36,4 @@ request throws a plain `Error`. After a `WebAssembly.RuntimeError`, discard the 
 Docs: [modes and the model](https://github.com/samtin0x/openanonymizer/blob/main/docs/modes.md), [surrogates](https://github.com/samtin0x/openanonymizer/blob/main/docs/surrogates.md),
 [security](https://github.com/samtin0x/openanonymizer/blob/main/docs/security.md), [all docs](https://github.com/samtin0x/openanonymizer#documentation).
 
-Licence: BUSL-1.1, and LGPL-2.1-or-later for the parts derived from python-stdnum ([LICENSE](https://github.com/samtin0x/openanonymizer/blob/main/LICENSE)).
+Licence: BUSL-1.1 ([LICENSE](https://github.com/samtin0x/openanonymizer/blob/main/LICENSE)).

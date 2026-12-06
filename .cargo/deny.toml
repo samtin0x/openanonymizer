@@ -46,13 +46,12 @@ allow = [
 confidence-threshold = 0.9
 # Keep common permissive licences on the list even when no current dependency uses them.
 unused-allowed-license = "allow"
-# The workspace's own crates carry the project licence (BUSL-1.1), and openanonymizer-stdnum also the
-# LGPL-2.1-or-later of its python-stdnum-derived parts. They are allowed for those crates only, so a third-party
-# BUSL or LGPL crate would still fail the check.
+# The workspace's own crates carry the project licence (BUSL-1.1). It is allowed for those crates only, so a
+# third-party BUSL crate would still fail the check.
 exceptions = [
     { crate = "openanonymizer", allow = ["BUSL-1.1"] },
     { crate = "openanonymizer-core", allow = ["BUSL-1.1"] },
-    { crate = "openanonymizer-stdnum", allow = ["BUSL-1.1", "LGPL-2.1-or-later"] },
+    { crate = "openanonymizer-stdnum", allow = ["BUSL-1.1"] },
     { crate = "openanonymizer-cli", allow = ["BUSL-1.1"] },
     { crate = "openanonymizer-model", allow = ["BUSL-1.1"] },
     # Mozilla's CA certificates, compiled in as data (rustls's trust roots for the model download, through

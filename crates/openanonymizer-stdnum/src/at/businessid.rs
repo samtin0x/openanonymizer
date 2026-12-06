@@ -1,21 +1,21 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Ported to Rust from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong and others); modified 2026.
-// See NOTICE and COPYING.LESSER in this crate.
-//! `stdnum.at.businessid`: the Austrian company register number (Firmenbuchnummer).
+// SPDX-License-Identifier: BUSL-1.1
+//! `at.businessid`: the Austrian company register number (Firmenbuchnummer, FN).
+//!
+//! Source: <https://de.wikipedia.org/wiki/Firmenbuch> (Firmenbuchgesetz): the number is written "FN 123456a", a
+//! serial of at most six digits followed by a lower-case letter as check character.
+//!
+//! Input handling (from the fixture records): the "FN" prefix may be written in either case, spaces, hyphens,
+//! dots and slashes are separators, longer serials are accepted, and the letter must be lower case but is not
+//! checked against the digits.
 
 use crate::prelude::*;
 
 pub(crate) fn validate(v: &[char]) -> Result<()> {
     let mut number = trim(&clean(v, " -./"));
-    if to_upper(&number).starts_with_str("FN") {
-        number = number.after(2).to_vec();
+    if to_upper(number.head(2)).is("FN") {
+        number.drain(..2);
     }
-    // `^[0-9]+[a-z]$` (the number is stripped, so no final newline is left for `$`)
-    let ok = match number.split_last() {
-        Some((last, digits)) => {
-            last.is_ascii_lowercase() && !digits.is_empty() && digits.iter().all(char::is_ascii_digit)
-        }
-        None => false,
-    };
-    ensure(ok)
+    let (letter, digits) = number.split_last().ok_or(Invalid::Number)?;
+    ensure(letter.is_ascii_lowercase())?;
+    ensure(is_digits(digits))
 }

@@ -1,17 +1,28 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Ported to Rust from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong and others); modified 2026.
-// See NOTICE and COPYING.LESSER in this crate.
-//! `stdnum.ar.cuit`: the Argentinian tax number (CUIT).
+// SPDX-License-Identifier: BUSL-1.1
+//! `ar.cuit`: the Argentine tax identification code (CUIT, Clave Única de Identificación Tributaria).
+//!
+//! Source: <https://es.wikipedia.org/wiki/Clave_%C3%9Anica_de_Identificaci%C3%B3n_Tributaria> (AFIP's rules): 11
+//! digits, a two-digit type (20, 23, 24, 25, 26, 27 people; 30, 33, 34 companies), an eight-digit body and a check
+//! digit: the first ten digits weighted 5 4 3 2 7 6 5 4 3 2, summed modulo 11; a remainder of 0 gives 0, of 1
+//! gives 9 (the case where AFIP moves the type to 23/33), otherwise 11 minus the remainder.
+//!
+//! Input handling (from the fixture records): the types 50, 51 and 55 are accepted too, spaces and hyphens are
+//! separators, white space around the number is ignored and full-width digits are read as digits.
 
 use crate::prelude::*;
 
+const TYPES: [&str; 12] = ["20", "23", "24", "25", "26", "27", "30", "33", "34", "50", "51", "55"];
+
+const WEIGHTS: [i64; 10] = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
+
 pub(crate) fn validate(v: &[char]) -> Result<()> {
     let number = trim(&clean(v, " -"));
-    ensure(number.len() == 11)?;
-    ensure(is_digits(&number))?;
-    let tp = number.head(2).text();
-    ensure_component(["20", "23", "24", "27", "30", "33", "34", "50", "51", "55"].contains(&tp.as_str()))?;
-    let check = weighted_sum(&[5, 4, 3, 2, 7, 6, 5, 4, 3, 2], number.drop_last(1))? % 11;
-    let c = usize::try_from(11 - check).ok().and_then(|i| "012345678990".chars().nth(i)).ok_or(Invalid::Malformed)?;
-    ensure(c == number.last_char()?)
+    ensure(is_digits(&number) && number.len() == 11)?;
+    ensure(TYPES.iter().any(|t| number.starts_with_str(t)))?;
+    let check = match 11 - weighted_sum(&WEIGHTS, &number)? % 11 {
+        11 => 0,
+        10 => 9,
+        c => c,
+    };
+    ensure(is_digit_of(number.last_char()?, check))
 }

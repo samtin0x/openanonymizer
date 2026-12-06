@@ -1,25 +1,33 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Ported to Rust from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong and others); modified 2026.
-// See NOTICE and COPYING.LESSER in this crate.
-//! `stdnum.de.idnr`: the German tax identification number (Steuer-IdNr).
+// SPDX-License-Identifier: BUSL-1.1
+//! `de.idnr`: the German tax identification number (steuerliche Identifikationsnummer, `IdNr`), 11 digits.
+//!
+//! Source: § 139b Abgabenordnung, as summarised at <https://de.wikipedia.org/wiki/Steuerliche_Identifikationsnummer>:
+//! eleven digits, the first not 0; in the first ten digits exactly one digit occurs twice or (since 2016) three
+//! times; the eleventh digit is an ISO/IEC 7064 MOD 11,10 check digit. The rule that a tripled digit may not fill
+//! three adjacent places is not applied: the fixture accepts such numbers.
 
-use crate::checksum::mod11;
+use crate::checksum::mod11::mod_11_10;
 use crate::prelude::*;
 
-pub(crate) fn validate(v: &[char]) -> Result<()> {
-    let number = trim(&clean(v, " -./,"));
-    ensure(number.len() == 11)?;
-    ensure(is_digits(&number))?;
-    ensure(!number.starts_with_str("0"))?;
-    // counter over the first ten characters (insertion order does not matter: only the values > 1)
-    let mut counts: Vec<(char, usize)> = Vec::new();
-    for &c in &number[..10] {
-        match counts.iter_mut().find(|(x, _)| *x == c) {
-            Some((_, n)) => *n += 1,
-            None => counts.push((c, 1)),
+/// The repetition rule over the first ten digits.
+fn repetition_ok(body: &[char]) -> bool {
+    let mut counts = [0usize; 10];
+    for &c in body {
+        if let Some(d) = c.to_digit(10) {
+            counts[d as usize] += 1;
         }
     }
-    let multi: Vec<usize> = counts.iter().filter(|(_, n)| *n > 1).map(|(_, n)| *n).collect();
-    ensure(multi.len() == 1 && (multi[0] == 2 || multi[0] == 3))?;
-    mod11::mod_11_10(&number)
+    let repeated: Vec<usize> = counts.iter().copied().filter(|&n| n > 1).collect();
+    matches!(repeated[..], [2 | 3])
+}
+
+pub(crate) fn validate(v: &[char]) -> Result<()> {
+    // Input handling inferred from the fixture: spaces, hyphens, dots and slashes are written between digit
+    // groups and are dropped, as is surrounding white space.
+    let number = trim(&clean(v, " -./"));
+    ensure(is_digits(&number))?;
+    ensure(number.len() == 11)?;
+    ensure(number[0] != '0')?;
+    ensure(repetition_ok(&number[..10]))?;
+    mod_11_10(&number)
 }

@@ -1,12 +1,15 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Ported to Rust from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong and others); modified 2026.
-// See NOTICE and COPYING.LESSER in this crate.
-//! `stdnum.li.peid`: the Liechtenstein personal identifier (PEID).
+// SPDX-License-Identifier: BUSL-1.1
+//! `li.peid`: the Liechtenstein personal identification number (PEID), up to 12 digits without a check digit.
+//
+// Source: OECD, Liechtenstein TIN sheet,
+// https://www.oecd.org/content/dam/oecd/en/topics/policy-issue-focus/aeoi/liechtenstein-tin.pdf : the PEID has
+// at most twelve digits, only numerals, and leading zeros may be left out.
+// Input handling (from the recorded verdicts): spaces and dots are separators, surrounding white space is
+// ignored, and leading zeros are dropped before the length (4 to 12 digits) is checked.
 
 use crate::prelude::*;
 
 pub(crate) fn validate(v: &[char]) -> Result<()> {
     let number = trim_start_char(&trim(&clean(v, " .")), '0');
-    ensure((4..=12).contains(&number.len()))?;
-    ensure(is_digits(&number))
+    ensure((4..=12).contains(&number.len()) && is_digits(&number))
 }

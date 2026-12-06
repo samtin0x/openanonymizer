@@ -1,17 +1,31 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Ported to Rust from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong and others); modified 2026.
-// See NOTICE and COPYING.LESSER in this crate.
-//! `stdnum.in_.pan`: the Indian permanent account number (PAN).
+// SPDX-License-Identifier: BUSL-1.1
+//! `in.pan`: the Indian Permanent Account Number, five letters, four digits and a letter.
+//
+// Specification: the Income Tax Department's PAN is three letters (AAA-ZZZ), a letter for the holder's status (A
+// association of persons, B body of individuals, C company, F firm, G government, H Hindu undivided family, J
+// artificial juridical person, L local authority, P individual, T trust), a letter of the holder's name, four
+// digits and a final letter.
+// Source: https://www.incometaxindia.gov.in/w/how-pan-is-formed-and-how-it-gets-its-unique-identity- (and
+// https://en.wikipedia.org/wiki/Permanent_account_number)
 
 use crate::prelude::*;
 
+/// The holder-status letters of the fourth character; K is accepted as well, as the recorded verdicts show.
+const HOLDER_TYPES: &str = "ABCFGHJKLPT";
+
+/// The ten characters are a PAN's layout (upper-case ASCII letters and digits).
+pub(crate) fn is_pan(number: &[char]) -> bool {
+    number.len() == 10
+        && number.iter().enumerate().all(|(i, c)| match i {
+            5..=8 => c.is_ascii_digit(),
+            3 => HOLDER_TYPES.contains(*c),
+            _ => c.is_ascii_uppercase(),
+        })
+}
+
 pub(crate) fn validate(v: &[char]) -> Result<()> {
-    let number = trim(&to_upper(&clean(v, " -")));
-    ensure(number.len() == 10)?;
-    let ok = number[..5].iter().all(char::is_ascii_uppercase)
-        && number[5..9].iter().all(char::is_ascii_digit)
-        && number[9].is_ascii_uppercase();
-    ensure(ok)?;
-    ensure_component("ABCFGHLJPTK".contains(number[3]))?;
-    ensure_component(!number[5..9].is("0000"))
+    // Input handling inferred from the recorded verdicts: spaces and hyphens are separators, letters may be lower
+    // case.
+    let number = to_upper(&trim(&clean(v, " -")));
+    ensure(is_pan(&number))
 }

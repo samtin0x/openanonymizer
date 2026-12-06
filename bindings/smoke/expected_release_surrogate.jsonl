@@ -16,8 +16,8 @@
 {"entries":[{"type":"ES_DNI","value":"53817046J","replacement":"49911375R","form":"surrogate"}]}
 {"text":"Z6381911C es el N.I.E. que me pasaron para el contrato del piso","replacements":[{"start":0,"end":9,"byte_start":0,"byte_end":9,"type":"ES_NIE","reason":"checksum","replacement":"Z6381911C"}],"complete":true,"replace":"surrogate","surrogate_profile":"invalid","surrogate_version":"v1"}
 {"entries":[{"type":"ES_NIE","value":"Y4061927A","replacement":"Z6381911C","form":"surrogate"}]}
-{"text":"UPDATE pazienti SET cf = 'DPDMMN69C93D705V' WHERE id = 42;","replacements":[{"start":26,"end":42,"byte_start":26,"byte_end":42,"type":"IT_CODICE_FISCALE","reason":"checksum","replacement":"DPDMMN69C93D705V"}],"complete":true,"replace":"surrogate","surrogate_profile":"invalid","surrogate_version":"v1"}
-{"entries":[{"type":"IT_CODICE_FISCALE","value":"RSSMRA85T10A562S","replacement":"DPDMMN69C93D705V","form":"surrogate"}]}
+{"text":"UPDATE pazienti SET cf = 'EHRGBC62H07E434K' WHERE id = 42;","replacements":[{"start":26,"end":42,"byte_start":26,"byte_end":42,"type":"IT_CODICE_FISCALE","reason":"checksum","replacement":"EHRGBC62H07E434K"}],"complete":true,"replace":"surrogate","surrogate_profile":"invalid","surrogate_version":"v1"}
+{"entries":[{"type":"IT_CODICE_FISCALE","value":"RSSMRA85T10A562S","replacement":"EHRGBC62H07E434K","form":"surrogate"}]}
 {"text":"2026-03-02 08:15:11 ERROR import: numéro de sécu 1-06-63-09-86-02-16-14 refusé par le service","replacements":[{"start":49,"end":71,"byte_start":51,"byte_end":73,"type":"FR_NIR","reason":"checksum","replacement":"1-06-63-09-86-02-16-14"}],"complete":true,"replace":"surrogate","surrogate_profile":"invalid","surrogate_version":"v1"}
 {"entries":[{"type":"FR_NIR","value":"293077511605481","replacement":"106630986021614","form":"surrogate"}]}
 {"text":"Meine steuerliche Identifikationsnummer lautet 29 167 583 509, falls Sie sie für das Formular brauchen.","replacements":[{"start":47,"end":61,"byte_start":47,"byte_end":61,"type":"DE_STEUER_ID","reason":"checksum","replacement":"29 167 583 509"}],"complete":true,"replace":"surrogate","surrogate_profile":"invalid","surrogate_version":"v1"}

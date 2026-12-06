@@ -319,7 +319,6 @@ OpenAnonymizer is licensed under the [Business Source License 1.1](LICENSE) (SPD
 - Four years after the first public release of each version, that version becomes available under the Apache
   License, Version 2.0.
 
-The [LICENSE](LICENSE) file is the authoritative text. Third-party components keep their own licences; in particular
-`openanonymizer-stdnum` is derived from python-stdnum, and those derived parts stay under the LGPL-2.1-or-later
-([COPYING.LESSER](COPYING.LESSER)), so packages that contain the engine declare `BUSL-1.1 AND LGPL-2.1-or-later`.
+The [LICENSE](LICENSE) file is the authoritative text. Parts of `openanonymizer-stdnum` are derived from
+python-stdnum and used under BUSL-1.1 with its author's permission; third-party components keep their own licences.
 See [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).

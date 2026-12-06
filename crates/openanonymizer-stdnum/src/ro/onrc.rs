@@ -1,101 +1,91 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Ported to Rust from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong and others); modified 2026.
-// See NOTICE and COPYING.LESSER in this crate.
-//! `stdnum.ro.onrc`: the Romanian trade register number (Registrul Comerţului).
+// SPDX-License-Identifier: BUSL-1.1
+//! `ro.onrc`: the Romanian trade register number (număr de ordine în registrul comerțului), in the older
+//! `J40/1234/2010` form or the 14-character form introduced under Legea 265/2022.
 //!
-//! The current format (2024) is 14 digits after the entity letter; the old one is `J40/12345/1998`.
+//! Sources: Oficiul Național al Registrului Comerțului, "Ce reprezintă și cum se obțin numărul de ordine în
+//! registrul comerțului", <https://www.onrc.ro/index.php/ro/ce-reprezinta-si-cum-se-obtin-numarul-de-ordine-in-registrul-comertului-cui-ul-si-cif-ul>
+//! (the older form: register type, county code, serial number within the year, year of registration), and ONRC's
+//! notice on the new format `YAAAAXXXXXXJJC`, as published in
+//! <https://www.fiscalitatea.ro/onrc-informatii-privind-noul-format-a-numarului-de-ordine-din-registrul-comertului-23681/>:
+//! `Y` the register (J legal persons, F authorised natural persons and individual or family enterprises,
+//! C cooperatives), `AAAA` the registration year, `XXXXXX` the zero-padded serial, `JJ` the county code (00 for
+//! registrations after 26 July 2024) and `C` a control digit. The trade register exists since Legea 26/1990, so no
+//! registration predates 1990.
+//!
+//! The notice does not publish the control digit's algorithm. The recorded verdicts agree with: the character code
+//! of the register letter plus the twelve digits, modulo 10. Also from the recorded verdicts: white space around the
+//! number is ignored, the letter may be lower case and spaces may follow it; the older form takes a serial of at most five digits and
+//! either a year or a `DD.MM.YYYY` registration date.
 
 use crate::prelude::*;
 use crate::Date;
 
-fn county_ok(county: i64, allow_zero: bool) -> bool {
-    (1..=40).contains(&county) || county == 51 || county == 52 || (allow_zero && county == 0)
+/// The county codes: the 41 counties and Bucharest (1 to 40, then 51 Călărași and 52 Giurgiu).
+fn is_county(code: i64) -> bool {
+    (1..=40).contains(&code) || code == 51 || code == 52
 }
 
-/// `[ /\\-]+` replaced by one `/`.
-fn slashes(v: &[char]) -> Vec<char> {
-    let mut out = Vec::with_capacity(v.len());
-    let mut in_run = false;
-    for &c in v {
-        let sep = " /\\-".contains(c);
-        if !sep {
-            out.push(c);
-        } else if !in_run {
-            out.push('/');
+fn is_register(c: char) -> bool {
+    matches!(c, 'J' | 'F' | 'C')
+}
+
+fn all_ascii_digits(v: &[char]) -> bool {
+    !v.is_empty() && v.iter().all(char::is_ascii_digit)
+}
+
+/// A registration year: from 1990 to the current year.
+fn check_year(year: i64, today: Date) -> Result<()> {
+    ensure_component((1990..=i64::from(today.0)).contains(&year))
+}
+
+/// `YAAAAXXXXXXJJC`.
+fn validate_new(number: &[char], today: Date) -> Result<()> {
+    ensure(number.len() == 14 && all_ascii_digits(&number[1..]))?;
+    let year = number.span(1, 5).parse_i64()?;
+    check_year(year, today)?;
+    let county = number.span(11, 13).parse_i64()?;
+    ensure_component(is_county(county) || (county == 0 && year >= 2024))?;
+    let sum = i64::from(u32::from(number[0])) + number[1..13].iter().map(|&c| digit_value(c)).sum::<Result<i64>>()?;
+    ensure(is_digit_of(number[13], sum % 10))
+}
+
+/// `Y<county>/<serial>/<year>` or `Y<county>/<serial>/<DD.MM.YYYY>`.
+fn validate_old(number: &[char], today: Date) -> Result<()> {
+    let parts: Vec<&[char]> = number[1..].split(|&c| c == '/').collect();
+    let [county, serial, date] = parts[..] else {
+        return Err(Invalid::Number);
+    };
+    ensure(all_ascii_digits(county) && county.len() <= 2)?;
+    ensure(all_ascii_digits(serial) && serial.len() <= 5)?;
+    ensure_component(is_county(county.parse_i64()?))?;
+    let year = match date.len() {
+        4 => {
+            ensure(all_ascii_digits(date))?;
+            date.parse_i64()?
         }
-        in_run = sep;
-    }
-    out
-}
-
-fn compact(v: &[char]) -> Vec<char> {
-    let mut number = slashes(&trim(&to_upper(&clean(v, ""))));
-    if number.span(1, 2) == ['/'] {
-        number.remove(1);
-    }
-    if number.span(2, 3) == ['/'] {
-        number.insert(1, '0');
-    }
-    full_date_to_year(&number).unwrap_or(number)
-}
-
-/// `^([A-Z][0-9]+/[0-9]+/)\d{2}[.]\d{2}[.](\d{4})$`: an old number with a full registration date keeps its year.
-fn full_date_to_year(n: &[char]) -> Option<Vec<char>> {
-    let ascii = |r: &[char]| !r.is_empty() && r.iter().all(char::is_ascii_digit);
-    let dec = |r: &[char]| r.iter().all(|&c| is_decimal(c));
-    if !n.first()?.is_ascii_uppercase() {
-        return None;
-    }
-    let s1 = 1 + n[1..].iter().position(|&c| c == '/')?;
-    let s2 = s1 + 1 + n[s1 + 1..].iter().position(|&c| c == '/')?;
-    let date = &n[s2 + 1..];
-    let date_ok =
-        date.len() == 10 && dec(&date[..2]) && date[2] == '.' && dec(&date[3..5]) && date[5] == '.' && dec(&date[6..]);
-    if !(ascii(&n[1..s1]) && ascii(&n[s1 + 1..s2]) && date_ok) {
-        return None;
-    }
-    let mut out = n[..=s2].to_vec();
-    out.extend_from_slice(&date[6..]);
-    Some(out)
-}
-
-/// `^[A-Z][0-9]+/[0-9]+/[0-9]+$`, then the county, serial and year checks.
-fn validate_old_format(n: &[char]) -> Result<()> {
-    let parts: Vec<&[char]> = n[1..].split(|&c| c == '/').collect();
-    let ascii = |r: &[char]| !r.is_empty() && r.iter().all(char::is_ascii_digit);
-    ensure(n[0].is_ascii_uppercase() && parts.len() == 3 && parts.iter().all(|p| ascii(p)))?;
-    let (county, serial, year) = (parts[0], parts[1], parts[2]);
-    ensure(serial.len() <= 5)?;
-    ensure_component(matches!(county.len(), 1 | 2) && county_ok(county.parse_i64()?, false))?;
-    ensure(year.len() == 4)?;
-    let year = parse_integer(year)?;
-    ensure_component((1990..=2024).contains(&year))
-}
-
-fn validate_new_format(n: &[char], today: Date) -> Result<()> {
-    ensure(is_digits(n.after(1)))?;
-    ensure(n.len() == 14)?;
-    let year = n.span(1, 5).parse_i64()?;
-    ensure_component(year >= 1990 && year <= i64::from(today.0))?;
-    let county = n.span(11, 13).parse_i64()?;
-    ensure_component(match year {
-        ..2024 => county_ok(county, false),
-        2024 => county_ok(county, true),
-        _ => county == 0,
-    })?;
-    let mut sum = i64::from(n[0] as u32 % 10);
-    for &c in &n[1..13] {
-        sum += digit_value(c)?;
-    }
-    ensure(is_digit_of(n[13], sum % 10))
+        10 => {
+            ensure(date[2] == '.' && date[5] == '.')?;
+            let (day, month, year) = (date.span(0, 2), date.span(3, 5), date.span(6, 10));
+            ensure(all_ascii_digits(day) && all_ascii_digits(month) && all_ascii_digits(year))?;
+            let year = year.parse_i64()?;
+            calendar_date(year, month.parse_i64()?, day.parse_i64()?)?;
+            year
+        }
+        _ => return Err(Invalid::Number),
+    };
+    check_year(year, today)
 }
 
 pub(crate) fn validate(v: &[char], today: Date) -> Result<()> {
-    let number = compact(v);
-    ensure_component(number.head(1).iter().all(|&c| "JFC".contains(c)))?;
+    let mut number = trim(&to_upper(&clean(v, "")));
+    ensure(is_register(number.char_at(0)?))?;
+    // Spaces between the register letter and the rest are ignored.
+    let rest = trim_start_char(&number[1..], ' ');
+    number.truncate(1);
+    number.extend(rest);
     if number.contains(&'/') {
-        validate_old_format(&number)
+        validate_old(&number, today)
     } else {
-        validate_new_format(&number, today)
+        validate_new(&number, today)
     }
 }

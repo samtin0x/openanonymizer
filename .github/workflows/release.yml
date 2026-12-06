@@ -482,7 +482,7 @@ jobs:
           dir=target/$TARGET/release
           mkdir -p dist
           docs=()
-          for f in LICENSE THIRD_PARTY_NOTICES COPYING.LESSER README.md CHANGELOG.md; do [[ -f $f ]] && docs+=("$f"); done
+          for f in LICENSE THIRD_PARTY_NOTICES README.md CHANGELOG.md; do [[ -f $f ]] && docs+=("$f"); done
 
           cli=openanonymizer-$VERSION-$TARGET
           mkdir "$cli"
@@ -666,7 +666,7 @@ jobs:
           bad = []
           for d in sorted(glob.glob("dist/*")):
               names = zipfile.ZipFile(d).namelist() if d.endswith(".whl") else tarfile.open(d).getnames()
-              for f in ("LICENSE", "THIRD_PARTY_NOTICES", "COPYING.LESSER"):
+              for f in ("LICENSE", "THIRD_PARTY_NOTICES"):
                   if not any(n.rsplit("/", 1)[-1] == f for n in names):
                       bad.append(f"{d}: no {f}")
           print("\n".join(bad) or "licence files: present in every distribution")
@@ -845,7 +845,7 @@ jobs:
           header=$RUNNER_TEMP/openanonymizer-capi-$VERSION-x86_64-unknown-linux-gnu/include/openanonymizer.h
           cargo xtask vendor-go-module --module bindings/go --header "$header" "${libs[@]}"
           # a Go module zip holds only the module's own directory: ship the licence and notices with it
-          cp LICENSE THIRD_PARTY_NOTICES COPYING.LESSER bindings/go/
+          cp LICENSE THIRD_PARTY_NOTICES bindings/go/
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: stable
@@ -873,7 +873,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f bindings/go/include bindings/go/lib bindings/go/*.go \
-            bindings/go/LICENSE bindings/go/THIRD_PARTY_NOTICES bindings/go/COPYING.LESSER
+            bindings/go/LICENSE bindings/go/THIRD_PARTY_NOTICES
           git commit -q -m "chore(go): vendor prebuilt static libraries for v$VERSION"
           git tag -a "$tag" -m "Go module $tag (prebuilt static libraries for linux/darwin amd64/arm64)"
           git show --stat --oneline HEAD

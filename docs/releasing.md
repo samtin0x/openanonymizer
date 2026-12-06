@@ -13,7 +13,7 @@ Every artefact ships under one version, worked out from the Conventional Commits
 | Go | tag `bindings/go/vX.Y.Z` on a commit that vendors prebuilt static libraries (linux/darwin, amd64/arm64) | cargo |
 | GitHub Release `vX.Y.Z` | CLI archives for 7 targets (with Microsoft's ONNX Runtime library for Linux glibc, macOS arm64 and Windows), C ABI archives, CycloneDX SBOMs, `SHA256SUMS`, build provenance attestations (public repository only) | cargo / cargo-zigbuild |
 
-Every package carries `LICENSE` (BUSL-1.1), `THIRD_PARTY_NOTICES` and `COPYING.LESSER`. Each version's Change Date is
+Every package carries `LICENSE` (BUSL-1.1) and `THIRD_PARTY_NOTICES`. Each version's Change Date is
 four years after its first public release, so the GitHub Release date matters.
 
 ## Workflows and files

@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: LGPL-2.1-or-later
-// Ported to Rust from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong and others); modified 2026.
-// See NOTICE and COPYING.LESSER in this crate.
+// SPDX-License-Identifier: BUSL-1.1
+// Derived from python-stdnum 2.2 (Copyright (C) 2010-2026 Arthur de Jong), used under BUSL-1.1 with his
+// permission; modified 2026. See NOTICE in this crate.
 //! The text model of the validators: a number is a sequence of code points (`Vec<char>` / `&[char]`), read with
 //! the character classes of Unicode 15.0 (`tables`), and every way it can fail is an [`Invalid`].
 
