@@ -8,8 +8,11 @@
 package openanonymizer
 
 /*
-#cgo CFLAGS: -I${SRCDIR}/../c
-#cgo LDFLAGS: ${SRCDIR}/../../target/release/libopenanonymizer.a -lm
+#cgo CFLAGS: -I${SRCDIR}/include
+#cgo darwin,amd64 LDFLAGS: ${SRCDIR}/lib/darwin_amd64/libopenanonymizer.a -lm
+#cgo darwin,arm64 LDFLAGS: ${SRCDIR}/lib/darwin_arm64/libopenanonymizer.a -lm
+#cgo linux,amd64 LDFLAGS: ${SRCDIR}/lib/linux_amd64/libopenanonymizer.a -lm
+#cgo linux,arm64 LDFLAGS: ${SRCDIR}/lib/linux_arm64/libopenanonymizer.a -lm
 #cgo darwin LDFLAGS: -framework CoreFoundation -framework Security
 #cgo linux LDFLAGS: -lgcc_s -lutil -lrt -lpthread -ldl
 #include <stdlib.h>
